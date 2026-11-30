@@ -94,7 +94,7 @@ API client configuration passed to [GustoProvider](#gustoprovider) (and [GustoPr
 | `baseUrl` | `string` | URL of your backend proxy that forwards SDK requests to the Gusto Embedded API. SDK components never call Gusto directly. |
 | `headers?` | `HeadersInit` | Extra headers applied to every API request. Combined with any headers your proxy adds. |
 | `hooks?` | [`SDKHooks`](http-interceptors.md#sdkhooks) | Request interceptor hooks. Use these to inspect, modify, or react to requests and responses. See [SDKHooks](http-interceptors.md#sdkhooks). |
-| `observability?` | [`ObservabilityHook`](observability.md#observabilityhook) | Observability hook for surfacing errors and metrics from the SDK to your monitoring stack. See [ObservabilityHook](observability.md#observabilityhook). |
+| `observability?` | [`ObservabilityHook`](observability.md#observabilityhook) | Observability hook for surfacing errors and metrics from the SDK to your monitoring stack. Must be referentially stable across renders; see [ObservabilityHook](observability.md#observabilityhook). |
 
 ***
 
