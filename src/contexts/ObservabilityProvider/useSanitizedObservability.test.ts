@@ -149,3 +149,32 @@ describe('custom sanitizer composition', () => {
     expect(customMetricSanitizer).toHaveBeenCalledExactlyOnceWith(metric)
   })
 })
+
+describe('referential stability', () => {
+  it('returns the same object across rerenders while the observability hook is unchanged', () => {
+    const observability = { onError: vi.fn(), onMetric: vi.fn() }
+    const { result, rerender } = renderHook(() => useSanitizedObservability(observability))
+    const first = result.current
+
+    rerender()
+
+    expect(result.current).toBe(first)
+  })
+
+  it('returns a new object delivering to the new callback when the hook changes', () => {
+    const firstOnError = vi.fn()
+    const secondOnError = vi.fn()
+    const { result, rerender } = renderHook(
+      ({ onError }) => useSanitizedObservability({ onError }),
+      { initialProps: { onError: firstOnError } },
+    )
+    const first = result.current
+
+    rerender({ onError: secondOnError })
+    result.current?.onError?.(error)
+
+    expect(result.current).not.toBe(first)
+    expect(secondOnError).toHaveBeenCalledTimes(1)
+    expect(firstOnError).not.toHaveBeenCalled()
+  })
+})
