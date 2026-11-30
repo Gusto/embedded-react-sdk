@@ -144,7 +144,6 @@ export const EditContractorPaymentPresentation = ({
                 <NumberInputField
                   min={0}
                   name="hours"
-                  isRequired
                   label={dictionary.hoursLabel}
                   adornmentEnd={dictionary.hoursAdornment}
                   description={hourlyRate && hourlyRate > 0 ? hoursPayDescription : undefined}
@@ -158,7 +157,6 @@ export const EditContractorPaymentPresentation = ({
                 <NumberInputField
                   min={0}
                   name="wage"
-                  isRequired
                   label={dictionary.wageLabel}
                   format="currency"
                 />
