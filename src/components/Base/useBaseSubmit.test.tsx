@@ -1,10 +1,12 @@
-import { describe, expect, it } from 'vitest'
+import type { ReactNode } from 'react'
+import { describe, expect, it, vi } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { NotFoundErrorObject } from '@gusto/embedded-api/models/errors/notfounderrorobject'
 import { APIError } from '@gusto/embedded-api/models/errors/apierror'
 import { UnprocessableEntityError } from '@gusto/embedded-api/models/errors/unprocessableentityerror'
 import { GustoEmbeddedError } from '@gusto/embedded-api/models/errors/gustoembeddederror'
 import { useBaseSubmit } from './useBaseSubmit'
+import { ObservabilityProvider } from '@/contexts/ObservabilityProvider/ObservabilityProvider'
 import { GENERIC_API_ERROR_MESSAGE } from '@/types/sdkError'
 
 const createMockHttpMeta = () => ({
@@ -240,6 +242,21 @@ describe('useBaseSubmit', () => {
       expect(result.current.error?.fieldErrors).toHaveLength(2)
       expect(result.current.error?.fieldErrors[0]?.field).toBe('firstName')
       expect(result.current.error?.fieldErrors[1]?.field).toBe('email')
+    })
+  })
+
+  describe('baseSubmitHandler stability', () => {
+    it('keeps the same handler across rerenders when observability is configured', () => {
+      const observability = { onError: vi.fn(), onMetric: vi.fn() }
+      const wrapper = ({ children }: { children: ReactNode }) => (
+        <ObservabilityProvider observability={observability}>{children}</ObservabilityProvider>
+      )
+      const { result, rerender } = renderHook(() => useBaseSubmit('TestComponent'), { wrapper })
+      const firstHandler = result.current.baseSubmitHandler
+
+      rerender()
+
+      expect(result.current.baseSubmitHandler).toBe(firstHandler)
     })
   })
 })

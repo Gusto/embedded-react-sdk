@@ -44,6 +44,17 @@ export function App({ children }: { children: ReactNode }) {
 }
 ```
 
+### Keep the Hook Referentially Stable
+
+Pass the same `observability` object on every render: define it at module scope, as in the example above, or memoize it if it closes over component state. Creating it inline during render gives the SDK a new hook on every render, which makes effects inside SDK components refire repeatedly and can cause request loops. The SDK cannot detect this.
+
+```tsx
+// Avoid: a new object on every render
+<GustoProvider config={{ baseUrl: '/api/', observability: { onError: reportError } }}>
+  {children}
+</GustoProvider>
+```
+
 ### Sentry
 
 This example creates an exception from the processed message and attaches selected context. It does not forward the original error or field-error metadata.
