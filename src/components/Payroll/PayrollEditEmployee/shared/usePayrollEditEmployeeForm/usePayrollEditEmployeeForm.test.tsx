@@ -219,8 +219,6 @@ function renderPayrollEditEmployeeFormWithClient(queryClient: QueryClient) {
   })
 }
 
-const waitForQueryObserversToNotify = () => new Promise(resolve => setTimeout(resolve, 0))
-
 const ALREADY_SUBMITTED_ERROR = {
   category: 'api_error',
   message:
@@ -290,8 +288,7 @@ describe('usePayrollEditEmployeeForm', () => {
     expect(prepareResolver).toHaveBeenCalledTimes(1)
   })
 
-  it('clears the already-submitted state when a retry finds the payroll cancelled', async () => {
-    const queryClient = createSdkQueryClient()
+  it('recovers on retry once the payroll is cancelled elsewhere', async () => {
     let releasePrepare = () => {}
     const prepareReleased = new Promise<void>(resolve => {
       releasePrepare = resolve
@@ -301,16 +298,12 @@ describe('usePayrollEditEmployeeForm', () => {
       return HttpResponse.json(SINGLE_WORKWEEK_PREPARE)
     })
     server.use(handlePayrollsPrepare(prepareResolver), handleGetSubmittedPayroll())
-    const { result } = renderPayrollEditEmployeeFormWithClient(queryClient)
+    const { result } = renderPayrollEditEmployeeForm()
     await waitFor(() => {
       expect(result.current).toMatchObject({ isLoading: true, isPayrollAlreadySubmitted: true })
     })
 
     server.use(handleGetUnsubmittedPayroll())
-    await act(async () => {
-      await queryClient.invalidateQueries()
-      await waitForQueryObserversToNotify()
-    })
     act(() => {
       result.current.errorHandling.retryQueries()
     })

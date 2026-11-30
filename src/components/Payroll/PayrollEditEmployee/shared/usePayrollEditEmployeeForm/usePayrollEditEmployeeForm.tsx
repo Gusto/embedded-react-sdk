@@ -12,7 +12,10 @@ import { usePaySchedulesGet } from '@gusto/embedded-api/react-query/paySchedules
 import { usePayrollsUpdateMutation } from '@gusto/embedded-api/react-query/payrollsUpdate'
 import type { Employee } from '@gusto/embedded-api/models/components/employee'
 import type { PayrollEmployeeCompensationsType } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
-import type { PayrollPrepared } from '@gusto/embedded-api/models/components/unprocessedpayroll'
+import type {
+  PayrollPrepared,
+  PayrollShow,
+} from '@gusto/embedded-api/models/components/unprocessedpayroll'
 import type { PayScheduleShow } from '@gusto/embedded-api/models/components/payschedulelistitem'
 import { UnprocessableEntityError } from '@gusto/embedded-api/models/errors/unprocessableentityerror'
 import {
@@ -251,7 +254,8 @@ export type UsePayrollEditEmployeeFormResult =
  * form whose submit builds a `PayrollUpdate`. Prepare waits for a fresh read of
  * the payroll and is skipped once the payroll is submitted; the hook then stays
  * in its loading branch with `isPayrollAlreadySubmitted` set and an "already
- * submitted" error in `errorHandling`.
+ * submitted" error in `errorHandling`. `errorHandling.retryQueries` re-reads the
+ * payroll before preparing again, so it recovers once the payroll is cancelled.
  * Single-workweek pay periods send totals without `breakdowns`; multi-workweek
  * pay periods send `breakdowns` per line once that line's every workweek cell
  * is filled. Overtime-eligible (nonexempt) employees split hours and
@@ -278,10 +282,11 @@ export function usePayrollEditEmployeeForm({
     employeeId,
   })
   const { data: earningTypesData } = useEarningTypesListSuspense({ companyId })
-  const { data: payrollData, isFetching: isFetchingPayroll } = usePayrollsGetSuspense({
-    companyId,
-    payrollId,
-  })
+  const {
+    data: payrollData,
+    isFetching: isFetchingPayroll,
+    refetch: refetchPayroll,
+  } = usePayrollsGetSuspense({ companyId, payrollId })
   const payrollShow = payrollData.payrollShow
   const isTransitionPayroll =
     derivePayrollCategory(payrollShow ?? {}) === PayrollCategory.Transition
@@ -295,41 +300,49 @@ export function usePayrollEditEmployeeForm({
   const [isPayrollAlreadySubmitted, setIsPayrollAlreadySubmitted] = useState(false)
   const hasFiredRef = useRef(false)
 
-  const executePrepare = useCallback(async () => {
-    setPrepareError(null)
-    const isSubmitted = isPayrollSubmitted(payrollShow)
-    setIsPayrollAlreadySubmitted(isSubmitted)
-    if (isSubmitted) {
-      setPrepareError(createPayrollAlreadySubmittedError())
-      return
-    }
-    try {
-      const result = await retryAsync(
-        () =>
-          preparePayroll({
-            request: {
-              companyId,
-              payrollId,
-              requestBody: { employeeUuids: isTransitionPayroll ? undefined : [employeeId] },
-            },
-          }),
-        {
-          maxAttempts: PREPARE_MAX_ATTEMPTS,
-          delayMs: PREPARE_RETRY_DELAY_MS,
-          shouldRetry: isPayrollBeingProcessedError,
-        },
-      )
-      setPreparedPayroll(result.payrollPrepared)
-    } catch (error) {
-      setPrepareError(error as Error)
-    }
-  }, [companyId, payrollId, employeeId, preparePayroll, isTransitionPayroll, payrollShow])
+  const executePrepare = useCallback(
+    async (latestPayrollShow: PayrollShow | undefined) => {
+      setPrepareError(null)
+      const isSubmitted = isPayrollSubmitted(latestPayrollShow)
+      setIsPayrollAlreadySubmitted(isSubmitted)
+      if (isSubmitted) {
+        setPrepareError(createPayrollAlreadySubmittedError())
+        return
+      }
+      try {
+        const result = await retryAsync(
+          () =>
+            preparePayroll({
+              request: {
+                companyId,
+                payrollId,
+                requestBody: { employeeUuids: isTransitionPayroll ? undefined : [employeeId] },
+              },
+            }),
+          {
+            maxAttempts: PREPARE_MAX_ATTEMPTS,
+            delayMs: PREPARE_RETRY_DELAY_MS,
+            shouldRetry: isPayrollBeingProcessedError,
+          },
+        )
+        setPreparedPayroll(result.payrollPrepared)
+      } catch (error) {
+        setPrepareError(error as Error)
+      }
+    },
+    [companyId, payrollId, employeeId, preparePayroll, isTransitionPayroll],
+  )
 
   useEffect(() => {
     if (hasFiredRef.current || isFetchingPayroll) return
     hasFiredRef.current = true
-    void executePrepare()
-  }, [executePrepare, isFetchingPayroll])
+    void executePrepare(payrollShow)
+  }, [executePrepare, isFetchingPayroll, payrollShow])
+
+  const retryPrepare = async () => {
+    const { data: latestPayrollData } = await refetchPayroll()
+    await executePrepare(latestPayrollData?.payrollShow)
+  }
 
   const payScheduleQuery = usePaySchedulesGet(
     { companyId, payScheduleId: preparedPayroll?.payPeriod?.payScheduleUuid ?? '' },
@@ -665,7 +678,7 @@ export function usePayrollEditEmployeeForm({
 
   const prepareQuerySource: QueryWithRefetch = {
     error: prepareError,
-    refetch: (() => executePrepare()) as unknown as QueryWithRefetch['refetch'],
+    refetch: retryPrepare as unknown as QueryWithRefetch['refetch'],
   }
 
   const errorHandling = composeErrorHandler([prepareQuerySource, payScheduleQuery], {
