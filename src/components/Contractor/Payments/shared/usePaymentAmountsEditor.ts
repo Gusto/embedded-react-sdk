@@ -193,7 +193,7 @@ export function usePaymentAmountsEditor({
     )
 
     setIsModalOpen(false)
-    onEditSave?.(data)
+    onEditSave?.({ ...data, wage, hours, bonus, reimbursement })
   }
 
   return {
