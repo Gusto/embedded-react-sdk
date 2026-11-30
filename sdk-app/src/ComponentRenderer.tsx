@@ -22,6 +22,18 @@ import type { EntityIds } from './useEntities'
 import styles from './ComponentRenderer.module.scss'
 import { useCurrentComponentRegistry } from './useCurrentComponent'
 import { GustoProvider } from '@/contexts'
+import type { ObservabilityHook } from '@/types/observability'
+
+const observability: ObservabilityHook = {
+  onError: error => {
+    // eslint-disable-next-line no-console
+    console.error('[sdk-app observability] onError', error)
+  },
+  onMetric: metric => {
+    // eslint-disable-next-line no-console
+    console.debug('[sdk-app observability] onMetric', metric)
+  },
+}
 
 interface ComponentRendererProps {
   entities: EntityIds
@@ -307,7 +319,7 @@ export function ComponentRenderer({ entities, chromeHidden = false }: ComponentR
               }}
             >
               <GustoProvider
-                config={{ baseUrl: `${window.location.origin}/api/` }}
+                config={{ baseUrl: `${window.location.origin}/api/`, observability }}
                 theme={resolvedSDKTheme}
                 components={resolvedComponents}
                 features={features}
