@@ -1337,6 +1337,7 @@ Translation keys for the `Company.PaySchedule` i18n namespace.
 | `payScheduleList.edit` | `"Edit"` |
 | `payScheduleList.inactive` | `"Inactive"` |
 | `payScheduleList.name` | `"Name"` |
+| `payScheduleList.status` | `"Status"` |
 | <a id="property-companypayschedulepayschedulelistlabel"></a> `payScheduleListLabel` | `"Pay schedules"` |
 | <a id="property-companypayschedulepleaseverify"></a> `pleaseVerify` | `"Please make sure to verify this information is accurate. If this information isn't correct, it can delay when your team will be paid."` |
 | <a id="property-companypayschedulepreviewalert"></a> `previewAlert` | |
