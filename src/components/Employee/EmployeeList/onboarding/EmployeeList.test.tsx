@@ -93,6 +93,28 @@ describe('EmployeeList', () => {
     )
   })
 
+  it("labels the row menu button with the employee's name without HTML escaping", async () => {
+    server.use(
+      handleGetCompanyEmployees(() =>
+        HttpResponse.json([
+          {
+            uuid: 'employee-with-apostrophe',
+            first_name: 'Sean',
+            last_name: "O'Brien",
+            onboarded: false,
+            onboarding_status: 'self_onboarding_completed_by_employee',
+          },
+        ]),
+      ),
+    )
+
+    renderWithProviders(<EmployeeList companyId="some-company-uuid" onEvent={() => {}} />)
+
+    await screen.findByText("Sean O'Brien")
+
+    expect(screen.getByRole('button', { name: "Actions for Sean O'Brien" })).toBeInTheDocument()
+  })
+
   it('hides Continue button by default when employees are present', async () => {
     renderWithProviders(<EmployeeList companyId="some-company-uuid" onEvent={() => {}} />)
 

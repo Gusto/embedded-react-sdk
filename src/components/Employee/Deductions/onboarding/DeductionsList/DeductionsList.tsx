@@ -90,7 +90,10 @@ export function DeductionsList({
       return (
         <HamburgerMenu
           isLoading={isPendingAny}
-          triggerLabel={t('hamburgerTitle', { description: deduction.description ?? '' })}
+          triggerLabel={t('hamburgerTitle', {
+            description: deduction.description ?? '',
+            interpolation: { escapeValue: false },
+          })}
           items={[
             {
               label: t('editCta'),

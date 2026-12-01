@@ -79,6 +79,7 @@ export function JobsListPresentation({
       <HamburgerMenu
         triggerLabel={t('hamburgerTitle', {
           title: job.compensations?.find(c => c.uuid === job.currentCompensationUuid)?.title ?? '',
+          interpolation: { escapeValue: false },
         })}
         items={[
           {
