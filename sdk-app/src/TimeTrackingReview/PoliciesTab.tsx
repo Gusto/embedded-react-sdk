@@ -16,7 +16,7 @@ import {
   type ApiShift,
   type Person,
 } from './model'
-import { Banner, FormErrorSummary, PlusIcon, SubPage, type Crumb } from './parts'
+import { Banner, FormErrorSummary, PlusIcon, SectionHeader, SubPage, type Crumb } from './parts'
 import { useSaveErrors } from './useSaveErrors'
 import { PeoplePolicies, type PolicyMove } from './PeoplePolicies'
 import { simId, type Notify, type Preview } from './preview'
@@ -435,16 +435,15 @@ export function PoliciesTab({
             against break rules.
           </Banner>
         )}
-        <Components.Box header={<Components.BoxHeader title={<>People</>} />}>
-          <PeoplePolicies
-            people={people}
-            overtimePolicies={overtimePolicies}
-            breakPolicies={breakPolicies}
-            breakToday={breakToday}
-            onSave={movePeople}
-            onUnsavedChange={onUnsavedChange}
-          />
-        </Components.Box>
+        <SectionHeader title="People" />
+        <PeoplePolicies
+          people={people}
+          overtimePolicies={overtimePolicies}
+          breakPolicies={breakPolicies}
+          breakToday={breakToday}
+          onSave={movePeople}
+          onUnsavedChange={onUnsavedChange}
+        />
       </Flex>
     )
   }
@@ -502,52 +501,46 @@ export function PoliciesTab({
   }
 
   return (
-    <Flex flexDirection="column" gap={16}>
-      <Components.Box
-        header={
-          <Components.BoxHeader
-            title={<>Overtime policies</>}
-            action={
-              <Components.Button
-                variant="secondary"
-                icon={<PlusIcon />}
-                onClick={() => {
-                  openPage('overtime', 'new', 'edit')
-                }}
-              >
-                New overtime policy
-              </Components.Button>
-            }
-          />
-        }
-      >
+    <Flex flexDirection="column" gap={32}>
+      <Flex flexDirection="column" gap={16}>
+        <SectionHeader
+          title="Overtime policies"
+          action={
+            <Components.Button
+              variant="secondary"
+              icon={<PlusIcon />}
+              onClick={() => {
+                openPage('overtime', 'new', 'edit')
+              }}
+            >
+              New overtime policy
+            </Components.Button>
+          }
+        />
         <div className={styles.policyTable}>
           <DataView label="Overtime policies" {...overtimeView} />
         </div>
-      </Components.Box>
+      </Flex>
 
-      <Components.Box
-        header={
-          <Components.BoxHeader
-            title={<>Break policies</>}
-            action={
-              <Components.Button
-                variant="secondary"
-                icon={<PlusIcon />}
-                onClick={() => {
-                  openPage('break', 'new', 'edit')
-                }}
-              >
-                New break policy
-              </Components.Button>
-            }
-          />
-        }
-      >
+      <Flex flexDirection="column" gap={16}>
+        <SectionHeader
+          title="Break policies"
+          action={
+            <Components.Button
+              variant="secondary"
+              icon={<PlusIcon />}
+              onClick={() => {
+                openPage('break', 'new', 'edit')
+              }}
+            >
+              New break policy
+            </Components.Button>
+          }
+        />
         <div className={styles.policyTable}>
           <DataView label="Break policies" {...breakView} />
         </div>
-      </Components.Box>
+      </Flex>
 
       {deleteDialog}
     </Flex>
@@ -1032,24 +1025,21 @@ function PolicyDetail({
       }
     >
       <div className={styles.detailLayout}>
-        <Components.Box
-          header={
-            <Components.BoxHeader
-              title={`People (${onPolicy.length})`}
-              action={
-                <Components.Button variant="secondary" onClick={onEditPeople}>
-                  Edit people
-                </Components.Button>
-              }
-            />
-          }
-        >
+        <Flex flexDirection="column" gap={16}>
+          <SectionHeader
+            title={`People (${onPolicy.length})`}
+            action={
+              <Components.Button variant="secondary" onClick={onEditPeople}>
+                Edit people
+              </Components.Button>
+            }
+          />
           {onPolicy.length ? (
             <DataView label={`People on ${policy.name}`} {...peopleView} />
           ) : (
             <Components.Text variant="supporting">No one is on this policy yet.</Components.Text>
           )}
-        </Components.Box>
+        </Flex>
         <Components.Box
           header={
             <Components.BoxHeader

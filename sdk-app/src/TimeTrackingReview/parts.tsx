@@ -22,6 +22,19 @@ export function Banner({ onDismiss, ...props }: AlertProps) {
   )
 }
 
+/** A table’s heading with an optional action on the right, the way SDK list pages title a table. */
+export function SectionHeader({ title, action }: { title: ReactNode; action?: ReactNode }) {
+  const Components = useComponentContext()
+  return (
+    <Flex justifyContent="space-between" alignItems="center" gap={16} flexWrap="wrap">
+      <Components.Heading as="h2" styledAs="h4">
+        {title}
+      </Components.Heading>
+      {action}
+    </Flex>
+  )
+}
+
 /** The SDK’s form error summary, shown at the top of a form after a failed save. Each error also shows on its field. */
 export function FormErrorSummary({ errors, isShown }: { errors: string[]; isShown: boolean }) {
   const Components = useComponentContext()
