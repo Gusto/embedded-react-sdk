@@ -9818,7 +9818,7 @@ export namespace Translations {
       paginationFetchingLabel: string
       /** @defaultValue `"Open menu"` */
       openMenu: string
-      /** @defaultValue `"Menu"` */
+      /** @defaultValue `"Actions"` */
       menuLabel: string
       /** @defaultValue `"Tab navigation"` */
       tabNavigation: string

@@ -47,7 +47,7 @@
     "workersCompensationRatePerHourAdornment": "\/hr"
   },
   "labels": {
-    "menuLabel": "Menú",
+    "menuLabel": "Acciones",
     "openMenu": "Abrir menú",
     "paginationControlCountLabel": "Elementos por página",
     "paginationFetchingLabel": "Obteniendo datos...",
