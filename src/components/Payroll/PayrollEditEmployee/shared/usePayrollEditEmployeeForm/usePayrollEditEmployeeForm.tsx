@@ -12,7 +12,10 @@ import { usePaySchedulesGet } from '@gusto/embedded-api/react-query/paySchedules
 import { usePayrollsUpdateMutation } from '@gusto/embedded-api/react-query/payrollsUpdate'
 import type { Employee } from '@gusto/embedded-api/models/components/employee'
 import type { PayrollEmployeeCompensationsType } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
-import type { PayrollPrepared } from '@gusto/embedded-api/models/components/unprocessedpayroll'
+import type {
+  PayrollPrepared,
+  PayrollShow,
+} from '@gusto/embedded-api/models/components/unprocessedpayroll'
 import type { PayScheduleShow } from '@gusto/embedded-api/models/components/payschedulelistitem'
 import { UnprocessableEntityError } from '@gusto/embedded-api/models/errors/unprocessableentityerror'
 import {
@@ -51,7 +54,11 @@ import {
   PayrollCategory,
 } from '@/components/Payroll/payrollTypes'
 import { PREPARE_QUERY_KEY } from '@/components/Payroll/PayrollConfiguration/usePayrollConfigurationData'
-import { isOvertimeEligibleFlsaStatus } from '@/components/Payroll/helpers'
+import {
+  createPayrollAlreadySubmittedError,
+  isOvertimeEligibleFlsaStatus,
+  isPayrollSubmitted,
+} from '@/components/Payroll/helpers'
 import { retryAsync } from '@/helpers/retryAsync'
 import { useHookFormInternals } from '@/partner-hook-utils/form/useHookFormInternals'
 import { createGetFormSubmissionValues } from '@/partner-hook-utils/form/getFormSubmissionValues'
@@ -214,13 +221,29 @@ export interface UsePayrollEditEmployeeFormReady extends BaseFormHookReady<
 }
 
 /**
- * Discriminated union returned by {@link usePayrollEditEmployeeForm}. Loading
- * branch carries only `errorHandling`; ready branch carries form data, fields,
- * status, and actions.
+ * Loading-state return value of {@link usePayrollEditEmployeeForm} — the
+ * `isLoading: true` branch of {@link UsePayrollEditEmployeeFormResult}.
  *
  * @public
  */
-export type UsePayrollEditEmployeeFormResult = HookLoadingResult | UsePayrollEditEmployeeFormReady
+export interface UsePayrollEditEmployeeFormLoading extends HookLoadingResult {
+  /**
+   * `true` once the payroll is found to be already submitted. A submitted
+   * payroll can't be prepared, so the hook stays in this branch and
+   * `errorHandling` also carries an "already submitted" error.
+   */
+  isPayrollAlreadySubmitted: boolean
+}
+
+/**
+ * Discriminated union returned by {@link usePayrollEditEmployeeForm}. Loading
+ * branch carries `errorHandling` and `isPayrollAlreadySubmitted`; ready branch
+ * carries form data, fields, status, and actions.
+ *
+ * @public
+ */
+export type UsePayrollEditEmployeeFormResult =
+  UsePayrollEditEmployeeFormLoading | UsePayrollEditEmployeeFormReady
 
 /**
  * Headless form hook for editing a single employee's compensation within a
@@ -228,13 +251,17 @@ export type UsePayrollEditEmployeeFormResult = HookLoadingResult | UsePayrollEdi
  *
  * @remarks
  * Prepares the payroll for the target employee, then exposes a workweek-keyed
- * form whose submit builds a `PayrollUpdate`. Single-workweek pay periods send
- * totals without `breakdowns`; multi-workweek pay periods send `breakdowns` per
- * line once that line's every workweek cell is filled. Overtime-eligible
- * (nonexempt) employees split hours and overtime-affecting earnings per
- * workweek while the single `data.withOvertime` flag is on (see
- * `actions.addOvertime`); everyone else, and every line while `withOvertime` is
- * off, edits flat totals.
+ * form whose submit builds a `PayrollUpdate`. Prepare waits for a fresh read of
+ * the payroll and is skipped once the payroll is submitted; the hook then stays
+ * in its loading branch with `isPayrollAlreadySubmitted` set and an "already
+ * submitted" error in `errorHandling`. `errorHandling.retryQueries` re-reads the
+ * payroll before preparing again, so it recovers once the payroll is cancelled.
+ * Single-workweek pay periods send totals without `breakdowns`; multi-workweek
+ * pay periods send `breakdowns` per line once that line's every workweek cell
+ * is filled. Overtime-eligible (nonexempt) employees split hours and
+ * overtime-affecting earnings per workweek while the single `data.withOvertime`
+ * flag is on (see `actions.addOvertime`); everyone else, and every line while
+ * `withOvertime` is off, edits flat totals.
  *
  * @param props - Hook options.
  * @returns A loading result while data is fetching, or a ready result with data,
@@ -255,9 +282,14 @@ export function usePayrollEditEmployeeForm({
     employeeId,
   })
   const { data: earningTypesData } = useEarningTypesListSuspense({ companyId })
-  const { data: payrollData } = usePayrollsGetSuspense({ companyId, payrollId })
+  const {
+    data: payrollData,
+    isFetching: isFetchingPayroll,
+    refetch: refetchPayroll,
+  } = usePayrollsGetSuspense({ companyId, payrollId })
+  const payrollShow = payrollData.payrollShow
   const isTransitionPayroll =
-    derivePayrollCategory(payrollData.payrollShow ?? {}) === PayrollCategory.Transition
+    derivePayrollCategory(payrollShow ?? {}) === PayrollCategory.Transition
 
   const queryClient = useQueryClient()
   const { mutateAsync: preparePayroll } = usePayrollsPrepareMutation()
@@ -265,37 +297,52 @@ export function usePayrollEditEmployeeForm({
 
   const [preparedPayroll, setPreparedPayroll] = useState<PayrollPrepared | undefined>()
   const [prepareError, setPrepareError] = useState<Error | null>(null)
+  const [isPayrollAlreadySubmitted, setIsPayrollAlreadySubmitted] = useState(false)
   const hasFiredRef = useRef(false)
 
-  const executePrepare = useCallback(async () => {
-    setPrepareError(null)
-    try {
-      const result = await retryAsync(
-        () =>
-          preparePayroll({
-            request: {
-              companyId,
-              payrollId,
-              requestBody: { employeeUuids: isTransitionPayroll ? undefined : [employeeId] },
-            },
-          }),
-        {
-          maxAttempts: PREPARE_MAX_ATTEMPTS,
-          delayMs: PREPARE_RETRY_DELAY_MS,
-          shouldRetry: isPayrollBeingProcessedError,
-        },
-      )
-      setPreparedPayroll(result.payrollPrepared)
-    } catch (error) {
-      setPrepareError(error as Error)
-    }
-  }, [companyId, payrollId, employeeId, preparePayroll, isTransitionPayroll])
+  const executePrepare = useCallback(
+    async (latestPayrollShow: PayrollShow | undefined) => {
+      setPrepareError(null)
+      const isSubmitted = isPayrollSubmitted(latestPayrollShow)
+      setIsPayrollAlreadySubmitted(isSubmitted)
+      if (isSubmitted) {
+        setPrepareError(createPayrollAlreadySubmittedError())
+        return
+      }
+      try {
+        const result = await retryAsync(
+          () =>
+            preparePayroll({
+              request: {
+                companyId,
+                payrollId,
+                requestBody: { employeeUuids: isTransitionPayroll ? undefined : [employeeId] },
+              },
+            }),
+          {
+            maxAttempts: PREPARE_MAX_ATTEMPTS,
+            delayMs: PREPARE_RETRY_DELAY_MS,
+            shouldRetry: isPayrollBeingProcessedError,
+          },
+        )
+        setPreparedPayroll(result.payrollPrepared)
+      } catch (error) {
+        setPrepareError(error as Error)
+      }
+    },
+    [companyId, payrollId, employeeId, preparePayroll, isTransitionPayroll],
+  )
 
   useEffect(() => {
-    if (hasFiredRef.current) return
+    if (hasFiredRef.current || isFetchingPayroll) return
     hasFiredRef.current = true
-    void executePrepare()
-  }, [executePrepare])
+    void executePrepare(payrollShow)
+  }, [executePrepare, isFetchingPayroll, payrollShow])
+
+  const retryPrepare = async () => {
+    const { data: latestPayrollData } = await refetchPayroll()
+    await executePrepare(latestPayrollData?.payrollShow)
+  }
 
   const payScheduleQuery = usePaySchedulesGet(
     { companyId, payScheduleId: preparedPayroll?.payPeriod?.payScheduleUuid ?? '' },
@@ -631,7 +678,7 @@ export function usePayrollEditEmployeeForm({
 
   const prepareQuerySource: QueryWithRefetch = {
     error: prepareError,
-    refetch: (() => executePrepare()) as unknown as QueryWithRefetch['refetch'],
+    refetch: retryPrepare as unknown as QueryWithRefetch['refetch'],
   }
 
   const errorHandling = composeErrorHandler([prepareQuerySource, payScheduleQuery], {
@@ -709,7 +756,7 @@ export function usePayrollEditEmployeeForm({
   }
 
   if (!preparedPayroll || !employee) {
-    return { isLoading: true as const, errorHandling }
+    return { isLoading: true as const, errorHandling, isPayrollAlreadySubmitted }
   }
 
   return {
