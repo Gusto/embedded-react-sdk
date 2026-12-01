@@ -59,6 +59,13 @@ import {
 } from './parts'
 import { nowIso, type NoticeStatus, type Preview } from './preview'
 import type { PolicyData } from './PoliciesTab'
+import {
+  SCENARIOS,
+  applyScenarioToBase,
+  applyScenarioToShifts,
+  isScenario,
+  type Scenario,
+} from './scenarios'
 import styles from './TimeTrackingReview.module.scss'
 import CloseIcon from '@/assets/icons/close.svg?react'
 import EditIcon from '@/assets/icons/edit-02.svg?react'
@@ -148,6 +155,11 @@ function TimeTrackingPrototype() {
   const [selectedPeriodKey, setSelectedPeriodKey] = useState('')
   const [shifts, setShifts] = useState<Load<ApiShift[]>>({ kind: 'loading' })
   const [reloadToken, setReloadToken] = useState(0)
+  const scenarioParam = searchParams.get('scenario')
+  const scenario: Scenario = isScenario(scenarioParam) ? scenarioParam : 'busy'
+  const scenarioRef = useRef(scenario)
+  scenarioRef.current = scenario
+  const rawBase = useRef<BaseData | null>(null)
   const focusPerson = searchParams.get('person')
   const setFocusPerson = (uuid: string | null) => {
     setSearchParams(prev => {
@@ -251,20 +263,19 @@ function TimeTrackingPrototype() {
             signal,
           ),
         ])
-        setBase({
-          kind: 'done',
-          data: {
-            schedules: (schedules.body as ApiPaySchedule[]).filter(s => s.active),
-            periods: (periods.body as ApiPayPeriod[]).filter(
-              p => p.payroll?.payroll_type !== 'transition',
-            ),
-            assignments: assignments.body as ApiAssignments,
-            employees: employees.filter(e => !e.terminated),
-            breakPolicies: breakPolicies.body as ApiBreakPolicy[],
-            overtimePolicies: overtimePolicies.body as ApiOvertimePolicy[],
-            latestShiftAt: (latest.body as ApiShift[])[0]?.shift_started_at ?? null,
-          },
-        })
+        const loaded: BaseData = {
+          schedules: (schedules.body as ApiPaySchedule[]).filter(s => s.active),
+          periods: (periods.body as ApiPayPeriod[]).filter(
+            p => p.payroll?.payroll_type !== 'transition',
+          ),
+          assignments: assignments.body as ApiAssignments,
+          employees: employees.filter(e => !e.terminated),
+          breakPolicies: breakPolicies.body as ApiBreakPolicy[],
+          overtimePolicies: overtimePolicies.body as ApiOvertimePolicy[],
+          latestShiftAt: (latest.body as ApiShift[])[0]?.shift_started_at ?? null,
+        }
+        rawBase.current = loaded
+        setBase({ kind: 'done', data: applyScenarioToBase(loaded, scenarioRef.current) })
       } catch (error) {
         if (!signal.aborted) setBase({ kind: 'error', message: errorMessage(error) })
       }
@@ -388,7 +399,8 @@ function TimeTrackingPrototype() {
   const periodShifts = useMemo(() => {
     if (shifts.kind !== 'done' || !period) return []
     const onSchedule = new Set(schedulePeople.map(p => p.employee.uuid))
-    const loaded = shifts.data
+    const breakPolicyOf = (uuid: string) => people.find(p => p.employee.uuid === uuid)?.breakPolicy
+    const loaded = applyScenarioToShifts(shifts.data, scenario, breakPolicyOf)
       .map(shift => (shift.uuid in sim.shifts ? sim.shifts[shift.uuid] : shift))
       .filter((shift): shift is ApiShift => shift !== null)
     const added = sim.added.filter(shift => {
@@ -400,7 +412,7 @@ function TimeTrackingPrototype() {
     return [...loaded, ...added].sort((a, b) =>
       a.shift_started_at.localeCompare(b.shift_started_at),
     )
-  }, [shifts, sim, period, schedulePeople])
+  }, [shifts, sim, period, schedulePeople, scenario, people])
 
   const notify = (message: string, nextPreview: Preview, status: NoticeStatus = 'success') => {
     setNotice({ message, preview: nextPreview, status })
@@ -429,6 +441,24 @@ function TimeTrackingPrototype() {
 
   const updateData = (update: (current: BaseData) => BaseData) => {
     setBase(prev => (prev.kind === 'done' ? { kind: 'done', data: update(prev.data) } : prev))
+  }
+
+  const applyScenario = (next: Scenario) => {
+    setSearchParams(prev => {
+      const params = new URLSearchParams(prev)
+      params.set('scenario', next)
+      params.delete('person')
+      return params
+    })
+    if (rawBase.current) setBase({ kind: 'done', data: applyScenarioToBase(rawBase.current, next) })
+    setSim({ shifts: {}, added: [] })
+    setSendSnapshots({})
+    setSendFailures({})
+    setNotice(null)
+    setShiftPage(null)
+    setConfirmingSend(false)
+    setSelectedShifts(new Set())
+    setSelectedPeople(new Set())
   }
 
   const syncedShifts = periodShifts.filter(s => s.synced_to_payroll_at)
@@ -636,6 +666,14 @@ function TimeTrackingPrototype() {
     : 'payroll'
   const focused = focusPerson ? personRows.find(r => r.person.employee.uuid === focusPerson) : null
 
+  const alertCount = (list: ApiShift[]) =>
+    list.reduce(
+      (sum, shift) =>
+        sum +
+        shiftAlerts(shift, people.find(p => p.employee.uuid === shift.entity_uuid)?.breakPolicy)
+          .length,
+      0,
+    )
   const focusedBreakIssues = focused
     ? focused.shifts.filter(shift => breakIssues(shift, focused.person.breakPolicy).length > 0)
         .length
@@ -735,12 +773,31 @@ function TimeTrackingPrototype() {
         />
       )}
       <Components.Heading as="h2" styledAs="h4">
-        {focused
-          ? `${focused.person.name} · ${focused.shifts.length} shifts`
-          : shifts.kind === 'done'
-            ? `${personRows.length} people · ${periodShifts.length} shifts`
-            : 'People'}
+        {focused ? focused.person.name : 'Timesheets'}
       </Components.Heading>
+      {shifts.kind === 'done' && (
+        <Components.DescriptionList
+          className={styles.statLine}
+          items={
+            focused
+              ? [
+                  { term: 'Shifts', description: String(focused.shifts.length) },
+                  {
+                    term: 'Hours worked',
+                    description: formatHours(
+                      focused.shifts.reduce((sum, shift) => sum + workedHours(shift), 0),
+                    ),
+                  },
+                  { term: 'Alerts', description: String(alertCount(focused.shifts)) },
+                ]
+              : [
+                  { term: 'People', description: String(personRows.length) },
+                  { term: 'Shifts', description: String(periodShifts.length) },
+                  { term: 'Alerts', description: String(alertCount(periodShifts)) },
+                ]
+          }
+        />
+      )}
       {noticeBanner}
       {confirmingSend && (
         <Components.Alert
@@ -950,6 +1007,33 @@ function TimeTrackingPrototype() {
 
   return (
     <div ref={rootRef} className={styles.root}>
+      <div className={styles.demoSwitcher} role="group" aria-label="Demo data">
+        <span className={styles.demoLabel}>Demo data</span>
+        {SCENARIOS.map(option => (
+          <button
+            key={option.value}
+            type="button"
+            title={option.description}
+            aria-pressed={scenario === option.value}
+            className={scenario === option.value ? styles.demoActive : undefined}
+            onClick={() => {
+              applyScenario(option.value)
+            }}
+          >
+            {option.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={styles.demoReset}
+          title="Undo every change made in this scenario"
+          onClick={() => {
+            applyScenario(scenario)
+          }}
+        >
+          Reset
+        </button>
+      </div>
       <div className={styles.main}>
         <Flex justifyContent="space-between" alignItems="flex-start" gap={16} flexWrap="wrap">
           <Flex flexDirection="column" gap={4}>
