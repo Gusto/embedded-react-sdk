@@ -11,7 +11,9 @@ export function useSaveErrors() {
       if (hasErrors) {
         setIsShown(true)
         requestAnimationFrame(() => {
-          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+          document
+            .querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid] button')
+            ?.focus()
         })
         return
       }

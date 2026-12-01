@@ -99,10 +99,7 @@ export function ShiftPage({
   const sorted = useMemo(() => [...people].sort((a, b) => a.name.localeCompare(b.name)), [people])
 
   const [personUuid, setPersonUuid] = useState(
-    existing?.entity_uuid ??
-      (mode.kind === 'add' ? mode.personUuid : null) ??
-      sorted[0]?.employee.uuid ??
-      '',
+    existing?.entity_uuid ?? (mode.kind === 'add' ? mode.personUuid : null) ?? '',
   )
   const timeZone = existing?.time_zone ?? personTimeZone(personUuid, shifts)
   const [times, setTimes] = useState(() => initialTimes(mode, period, timeZone))
@@ -164,9 +161,12 @@ export function ShiftPage({
   const isLongShift = shiftMinutes > LONG_SHIFT_MINUTES
   const endsLaterDay = Boolean(start && end && end > start && times.endDate > times.startDate)
   const breakErrors = start && end ? breakFieldErrors(breaks, start, end) : {}
+  const personError = personUuid ? undefined : 'Choose a person.'
   const hasErrors =
-    Boolean(timeErrors.start || timeErrors.end) || Object.keys(breakErrors).length > 0
+    Boolean(personError || timeErrors.start || timeErrors.end) ||
+    Object.keys(breakErrors).length > 0
   const errorList = [
+    personError && `Person: ${personError}`,
     timeErrors.start && `Start: ${timeErrors.start}`,
     timeErrors.end && `End: ${timeErrors.end}`,
     ...breaks.flatMap(b => {
@@ -395,7 +395,8 @@ export function ShiftPage({
           }
           placeholder="Choose a person"
           isDisabled={Boolean(existing) || isPersonLocked}
-          value={personUuid}
+          value={personUuid || null}
+          {...saveErrors.fieldError(personError)}
           options={sorted.map(p => ({ value: p.employee.uuid, label: p.name }))}
           onChange={value => {
             setPersonUuid(value)
