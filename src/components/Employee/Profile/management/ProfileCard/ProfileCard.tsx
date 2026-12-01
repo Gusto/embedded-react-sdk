@@ -92,6 +92,7 @@ function ProfileCardContent({ employeeId, onEvent, LoaderComponent }: ProfileCar
             action={
               <Components.Button
                 variant="secondary"
+                aria-label={t('editCtaLabel')}
                 onClick={handleEdit}
                 isDisabled={isEmployeeLoading}
               >
