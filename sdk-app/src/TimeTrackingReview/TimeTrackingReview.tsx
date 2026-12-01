@@ -669,14 +669,7 @@ function TimeTrackingPrototype() {
     }
     const now = nowIso()
     putShifts(targets.map(shift => ({ ...shift, status, updated_at: now })))
-    const count = targets.length === 1 ? 'Shift' : `${targets.length} shifts`
-    const wasSent = targets.some(t => t.synced_to_payroll_at)
-    notify(
-      status === 'approved'
-        ? `${count} approved. ${targets.length === 1 ? 'It goes' : 'They go'} to payroll the next time you send this period.`
-        : `${count} unapproved. ${targets.length === 1 ? 'It won’t' : 'They won’t'} be sent to payroll.${wasSent ? ' Hours already sent stay on payroll until you update it.' : ''}`,
-      request,
-    )
+    setNotice(null)
   }
 
   const byPerson = useMemo(() => {

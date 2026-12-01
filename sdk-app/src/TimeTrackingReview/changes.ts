@@ -40,6 +40,7 @@ export type ChangeId =
   | 'delete-dialog'
   | 'form-validation'
   | 'break-rows'
+  | 'quiet-approval'
   | 'layer-order'
 
 export type ChangeRound = 'nov-19' | 'nov-20' | 'nov-24'
@@ -450,6 +451,16 @@ export const CHANGES: Change[] = [
       'Move Add meal/rest break into their sections, give them and Remove icons, and line Remove up with the inputs.',
     what: 'Edit shift groups breaks under each break rule with its own Add button. Following the SDK’s repeating rows (payroll reimbursements), Add uses the plus-circle icon and Remove is a trash-can icon button aligned with the inputs, here and on break policy rules.',
     where: 'Add and Edit shift › Breaks; break policy form.',
+  },
+  {
+    id: 'quiet-approval',
+    round: 'nov-24',
+    tabs: ['review'],
+    title: 'No banner for each approval',
+    feedback:
+      'The banner that refreshes on every approve or unapprove is confusing; the switches already show it.',
+    what: 'Approving or unapproving no longer shows a confirmation banner; the switch and counts are the feedback. A banner still appears if a processed payroll blocks the change.',
+    where: 'Timesheets and a person’s shifts.',
   },
 ]
 
