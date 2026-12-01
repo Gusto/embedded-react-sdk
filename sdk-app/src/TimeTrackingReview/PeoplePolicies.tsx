@@ -6,6 +6,7 @@ import { EmployeeTable } from '@/components/TimeOff/shared/EmployeeTable/Employe
 import type { EmployeeTableItem } from '@/components/TimeOff/shared/EmployeeTable/EmployeeTableTypes'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import SearchIcon from '@/assets/icons/search-lg.svg?react'
+import CloseIcon from '@/assets/icons/close.svg?react'
 
 const NO_BREAK_POLICY = 'none'
 
@@ -53,6 +54,7 @@ export function PeoplePolicies({
   const Components = useComponentContext()
   const [search, setSearch] = useState('')
   const [drafts, setDrafts] = useState<Record<string, Draft>>({})
+  const [selected, setSelected] = useState<Set<string>>(new Set())
 
   const eligiblePeople = people
     .filter(person => eligibility(person.employee).eligible)
@@ -87,6 +89,15 @@ export function PeoplePolicies({
   }
 
   const breakFromValue = (value: string) => (value === NO_BREAK_POLICY ? null : value)
+
+  const selectedPeople = eligiblePeople.filter(person => selected.has(person.employee.uuid))
+  const addSelectedTo = (change: Draft) => {
+    for (const person of selectedPeople) {
+      if (change.breakPolicy !== undefined && breakToday.has(person.employee.uuid)) continue
+      setDraft(person, change)
+    }
+    setSelected(new Set())
+  }
 
   const overtimeOptions = overtimePolicies.map(policy => ({
     value: policy.uuid,
@@ -150,38 +161,104 @@ export function PeoplePolicies({
   return (
     <div className={styles.peoplePolicies}>
       <div className={styles.assignBar}>
-        <div className={styles.peopleSearch}>
-          <Components.TextInput
-            name="people-search"
-            type="search"
-            label="Search people"
-            shouldVisuallyHideLabel
-            placeholder="Search people"
-            value={search}
-            onChange={setSearch}
-            adornmentStart={<SearchIcon aria-hidden />}
-          />
-        </div>
-        <div className={styles.assignControls}>
-          <Components.Button
-            variant="secondary"
-            isDisabled={changedCount === 0}
-            onClick={() => {
-              setDrafts({})
-            }}
-          >
-            Discard changes
-          </Components.Button>
-          <Components.Button isDisabled={changedCount === 0} onClick={save}>
-            {changedCount > 0 ? `Save (${changedCount})` : 'Save'}
-          </Components.Button>
-        </div>
+        {selectedPeople.length > 0 ? (
+          <>
+            <div className={styles.bulkSummary}>
+              <Components.Button
+                variant="tertiary"
+                icon={<CloseIcon aria-hidden />}
+                onClick={() => {
+                  setSelected(new Set())
+                }}
+              >
+                Clear selection
+              </Components.Button>
+              <Components.Text size="sm" weight="medium">
+                {selectedPeople.length} {selectedPeople.length === 1 ? 'person' : 'people'} selected
+              </Components.Text>
+            </div>
+            <div className={styles.assignControls}>
+              <div className={styles.bulkSelect}>
+                <Components.Select
+                  label="Add to overtime policy"
+                  shouldVisuallyHideLabel
+                  placeholder={
+                    overtimePolicies.length ? 'Add to overtime policy' : 'No overtime policies yet'
+                  }
+                  isDisabled={overtimePolicies.length === 0}
+                  value={null}
+                  options={overtimeOptions}
+                  onChange={value => {
+                    addSelectedTo({ overtimePolicy: value })
+                  }}
+                />
+              </div>
+              <div className={styles.bulkSelect}>
+                <Components.Select
+                  label="Add to break policy"
+                  shouldVisuallyHideLabel
+                  placeholder={
+                    breakPolicies.length ? 'Add to break policy' : 'No break policies yet'
+                  }
+                  isDisabled={breakPolicies.length === 0}
+                  value={null}
+                  options={breakOptions}
+                  onChange={value => {
+                    addSelectedTo({ breakPolicy: breakFromValue(value) })
+                  }}
+                />
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className={styles.peopleSearch}>
+              <Components.TextInput
+                name="people-search"
+                type="search"
+                label="Search people"
+                shouldVisuallyHideLabel
+                placeholder="Search people"
+                value={search}
+                onChange={setSearch}
+                adornmentStart={<SearchIcon aria-hidden />}
+              />
+            </div>
+            <div className={styles.assignControls}>
+              <Components.Button
+                variant="secondary"
+                isDisabled={changedCount === 0}
+                onClick={() => {
+                  setDrafts({})
+                }}
+              >
+                Discard changes
+              </Components.Button>
+              <Components.Button isDisabled={changedCount === 0} onClick={save}>
+                {changedCount > 0 ? `Save (${changedCount})` : 'Save'}
+              </Components.Button>
+            </div>
+          </>
+        )}
       </div>
 
       <EmployeeTable<PersonRow>
         label="People and their policies"
         data={rows}
         hideSearch
+        selectionMode="multiple"
+        getIsItemSelected={row => selected.has(row.uuid)}
+        onSelect={(row, checked) => {
+          setSelected(prev => {
+            const next = new Set(prev)
+            if (checked) next.add(row.uuid)
+            else next.delete(row.uuid)
+            return next
+          })
+        }}
+        onSelectAll={(checked, visible) => {
+          setSelected(checked ? new Set(visible.map(row => row.uuid)) : new Set())
+        }}
         searchValue={search}
         onSearchChange={setSearch}
         onSearchClear={() => {
