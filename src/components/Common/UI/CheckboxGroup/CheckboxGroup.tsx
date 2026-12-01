@@ -1,4 +1,4 @@
-import { useContext, useRef } from 'react'
+import { useContext, useId, useRef } from 'react'
 import type { Ref } from 'react'
 import classNames from 'classnames'
 import {
@@ -107,9 +107,11 @@ export function CheckboxGroup(rawProps: CheckboxGroupProps) {
     inputRef,
     ...otherProps
   } = resolvedProps
+  const legendId = useId()
   return (
     <Fieldset
       legend={label}
+      legendId={legendId}
       description={description}
       errorMessage={errorMessage}
       isRequired={isRequired}
@@ -124,7 +126,7 @@ export function CheckboxGroup(rawProps: CheckboxGroupProps) {
         value={value}
         onChange={onChange}
         isDisabled={isDisabled}
-        aria-labelledby=" "
+        aria-labelledby={legendId}
       >
         {options.map(({ value, label, isDisabled, description }, index) => (
           <ReactAriaCheckboxWrapper
