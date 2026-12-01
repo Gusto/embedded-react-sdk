@@ -24,7 +24,7 @@ function mockEmployee(employee: Record<string, unknown>) {
 async function openMenu() {
   const user = userEvent.setup()
   await screen.findByText('Ada Lovelace')
-  await user.click(screen.getByRole('button', { name: 'Employee actions menu' }))
+  await user.click(screen.getByRole('button', { name: /^Actions for/ }))
   return user
 }
 
@@ -276,7 +276,7 @@ describe('ManagementEmployeeList', () => {
       await waitFor(() => {
         expect(updateResolver).toHaveBeenCalledTimes(1)
       })
-      await user.click(screen.getByRole('button', { name: 'Employee actions menu' }))
+      await user.click(screen.getByRole('button', { name: /^Actions for/ }))
 
       expect(await screen.findByRole('menuitem', { name: 'Review employee' })).toHaveAttribute(
         'aria-disabled',

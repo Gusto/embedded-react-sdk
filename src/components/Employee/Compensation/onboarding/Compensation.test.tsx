@@ -250,7 +250,7 @@ describe('Compensation', () => {
       await screen.findByText('Job title')
 
       const jobActionsControl = screen.getByRole('button', {
-        name: 'Job actions',
+        name: /^Actions for/,
       })
 
       await user.click(jobActionsControl)
@@ -534,7 +534,7 @@ describe('Compensation', () => {
       const nonPrimaryJobCard = cards.find(
         card => card.textContent && card.textContent.includes('An additional job'),
       )!
-      await user.click(within(nonPrimaryJobCard).getByRole('button', { name: 'Job actions' }))
+      await user.click(within(nonPrimaryJobCard).getByRole('button', { name: /^Actions for/ }))
       await user.click(screen.getByRole('menuitem', { name: 'Edit' }))
 
       await waitFor(() => {
@@ -563,7 +563,7 @@ describe('Compensation', () => {
       expect(primaryJobCard).toBeDefined()
 
       const jobActionsControl = within(primaryJobCard!).getByRole('button', {
-        name: 'Job actions',
+        name: /^Actions for/,
       })
 
       await user.click(jobActionsControl)
@@ -599,7 +599,7 @@ describe('Compensation', () => {
       expect(nonPrimaryJobCard).toBeDefined()
 
       const jobActionsControl = within(nonPrimaryJobCard!).getByRole('button', {
-        name: 'Job actions',
+        name: /^Actions for/,
       })
 
       await user.click(jobActionsControl)
@@ -634,7 +634,7 @@ describe('Compensation', () => {
       expect(nonPrimaryJobCard).toBeDefined()
 
       const jobActionsControl = within(nonPrimaryJobCard!).getByRole('button', {
-        name: 'Job actions',
+        name: /^Actions for/,
       })
 
       await user.click(jobActionsControl)
@@ -671,7 +671,7 @@ describe('Compensation', () => {
       expect(primaryJobCard).toBeDefined()
 
       const jobActionsControl = within(primaryJobCard!).getByRole('button', {
-        name: 'Job actions',
+        name: /^Actions for/,
       })
 
       await user.click(jobActionsControl)
@@ -734,7 +734,7 @@ describe('Compensation', () => {
       expect(nonPrimaryJobCard).toBeDefined()
 
       const jobActionsControl = within(nonPrimaryJobCard!).getByRole('button', {
-        name: 'Job actions',
+        name: /^Actions for/,
       })
       await user.click(jobActionsControl)
 
@@ -1121,7 +1121,7 @@ describe('Compensation', () => {
 
       const cards = await screen.findAllByTestId('data-card')
       const primaryCard = cards.find(card => card.textContent.includes('My Job'))!
-      await user.click(within(primaryCard).getByRole('button', { name: 'Job actions' }))
+      await user.click(within(primaryCard).getByRole('button', { name: /^Actions for/ }))
       await user.click(screen.getByRole('menuitem', { name: 'Edit' }))
 
       await screen.findByRole('heading', { name: 'Edit job' })
@@ -1299,7 +1299,7 @@ describe('Compensation', () => {
       const cards = screen.getAllByTestId('data-card')
       const nonPrimary = cards.find(card => card.textContent.includes('An additional job'))!
 
-      await user.click(within(nonPrimary).getByRole('button', { name: 'Job actions' }))
+      await user.click(within(nonPrimary).getByRole('button', { name: /^Actions for/ }))
       await user.click(screen.getByRole('menuitem', { name: 'Delete' }))
 
       await waitFor(() => {

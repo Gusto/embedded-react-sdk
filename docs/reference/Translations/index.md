@@ -3364,7 +3364,7 @@ Translation keys for the `Employee.Compensation` i18n namespace.
 | `flsaStatusLabels.Owner` | `"Owner's draw"` |
 | `flsaStatusLabels.Salaried Nonexempt` | `"Salary/Eligible for overtime"` |
 | <a id="property-employeecompensationflsastatusplaceholder"></a> `flsaStatusPlaceholder` | `"Select classification..."` |
-| <a id="property-employeecompensationhamburgertitle"></a> `hamburgerTitle` | `"Job actions"` |
+| <a id="property-employeecompensationhamburgertitle"></a> `hamburgerTitle` | `"Actions for {{title}}"` |
 | <a id="property-employeecompensationhiredate"></a> `hireDate` | `"Start date"` |
 | <a id="property-employeecompensationjobtitle"></a> `jobTitle` | `"Job Title"` |
 | <a id="property-employeecompensationminimumwagedescription"></a> `minimumWageDescription` | `"What minimum wage requirement should compensation be adjusted to"` |
@@ -3516,7 +3516,7 @@ Translation keys for the `Employee.Deductions` i18n namespace.
 | <a id="property-employeedeductionsfrequencyrequired"></a> `frequencyRequired` | `"Frequency is required"` |
 | <a id="property-employeedeductionsgarnishmentoption"></a> `garnishmentOption` | `"Garnishment (a court-ordered deduction)"` |
 | <a id="property-employeedeductionsgarnishmenttype"></a> `garnishmentType` | `"Garnishment type"` |
-| <a id="property-employeedeductionshamburgertitle"></a> `hamburgerTitle` | `"Deduction actions menu"` |
+| <a id="property-employeedeductionshamburgertitle"></a> `hamburgerTitle` | `"Actions for {{description}}"` |
 | <a id="property-employeedeductionsincludedeductionsdescription"></a> `includeDeductionsDescription` | `"If you need to deduct money from this employee's paycheck (e.g. for Housing, Meals, or Transportation), you can choose either a one-time deduction or an ongoing deduction that occurs every pay period."` |
 | <a id="property-employeedeductionsincludedeductionsdescriptionv2"></a> `includeDeductionsDescriptionV2` | `"If you need to deduct money from this employee's paycheck (e.g. for child support, housing, meals, or transportation), you can choose either a one-time deduction or an ongoing deduction that occurs every pay period."` |
 | <a id="property-employeedeductionsincludedeductionsemptystate"></a> `includeDeductionsEmptyState` | `"You haven't added any deductions yet"` |
@@ -3775,7 +3775,7 @@ Translation keys for the `Employee.EmployeeList` i18n namespace.
 | <a id="property-employeeemployeelistemptytabledescription"></a> `emptyTableDescription` | `"Once you’ve added employees they will appear here"` |
 | <a id="property-employeeemployeelistemptytabletitle"></a> `emptyTableTitle` | `"No employees"` |
 | <a id="property-employeeemployeelistfederaltaxescta"></a> `federalTaxesCta` | `"Federal Taxes"` |
-| <a id="property-employeeemployeelisthamburgertitle"></a> `hamburgerTitle` | `"Employee actions menu"` |
+| <a id="property-employeeemployeelisthamburgertitle"></a> `hamburgerTitle` | `"Actions for {{name}}"` |
 | <a id="property-employeeemployeelistnamelabel"></a> `nameLabel` | `"Employee name"` |
 | <a id="property-employeeemployeelistreviewcta"></a> `reviewCta` | `"Review"` |
 | <a id="property-employeeemployeelistskipcta"></a> `skipCta` | `"I'll do this later"` |
@@ -4367,7 +4367,7 @@ Translation keys for the `Employee.ManagementEmployeeList` i18n namespace.
 | `emptyState.onboarding` | |
 | `emptyState.onboarding.description` | `"Employees currently being onboarded will appear here"` |
 | `emptyState.onboarding.title` | `"There are no employees onboarding"` |
-| <a id="property-employeemanagementemployeelisthamburgertitle"></a> `hamburgerTitle` | `"Employee actions menu"` |
+| <a id="property-employeemanagementemployeelisthamburgertitle"></a> `hamburgerTitle` | `"Actions for {{name}}"` |
 | <a id="property-employeemanagementemployeelistjobtitlelabel"></a> `jobTitleLabel` | `"Job title"` |
 | <a id="property-employeemanagementemployeelistlastdaylabel"></a> `lastDayLabel` | `"Last day"` |
 | <a id="property-employeemanagementemployeelistnamelabel"></a> `nameLabel` | `"Employee name"` |

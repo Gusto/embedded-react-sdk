@@ -5065,7 +5065,7 @@ export namespace Translations {
       /** @defaultValue `"Salary/Eligible for overtime"` */
       'Salaried Nonexempt': string
     }
-    /** @defaultValue `"Job actions"` */
+    /** @defaultValue `"Actions for {{title}}"` */
     hamburgerTitle: string
     /** @defaultValue `"Job Title"` */
     jobTitle: string
@@ -5339,7 +5339,7 @@ export namespace Translations {
     nonRecurringText: string
     /** @defaultValue `"Once added, your deductions will appear here."` */
     emptyListMessage: string
-    /** @defaultValue `"Deduction actions menu"` */
+    /** @defaultValue `"Actions for {{description}}"` */
     hamburgerTitle: string
     /** @defaultValue `"Edit deduction"` */
     editCta: string
@@ -5722,7 +5722,7 @@ export namespace Translations {
     emptyTableTitle: string
     /** @defaultValue `"Federal Taxes"` */
     federalTaxesCta: string
-    /** @defaultValue `"Employee actions menu"` */
+    /** @defaultValue `"Actions for {{name}}"` */
     hamburgerTitle: string
     /** @defaultValue `"Employee name"` */
     nameLabel: string
@@ -7189,7 +7189,7 @@ export namespace Translations {
     cancelSelfOnboardingCta: string
     /** @defaultValue `"Delete employee"` */
     cancelCta: string
-    /** @defaultValue `"Employee actions menu"` */
+    /** @defaultValue `"Actions for {{name}}"` */
     hamburgerTitle: string
     /** @defaultValue `"List of employees"` */
     employeeListLabel: string
