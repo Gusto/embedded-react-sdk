@@ -1040,7 +1040,6 @@ function PolicyDetail({
     >
       <div className={styles.detailLayout}>
         <Components.Box
-          withPadding={onPolicy.length === 0}
           header={
             <Components.BoxHeader
               title={`People (${onPolicy.length})`}
@@ -1053,9 +1052,7 @@ function PolicyDetail({
           }
         >
           {onPolicy.length ? (
-            <div className={styles.boxedTable}>
-              <DataView label={`People on ${policy.name}`} {...peopleView} />
-            </div>
+            <DataView label={`People on ${policy.name}`} {...peopleView} />
           ) : (
             <Components.Text variant="supporting">No one is on this policy yet.</Components.Text>
           )}
