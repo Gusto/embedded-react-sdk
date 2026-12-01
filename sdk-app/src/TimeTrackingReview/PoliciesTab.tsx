@@ -23,7 +23,15 @@ import { simId, type Notify, type Preview } from './preview'
 import styles from './TimeTrackingReview.module.scss'
 import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
 import TrashIcon from '@/assets/icons/trashcan.svg?react'
-import { DataView, Flex, Grid, HamburgerMenu, useDataView } from '@/components/Common'
+import {
+  ActionsLayout,
+  DataView,
+  EmptyData,
+  Flex,
+  Grid,
+  HamburgerMenu,
+  useDataView,
+} from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 
 type PolicyKind = 'overtime' | 'break'
@@ -72,8 +80,10 @@ export function PoliciesTab({
   onPoliciesChange,
   onNotify,
   onUnsavedChange,
+  onOpenPolicies,
 }: {
   onUnsavedChange?: (count: number) => void
+  onOpenPolicies?: () => void
   view: 'policies' | 'people'
   onOpenPeople?: () => void
   companyId: string
@@ -296,6 +306,24 @@ export function PoliciesTab({
       { title: 'People', justify: 'end', render: p => p.assigned_employees.length },
     ],
     itemMenu: p => menu('overtime', p),
+    emptyState: () => (
+      <EmptyData
+        title="No overtime policies yet"
+        description="An overtime policy sets when hours count as overtime or double time. Everyone eligible needs one before their shifts can be saved."
+      >
+        <ActionsLayout justifyContent="center">
+          <Components.Button
+            variant="secondary"
+            icon={<PlusIcon />}
+            onClick={() => {
+              openPage('overtime', 'new', 'edit')
+            }}
+          >
+            New overtime policy
+          </Components.Button>
+        </ActionsLayout>
+      </EmptyData>
+    ),
   })
 
   const breakView = useDataView<ApiBreakPolicy>({
@@ -318,6 +346,24 @@ export function PoliciesTab({
       { title: 'People', justify: 'end', render: p => p.assigned_employees.length },
     ],
     itemMenu: p => menu('break', p),
+    emptyState: () => (
+      <EmptyData
+        title="No break policies yet"
+        description="A break policy sets the meal and rest breaks people should take, so shifts can be checked against it."
+      >
+        <ActionsLayout justifyContent="center">
+          <Components.Button
+            variant="secondary"
+            icon={<PlusIcon />}
+            onClick={() => {
+              openPage('break', 'new', 'edit')
+            }}
+          >
+            New break policy
+          </Components.Button>
+        </ActionsLayout>
+      </EmptyData>
+    ),
   })
 
   const deleteDialog = deleting && (
@@ -354,19 +400,33 @@ export function PoliciesTab({
           },
         ]
       : [policiesCrumb]
+  const hasAnyPolicy = overtimePolicies.length > 0 || breakPolicies.length > 0
   if (view === 'people') {
     return (
       <Flex flexDirection="column" gap={16}>
-        {noOvertime.length > 0 && (
+        {!hasAnyPolicy && (
           <Banner
-            status="error"
+            status="info"
+            label="No policies to assign yet"
+            action={
+              <Components.Button variant="secondary" onClick={onOpenPolicies}>
+                Go to Policies
+              </Components.Button>
+            }
+          >
+            Create an overtime policy and a break policy, then choose who’s on each one here.
+          </Banner>
+        )}
+        {overtimePolicies.length > 0 && noOvertime.length > 0 && (
+          <Banner
+            status="warning"
             label={`${noOvertime.length} ${noOvertime.length === 1 ? 'person has' : 'people have'} no overtime policy`}
           >
             {noOvertime.map(p => p.name).join(', ')}. Their shifts can’t be added or edited until
             they’re on one. Choose a policy on their row.
           </Banner>
         )}
-        {noBreak.length > 0 && (
+        {breakPolicies.length > 0 && noBreak.length > 0 && (
           <Banner
             status="info"
             label={`${noBreak.length} ${noBreak.length === 1 ? 'person has' : 'people have'} no break policy`}

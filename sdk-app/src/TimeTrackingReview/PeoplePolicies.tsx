@@ -195,8 +195,8 @@ export function PeoplePolicies({
                 <Components.Select
                   label={`${row.person.name}’s overtime policy`}
                   shouldVisuallyHideLabel
-                  placeholder="Choose a policy"
-                  isInvalid={overtimeValue(row.person) === ''}
+                  placeholder={overtimePolicies.length ? 'Choose a policy' : 'No policies yet'}
+                  isDisabled={overtimePolicies.length === 0}
                   value={overtimeValue(row.person)}
                   options={overtimeOptions}
                   onChange={value => {
@@ -213,9 +213,9 @@ export function PeoplePolicies({
                 <Components.Select
                   label={`${row.person.name}’s break policy`}
                   shouldVisuallyHideLabel
-                  placeholder="Choose a policy"
-                  isDisabled={breakToday.has(row.uuid)}
-                  value={breakValue(row.person)}
+                  placeholder={breakPolicies.length ? 'Choose a policy' : 'No policies yet'}
+                  isDisabled={breakToday.has(row.uuid) || breakPolicies.length === 0}
+                  value={breakPolicies.length ? breakValue(row.person) : null}
                   options={breakOptions}
                   onChange={value => {
                     setDraft(row.person, { breakPolicy: breakFromValue(value) })
@@ -229,8 +229,8 @@ export function PeoplePolicies({
             render: row => {
               if (drafts[row.uuid])
                 return <Components.Badge status="info">Changes not saved</Components.Badge>
-              if (!row.person.overtimePolicy)
-                return <Components.Badge status="error">No overtime policy</Components.Badge>
+              if (!row.person.overtimePolicy && overtimePolicies.length > 0)
+                return <Components.Badge status="warning">No overtime policy</Components.Badge>
               if (breakToday.has(row.uuid))
                 return 'Took a break today: break policy is fixed until tomorrow'
               return ''

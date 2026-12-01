@@ -70,7 +70,15 @@ import styles from './TimeTrackingReview.module.scss'
 import CloseIcon from '@/assets/icons/close.svg?react'
 import EditIcon from '@/assets/icons/edit-02.svg?react'
 import TrashCanIcon from '@/assets/icons/trashcan.svg?react'
-import { DataView, Flex, HamburgerMenu, Loading, useDataView } from '@/components/Common'
+import {
+  ActionsLayout,
+  DataView,
+  EmptyData,
+  Flex,
+  HamburgerMenu,
+  Loading,
+  useDataView,
+} from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { GustoProvider } from '@/contexts/GustoProvider/GustoProvider'
 
@@ -121,12 +129,19 @@ function TimeTrackingPrototype() {
   const { entities } = useOutletContext<{ entities: EntityIds }>()
   const companyId = entities.companyId
   const [searchParams, setSearchParams] = useSearchParams()
+  const [scenario, setScenario] = useState<Scenario>(() => {
+    const param = searchParams.get('scenario')
+    return isScenario(param) ? param : 'busy'
+  })
+  const scenarioRef = useRef(scenario)
+  scenarioRef.current = scenario
   const tab: Tab = TABS.some(t => t.value === searchParams.get('tab'))
     ? (searchParams.get('tab') as Tab)
     : 'review'
   const setTab = (next: string) => {
     setSearchParams(prev => {
       const params = new URLSearchParams(prev)
+      params.set('scenario', scenarioRef.current)
       params.set('tab', next)
       return params
     })
@@ -155,15 +170,21 @@ function TimeTrackingPrototype() {
   const [selectedPeriodKey, setSelectedPeriodKey] = useState('')
   const [shifts, setShifts] = useState<Load<ApiShift[]>>({ kind: 'loading' })
   const [reloadToken, setReloadToken] = useState(0)
-  const scenarioParam = searchParams.get('scenario')
-  const scenario: Scenario = isScenario(scenarioParam) ? scenarioParam : 'busy'
-  const scenarioRef = useRef(scenario)
-  scenarioRef.current = scenario
+  useEffect(() => {
+    if (searchParams.get('scenario') === scenario) return
+    setSearchParams(prev => {
+      const params = new URLSearchParams(prev)
+      params.set('scenario', scenarioRef.current)
+      params.set('scenario', scenario)
+      return params
+    })
+  }, [scenario, searchParams, setSearchParams])
   const rawBase = useRef<BaseData | null>(null)
   const focusPerson = searchParams.get('person')
   const setFocusPerson = (uuid: string | null) => {
     setSearchParams(prev => {
       const params = new URLSearchParams(prev)
+      params.set('scenario', scenarioRef.current)
       if (uuid) params.set('person', uuid)
       else params.delete('person')
       return params
@@ -350,6 +371,7 @@ function TimeTrackingPrototype() {
     if (loadedPeriodKey.current && loadedPeriodKey.current !== periodKey(period)) {
       setSearchParams(prev => {
         const params = new URLSearchParams(prev)
+        params.set('scenario', scenarioRef.current)
         params.delete('person')
         return params
       })
@@ -444,9 +466,11 @@ function TimeTrackingPrototype() {
   }
 
   const applyScenario = (next: Scenario) => {
+    setScenario(next)
+    scenarioRef.current = next
     setSearchParams(prev => {
       const params = new URLSearchParams(prev)
-      params.set('scenario', next)
+      params.set('scenario', scenarioRef.current)
       params.delete('person')
       return params
     })
@@ -459,6 +483,7 @@ function TimeTrackingPrototype() {
     setConfirmingSend(false)
     setSelectedShifts(new Set())
     setSelectedPeople(new Set())
+    setSelectedPeriodKey('')
   }
 
   const syncedShifts = periodShifts.filter(s => s.synced_to_payroll_at)
@@ -688,6 +713,53 @@ function TimeTrackingPrototype() {
     />
   )
 
+  const hasPolicies = Boolean(data?.overtimePolicies.length || data?.breakPolicies.length)
+  const emptyTimesheets = (
+    <EmptyData
+      title="No shifts in this period"
+      description={
+        !hasPolicies
+          ? 'Set up overtime and break policies first, then add shifts or have people clock in.'
+          : data?.latestShiftAt
+            ? `The latest shift starts ${formatDateTime(data.latestShiftAt)}.`
+            : 'Shifts appear here once people clock in, or when you add one.'
+      }
+    >
+      <ActionsLayout justifyContent="center">
+        {!hasPolicies && (
+          <Components.Button
+            variant="secondary"
+            onClick={() => {
+              requestTab('policies')
+            }}
+          >
+            Set up policies
+          </Components.Button>
+        )}
+        {hasPolicies && latestShiftPeriod && periodKey(latestShiftPeriod) !== selectedPeriodKey && (
+          <Components.Button
+            variant="secondary"
+            onClick={() => {
+              setSelectedPeriodKey(periodKey(latestShiftPeriod))
+            }}
+          >
+            Go to {formatPeriod(latestShiftPeriod)}
+          </Components.Button>
+        )}
+        <Components.Button
+          variant="secondary"
+          icon={<PlusIcon />}
+          isDisabled={!period}
+          onClick={() => {
+            setShiftPage({ kind: 'add', personUuid: null })
+          }}
+        >
+          Add shift
+        </Components.Button>
+      </ActionsLayout>
+    </EmptyData>
+  )
+
   const filterControls = (
     <div className={styles.toolbarFilters}>
       <div className={styles.toolbarSchedule}>
@@ -778,6 +850,7 @@ function TimeTrackingPrototype() {
       {shifts.kind === 'done' && (
         <Components.DescriptionList
           className={styles.statLine}
+          showSeparators={false}
           items={
             focused
               ? [
@@ -925,29 +998,6 @@ function TimeTrackingPrototype() {
         </Banner>
       )}
 
-      {shifts.kind === 'done' && periodShifts.length === 0 && (
-        <Banner
-          status="info"
-          label="No shifts in this period"
-          action={
-            latestShiftPeriod && periodKey(latestShiftPeriod) !== selectedPeriodKey ? (
-              <Components.Button
-                variant="secondary"
-                onClick={() => {
-                  setSelectedPeriodKey(periodKey(latestShiftPeriod))
-                }}
-              >
-                Go to {formatPeriod(latestShiftPeriod)}
-              </Components.Button>
-            ) : undefined
-          }
-        >
-          {data.latestShiftAt
-            ? `The latest shift in this company starts ${formatDateTime(data.latestShiftAt)}.`
-            : 'This company has no shifts.'}
-        </Banner>
-      )}
-
       {focused && focusedBreakIssues > 0 && focused.person.breakPolicy && (
         <Banner
           status="warning"
@@ -958,7 +1008,7 @@ function TimeTrackingPrototype() {
             : `${focused.person.breakPolicy.name} doesn’t pay a premium, so this doesn’t change pay. Fix the breaks if they were actually taken.`}
         </Banner>
       )}
-      {!(shifts.kind === 'done' && periodShifts.length > 0) && (
+      {shifts.kind !== 'done' && (
         <ControlBar
           selectedLabel={null}
           onClear={() => {}}
@@ -968,8 +1018,9 @@ function TimeTrackingPrototype() {
         />
       )}
       {shifts.kind === 'loading' && <Loading />}
-      {shifts.kind === 'done' && periodShifts.length > 0 && !focused && (
+      {shifts.kind === 'done' && !focused && (
         <PeopleTable
+          emptyState={emptyTimesheets}
           actions={pageActions}
           filters={filterControls}
           rows={personRows}
@@ -1206,6 +1257,9 @@ function TimeTrackingPrototype() {
                         }}
                         onNotify={notify}
                         onUnsavedChange={setPeopleUnsaved}
+                        onOpenPolicies={() => {
+                          setTab('policies')
+                        }}
                       />
                     </TabContent>
                   ),
@@ -1354,6 +1408,7 @@ interface PersonRow {
 
 function PeopleTable({
   actions,
+  emptyState,
   filters,
   rows,
   workweekStartDay,
@@ -1372,11 +1427,13 @@ function PeopleTable({
   onAddShift: (personUuid: string) => void
   actions: ReactNode
   filters: ReactNode
+  emptyState: ReactNode
 }) {
   const Components = useComponentContext()
   const navigate = useNavigate()
   const dataView = useDataView<PersonRow>({
     data: rows,
+    emptyState: () => emptyState,
     selectionMode: 'multiple',
     getIsItemSelected: row => selected.has(row.person.employee.uuid),
     onSelect: (row, checked) => {

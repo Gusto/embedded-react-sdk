@@ -757,13 +757,17 @@
 }
 
 // Lays the SDK description list out as a row of stats, with the values emphasised.
-.statLine.statLine {
+.statLine.statLine.statLine {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 48px;
 
   > div {
     margin: 0;
+  }
+
+  > div {
+    margin-bottom: 0;
   }
 
   dd > span {
