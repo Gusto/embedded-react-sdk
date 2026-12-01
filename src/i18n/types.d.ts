@@ -3574,6 +3574,8 @@ export namespace Translations {
     title: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit basic details"` */
+    editCtaLabel: string
     /** @defaultValue `"Legal name"` */
     legalName: string
     /** @defaultValue `"Start date"` */

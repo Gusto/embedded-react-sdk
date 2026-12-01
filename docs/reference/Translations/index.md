@@ -2466,6 +2466,7 @@ Translation keys for the `Contractor.Management.Profile` i18n namespace.
 | <a id="property-contractormanagementprofilealerts"></a> `alerts` | |
 | `alerts.profileUpdated` | `"Profile updated"` |
 | <a id="property-contractormanagementprofileeditcta"></a> `editCta` | `"Edit"` |
+| <a id="property-contractormanagementprofileeditctalabel"></a> `editCtaLabel` | `"Edit basic details"` |
 | <a id="property-contractormanagementprofileemail"></a> `email` | `"Email"` |
 | <a id="property-contractormanagementprofileemployeridentificationnumber"></a> `employerIdentificationNumber` | `"Employer Identification Number (EIN)"` |
 | <a id="property-contractormanagementprofileform"></a> `form` | |
