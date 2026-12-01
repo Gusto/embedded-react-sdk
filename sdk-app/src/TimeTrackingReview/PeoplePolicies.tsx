@@ -5,10 +5,13 @@ import styles from './TimeTrackingReview.module.scss'
 import { EmployeeTable } from '@/components/TimeOff/shared/EmployeeTable/EmployeeTable'
 import type { EmployeeTableItem } from '@/components/TimeOff/shared/EmployeeTable/EmployeeTableTypes'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
+import { ActionsLayout, EmptyData } from '@/components/Common'
 import SearchIcon from '@/assets/icons/search-lg.svg?react'
 import CloseIcon from '@/assets/icons/close.svg?react'
 
 const NO_BREAK_POLICY = 'none'
+const ALL_POLICIES = 'all'
+const NO_POLICY = 'none'
 
 /** One person's target policies. `breakPolicy: null` takes them off every break policy. */
 export interface PolicyMove {
@@ -43,7 +46,9 @@ export function PeoplePolicies({
   breakToday,
   onSave,
   onUnsavedChange,
+  initialFilter = '',
 }: {
+  initialFilter?: string
   people: Person[]
   overtimePolicies: ApiOvertimePolicy[]
   breakPolicies: ApiBreakPolicy[]
@@ -55,12 +60,30 @@ export function PeoplePolicies({
   const [search, setSearch] = useState('')
   const [drafts, setDrafts] = useState<Record<string, Draft>>({})
   const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [filterKind, filterUuid] = initialFilter.split(':')
+  const [overtimeFilter, setOvertimeFilter] = useState(
+    filterKind === 'overtime' && filterUuid ? filterUuid : ALL_POLICIES,
+  )
+  const [breakFilter, setBreakFilter] = useState(
+    filterKind === 'break' && filterUuid ? filterUuid : ALL_POLICIES,
+  )
 
   const eligiblePeople = people
     .filter(person => eligibility(person.employee).eligible)
     .sort((a, b) => a.name.localeCompare(b.name))
+  const matchesPolicy = (filter: string, policyUuid: string | undefined) =>
+    filter === ALL_POLICIES || (filter === NO_POLICY ? !policyUuid : policyUuid === filter)
+  const isFiltered =
+    search.trim() !== '' || overtimeFilter !== ALL_POLICIES || breakFilter !== ALL_POLICIES
+  const clearFilters = () => {
+    setSearch('')
+    setOvertimeFilter(ALL_POLICIES)
+    setBreakFilter(ALL_POLICIES)
+  }
   const rows = eligiblePeople
     .filter(person => person.name.toLowerCase().includes(search.trim().toLowerCase()))
+    .filter(person => matchesPolicy(overtimeFilter, person.overtimePolicy?.uuid))
+    .filter(person => matchesPolicy(breakFilter, person.breakPolicy?.uuid))
     .map(toRow)
 
   const currentOvertime = (person: Person) => person.overtimePolicy?.uuid ?? ''
@@ -158,6 +181,16 @@ export function PeoplePolicies({
     setDrafts({})
   }
 
+  const noMatches = (
+    <EmptyData title="No people match these filters" description="Try a different name or policy.">
+      <ActionsLayout justifyContent="center">
+        <Components.Button variant="secondary" onClick={clearFilters}>
+          Clear filters
+        </Components.Button>
+      </ActionsLayout>
+    </EmptyData>
+  )
+
   return (
     <div className={styles.peoplePolicies}>
       <div className={styles.assignBar}>
@@ -212,17 +245,49 @@ export function PeoplePolicies({
           </>
         ) : (
           <>
-            <div className={styles.peopleSearch}>
-              <Components.TextInput
-                name="people-search"
-                type="search"
-                label="Search people"
-                shouldVisuallyHideLabel
-                placeholder="Search people"
-                value={search}
-                onChange={setSearch}
-                adornmentStart={<SearchIcon aria-hidden />}
-              />
+            <div className={styles.toolbarFilters}>
+              <div className={styles.toolbarSearch}>
+                <Components.TextInput
+                  name="people-search"
+                  type="search"
+                  label="Search people"
+                  shouldVisuallyHideLabel
+                  placeholder="Search people"
+                  value={search}
+                  onChange={setSearch}
+                  adornmentStart={<SearchIcon aria-hidden />}
+                />
+              </div>
+              <div className={styles.toolbarSchedule}>
+                <Components.Select
+                  label="Filter by overtime policy"
+                  placeholder="All overtime policies"
+                  shouldVisuallyHideLabel
+                  isDisabled={overtimePolicies.length === 0}
+                  value={overtimeFilter}
+                  options={[
+                    { value: ALL_POLICIES, label: 'All overtime policies' },
+                    ...overtimeOptions,
+                    { value: NO_POLICY, label: 'No overtime policy' },
+                  ]}
+                  onChange={setOvertimeFilter}
+                />
+              </div>
+              <div className={styles.toolbarPeriod}>
+                <Components.Select
+                  label="Filter by break policy"
+                  placeholder="All break policies"
+                  shouldVisuallyHideLabel
+                  isDisabled={breakPolicies.length === 0}
+                  value={breakFilter}
+                  options={[
+                    { value: ALL_POLICIES, label: 'All break policies' },
+                    ...breakPolicies.map(policy => ({ value: policy.uuid, label: policy.name })),
+                    { value: NO_POLICY, label: 'No break policy' },
+                  ]}
+                  onChange={setBreakFilter}
+                />
+              </div>
             </div>
             <div className={styles.assignControls}>
               <Components.Button
@@ -246,6 +311,8 @@ export function PeoplePolicies({
         label="People and their policies"
         data={rows}
         hideSearch
+        emptyState={() => (isFiltered ? noMatches : null)}
+        emptySearchState={() => noMatches}
         selectionMode="multiple"
         getIsItemSelected={row => selected.has(row.uuid)}
         onSelect={(row, checked) => {

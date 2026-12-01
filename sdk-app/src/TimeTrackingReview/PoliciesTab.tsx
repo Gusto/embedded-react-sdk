@@ -72,6 +72,7 @@ function todayIso() {
 export function PoliciesTab({
   view,
   onOpenPeople,
+  peopleFilter = '',
   companyId,
   people,
   schedules,
@@ -87,7 +88,8 @@ export function PoliciesTab({
   onOpenPolicies?: () => void
   notice?: ReactNode
   view: PolicyKind | 'people'
-  onOpenPeople?: () => void
+  onOpenPeople?: (peopleFilter: string) => void
+  peopleFilter?: string
   companyId: string
   people: Person[]
   schedules: ApiPaySchedule[]
@@ -458,6 +460,8 @@ export function PoliciesTab({
           </Banner>
         )}
         <PeoplePolicies
+          key={peopleFilter}
+          initialFilter={peopleFilter}
           people={people}
           overtimePolicies={overtimePolicies}
           breakPolicies={breakPolicies}
@@ -518,7 +522,7 @@ export function PoliciesTab({
             openPage(pageKind, pagePolicy.uuid, 'edit', 'details')
           }}
           onEditPeople={() => {
-            onOpenPeople?.()
+            onOpenPeople?.(`${pageKind}:${pagePolicy.uuid}`)
           }}
           onDelete={() => {
             setDeleting({ kind: pageKind, policy: pagePolicy })

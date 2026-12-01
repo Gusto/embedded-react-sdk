@@ -140,11 +140,13 @@ function TimeTrackingPrototype() {
   scenarioRef.current = scenario
   const tabParam = searchParams.get('tab') === 'policies' ? 'overtime' : searchParams.get('tab')
   const tab: Tab = TABS.find(t => t.value === tabParam)?.value ?? 'review'
-  const setTab = (next: string) => {
+  const setTab = (next: string, peopleFilter?: string) => {
     setSearchParams(prev => {
       const params = new URLSearchParams(prev)
       params.set('scenario', scenarioRef.current)
       params.set('tab', next)
+      if (peopleFilter) params.set('peopleFilter', peopleFilter)
+      else params.delete('peopleFilter')
       return params
     })
   }
@@ -1266,8 +1268,8 @@ function TimeTrackingPrototype() {
                     <PoliciesTab
                       notice={noticeBanner}
                       view="overtime"
-                      onOpenPeople={() => {
-                        setTab('people')
+                      onOpenPeople={filter => {
+                        setTab('people', filter)
                       }}
                       companyId={companyId}
                       people={people}
@@ -1288,8 +1290,8 @@ function TimeTrackingPrototype() {
                     <PoliciesTab
                       notice={noticeBanner}
                       view="break"
-                      onOpenPeople={() => {
-                        setTab('people')
+                      onOpenPeople={filter => {
+                        setTab('people', filter)
                       }}
                       companyId={companyId}
                       people={people}
@@ -1310,6 +1312,7 @@ function TimeTrackingPrototype() {
                     <PoliciesTab
                       notice={noticeBanner}
                       view="people"
+                      peopleFilter={searchParams.get('peopleFilter') ?? ''}
                       companyId={companyId}
                       people={people}
                       schedules={data.schedules}
