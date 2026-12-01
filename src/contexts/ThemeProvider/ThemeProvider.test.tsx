@@ -12,7 +12,7 @@ describe('<ThemeProvider />', () => {
     })
   })
 
-  test('Wraps child element in .GSDK section', () => {
+  test('Wraps child element in .GSDK div', () => {
     render(
       <ThemeProvider>
         <p>Child</p>
@@ -47,7 +47,7 @@ describe('<ThemeProvider />', () => {
 
   describe('portalContainer prop', () => {
     afterEach(() => {
-      document.body.querySelectorAll('div').forEach(el => {
+      document.body.querySelectorAll(':scope > div').forEach(el => {
         el.remove()
       })
     })
@@ -73,9 +73,9 @@ describe('<ThemeProvider />', () => {
         </ThemeProvider>,
       )
 
-      const article = screen.getByTestId('GSDK')
+      const gsdkRoot = screen.getByTestId('GSDK')
       expect(capturedContainer).not.toBeNull()
-      expect(capturedContainer).not.toBe(article)
+      expect(capturedContainer).not.toBe(gsdkRoot)
       expect(capturedContainer!.parentElement).toBe(document.body)
       expect(capturedContainer).toHaveClass('GSDK')
       expect(capturedContainer).toHaveClass('GSDK-portal-root')
@@ -96,7 +96,7 @@ describe('<ThemeProvider />', () => {
       expect(document.body.contains(portalRoot)).toBe(false)
     })
 
-    test('uses the supplied portalContainer element instead of article.GSDK', () => {
+    test('uses the supplied portalContainer element instead of div.GSDK', () => {
       const portalTarget = document.createElement('div')
       document.body.appendChild(portalTarget)
       let capturedContainer: HTMLElement | null = null
