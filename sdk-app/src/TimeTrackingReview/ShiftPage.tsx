@@ -107,6 +107,7 @@ export function ShiftPage({
   const [times, setTimes] = useState(() => initialTimes(mode, period, timeZone))
   const [status, setStatus] = useState<ShiftStatus>('approved')
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [keepApproved, setKeepApproved] = useState(false)
 
   const person = people.find(p => p.employee.uuid === personUuid)
   const rulesByUuid = useMemo(
@@ -167,14 +168,15 @@ export function ShiftPage({
   const hasErrors = Boolean(timeErrors.start || timeErrors.end) || breakErrors.length > 0
 
   const nextBreaks = draftsToBreaks(breaks, () => '')
-  const issues = existing
-    ? breakIssues(
-        start && end
-          ? { ...existing, shift_started_at: start, shift_ended_at: end, breaks: nextBreaks }
-          : { ...existing, breaks: nextBreaks },
-        person?.breakPolicy,
-      )
-    : []
+  const issues =
+    start && end
+      ? breakIssues(
+          { shift_started_at: start, shift_ended_at: end, breaks: nextBreaks },
+          person?.breakPolicy,
+        )
+      : existing
+        ? breakIssues({ ...existing, breaks: nextBreaks }, person?.breakPolicy)
+        : []
 
   const editBody: Record<string, unknown> = existing ? { version: existing.version } : {}
   if (existing) {
@@ -184,6 +186,8 @@ export function ShiftPage({
     if (breakChanges) editBody.breaks = breakChanges
   }
   const changed = !existing || Object.keys(editBody).length > 1
+  const unapprovesOnSave = existing?.status === 'approved' && changed && !keepApproved
+  if (unapprovesOnSave) editBody.status = 'pending'
   if (existing && changed && hours !== null && existing.entries[0]) {
     editBody.entries = [{ uuid: existing.entries[0].uuid, hours_worked: Number(hours.toFixed(3)) }]
   }
@@ -219,6 +223,7 @@ export function ShiftPage({
               ? [{ ...existing.entries[0], hours_worked: hours.toFixed(3) }]
               : existing.entries,
           breaks: draftsToBreaks(breaks, simId),
+          status: unapprovesOnSave ? 'pending' : existing.status,
           updated_at: nowIso(),
         },
         {
@@ -490,9 +495,22 @@ export function ShiftPage({
             }}
           />
         )}
+        {existing?.status === 'approved' && (
+          <Components.Checkbox
+            label="Keep it approved"
+            description="Otherwise saving changes un-approves it, so it’s reviewed again before it’s sent."
+            value={keepApproved}
+            onChange={setKeepApproved}
+          />
+        )}
         {existing && (
           <Components.Text size="sm" variant="supporting">
-            Stays {existing.status === 'approved' ? 'approved' : 'not approved'} after the edit.
+            <ChangePin id="edit-unapproves" />{' '}
+            {existing.status === 'approved'
+              ? keepApproved
+                ? 'Stays approved after the edit.'
+                : 'Saving changes un-approves it.'
+              : 'Stays not approved after the edit.'}
             {existing.synced_to_payroll_at &&
               ' Already sent: payroll keeps the old hours until the next send.'}
             {existing.synced_to_payroll_at && <GapPin id="which-timesheets" />} The page checks

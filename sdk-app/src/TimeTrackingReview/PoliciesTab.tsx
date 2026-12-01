@@ -70,7 +70,9 @@ export function PoliciesTab({
   breakPolicies,
   onPoliciesChange,
   onNotify,
+  onUnsavedChange,
 }: {
+  onUnsavedChange?: (count: number) => void
   view: 'policies' | 'people'
   onOpenPeople?: () => void
   companyId: string
@@ -400,6 +402,7 @@ export function PoliciesTab({
             breakPolicies={breakPolicies}
             breakToday={breakToday}
             onSave={movePeople}
+            onUnsavedChange={onUnsavedChange}
           />
         </Components.Box>
       </Flex>

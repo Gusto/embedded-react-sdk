@@ -128,6 +128,23 @@ function TimeTrackingPrototype() {
     })
   }
 
+  const [peopleUnsaved, setPeopleUnsaved] = useState(0)
+  const [pendingTab, setPendingTab] = useState<string | null>(null)
+  const requestTab = (next: string) => {
+    if (tab === 'people' && next !== 'people' && peopleUnsaved > 0) setPendingTab(next)
+    else setTab(next)
+  }
+  useEffect(() => {
+    if (peopleUnsaved === 0) return
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => {
+      window.removeEventListener('beforeunload', warn)
+    }
+  }, [peopleUnsaved])
+
   const [base, setBase] = useState<Load<BaseData>>({ kind: 'loading' })
   const [scheduleUuid, setScheduleUuid] = useState('')
   const [selectedPeriodKey, setSelectedPeriodKey] = useState('')
@@ -520,6 +537,7 @@ function TimeTrackingPrototype() {
     }, 2500)
   }
 
+  const deadline = deadlineState(period?.payroll?.payroll_deadline)
   const leftOut = LEFT_OUT_REASONS.map(({ state, label }) => {
     const matching = periodShifts.filter(shift => reviewState(shift) === state)
     return {
@@ -751,12 +769,19 @@ function TimeTrackingPrototype() {
           shifts.kind !== 'done' ||
           Boolean(sendingHere) ||
           confirmingSend ||
+          Boolean(period.payroll?.processed) ||
           !hasSendable
         }
         icon={<SendIcon />}
         onClick={requestSend}
       >
-        {lastSyncAt ? 'Update payroll' : 'Send to payroll'}
+        {focused
+          ? lastSyncAt
+            ? 'Update payroll for everyone'
+            : 'Send everyone to payroll'
+          : lastSyncAt
+            ? 'Update payroll'
+            : 'Send to payroll'}
       </Components.Button>
     </>
   )
@@ -815,16 +840,27 @@ function TimeTrackingPrototype() {
           </div>
         </Components.Alert>
       )}
-      {period?.payroll && !dismissedDates.has(sendKey) && (
+      {period?.payroll && !period.payroll.processed && !dismissedDates.has(sendKey) && (
         <Banner
-          status="info"
-          label={`Hours for this period are paid ${formatShortDate(period.payroll.check_date)}`}
+          status={deadline === 'upcoming' ? 'info' : 'warning'}
+          label={
+            deadline === 'passed'
+              ? `The send deadline passed ${formatDateTime(period.payroll.payroll_deadline)}`
+              : deadline === 'soon'
+                ? `Send by ${formatDateTime(period.payroll.payroll_deadline)}: less than a day left`
+                : `Hours for this period are paid ${formatShortDate(period.payroll.check_date)}`
+          }
           onDismiss={() => {
             setDismissedDates(prev => new Set(prev).add(sendKey))
           }}
         >
-          Send them by {formatDateTime(period.payroll.payroll_deadline)}.
-          {!lastSyncAt && !sendingHere && ' Nothing has been sent yet.'}
+          {deadline === 'passed'
+            ? `Hours sent now may miss the ${formatShortDate(period.payroll.check_date)} payroll. Check with your payroll admin before sending.`
+            : deadline === 'soon'
+              ? `Hours sent by then are paid ${formatShortDate(period.payroll.check_date)}.`
+              : `Send them by ${formatDateTime(period.payroll.payroll_deadline)}.`}
+          {!lastSyncAt && !sendingHere && ' Nothing has been sent yet.'}{' '}
+          <ChangePin id="high-priority-fixes" />
         </Banner>
       )}
       {sendingHere && (
@@ -1068,12 +1104,29 @@ function TimeTrackingPrototype() {
               </Flex>
             )}
 
+            <Components.Dialog
+              isOpen={pendingTab !== null}
+              isDestructive
+              title="Leave without saving?"
+              primaryActionLabel="Discard changes"
+              closeActionLabel="Keep editing"
+              onClose={() => {
+                setPendingTab(null)
+              }}
+              onPrimaryActionClick={() => {
+                if (pendingTab) setTab(pendingTab)
+                setPendingTab(null)
+              }}
+            >
+              Policy changes for {peopleUnsaved}{' '}
+              {peopleUnsaved === 1 ? 'person aren’t' : 'people aren’t'} saved yet.
+            </Components.Dialog>
             {data && (
               <div className={styles.pageTabs}>
                 <Components.Tabs
                   aria-label="Time tracking"
                   selectedId={tab}
-                  onSelectionChange={setTab}
+                  onSelectionChange={requestTab}
                   tabs={[
                     {
                       id: 'review',
@@ -1185,6 +1238,7 @@ function TimeTrackingPrototype() {
                               updateData(current => ({ ...current, ...next }))
                             }}
                             onNotify={notify}
+                            onUnsavedChange={setPeopleUnsaved}
                           />
                         </TabContent>
                       ),
@@ -1449,6 +1503,15 @@ const LEFT_OUT_REASONS: Array<{ state: ReviewState; label: (count: number) => st
   { state: 'unapproved', label: count => `${count} not approved` },
   { state: 'open', label: count => `${count} still clocked in` },
 ]
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+function deadlineState(deadline: string | undefined): 'upcoming' | 'soon' | 'passed' {
+  if (!deadline) return 'upcoming'
+  const left = Date.parse(deadline) - Date.now()
+  if (left < 0) return 'passed'
+  return left < DAY_MS ? 'soon' : 'upcoming'
+}
 
 function namesList(names: string[]) {
   const unique = [...new Set(names)].sort((a, b) => a.localeCompare(b))

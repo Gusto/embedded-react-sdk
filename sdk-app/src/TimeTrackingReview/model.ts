@@ -282,7 +282,10 @@ export const BREAK_ISSUE_LABEL: Record<BreakIssueKind, string> = {
  * The page's own check of a shift against its break policy. The nth break of a rule is due by
  * n × the rule's hours worked; one break can be both delayed and short.
  */
-export function breakIssues(shift: ApiShift, policy: ApiBreakPolicy | undefined): BreakIssue[] {
+export function breakIssues(
+  shift: Pick<ApiShift, 'shift_started_at' | 'shift_ended_at' | 'breaks'>,
+  policy: ApiBreakPolicy | undefined,
+): BreakIssue[] {
   if (!policy || !shift.shift_ended_at) return []
   const shiftMinutes = minutesBetween(shift.shift_started_at, shift.shift_ended_at)
   return policy.rules.flatMap(rule => {

@@ -35,6 +35,8 @@ export type ChangeId =
   | 'control-bar'
   | 'send-inline'
   | 'control-icons'
+  | 'high-priority-fixes'
+  | 'edit-unapproves'
   | 'layer-order'
 
 export type ChangeRound = 'nov-19' | 'nov-20' | 'nov-24'
@@ -397,6 +399,24 @@ export const CHANGES: Change[] = [
       'Add icons to each control and dropdown so they’re consistent. On send, don’t scroll the user.',
     what: 'The pay schedule and period dropdowns, Add shift and Send to payroll all have icons. Banners no longer scroll themselves into view, so sending keeps your place on the page.',
     where: 'Timesheets › control bar and banners.',
+  },
+  {
+    id: 'high-priority-fixes',
+    round: 'nov-24',
+    tabs: ['review', 'people'],
+    title: 'High-priority fixes from the UX walkthrough',
+    feedback: 'Fix the high-priority holes found in the end-to-end walkthrough.',
+    what: 'On a person’s shifts the send button says it sends everyone. Send is disabled when the period’s payroll is processed. The deadline banner turns into a warning with less than a day left, and says so once the deadline has passed. New shifts get the same break check as edits. Leaving People with unsaved changes asks first, and the browser warns before you leave the page.',
+    where: 'Timesheets control bar and banners; Add shift; People.',
+  },
+  {
+    id: 'edit-unapproves',
+    round: 'nov-24',
+    tabs: ['review'],
+    title: 'Editing an approved shift un-approves it',
+    feedback: 'Editing an approved shift kept it approved, so changed hours skipped review.',
+    what: 'Saving changes to an approved shift sets it back to not approved (the request sends status: pending), unless “Keep it approved” is checked.',
+    where: 'Edit shift.',
   },
 ]
 

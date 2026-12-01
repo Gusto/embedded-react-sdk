@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { eligibility, type ApiBreakPolicy, type ApiOvertimePolicy, type Person } from './model'
 import { ChangePin, GapPin } from './parts'
 import type { Preview, PreviewRequest } from './preview'
@@ -41,12 +41,14 @@ export function PeoplePolicies({
   breakPolicies,
   breakToday,
   onSave,
+  onUnsavedChange,
 }: {
   people: Person[]
   overtimePolicies: ApiOvertimePolicy[]
   breakPolicies: ApiBreakPolicy[]
   breakToday: Set<string>
   onSave: (moves: PolicyMove[], preview: Preview) => void
+  onUnsavedChange?: (count: number) => void
 }) {
   const Components = useComponentContext()
   const [search, setSearch] = useState('')
@@ -96,6 +98,10 @@ export function PeoplePolicies({
   ]
 
   const changedCount = Object.keys(drafts).length
+  useEffect(() => {
+    onUnsavedChange?.(changedCount)
+    return () => onUnsavedChange?.(0)
+  }, [changedCount, onUnsavedChange])
   const moves: PolicyMove[] = Object.entries(drafts).map(([uuid, draft]) => ({
     uuid,
     ...(draft.overtimePolicy !== undefined && { overtimePolicy: draft.overtimePolicy }),
