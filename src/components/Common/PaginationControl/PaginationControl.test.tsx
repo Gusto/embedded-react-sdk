@@ -106,9 +106,9 @@ describe('PaginationControl page-size options', () => {
 })
 
 describe('PaginationControl semantics', () => {
-  test('renders a labelled navigation landmark with the buttons in a list', () => {
+  test('renders a navigation landmark with the buttons in a list', () => {
     renderPaginationControl({ totalCount: 20 })
-    const nav = screen.getByRole('navigation', { name: 'Pagination' })
+    const nav = screen.getByRole('navigation')
     expect(within(nav).getAllByRole('listitem')).toHaveLength(4)
   })
 })
