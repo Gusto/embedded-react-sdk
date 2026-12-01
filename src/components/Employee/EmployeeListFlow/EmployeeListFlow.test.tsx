@@ -100,7 +100,7 @@ describe('EmployeeListFlow', () => {
     )
 
     await user.click(await screen.findByRole('tab', { name: 'Onboarding' }))
-    await user.click(await screen.findByRole('button', { name: 'Employee actions menu' }))
+    await user.click(await screen.findByRole('button', { name: /^Actions for/ }))
     await user.click(await screen.findByRole('menuitem', { name: 'Continue onboarding' }))
 
     expect(await screen.findByDisplayValue('Isom')).toBeInTheDocument()

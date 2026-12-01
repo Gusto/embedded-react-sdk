@@ -77,7 +77,9 @@ export function JobsListPresentation({
     ],
     itemMenu: (job: Job) => (
       <HamburgerMenu
-        triggerLabel={t('hamburgerTitle')}
+        triggerLabel={t('hamburgerTitle', {
+          title: job.compensations?.find(c => c.uuid === job.currentCompensationUuid)?.title ?? '',
+        })}
         items={[
           {
             label: t('allCompensations.editCta'),

@@ -24,7 +24,7 @@ test.describe('EmployeeOnboardingFlow - update re-entry from list lifecycle', ()
     const grid = page.getByRole('grid').or(page.getByRole('table')).first()
     await expect(grid).toBeVisible({ timeout: 15000 })
 
-    const menuTrigger = page.getByRole('button', { name: /employee actions menu/i }).first()
+    const menuTrigger = page.getByRole('button', { name: /^Actions for/ }).first()
     await expect(menuTrigger).toBeVisible({ timeout: 15000 })
     await menuTrigger.click()
 

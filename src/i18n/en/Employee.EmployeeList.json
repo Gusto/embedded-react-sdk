@@ -14,7 +14,7 @@
   "emptyTableDescription": "Once you’ve added employees they will appear here",
   "emptyTableTitle": "No employees",
   "federalTaxesCta": "Federal Taxes",
-  "hamburgerTitle": "Employee actions menu",
+  "hamburgerTitle": "Actions for {{name}}",
   "nameLabel": "Employee name",
   "statusLabel": "Status",
   "title": "Your employees",

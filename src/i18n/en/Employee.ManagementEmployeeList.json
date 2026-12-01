@@ -21,7 +21,7 @@
   "reviewCta": "Review employee",
   "cancelSelfOnboardingCta": "Cancel self-onboarding",
   "cancelCta": "Delete employee",
-  "hamburgerTitle": "Employee actions menu",
+  "hamburgerTitle": "Actions for {{name}}",
   "employeeListLabel": "List of employees",
   "emptyState": {
     "active": {

@@ -74,7 +74,7 @@ describe('EmployeeList', () => {
 
     await screen.findByText('Ada Lovelace')
 
-    await user.click(screen.getByRole('button', { name: 'Employee actions menu' }))
+    await user.click(screen.getByRole('button', { name: /^Actions for/ }))
     await user.click(await screen.findByText('Review'))
 
     await waitFor(() => {

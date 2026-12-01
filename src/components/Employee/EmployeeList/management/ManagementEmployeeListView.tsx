@@ -244,7 +244,14 @@ export function ManagementEmployeeListView({
         return null
       }
 
-      return <HamburgerMenu items={menuItems} triggerLabel={t('hamburgerTitle')} />
+      return (
+        <HamburgerMenu
+          items={menuItems}
+          triggerLabel={t('hamburgerTitle', {
+            name: firstLastName({ first_name: employee.firstName, last_name: employee.lastName }),
+          })}
+        />
+      )
     },
     isFetching,
     pagination: {
