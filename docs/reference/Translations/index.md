@@ -4605,7 +4605,7 @@ Translation keys for the `Employee.Management.Paystubs` i18n namespace.
 | Property | Default value |
 | ------ | ------ |
 | <a id="property-employeemanagementpaystubscheckamount"></a> `checkAmount` | `"Check amount"` |
-| <a id="property-employeemanagementpaystubsdownloadcta"></a> `downloadCta` | `"Download paystub"` |
+| <a id="property-employeemanagementpaystubsdownloadcta"></a> `downloadCta` | `"Download paystub for {{payday}}"` |
 | <a id="property-employeemanagementpaystubsdownloaderror"></a> `downloadError` | `"Unable to download paystub"` |
 | <a id="property-employeemanagementpaystubsdownloadloadingmessage"></a> `downloadLoadingMessage` | `"Generating paystub…"` |
 | <a id="property-employeemanagementpaystubsemptystate"></a> `emptyState` | |

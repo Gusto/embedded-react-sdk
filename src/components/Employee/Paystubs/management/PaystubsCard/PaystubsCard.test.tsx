@@ -55,7 +55,7 @@ describe('PaystubsCard', () => {
       expect(screen.getByText('Paystubs')).toBeInTheDocument()
     })
 
-    const downloadButtons = await screen.findAllByRole('button', { name: 'Download paystub' })
+    const downloadButtons = await screen.findAllByRole('button', { name: /^Download paystub for/ })
     expect(downloadButtons).toHaveLength(2)
   })
 
@@ -98,10 +98,10 @@ describe('PaystubsCard', () => {
       renderWithProviders(<PaystubsCard employeeId="employee-123" onEvent={onEvent} />)
 
       await waitFor(() => {
-        expect(screen.getAllByRole('button', { name: 'Download paystub' })).toHaveLength(2)
+        expect(screen.getAllByRole('button', { name: /^Download paystub for/ })).toHaveLength(2)
       })
 
-      const [firstDownload] = screen.getAllByRole('button', { name: 'Download paystub' })
+      const [firstDownload] = screen.getAllByRole('button', { name: /^Download paystub for/ })
       await user.click(firstDownload!)
 
       await waitFor(() => {
@@ -123,7 +123,7 @@ describe('PaystubsCard', () => {
       // finishes. Previously the UUID was added to `downloadingPayrollUuids`
       // but never removed, so the button stayed in its loading state forever.
       await waitFor(() => {
-        const [firstAfter] = screen.getAllByRole('button', { name: 'Download paystub' })
+        const [firstAfter] = screen.getAllByRole('button', { name: /^Download paystub for/ })
         expect(firstAfter).not.toHaveAttribute('data-loading')
       })
     } finally {
@@ -163,10 +163,10 @@ describe('PaystubsCard', () => {
       )
 
       await waitFor(() => {
-        expect(screen.getAllByRole('button', { name: 'Download paystub' })).toHaveLength(2)
+        expect(screen.getAllByRole('button', { name: /^Download paystub for/ })).toHaveLength(2)
       })
 
-      const [firstDownload] = screen.getAllByRole('button', { name: 'Download paystub' })
+      const [firstDownload] = screen.getAllByRole('button', { name: /^Download paystub for/ })
       await user.click(firstDownload!)
 
       await waitFor(() => {
