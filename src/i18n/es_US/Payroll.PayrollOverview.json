@@ -47,7 +47,7 @@
   "pageSubtitle": "Nómina de {{payrollType}} para <dateWrapper>{{startDate}} - {{endDate}}<\/dateWrapper>",
   "pageSubtitleDismissal": "Nómina de {{payrollType}}",
   "payrollReceiptCta": "Ver recibo de nómina",
-  "payrollSummaryLabel": "Resumen de nómina",
+  "payrollSummaryLabel": "Tabla de resumen de nómina",
   "payrollSummaryTitle": "Resumen de nómina",
   "payrollSummaryTitleFourDay": "Resumen de nómina (Depósito directo de 4 días)",
   "payrollSummaryTitleWire": "Resumen de nómina (Transferencia bancaria)",
