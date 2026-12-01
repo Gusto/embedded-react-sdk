@@ -317,7 +317,7 @@ describe('Contractor SignatureForm', () => {
       'https://www.irs.gov/forms-pubs/about-form-w-9',
     )
 
-    const downloadLink = screen.getByRole('link', { name: 'Download document' })
+    const downloadLink = screen.getByRole('link', { name: /^Download document\b/ })
     expect(downloadLink).toHaveAttribute('href', 'https://gusto-test.com/docs/w9.pdf')
   })
 
