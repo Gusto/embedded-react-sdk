@@ -75,18 +75,24 @@ export function TerminationSummaryPresentation({
         {showSuccessAlert && (
           <Alert status="success" label={t('alert.success.label', { employeeName })} />
         )}
-        <Heading as="h2">{t('title')}</Heading>
+        <Heading as="h1" styledAs="h2">
+          {t('title')}
+        </Heading>
         <Text variant="supporting">{t('subtitle')}</Text>
       </Flex>
 
       <DescriptionList items={dateItems} />
 
       <Flex flexDirection="column" gap={16}>
-        <Heading as="h3">{t('offboarding.title')}</Heading>
+        <Heading as="h2" styledAs="h3">
+          {t('offboarding.title')}
+        </Heading>
 
         <Flex flexDirection="column" gap={16}>
           <Flex flexDirection="column" gap={8}>
-            <Heading as="h4">{t('offboarding.runPayroll.title')}</Heading>
+            <Heading as="h3" styledAs="h4">
+              {t('offboarding.runPayroll.title')}
+            </Heading>
             <Text>
               <Trans
                 i18nKey="offboarding.runPayroll.description"
@@ -99,12 +105,16 @@ export function TerminationSummaryPresentation({
           </Flex>
 
           <Flex flexDirection="column" gap={8}>
-            <Heading as="h4">{t('offboarding.taxForms.title')}</Heading>
+            <Heading as="h3" styledAs="h4">
+              {t('offboarding.taxForms.title')}
+            </Heading>
             <Text>{t('offboarding.taxForms.description')}</Text>
           </Flex>
 
           <Flex flexDirection="column" gap={8}>
-            <Heading as="h4">{t('offboarding.disconnectAccounts.title')}</Heading>
+            <Heading as="h3" styledAs="h4">
+              {t('offboarding.disconnectAccounts.title')}
+            </Heading>
             <Text>{t('offboarding.disconnectAccounts.description')}</Text>
           </Flex>
         </Flex>
