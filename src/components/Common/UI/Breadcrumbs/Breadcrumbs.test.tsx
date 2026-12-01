@@ -28,6 +28,18 @@ describe('Breadcrumbs', () => {
     expect(listItems).toHaveLength(4)
   })
 
+  it('hides decorative separators from assistive technology', () => {
+    renderWithProviders(
+      <Breadcrumbs breadcrumbs={mockBreadcrumbs} currentBreadcrumbId="step-two" />,
+    )
+    const separators = document.querySelectorAll('[aria-hidden="true"]')
+
+    expect(separators).toHaveLength(3)
+    separators.forEach(separator => {
+      expect(separator).toHaveTextContent('›')
+    })
+  })
+
   it('marks current breadcrumb with aria-current="step"', () => {
     renderWithProviders(
       <Breadcrumbs breadcrumbs={mockBreadcrumbs} currentBreadcrumbId="step-two" />,

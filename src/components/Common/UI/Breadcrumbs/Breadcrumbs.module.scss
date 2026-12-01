@@ -20,13 +20,12 @@
       font-weight: var(--g-fontWeightSemibold);
       color: var(--g-colorBodyContent);
     }
+  }
 
-    &:not(:last-child)::after {
-      content: '›';
-      font-size: var(--g-fontSizeLarge);
-      color: var(--g-colorBodySubContent);
-      margin-left: toRem(8);
-    }
+  .separator {
+    font-size: var(--g-fontSizeLarge);
+    color: var(--g-colorBodySubContent);
+    margin-left: toRem(8);
   }
 
   .clickable {

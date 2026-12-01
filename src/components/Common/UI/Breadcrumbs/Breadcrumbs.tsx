@@ -49,7 +49,7 @@ export function Breadcrumbs(rawProps: BreadcrumbsProps) {
     <Flex flexDirection="column">
       <nav aria-label={ariaLabel} className={className}>
         <ol className={styles.list}>
-          {breadcrumbs.map(breadcrumb => {
+          {breadcrumbs.map((breadcrumb, index) => {
             const isCurrentbreadcrumb = breadcrumb.id === currentBreadcrumbId
             const isClickable = breadcrumb.isClickable !== false && !isCurrentbreadcrumb && onClick
 
@@ -71,6 +71,11 @@ export function Breadcrumbs(rawProps: BreadcrumbsProps) {
                   </button>
                 ) : (
                   <span>{breadcrumb.label}</span>
+                )}
+                {index < breadcrumbs.length - 1 && (
+                  <span className={styles.separator} aria-hidden="true">
+                    ›
+                  </span>
                 )}
               </li>
             )
