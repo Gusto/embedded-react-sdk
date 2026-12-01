@@ -55,7 +55,11 @@ const DefaultPaginationControl = ({
   }
 
   return (
-    <section className={style.paginationControl} data-testid="pagination-control">
+    <nav
+      className={style.paginationControl}
+      data-testid="pagination-control"
+      aria-label={t('labels.paginationNavLabel')}
+    >
       <Flex justifyContent="space-between" alignItems="center">
         <div className={style.paginationControlCount}>
           <section>
@@ -74,41 +78,53 @@ const DefaultPaginationControl = ({
             />
           </section>
         </div>
-        <div className={style.paginationControlButtons}>
-          {isFetching && <InlineSpinner ariaLabel={t('labels.paginationFetchingLabel')} />}
-          <Components.ButtonIcon
-            aria-label={t('icons.paginationFirst')}
-            isDisabled={currentPage === 1}
-            onClick={handleFirstPage}
-          >
-            <PaginationFirstIcon />
-          </Components.ButtonIcon>
-          <Components.ButtonIcon
-            aria-label={t('icons.paginationPrev')}
-            data-testid="pagination-previous"
-            isDisabled={currentPage === 1}
-            onClick={handlePreviousPage}
-          >
-            <PaginationPrevIcon />
-          </Components.ButtonIcon>
-          <Components.ButtonIcon
-            aria-label={t('icons.paginationNext')}
-            data-testid="pagination-next"
-            isDisabled={currentPage === totalPages}
-            onClick={handleNextPage}
-          >
-            <PaginationNextIcon />
-          </Components.ButtonIcon>
-          <Components.ButtonIcon
-            aria-label={t('icons.paginationLast')}
-            isDisabled={currentPage === totalPages}
-            onClick={handleLastPage}
-          >
-            <PaginationLastIcon />
-          </Components.ButtonIcon>
-        </div>
+        <ul className={style.paginationControlButtons}>
+          {isFetching && (
+            <li>
+              <InlineSpinner ariaLabel={t('labels.paginationFetchingLabel')} />
+            </li>
+          )}
+          <li>
+            <Components.ButtonIcon
+              aria-label={t('icons.paginationFirst')}
+              isDisabled={currentPage === 1}
+              onClick={handleFirstPage}
+            >
+              <PaginationFirstIcon />
+            </Components.ButtonIcon>
+          </li>
+          <li>
+            <Components.ButtonIcon
+              aria-label={t('icons.paginationPrev')}
+              data-testid="pagination-previous"
+              isDisabled={currentPage === 1}
+              onClick={handlePreviousPage}
+            >
+              <PaginationPrevIcon />
+            </Components.ButtonIcon>
+          </li>
+          <li>
+            <Components.ButtonIcon
+              aria-label={t('icons.paginationNext')}
+              data-testid="pagination-next"
+              isDisabled={currentPage === totalPages}
+              onClick={handleNextPage}
+            >
+              <PaginationNextIcon />
+            </Components.ButtonIcon>
+          </li>
+          <li>
+            <Components.ButtonIcon
+              aria-label={t('icons.paginationLast')}
+              isDisabled={currentPage === totalPages}
+              onClick={handleLastPage}
+            >
+              <PaginationLastIcon />
+            </Components.ButtonIcon>
+          </li>
+        </ul>
       </Flex>
-    </section>
+    </nav>
   )
 }
 

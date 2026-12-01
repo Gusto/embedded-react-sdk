@@ -9830,6 +9830,8 @@ export namespace Translations {
     labels: {
       /** @defaultValue `"Items per page"` */
       paginationControlCountLabel: string
+      /** @defaultValue `"Pagination"` */
+      paginationNavLabel: string
       /** @defaultValue `"Fetching data..."` */
       paginationFetchingLabel: string
       /** @defaultValue `"Open menu"` */

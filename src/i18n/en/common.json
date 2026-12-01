@@ -35,6 +35,7 @@
   },
   "labels": {
     "paginationControlCountLabel": "Items per page",
+    "paginationNavLabel": "Pagination",
     "paginationFetchingLabel": "Fetching data...",
     "openMenu": "Open menu",
     "menuLabel": "Menu",
