@@ -6,7 +6,7 @@ import {
   type BreakDraft,
   type BreakFieldErrors,
 } from './breaks'
-import { breakRuleLabel, formatTime, minutesBetween, zonedParts, type ApiBreakRule } from './model'
+import { formatTime, minutesBetween, zonedParts, type ApiBreakRule } from './model'
 import styles from './TimeTrackingReview.module.scss'
 import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
 import { Flex, Grid } from '@/components/Common'
@@ -37,13 +37,15 @@ export function BreaksEditor({
   const groups = [
     ...rules.map(rule => ({
       key: rule.uuid,
-      title: breakRuleLabel(rule),
+      title: rule.break_type === 'meal' ? 'Meal breaks' : 'Rest breaks',
+      detail: `${rule.break_duration_in_minutes} min · ${rule.is_paid ? 'paid' : 'unpaid'} · 1 per ${rule.for_hours_worked_in_minutes / 60} hours worked`,
       rule,
       items: breaks.filter(b => b.rule?.uuid === rule.uuid),
     })),
     {
       key: 'unlinked',
-      title: 'Other breaks · unpaid',
+      title: 'Other breaks',
+      detail: 'Unpaid · not linked to a break rule',
       rule: undefined,
       items: breaks.filter(b => !b.rule || !rules.some(rule => rule.uuid === b.rule?.uuid)),
     },
@@ -100,9 +102,9 @@ export function BreaksEditor({
 
   return (
     <Flex flexDirection="column" gap={16}>
-      <Components.Text weight="medium">
+      <Components.Heading as="h3" styledAs="h4">
         Breaks <ChangePin id="break-times" />
-      </Components.Text>
+      </Components.Heading>
       {groups.length === 0 && (
         <Components.Text size="sm" variant="supporting">
           No breaks.
@@ -110,9 +112,14 @@ export function BreaksEditor({
       )}
       {groups.map(group => (
         <div key={group.key} className={styles.breakGroup}>
-          <Components.Text size="sm" weight="medium">
-            {group.title}
-          </Components.Text>
+          <div>
+            <Components.Heading as="h4" styledAs="h5">
+              {group.title}
+            </Components.Heading>
+            <Components.Text size="sm" variant="supporting">
+              {group.detail}
+            </Components.Text>
+          </div>
           {group.items.length === 0 && (
             <Components.Text size="sm" variant="supporting">
               None added.

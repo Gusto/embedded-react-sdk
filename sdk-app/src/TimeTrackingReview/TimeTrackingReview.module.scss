@@ -460,8 +460,11 @@
   width: 100%;
   flex-direction: column;
   gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--g-colorBorderSecondary);
+
+  & + & {
+    padding-top: 16px;
+    border-top: 1px solid var(--g-colorBorderSecondary);
+  }
 }
 
 .breakRow {
