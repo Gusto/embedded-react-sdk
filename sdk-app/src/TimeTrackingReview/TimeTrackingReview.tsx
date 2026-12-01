@@ -53,6 +53,7 @@ import {
   IconSelect,
   PlusIcon,
   RepeatIcon,
+  SectionHeader,
   SendIcon,
   Trail,
   UnapproveIcon,
@@ -844,9 +845,7 @@ function TimeTrackingPrototype() {
           current={focused.person.name}
         />
       )}
-      <Components.Heading as="h2" styledAs="h4">
-        {focused ? focused.person.name : 'Timesheets'}
-      </Components.Heading>
+      <SectionHeader title={focused ? focused.person.name : 'Timesheets'} />
       {shifts.kind === 'done' && (
         <Components.DescriptionList
           className={styles.statLine}
@@ -875,6 +874,7 @@ function TimeTrackingPrototype() {
       {confirmingSend && (
         <Components.Alert
           disableScrollIntoView
+          className={styles.banner}
           status="warning"
           label={`${leftOutCount} ${leftOutCount === 1 ? 'shift won’t' : 'shifts won’t'} be sent`}
           onDismiss={() => {
@@ -1221,70 +1221,67 @@ function TimeTrackingPrototype() {
                   id: 'overtime',
                   label: 'Overtime policies',
                   content: (
-                    <TabContent notice={noticeBanner}>
-                      <PoliciesTab
-                        view="overtime"
-                        onOpenPeople={() => {
-                          setTab('people')
-                        }}
-                        companyId={companyId}
-                        people={people}
-                        schedules={data.schedules}
-                        overtimePolicies={data.overtimePolicies}
-                        breakPolicies={data.breakPolicies}
-                        onPoliciesChange={(next: PolicyData) => {
-                          updateData(current => ({ ...current, ...next }))
-                        }}
-                        onNotify={notify}
-                      />
-                    </TabContent>
+                    <PoliciesTab
+                      notice={noticeBanner}
+                      view="overtime"
+                      onOpenPeople={() => {
+                        setTab('people')
+                      }}
+                      companyId={companyId}
+                      people={people}
+                      schedules={data.schedules}
+                      overtimePolicies={data.overtimePolicies}
+                      breakPolicies={data.breakPolicies}
+                      onPoliciesChange={(next: PolicyData) => {
+                        updateData(current => ({ ...current, ...next }))
+                      }}
+                      onNotify={notify}
+                    />
                   ),
                 },
                 {
                   id: 'break',
                   label: 'Break policies',
                   content: (
-                    <TabContent notice={noticeBanner}>
-                      <PoliciesTab
-                        view="break"
-                        onOpenPeople={() => {
-                          setTab('people')
-                        }}
-                        companyId={companyId}
-                        people={people}
-                        schedules={data.schedules}
-                        overtimePolicies={data.overtimePolicies}
-                        breakPolicies={data.breakPolicies}
-                        onPoliciesChange={(next: PolicyData) => {
-                          updateData(current => ({ ...current, ...next }))
-                        }}
-                        onNotify={notify}
-                      />
-                    </TabContent>
+                    <PoliciesTab
+                      notice={noticeBanner}
+                      view="break"
+                      onOpenPeople={() => {
+                        setTab('people')
+                      }}
+                      companyId={companyId}
+                      people={people}
+                      schedules={data.schedules}
+                      overtimePolicies={data.overtimePolicies}
+                      breakPolicies={data.breakPolicies}
+                      onPoliciesChange={(next: PolicyData) => {
+                        updateData(current => ({ ...current, ...next }))
+                      }}
+                      onNotify={notify}
+                    />
                   ),
                 },
                 {
                   id: 'people',
                   label: 'People',
                   content: (
-                    <TabContent notice={noticeBanner}>
-                      <PoliciesTab
-                        view="people"
-                        companyId={companyId}
-                        people={people}
-                        schedules={data.schedules}
-                        overtimePolicies={data.overtimePolicies}
-                        breakPolicies={data.breakPolicies}
-                        onPoliciesChange={(next: PolicyData) => {
-                          updateData(current => ({ ...current, ...next }))
-                        }}
-                        onNotify={notify}
-                        onUnsavedChange={setPeopleUnsaved}
-                        onOpenPolicies={() => {
-                          setTab('overtime')
-                        }}
-                      />
-                    </TabContent>
+                    <PoliciesTab
+                      notice={noticeBanner}
+                      view="people"
+                      companyId={companyId}
+                      people={people}
+                      schedules={data.schedules}
+                      overtimePolicies={data.overtimePolicies}
+                      breakPolicies={data.breakPolicies}
+                      onPoliciesChange={(next: PolicyData) => {
+                        updateData(current => ({ ...current, ...next }))
+                      }}
+                      onNotify={notify}
+                      onUnsavedChange={setPeopleUnsaved}
+                      onOpenPolicies={() => {
+                        setTab('overtime')
+                      }}
+                    />
                   ),
                 },
               ]}

@@ -780,3 +780,19 @@
     color: var(--g-colorBodyContent);
   }
 }
+
+// Every table heading row is button height, with or without an action, so headings line up across tabs.
+.sectionHeader {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+
+// The SDK Alert adds its own 16px bottom margin; page gaps already space banners.
+.banner.banner > div {
+  margin-bottom: 0;
+}

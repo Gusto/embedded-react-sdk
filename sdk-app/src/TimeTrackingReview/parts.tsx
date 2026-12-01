@@ -14,6 +14,7 @@ export function Banner({ onDismiss, ...props }: AlertProps) {
     <Components.Alert
       disableScrollIntoView
       {...props}
+      className={props.className ? `${styles.banner} ${props.className}` : styles.banner}
       onDismiss={() => {
         setDismissedLabel(props.label)
         onDismiss?.()
@@ -26,12 +27,12 @@ export function Banner({ onDismiss, ...props }: AlertProps) {
 export function SectionHeader({ title, action }: { title: ReactNode; action?: ReactNode }) {
   const Components = useComponentContext()
   return (
-    <Flex justifyContent="space-between" alignItems="center" gap={16} flexWrap="wrap">
+    <div className={styles.sectionHeader}>
       <Components.Heading as="h2" styledAs="h4">
         {title}
       </Components.Heading>
       {action}
-    </Flex>
+    </div>
   )
 }
 

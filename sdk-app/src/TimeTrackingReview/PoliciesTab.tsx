@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { getAllPages, withQuery } from './api'
 import {
@@ -81,9 +81,11 @@ export function PoliciesTab({
   onNotify,
   onUnsavedChange,
   onOpenPolicies,
+  notice,
 }: {
   onUnsavedChange?: (count: number) => void
   onOpenPolicies?: () => void
+  notice?: ReactNode
   view: PolicyKind | 'people'
   onOpenPeople?: () => void
   companyId: string
@@ -407,6 +409,23 @@ export function PoliciesTab({
   if (view === 'people') {
     return (
       <Flex flexDirection="column" gap={16}>
+        <SectionHeader title="People" />
+        <Components.DescriptionList
+          className={styles.statLine}
+          showSeparators={false}
+          items={[
+            { term: 'People', description: String(eligiblePeople.length) },
+            {
+              term: 'On an overtime policy',
+              description: String(eligiblePeople.length - noOvertime.length),
+            },
+            {
+              term: 'On a break policy',
+              description: String(eligiblePeople.length - noBreak.length),
+            },
+          ]}
+        />
+        {notice}
         {!hasAnyPolicy && (
           <Banner
             status="info"
@@ -438,7 +457,6 @@ export function PoliciesTab({
             against break rules.
           </Banner>
         )}
-        <SectionHeader title="People" />
         <PeoplePolicies
           people={people}
           overtimePolicies={overtimePolicies}
@@ -457,32 +475,40 @@ export function PoliciesTab({
       if (pageUuid === 'new') openPage(pageKind, policy.uuid, 'details')
       else closePage()
     }
-    return pageKind === 'overtime' ? (
-      <OvertimeForm
-        companyId={companyId}
-        policy={(pagePolicy as ApiOvertimePolicy | undefined) ?? null}
-        existingNames={overtimePolicies
-          .filter(p => p !== pagePolicy)
-          .map(p => p.name.toLowerCase())}
-        workweeks={workweeks}
-        trail={trail}
-        onClose={closePage}
-        onSave={afterSave}
-      />
-    ) : (
-      <BreakForm
-        companyId={companyId}
-        policy={(pagePolicy as ApiBreakPolicy | undefined) ?? null}
-        existingNames={breakPolicies.filter(p => p !== pagePolicy).map(p => p.name.toLowerCase())}
-        trail={trail}
-        onClose={closePage}
-        onSave={afterSave}
-      />
+    const form =
+      pageKind === 'overtime' ? (
+        <OvertimeForm
+          companyId={companyId}
+          policy={(pagePolicy as ApiOvertimePolicy | undefined) ?? null}
+          existingNames={overtimePolicies
+            .filter(p => p !== pagePolicy)
+            .map(p => p.name.toLowerCase())}
+          workweeks={workweeks}
+          trail={trail}
+          onClose={closePage}
+          onSave={afterSave}
+        />
+      ) : (
+        <BreakForm
+          companyId={companyId}
+          policy={(pagePolicy as ApiBreakPolicy | undefined) ?? null}
+          existingNames={breakPolicies.filter(p => p !== pagePolicy).map(p => p.name.toLowerCase())}
+          trail={trail}
+          onClose={closePage}
+          onSave={afterSave}
+        />
+      )
+    return (
+      <Flex flexDirection="column" gap={16}>
+        {notice}
+        {form}
+      </Flex>
     )
   }
   if (pageKind === view && pageView === 'details' && pagePolicy) {
     return (
-      <>
+      <Flex flexDirection="column" gap={16}>
+        {notice}
         <PolicyDetail
           kind={pageKind}
           policy={pagePolicy}
@@ -499,14 +525,11 @@ export function PoliciesTab({
           }}
         />
         {deleteDialog}
-      </>
+      </Flex>
     )
   }
 
   const listKind: PolicyKind = view === 'break' ? 'break' : 'overtime'
-  const listPolicies: AnyPolicy[] = listKind === 'overtime' ? overtimePolicies : breakPolicies
-  const peopleOnPolicies = new Set(listPolicies.flatMap(p => p.assigned_employees.map(a => a.uuid)))
-    .size
   const listTitle = listKind === 'overtime' ? 'Overtime policies' : 'Break policies'
 
   return (
@@ -525,14 +548,7 @@ export function PoliciesTab({
           </Components.Button>
         }
       />
-      <Components.DescriptionList
-        className={styles.statLine}
-        showSeparators={false}
-        items={[
-          { term: 'Policies', description: String(listPolicies.length) },
-          { term: 'People on a policy', description: String(peopleOnPolicies) },
-        ]}
-      />
+      {notice}
       <div className={styles.policyTable}>
         {listKind === 'overtime' ? (
           <DataView label={listTitle} {...overtimeView} />
@@ -1023,21 +1039,25 @@ function PolicyDetail({
       }
     >
       <div className={styles.detailLayout}>
-        <Flex flexDirection="column" gap={16}>
-          <SectionHeader
-            title={`People (${onPolicy.length})`}
-            action={
-              <Components.Button variant="secondary" onClick={onEditPeople}>
-                Edit people
-              </Components.Button>
-            }
-          />
+        <Components.Box
+          withPadding={onPolicy.length === 0}
+          header={
+            <Components.BoxHeader
+              title={`People (${onPolicy.length})`}
+              action={
+                <Components.Button variant="secondary" onClick={onEditPeople}>
+                  Edit people
+                </Components.Button>
+              }
+            />
+          }
+        >
           {onPolicy.length ? (
             <DataView label={`People on ${policy.name}`} {...peopleView} />
           ) : (
             <Components.Text variant="supporting">No one is on this policy yet.</Components.Text>
           )}
-        </Flex>
+        </Components.Box>
         <Components.Box
           header={
             <Components.BoxHeader
