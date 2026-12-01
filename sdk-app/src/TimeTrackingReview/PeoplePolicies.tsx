@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { eligibility, type ApiBreakPolicy, type ApiOvertimePolicy, type Person } from './model'
-import { ChangePin, GapPin } from './parts'
 import type { Preview, PreviewRequest } from './preview'
 import styles from './TimeTrackingReview.module.scss'
 import { EmployeeTable } from '@/components/TimeOff/shared/EmployeeTable/EmployeeTable'
@@ -144,7 +143,6 @@ export function PeoplePolicies({
     onSave(moves, {
       title: 'Change people’s policies',
       requests,
-      gapIds: ['eligibility'],
     })
     setDrafts({})
   }
@@ -163,7 +161,6 @@ export function PeoplePolicies({
             onChange={setSearch}
             adornmentStart={<SearchIcon aria-hidden />}
           />
-          <GapPin id="eligibility" /> <ChangePin id="eligible-only" />
         </div>
         <div className={styles.assignControls}>
           <Components.Button
@@ -192,11 +189,7 @@ export function PeoplePolicies({
         }}
         additionalColumns={[
           {
-            title: (
-              <>
-                Overtime policy <ChangePin id="people-policies" />
-              </>
-            ),
+            title: <>Overtime policy</>,
             render: row => (
               <div className={styles.policySelect}>
                 <Components.Select
@@ -246,8 +239,8 @@ export function PeoplePolicies({
         ]}
       />
       <Components.Text size="sm" variant="supporting">
-        Overtime has no “none”: the API can move someone to another overtime policy but not take
-        them off. People who are exempt, owners or commission-only aren’t listed.
+        Everyone eligible needs an overtime policy. People who are exempt, owners or commission-only
+        aren’t listed.
       </Components.Text>
     </div>
   )

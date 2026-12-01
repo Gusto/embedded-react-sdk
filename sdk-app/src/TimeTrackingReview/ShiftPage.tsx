@@ -26,7 +26,7 @@ import {
   type Person,
   type ShiftStatus,
 } from './model'
-import { Banner, ChangePin, FormErrorSummary, GapPin, SubPage, type Crumb } from './parts'
+import { Banner, FormErrorSummary, SubPage, type Crumb } from './parts'
 import { useSaveErrors } from './useSaveErrors'
 import styles from './TimeTrackingReview.module.scss'
 import { nowIso, simId, type Preview } from './preview'
@@ -256,9 +256,6 @@ export function ShiftPage({
               body: editBody,
             },
           ],
-          gapIds: existing.synced_to_payroll_at
-            ? ['which-timesheets', 'break-timing']
-            : ['break-timing'],
         },
       )
       return
@@ -297,7 +294,6 @@ export function ShiftPage({
             body: addBody,
           },
         ],
-        gapIds: [],
       },
     )
   }
@@ -351,12 +347,7 @@ export function ShiftPage({
             : 'Edit shift'
           : 'Add shift'
       }
-      title={
-        <>
-          {title} <ChangePin id="shift-window" />
-          {mode.kind === 'edit' && mode.clockOut && <ChangePin id="clock-out" />}
-        </>
-      }
+      title={<>{title}</>}
       description={`${formatPeriod(period)} · times in ${timeZone}`}
       footer={footer}
     >
@@ -366,21 +357,20 @@ export function ShiftPage({
           It overlaps their {formatTime(clash.shift_started_at, clash.time_zone)} –{' '}
           {clash.shift_ended_at ? formatTime(clash.shift_ended_at, clash.time_zone) : 'now'} shift.
           You can still save it, since clock-in apps sometimes send overlapping shifts; check one of
-          them isn’t a duplicate. <ChangePin id="overnight-shifts" />
+          them isn’t a duplicate.
         </Banner>
       )}
       {isLongShift && (
         <Banner status="info" label={`This shift is ${(shiftMinutes / 60).toFixed(1)} hours long`}>
           Long and overnight shifts save as they are. If it looks like a missed clock-out, fix the
-          end time. <ChangePin id="overnight-shifts" />
+          end time.
         </Banner>
       )}
       {issues.length > 0 && person?.breakPolicy && (
         <Banner status="warning" label={breakIssueLabel(issues)}>
           {person.breakPolicy.pay_premium
             ? `${person.breakPolicy.name} pays a premium for this, so the shift earns extra pay.`
-            : `${person.breakPolicy.name} doesn’t pay a premium for this.`}{' '}
-          <ChangePin id="missed-breaks" />
+            : `${person.breakPolicy.name} doesn’t pay a premium for this.`}
         </Banner>
       )}
       <div className={styles.formSection}>
@@ -475,8 +465,7 @@ export function ShiftPage({
         />
         {existing?.synced_to_payroll_at && (
           <Components.Text size="sm" variant="supporting">
-            Already sent: payroll keeps the old hours until the next send.{' '}
-            <GapPin id="which-timesheets" />
+            Already sent: payroll keeps the old hours until the next send.
           </Components.Text>
         )}
       </div>

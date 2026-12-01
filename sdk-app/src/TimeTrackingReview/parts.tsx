@@ -1,7 +1,4 @@
-import { useContext, useState, type ReactNode } from 'react'
-import { ChangeContext, GapContext } from './gapContext'
-import { CHANGE_NUMBER, type ChangeId } from './changes'
-import { GAP_NUMBER, type GapId } from './gaps'
+import { useState, type ReactNode } from 'react'
 import styles from './TimeTrackingReview.module.scss'
 import { Flex } from '@/components/Common'
 import PlusCircleSvg from '@/assets/icons/plus-circle.svg?react'
@@ -44,77 +41,6 @@ export function FormErrorSummary({ errors, isShown }: { errors: string[]; isShow
         ))}
       />
     </Banner>
-  )
-}
-
-export function GapPin({ id }: { id: GapId }) {
-  const { on, active, setActive } = useContext(GapContext)
-  if (!on) return null
-  return (
-    <button
-      type="button"
-      className={`${styles.pin} ${active === id ? styles.pinActive : ''}`}
-      onClick={event => {
-        event.stopPropagation()
-        setActive(id)
-      }}
-      aria-label={`Gap ${GAP_NUMBER[id]}`}
-    >
-      {GAP_NUMBER[id]}
-    </button>
-  )
-}
-
-export function ChangePin({ id }: { id: ChangeId }) {
-  const { on, active, setActive } = useContext(ChangeContext)
-  if (!on) return null
-  return (
-    <button
-      type="button"
-      className={`${styles.pin} ${styles.changePin} ${active === id ? styles.changePinActive : ''}`}
-      onClick={event => {
-        event.stopPropagation()
-        setActive(id)
-      }}
-      aria-label={`Change ${CHANGE_NUMBER[id]}`}
-    >
-      {CHANGE_NUMBER[id]}
-    </button>
-  )
-}
-
-export function PrototypeModal({
-  title,
-  onClose,
-  children,
-  footer,
-}: {
-  title: ReactNode
-  onClose: () => void
-  children: ReactNode
-  footer?: ReactNode
-}) {
-  const Components = useComponentContext()
-  return (
-    <Components.Modal
-      isOpen
-      onClose={onClose}
-      shouldCloseOnBackdropClick
-      footer={
-        footer ?? (
-          <Components.Button variant="secondary" onClick={onClose}>
-            Close
-          </Components.Button>
-        )
-      }
-    >
-      <Flex flexDirection="column" gap={16}>
-        <Components.Heading as="h2" styledAs="h3">
-          {title}
-        </Components.Heading>
-        {children}
-      </Flex>
-    </Components.Modal>
   )
 }
 
@@ -269,11 +195,7 @@ export function Trail({ trail, current }: { trail: Crumb[]; current: string }) {
         ...trail.map((crumb, index) => ({ id: String(index), label: crumb.label })),
         {
           id: 'current',
-          label: (
-            <>
-              {current} <ChangePin id="breadcrumbs" />
-            </>
-          ),
+          label: <>{current}</>,
           isClickable: false,
         },
       ]}
@@ -325,38 +247,5 @@ export function SubPage({
       </div>
       {footer && <div className={width}>{footer}</div>}
     </Flex>
-  )
-}
-
-export function RequestBlock({
-  method,
-  path,
-  body,
-  caption,
-}: {
-  method: string
-  path: string
-  body?: unknown
-  caption?: ReactNode
-}) {
-  return (
-    <div className={styles.request}>
-      <div className={styles.requestLine}>
-        <span className={styles.method}>{method}</span>
-        <code>{path}</code>
-      </div>
-      {caption && <div className={styles.requestCaption}>{caption}</div>}
-      {body !== undefined && (
-        <pre className={styles.requestBody}>{JSON.stringify(body, null, 2)}</pre>
-      )}
-    </div>
-  )
-}
-
-export function ReadOnlyNote() {
-  return (
-    <p className={styles.readOnly}>
-      Not sent. This prototype only reads from the shared demo company.
-    </p>
   )
 }

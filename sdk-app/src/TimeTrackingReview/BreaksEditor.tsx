@@ -1,4 +1,4 @@
-import { ChangePin, PlusIcon } from './parts'
+import { PlusIcon } from './parts'
 import {
   addMinutes,
   placeBreak,
@@ -141,7 +141,7 @@ export function BreaksEditor({
         </div>
       ))}
       <Components.Text size="sm" variant="supporting">
-        Changing a start keeps the break’s length. <ChangePin id="break-times" />
+        Changing a start keeps the break’s length.
       </Components.Text>
     </Flex>
   )

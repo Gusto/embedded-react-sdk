@@ -16,7 +16,7 @@ import {
   type ApiShift,
   type Person,
 } from './model'
-import { Banner, ChangePin, FormErrorSummary, GapPin, PlusIcon, SubPage, type Crumb } from './parts'
+import { Banner, FormErrorSummary, PlusIcon, SubPage, type Crumb } from './parts'
 import { useSaveErrors } from './useSaveErrors'
 import { PeoplePolicies, type PolicyMove } from './PeoplePolicies'
 import { simId, type Notify, type Preview } from './preview'
@@ -226,12 +226,11 @@ export function PoliciesTab({
           path: `/v1/time_tracking/${kind === 'overtime' ? 'overtime_policies' : 'break_policies'}/${policy.uuid}?version=${policy.version}`,
         },
       ],
-      gapIds: ['eligibility'],
     }
     setDeleting(null)
     if (blocked.length) {
       onNotify(
-        `Couldn’t delete ${policy.name}: someone on it took a break today. (The API’s error doesn’t say who: ${blocked.map(b => nameOf(b.uuid)).join(', ')}.)`,
+        `Couldn’t delete ${policy.name}: ${blocked.map(b => nameOf(b.uuid)).join(', ')} took a break today. Try again tomorrow.`,
         preview,
         'error',
       )
@@ -284,11 +283,7 @@ export function PoliciesTab({
     data: overtimePolicies,
     columns: [
       {
-        title: (
-          <>
-            Name <ChangePin id="policy-pages" />
-          </>
-        ),
+        title: <>Name</>,
         render: p => (
           <span className={styles.nowrap}>
             <Components.Link href={policyHref('overtime', p.uuid, 'details')}>
@@ -307,11 +302,7 @@ export function PoliciesTab({
     data: breakPolicies,
     columns: [
       {
-        title: (
-          <>
-            Name <ChangePin id="policy-pages" />
-          </>
-        ),
+        title: <>Name</>,
         render: p => (
           <Flex gap={8} alignItems="center">
             <span className={styles.nowrap}>
@@ -371,10 +362,8 @@ export function PoliciesTab({
             status="error"
             label={`${noOvertime.length} ${noOvertime.length === 1 ? 'person has' : 'people have'} no overtime policy`}
           >
-            {noOvertime.map(p => p.name).join(', ')}. Their shifts can’t be saved until they’re on
-            one: the API rejects new and edited shifts with “Employee must be assigned to an
-            overtime policy before submitting unclassified hours.” Choose a policy on their row.{' '}
-            <ChangePin id="no-overtime" />
+            {noOvertime.map(p => p.name).join(', ')}. Their shifts can’t be added or edited until
+            they’re on one. Choose a policy on their row.
           </Banner>
         )}
         {noBreak.length > 0 && (
@@ -383,20 +372,10 @@ export function PoliciesTab({
             label={`${noBreak.length} ${noBreak.length === 1 ? 'person has' : 'people have'} no break policy`}
           >
             {noBreak.map(p => p.name).join(', ')}. That’s allowed; their shifts just aren’t checked
-            against break rules. <GapPin id="state-reminders" />
+            against break rules.
           </Banner>
         )}
-        <Components.Box
-          header={
-            <Components.BoxHeader
-              title={
-                <>
-                  People <ChangePin id="people-policies" />
-                </>
-              }
-            />
-          }
-        >
+        <Components.Box header={<Components.BoxHeader title={<>People</>} />}>
           <PeoplePolicies
             people={people}
             overtimePolicies={overtimePolicies}
@@ -467,11 +446,7 @@ export function PoliciesTab({
       <Components.Box
         header={
           <Components.BoxHeader
-            title={
-              <>
-                Overtime policies <GapPin id="ot-state" />
-              </>
-            }
+            title={<>Overtime policies</>}
             action={
               <Components.Button
                 variant="secondary"
@@ -494,11 +469,7 @@ export function PoliciesTab({
       <Components.Box
         header={
           <Components.BoxHeader
-            title={
-              <>
-                Break policies <GapPin id="state-reminders" />
-              </>
-            }
+            title={<>Break policies</>}
             action={
               <Components.Button
                 variant="secondary"
@@ -625,7 +596,6 @@ function OvertimeForm({
                       body,
                     },
                   ],
-                  gapIds: ['ot-state'],
                 },
               )
             })
@@ -686,10 +656,6 @@ function OvertimeForm({
           />
         </div>
       </div>
-      <Components.Text size="sm" variant="supporting">
-        There’s no field for which state this is for, so it can’t be checked against state law.{' '}
-        <GapPin id="ot-state" />
-      </Components.Text>
     </SubPage>
   )
 }
@@ -814,7 +780,6 @@ function BreakForm({
                       body,
                     },
                   ],
-                  gapIds: [],
                 },
               )
             })
@@ -914,10 +879,6 @@ function BreakForm({
           </Components.Button>
         ))}
       </Flex>
-      <Components.Text size="sm" variant="supporting">
-        The API also returns a minimum shift length for each rule, which isn’t set here.{' '}
-        {policy && ' Saving replaces the whole policy.'}
-      </Components.Text>
     </SubPage>
   )
 }
@@ -993,11 +954,7 @@ function PolicyDetail({
     <SubPage
       trail={trail}
       current={policy.name}
-      title={
-        <>
-          {policy.name} <ChangePin id="policy-pages" /> <ChangePin id="policy-cards" />
-        </>
-      }
+      title={<>{policy.name}</>}
       description={KIND_LABEL[kind]}
       actions={
         <Components.Button
@@ -1052,11 +1009,6 @@ function PolicyDetail({
                 <Components.Text variant="supporting">{value}</Components.Text>
               </Flex>
             ))}
-            {kind === 'overtime' && (
-              <Components.Text size="sm" variant="supporting">
-                No state is recorded for overtime policies. <GapPin id="ot-state" />
-              </Components.Text>
-            )}
           </Flex>
         </Components.Box>
       </div>

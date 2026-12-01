@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom'
 import type { EntityIds } from '../useEntities'
 import { useResolvedTheme } from '../useThemeModeContext'
 import { darkTheme } from '../darkTheme'
 import { getAllPages, getJson, withQuery } from './api'
-import { GAPS, GAP_KIND_LABEL, GAP_NUMBER, type Tab } from './gaps'
 import {
   addDays,
   crossesMidnight,
@@ -46,20 +45,14 @@ import {
 } from './model'
 import { PoliciesTab } from './PoliciesTab'
 import { ShiftPage, type ShiftPageMode } from './ShiftPage'
-import { CHANGES, CHANGE_NUMBER, ROUND_LABEL, type ChangeRound } from './changes'
-import { ChangeContext, GapContext } from './gapContext'
 import {
   ApprovalActions,
   ApproveIcon,
   Banner,
   CalendarIcon,
-  ChangePin,
-  GapPin,
   IconSelect,
   PlusIcon,
-  PrototypeModal,
   RepeatIcon,
-  RequestBlock,
   SendIcon,
   Trail,
   UnapproveIcon,
@@ -85,6 +78,8 @@ interface BaseData {
 }
 
 type Load<T> = { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'done'; data: T }
+
+type Tab = 'review' | 'policies' | 'people'
 
 const TABS: Array<{ value: Tab; label: string }> = [
   { value: 'review', label: 'Timesheets' },
@@ -191,30 +186,19 @@ function TimeTrackingPrototype() {
   const [selectedShifts, setSelectedShifts] = useState<Set<string>>(new Set())
   const [selectedPeople, setSelectedPeople] = useState<Set<string>>(new Set())
 
-  const [overlay, setOverlay] = useState<'gaps' | 'changes' | null>('gaps')
-  const gapsOn = overlay === 'gaps'
-  const changesOn = overlay === 'changes'
-  const toggleOverlay = (next: 'gaps' | 'changes') => {
-    setOverlay(current => (current === next ? null : next))
-  }
-  const [activeGap, setActiveGap] = useState<string | null>(null)
-  const [activeChange, setActiveChange] = useState<string | null>(null)
-
-  const [preview, setPreview] = useState<Preview | null>(null)
   const [sim, setSim] = useState<{ shifts: Record<string, ApiShift | null>; added: ApiShift[] }>({
     shifts: {},
     added: [],
   })
-  const [changes, setChanges] = useState(0)
   const [notice, setNotice] = useState<{
     message: string
     preview: Preview
     status: NoticeStatus
   } | null>(null)
   const [shiftPage, setShiftPage] = useState<ShiftPageMode | null>(null)
-  const [sendOutcome, setSendOutcome] = useState<SendOutcome>('success')
+  const sendResultParam = searchParams.get('sendResult') ?? ''
+  const sendOutcome: SendOutcome = isOutcome(sendResultParam) ? sendResultParam : 'success'
   const [confirmingSend, setConfirmingSend] = useState(false)
-  const [sendRequests, setSendRequests] = useState<Record<string, Preview>>({})
   const [sending, setSending] = useState<{ key: string; startedAt: string } | null>(null)
   const [sendFailures, setSendFailures] = useState<Record<string, SendFailure>>({})
   const [dismissedDates, setDismissedDates] = useState<Set<string>>(new Set())
@@ -401,34 +385,6 @@ function TimeTrackingPrototype() {
     setSelectedPeople(new Set())
   }, [selectedPeriodKey, scheduleUuid])
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement
-      if (target.closest('input, textarea, select, [role="dialog"]')) return
-      if (event.key === 'g' || event.key === 'G')
-        setOverlay(current => (current === 'gaps' ? null : 'gaps'))
-      if (event.key === 'c' || event.key === 'C')
-        setOverlay(current => (current === 'changes' ? null : 'changes'))
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [])
-
-  const selectGap = useCallback((id: string) => {
-    setOverlay('gaps')
-    setActiveGap(id)
-    document.getElementById(`gap-${id}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [])
-  const selectChange = useCallback((id: string) => {
-    setOverlay('changes')
-    setActiveChange(id)
-    document
-      .getElementById(`change-${id}`)
-      ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [])
-
   const periodShifts = useMemo(() => {
     if (shifts.kind !== 'done' || !period) return []
     const onSchedule = new Set(schedulePeople.map(p => p.employee.uuid))
@@ -448,7 +404,6 @@ function TimeTrackingPrototype() {
 
   const notify = (message: string, nextPreview: Preview, status: NoticeStatus = 'success') => {
     setNotice({ message, preview: nextPreview, status })
-    if (status === 'success') setChanges(c => c + 1)
   }
 
   const putShifts = (next: ApiShift[]) => {
@@ -476,13 +431,6 @@ function TimeTrackingPrototype() {
     setBase(prev => (prev.kind === 'done' ? { kind: 'done', data: update(prev.data) } : prev))
   }
 
-  const resetSimulation = () => {
-    setSim({ shifts: {}, added: [] })
-    setSendSnapshots({})
-    setChanges(0)
-    setNotice(null)
-    setReloadToken(t => t + 1)
-  }
   const syncedShifts = periodShifts.filter(s => s.synced_to_payroll_at)
   const lastSyncAt = syncedShifts.reduce<string | null>(
     (latest, s) => (!latest || s.synced_to_payroll_at! > latest ? s.synced_to_payroll_at! : latest),
@@ -512,7 +460,6 @@ function TimeTrackingPrototype() {
       return
     }
     setSendFailure(key, null)
-    setSendRequests(prev => ({ ...prev, [key]: request }))
     setSending({ key, startedAt: nowIso() })
     sendTimer.current = window.setTimeout(() => {
       setSending(null)
@@ -575,7 +522,6 @@ function TimeTrackingPrototype() {
             caption: 'Then poll the sync by its UUID until it finishes. The path is a best guess.',
           },
         ],
-        gapIds: ['sync-limits', 'which-timesheets'],
       },
       sendOutcome,
     )
@@ -603,7 +549,6 @@ function TimeTrackingPrototype() {
             path: `/v1/time_tracking/time_sheets/${deleted.uuid}?version=${deleted.version}`,
           },
         ],
-        gapIds: [],
       },
     )
   }
@@ -630,7 +575,6 @@ function TimeTrackingPrototype() {
             body: { version: shift.version, status },
           },
         ],
-        gapIds: shift.synced_to_payroll_at ? ['which-timesheets', 'status-lock'] : ['status-lock'],
       }
     }
     const chunks = Math.ceil(targets.length / BATCH_LIMIT)
@@ -656,7 +600,6 @@ function TimeTrackingPrototype() {
           caption: `${targets.length} shifts in ${chunks} batch${chunks === 1 ? '' : 'es'}. Then poll the batch and reconcile each item's errors.`,
         },
       ],
-      gapIds: ['bulk-approval', 'status-lock'],
     }
   }
 
@@ -697,18 +640,6 @@ function TimeTrackingPrototype() {
     ? focused.shifts.filter(shift => breakIssues(shift, focused.person.breakPolicy).length > 0)
         .length
     : 0
-  const sendRequest = sendRequests[sendKey]
-  const viewSendRequest = sendRequest && (
-    <Components.Button
-      variant="secondary"
-      onClick={() => {
-        setPreview(sendRequest)
-      }}
-    >
-      View request
-    </Components.Button>
-  )
-
   const noticeBanner = notice && (
     <Banner
       status={notice.status}
@@ -716,22 +647,11 @@ function TimeTrackingPrototype() {
       onDismiss={() => {
         setNotice(null)
       }}
-      action={
-        <Components.Button
-          variant="secondary"
-          onClick={() => {
-            setPreview(notice.preview)
-          }}
-        >
-          View request
-        </Components.Button>
-      }
     />
   )
 
   const filterControls = (
     <div className={styles.toolbarFilters}>
-      <ChangePin id="layer-order" />
       <div className={styles.toolbarSchedule}>
         <IconSelect icon={<RepeatIcon />}>
           <Components.Select
@@ -766,10 +686,6 @@ function TimeTrackingPrototype() {
   )
   const pageActions = (
     <>
-      <ChangePin id="send-page" />
-      <GapPin id="auto-sync" />
-      <GapPin id="sync-limits" />
-      <GapPin id="by-period" />
       <Components.Button
         variant="secondary"
         icon={<PlusIcon />}
@@ -843,7 +759,7 @@ function TimeTrackingPrototype() {
             ))}
           </ul>
           Only approved, finished shifts are sent. Hours left out aren’t paid on this payroll unless
-          you approve them and send again. <ChangePin id="send-inline" />
+          you approve them and send again.
           <div className={styles.alertActions}>
             <Components.Button
               variant="secondary"
@@ -876,18 +792,16 @@ function TimeTrackingPrototype() {
             : deadline === 'soon'
               ? `Hours sent by then are paid ${formatShortDate(period.payroll.check_date)}.`
               : `Send them by ${formatDateTime(period.payroll.payroll_deadline)}.`}
-          {!lastSyncAt && !sendingHere && ' Nothing has been sent yet.'}{' '}
-          <ChangePin id="high-priority-fixes" />
+          {!lastSyncAt && !sendingHere && ' Nothing has been sent yet.'}
         </Banner>
       )}
       {sendingHere && (
-        <Banner status="info" label="Sending hours to payroll…" action={viewSendRequest}>
+        <Banner status="info" label="Sending hours to payroll…">
           <Flex alignItems="center" gap={8}>
             <Components.LoadingSpinner size="sm" style="inline" />
             <span>
               Started {formatDateTime(sendingHere.startedAt)}. You can keep working; the Payroll
-              column updates when it’s done. <GapPin id="sync-limits" />{' '}
-              <ChangePin id="send-dialog" />
+              column updates when it’s done.
             </span>
           </Flex>
         </Banner>
@@ -914,19 +828,12 @@ function TimeTrackingPrototype() {
             `${failure.shifts} ${failure.shifts === 1 ? 'shift' : 'shifts'} didn’t reach payroll; everyone else was sent. `}
           {failure.kind === 'processed' &&
             'There’s no open payroll for these dates, so their hours can’t change. '}
-          {failure.kind === 'error' && 'Payroll didn’t accept any hours, so nothing changed. '}
-          What the API reports for a failed send isn’t defined yet. <GapPin id="which-timesheets" />{' '}
-          <ChangePin id="send-outcomes" />
+          {failure.kind === 'error' && 'Payroll didn’t accept any hours, so nothing changed.'}
         </Banner>
       )}
       {!sendingHere && !failure && lastSyncAt && (
-        <Banner
-          status="success"
-          label={`Sent to the ${payrollName} ${formatDateTime(lastSyncAt)}`}
-          action={viewSendRequest}
-        >
-          {sent.sent.length} shifts · {sent.rows.length} people · {formatHours(sent.hours)} hours.{' '}
-          <GapPin id="which-timesheets" />
+        <Banner status="success" label={`Sent to the ${payrollName} ${formatDateTime(lastSyncAt)}`}>
+          {sent.sent.length} shifts · {sent.rows.length} people · {formatHours(sent.hours)} hours.
         </Banner>
       )}
       {!sendingHere && changedCount > 0 && (
@@ -939,8 +846,7 @@ function TimeTrackingPrototype() {
             </Components.Button>
           }
         >
-          Payroll keeps the old hours until you update it. Spotted by comparing each shift’s
-          updated_at with its synced_to_payroll_at. <GapPin id="which-timesheets" />
+          Payroll keeps the old hours until you update it.
         </Banner>
       )}
 
@@ -951,8 +857,8 @@ function TimeTrackingPrototype() {
       )}
       {overlappingProcessed.length > 0 && (
         <Banner status="warning" label="An overlapping payroll is processed">
-          {overlappingProcessed.map(formatPeriod).join(', ')} on another schedule is processed. The
-          API may block status changes here too. <GapPin id="status-lock" />
+          {overlappingProcessed.map(formatPeriod).join(', ')} on another schedule is processed, so
+          approval changes for these dates may be blocked.
         </Banner>
       )}
 
@@ -992,9 +898,7 @@ function TimeTrackingPrototype() {
         >
           {focused.person.breakPolicy.pay_premium
             ? `${focused.person.breakPolicy.name} pays a premium for each missed, delayed or short break, so these shifts earn extra pay. Fix the breaks if they were actually taken.`
-            : `${focused.person.breakPolicy.name} doesn’t pay a premium, so this doesn’t change pay. Fix the breaks if they were actually taken.`}{' '}
-          The page checks this against the policy’s rules; the API doesn’t flag it.{' '}
-          <ChangePin id="missed-breaks" /> <ChangePin id="delayed-breaks" />
+            : `${focused.person.breakPolicy.name} doesn’t pay a premium, so this doesn’t change pay. Fix the breaks if they were actually taken.`}
         </Banner>
       )}
       {!(shifts.kind === 'done' && periodShifts.length > 0) && (
@@ -1045,386 +949,189 @@ function TimeTrackingPrototype() {
   )
 
   return (
-    <GapContext.Provider value={{ on: gapsOn, active: activeGap, setActive: selectGap }}>
-      <ChangeContext.Provider
-        value={{ on: changesOn, active: activeChange, setActive: selectChange }}
-      >
-        <div ref={rootRef} className={`${styles.root} ${overlay ? styles.withGaps : ''}`}>
-          <div className={styles.main}>
-            <Flex justifyContent="space-between" alignItems="flex-start" gap={16} flexWrap="wrap">
-              <Flex flexDirection="column" gap={4}>
-                <Components.Heading as="h1">Time tracking</Components.Heading>
-                <Components.Text size="sm" variant="supporting">
-                  Prototype on real API data. It only reads; every action shows the request it would
-                  send.
-                </Components.Text>
-              </Flex>
-              <div className={styles.overlayToggle}>
-                <div className={styles.simulate}>
-                  <Components.Select
-                    label="Prototype only: send result"
-                    shouldVisuallyHideLabel
-                    placeholder="Send result"
-                    value={sendOutcome}
-                    options={OUTCOME_OPTIONS}
-                    onChange={value => {
-                      if (isOutcome(value)) setSendOutcome(value)
-                    }}
-                  />
-                </div>
-                <Components.Button
-                  variant={gapsOn ? 'secondary' : 'tertiary'}
-                  onClick={() => {
-                    toggleOverlay('gaps')
-                  }}
-                >
-                  {gapsOn ? 'Hide gaps' : 'Show gaps'} (G)
-                </Components.Button>
-                <Components.Button
-                  variant={changesOn ? 'secondary' : 'tertiary'}
-                  onClick={() => {
-                    toggleOverlay('changes')
-                  }}
-                >
-                  {changesOn ? 'Hide changes' : 'Show changes'} (C)
-                </Components.Button>
-              </div>
-            </Flex>
+    <div ref={rootRef} className={styles.root}>
+      <div className={styles.main}>
+        <Flex justifyContent="space-between" alignItems="flex-start" gap={16} flexWrap="wrap">
+          <Flex flexDirection="column" gap={4}>
+            <Components.Heading as="h1">Time tracking</Components.Heading>
+          </Flex>
+        </Flex>
 
-            {base.kind === 'loading' && <Loading />}
-            {base.kind === 'error' && (
-              <Banner
-                status="error"
-                label="Couldn’t load the company"
-                action={
-                  <Components.Button
-                    variant="secondary"
-                    onClick={() => {
-                      setReloadToken(t => t + 1)
-                    }}
-                  >
-                    Try again
-                  </Components.Button>
-                }
+        {base.kind === 'loading' && <Loading />}
+        {base.kind === 'error' && (
+          <Banner
+            status="error"
+            label="Couldn’t load the company"
+            action={
+              <Components.Button
+                variant="secondary"
+                onClick={() => {
+                  setReloadToken(t => t + 1)
+                }}
               >
-                {base.message}
-              </Banner>
-            )}
+                Try again
+              </Components.Button>
+            }
+          >
+            {base.message}
+          </Banner>
+        )}
 
-            {changes > 0 && (
-              <Flex alignItems="center" gap={8}>
-                <span className={styles.simTag}>
-                  Simulated · {changes} {changes === 1 ? 'change' : 'changes'}, nothing sent
-                </span>
-                <Components.Button variant="tertiary" onClick={resetSimulation}>
-                  Reset to real data
-                </Components.Button>
-              </Flex>
-            )}
-
-            <Components.Dialog
-              isOpen={pendingDelete !== null}
-              isDestructive
-              title="Delete this shift?"
-              primaryActionLabel="Delete shift"
-              closeActionLabel="Keep shift"
-              onClose={() => {
-                setPendingDelete(null)
-              }}
-              onPrimaryActionClick={() => {
-                if (pendingDelete) confirmDelete(pendingDelete)
-              }}
-            >
-              {pendingDelete &&
-                `${people.find(p => p.employee.uuid === pendingDelete.entity_uuid)?.name ?? 'This person'} · ${formatDay(localStartDate(pendingDelete))}, ${formatTime(pendingDelete.shift_started_at, pendingDelete.time_zone)} – ${pendingDelete.shift_ended_at ? formatTime(pendingDelete.shift_ended_at, pendingDelete.time_zone) : 'now'}. `}
-              {pendingDelete?.synced_to_payroll_at
-                ? 'It was already sent; its hours stay on payroll until you update this period.'
-                : 'It won’t be sent to payroll.'}{' '}
-              <ChangePin id="delete-dialog" />
-            </Components.Dialog>
-            <Components.Dialog
-              isOpen={pendingTab !== null}
-              isDestructive
-              title="Leave without saving?"
-              primaryActionLabel="Discard changes"
-              closeActionLabel="Keep editing"
-              onClose={() => {
-                setPendingTab(null)
-              }}
-              onPrimaryActionClick={() => {
-                if (pendingTab) setTab(pendingTab)
-                setPendingTab(null)
-              }}
-            >
-              Policy changes for {peopleUnsaved}{' '}
-              {peopleUnsaved === 1 ? 'person aren’t' : 'people aren’t'} saved yet.
-            </Components.Dialog>
-            {data && (
-              <div className={styles.pageTabs}>
-                <Components.Tabs
-                  aria-label="Time tracking"
-                  selectedId={tab}
-                  onSelectionChange={requestTab}
-                  tabs={[
-                    {
-                      id: 'review',
-                      label: 'Timesheets',
-                      content:
-                        shiftPage && period ? (
-                          <TabContent notice={noticeBanner}>
-                            <ShiftPage
-                              key={shiftPage.kind === 'edit' ? shiftPage.shift.uuid : 'new'}
-                              mode={shiftPage}
-                              companyId={companyId}
-                              people={schedulePeople}
-                              period={period}
-                              shifts={periodShifts}
-                              trail={[
-                                {
-                                  label: 'Timesheets',
-                                  onClick: () => {
-                                    setShiftPage(null)
-                                    setFocusPerson(null)
+        <Components.Dialog
+          isOpen={pendingDelete !== null}
+          isDestructive
+          title="Delete this shift?"
+          primaryActionLabel="Delete shift"
+          closeActionLabel="Keep shift"
+          onClose={() => {
+            setPendingDelete(null)
+          }}
+          onPrimaryActionClick={() => {
+            if (pendingDelete) confirmDelete(pendingDelete)
+          }}
+        >
+          {pendingDelete &&
+            `${people.find(p => p.employee.uuid === pendingDelete.entity_uuid)?.name ?? 'This person'} · ${formatDay(localStartDate(pendingDelete))}, ${formatTime(pendingDelete.shift_started_at, pendingDelete.time_zone)} – ${pendingDelete.shift_ended_at ? formatTime(pendingDelete.shift_ended_at, pendingDelete.time_zone) : 'now'}. `}
+          {pendingDelete?.synced_to_payroll_at
+            ? 'It was already sent; its hours stay on payroll until you update this period.'
+            : 'It won’t be sent to payroll.'}
+        </Components.Dialog>
+        <Components.Dialog
+          isOpen={pendingTab !== null}
+          isDestructive
+          title="Leave without saving?"
+          primaryActionLabel="Discard changes"
+          closeActionLabel="Keep editing"
+          onClose={() => {
+            setPendingTab(null)
+          }}
+          onPrimaryActionClick={() => {
+            if (pendingTab) setTab(pendingTab)
+            setPendingTab(null)
+          }}
+        >
+          Policy changes for {peopleUnsaved}{' '}
+          {peopleUnsaved === 1 ? 'person aren’t' : 'people aren’t'} saved yet.
+        </Components.Dialog>
+        {data && (
+          <div className={styles.pageTabs}>
+            <Components.Tabs
+              aria-label="Time tracking"
+              selectedId={tab}
+              onSelectionChange={requestTab}
+              tabs={[
+                {
+                  id: 'review',
+                  label: 'Timesheets',
+                  content:
+                    shiftPage && period ? (
+                      <TabContent notice={noticeBanner}>
+                        <ShiftPage
+                          key={shiftPage.kind === 'edit' ? shiftPage.shift.uuid : 'new'}
+                          mode={shiftPage}
+                          companyId={companyId}
+                          people={schedulePeople}
+                          period={period}
+                          shifts={periodShifts}
+                          trail={[
+                            {
+                              label: 'Timesheets',
+                              onClick: () => {
+                                setShiftPage(null)
+                                setFocusPerson(null)
+                              },
+                            },
+                            ...(focused
+                              ? [
+                                  {
+                                    label: focused.person.name,
+                                    onClick: () => {
+                                      setShiftPage(null)
+                                    },
                                   },
-                                },
-                                ...(focused
-                                  ? [
-                                      {
-                                        label: focused.person.name,
-                                        onClick: () => {
-                                          setShiftPage(null)
-                                        },
-                                      },
-                                    ]
-                                  : []),
-                              ]}
-                              onBack={() => {
-                                setShiftPage(null)
-                              }}
-                              onSave={(saved, request) => {
-                                setShiftPage(null)
-                                if (shiftPage.kind === 'add') {
-                                  setSim(prev => ({ ...prev, added: [...prev.added, saved] }))
-                                  notify(
-                                    saved.status === 'approved'
-                                      ? 'Shift added as approved. It goes to payroll the next time you send this period.'
-                                      : 'Shift added, not approved yet.',
-                                    request,
-                                  )
-                                  return
-                                }
-                                putShifts([saved])
-                                notify(
-                                  saved.synced_to_payroll_at
-                                    ? 'Saved. Still approved, but not on payroll until you update this period.'
-                                    : 'Shift saved.',
-                                  request,
-                                )
-                              }}
-                              onRequestDelete={setPendingDelete}
-                            />
-                          </TabContent>
-                        ) : (
-                          review
-                        ),
-                    },
-                    {
-                      id: 'policies',
-                      label: 'Policies',
-                      content: (
-                        <TabContent notice={noticeBanner}>
-                          <PoliciesTab
-                            view="policies"
-                            onOpenPeople={() => {
-                              setTab('people')
-                            }}
-                            companyId={companyId}
-                            people={people}
-                            schedules={data.schedules}
-                            overtimePolicies={data.overtimePolicies}
-                            breakPolicies={data.breakPolicies}
-                            onPoliciesChange={(next: PolicyData) => {
-                              updateData(current => ({ ...current, ...next }))
-                            }}
-                            onNotify={notify}
-                          />
-                        </TabContent>
-                      ),
-                    },
-                    {
-                      id: 'people',
-                      label: 'People',
-                      content: (
-                        <TabContent notice={noticeBanner}>
-                          <PoliciesTab
-                            view="people"
-                            companyId={companyId}
-                            people={people}
-                            schedules={data.schedules}
-                            overtimePolicies={data.overtimePolicies}
-                            breakPolicies={data.breakPolicies}
-                            onPoliciesChange={(next: PolicyData) => {
-                              updateData(current => ({ ...current, ...next }))
-                            }}
-                            onNotify={notify}
-                            onUnsavedChange={setPeopleUnsaved}
-                          />
-                        </TabContent>
-                      ),
-                    },
-                  ]}
-                />
-              </div>
-            )}
+                                ]
+                              : []),
+                          ]}
+                          onBack={() => {
+                            setShiftPage(null)
+                          }}
+                          onSave={(saved, request) => {
+                            setShiftPage(null)
+                            if (shiftPage.kind === 'add') {
+                              setSim(prev => ({ ...prev, added: [...prev.added, saved] }))
+                              notify(
+                                saved.status === 'approved'
+                                  ? 'Shift added as approved. It goes to payroll the next time you send this period.'
+                                  : 'Shift added, not approved yet.',
+                                request,
+                              )
+                              return
+                            }
+                            putShifts([saved])
+                            notify(
+                              saved.synced_to_payroll_at
+                                ? 'Saved. Still approved, but not on payroll until you update this period.'
+                                : 'Shift saved.',
+                              request,
+                            )
+                          }}
+                          onRequestDelete={setPendingDelete}
+                        />
+                      </TabContent>
+                    ) : (
+                      review
+                    ),
+                },
+                {
+                  id: 'policies',
+                  label: 'Policies',
+                  content: (
+                    <TabContent notice={noticeBanner}>
+                      <PoliciesTab
+                        view="policies"
+                        onOpenPeople={() => {
+                          setTab('people')
+                        }}
+                        companyId={companyId}
+                        people={people}
+                        schedules={data.schedules}
+                        overtimePolicies={data.overtimePolicies}
+                        breakPolicies={data.breakPolicies}
+                        onPoliciesChange={(next: PolicyData) => {
+                          updateData(current => ({ ...current, ...next }))
+                        }}
+                        onNotify={notify}
+                      />
+                    </TabContent>
+                  ),
+                },
+                {
+                  id: 'people',
+                  label: 'People',
+                  content: (
+                    <TabContent notice={noticeBanner}>
+                      <PoliciesTab
+                        view="people"
+                        companyId={companyId}
+                        people={people}
+                        schedules={data.schedules}
+                        overtimePolicies={data.overtimePolicies}
+                        breakPolicies={data.breakPolicies}
+                        onPoliciesChange={(next: PolicyData) => {
+                          updateData(current => ({ ...current, ...next }))
+                        }}
+                        onNotify={notify}
+                        onUnsavedChange={setPeopleUnsaved}
+                      />
+                    </TabContent>
+                  ),
+                },
+              ]}
+            />
           </div>
-
-          {gapsOn && (
-            <aside className={styles.gapsPanel} aria-label="API gaps">
-              <div className={styles.gapsHeader}>
-                <h2>API gaps on this tab</h2>
-                <button
-                  type="button"
-                  className={styles.iconButton}
-                  onClick={() => {
-                    setOverlay(null)
-                  }}
-                  aria-label="Hide gaps"
-                >
-                  ×
-                </button>
-              </div>
-              <p className={styles.muted}>
-                One badge for each row of “Appendix: Time Tracking SDK PRD and REST API Comparison”
-                that isn’t fully supported, in its order and wording.
-              </p>
-              <ol className={styles.gapList}>
-                {GAPS.filter(gap => gap.tabs.includes(tab)).map(gap => (
-                  <li
-                    key={gap.id}
-                    id={`gap-${gap.id}`}
-                    className={`${styles.gap} ${activeGap === gap.id ? styles.gapActive : ''}`}
-                  >
-                    <div className={styles.gapTitle}>
-                      <span className={styles.gapNumber}>{GAP_NUMBER[gap.id]}</span>
-                      <span>{gap.title}</span>
-                    </div>
-                    <span className={`${styles.gapKind} ${styles[`kind_${gap.kind}`]}`}>
-                      {gap.priority} · {GAP_KIND_LABEL[gap.kind]}
-                    </span>
-                    <p>
-                      <strong>Details:</strong> {gap.details}
-                    </p>
-                    {gap.needed && (
-                      <p className={styles.needed}>
-                        <strong>Needed to meet the PRD:</strong> {gap.needed}
-                      </p>
-                    )}
-                    <p>
-                      <strong>Here:</strong> {gap.here}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </aside>
-          )}
-
-          {changesOn && (
-            <aside className={`${styles.gapsPanel} ${styles.changesPanel}`} aria-label="Changes">
-              <div className={styles.gapsHeader}>
-                <h2>Changes from review on this tab</h2>
-                <button
-                  type="button"
-                  className={styles.iconButton}
-                  onClick={() => {
-                    setOverlay(null)
-                  }}
-                  aria-label="Hide changes"
-                >
-                  ×
-                </button>
-              </div>
-              <p className={styles.muted}>
-                Each pink badge marks something that changed after a review, newest first. Badges
-                inside pages show when you open them.
-              </p>
-              {(['nov-24', 'nov-20', 'nov-19'] satisfies ChangeRound[]).map(round => {
-                const changes = CHANGES.filter(
-                  change => change.round === round && change.tabs.includes(tab),
-                )
-                if (changes.length === 0) return null
-                return (
-                  <section key={round}>
-                    <h3 className={styles.roundHeading}>{ROUND_LABEL[round]}</h3>
-                    <ol className={styles.gapList}>
-                      {changes.map(change => (
-                        <li
-                          key={change.id}
-                          id={`change-${change.id}`}
-                          className={`${styles.gap} ${activeChange === change.id ? styles.changeActive : ''}`}
-                        >
-                          <div className={styles.gapTitle}>
-                            <span className={`${styles.gapNumber} ${styles.changeNumber}`}>
-                              {CHANGE_NUMBER[change.id]}
-                            </span>
-                            <span>{change.title}</span>
-                          </div>
-                          <span className={styles.changeSource}>
-                            {change.feedback
-                              ? round === 'nov-20'
-                                ? 'Call feedback'
-                                : 'Review feedback'
-                              : 'Added after review'}
-                          </span>
-                          {change.feedback && <p className={styles.quote}>“{change.feedback}”</p>}
-                          <p>
-                            <strong>What changed:</strong> {change.what}
-                          </p>
-                          <p>
-                            <strong>Where:</strong> {change.where}
-                          </p>
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
-                )
-              })}
-            </aside>
-          )}
-
-          {preview && (
-            <PrototypeModal
-              title={`What “${preview.title}” would send`}
-              onClose={() => {
-                setPreview(null)
-              }}
-            >
-              {preview.requests.map((r, i) => (
-                <RequestBlock
-                  key={`${r.method}-${r.path}-${i}`}
-                  method={r.method}
-                  path={r.path}
-                  body={r.body}
-                  caption={r.caption}
-                />
-              ))}
-              {preview.notes?.map(note => (
-                <Components.Text key={note} size="sm">
-                  {note}
-                </Components.Text>
-              ))}
-              <Components.Text size="sm" variant="supporting">
-                Not sent. The page applied this change locally.
-                {preview.gapIds.length > 0 && ' Related gaps: '}
-                {preview.gapIds.map(id => (
-                  <GapPin key={id} id={id} />
-                ))}
-                {!gapsOn && preview.gapIds.map(id => `#${GAP_NUMBER[id]}`).join(', ')}
-              </Components.Text>
-            </PrototypeModal>
-          )}
-        </div>
-      </ChangeContext.Provider>
-    </GapContext.Provider>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -1470,18 +1177,12 @@ function ControlBar({
               <Components.Text size="sm" weight="medium">
                 {selectedLabel}
               </Components.Text>
-              <GapPin id="bulk-approval" /> <GapPin id="table-toolbar" />{' '}
-              <ChangePin id="control-bar" />
             </div>
             {bulkActions}
           </>
         ) : (
           <>
-            <div className={styles.controlFilters}>
-              {filters}
-              <GapPin id="table-toolbar" /> <GapPin id="select-icon" />{' '}
-              <ChangePin id="control-bar" />
-            </div>
+            <div className={styles.controlFilters}>{filters}</div>
             <div className={styles.controlActions}>{actions}</div>
           </>
         )}
@@ -1620,11 +1321,7 @@ function PeopleTable({
         ),
       },
       {
-        title: (
-          <>
-            Shifts <ChangePin id="view-shifts" />
-          </>
-        ),
+        title: <>Shifts</>,
         render: ({ person, shifts }) => (
           <Components.Button
             variant="tertiary"
@@ -1641,20 +1338,12 @@ function PeopleTable({
         ),
       },
       {
-        title: (
-          <>
-            Worked <GapPin id="period-totals" />
-          </>
-        ),
+        title: <>Worked</>,
         justify: 'end',
         render: ({ shifts }) => formatHours(shifts.reduce((sum, s) => sum + workedHours(s), 0)),
       },
       {
-        title: (
-          <>
-            Overtime (est.) <GapPin id="rules-applied" />
-          </>
-        ),
+        title: <>Overtime (est.)</>,
         justify: 'end',
         render: ({ person, shifts }) => {
           const estimate = estimateOvertime(shifts, person.overtimePolicy, workweekStartDay)
@@ -1668,11 +1357,7 @@ function PeopleTable({
         },
       },
       {
-        title: (
-          <>
-            Alerts <ChangePin id="person-alerts" />
-          </>
-        ),
+        title: <>Alerts</>,
         render: ({ person, shifts }) => {
           const alerts = personAlerts(shifts, person.breakPolicy)
           if (alerts.length === 0) return '—'
@@ -1688,11 +1373,7 @@ function PeopleTable({
         },
       },
       {
-        title: (
-          <>
-            Approval <ChangePin id="approval-binary" />
-          </>
-        ),
+        title: <>Approval</>,
         render: ({ person, shifts }) => {
           const finished = shifts.filter(shift => shift.shift_ended_at)
           const toApprove = toApproveOf(shifts)
@@ -1721,11 +1402,7 @@ function PeopleTable({
         },
       },
       {
-        title: (
-          <>
-            Payroll <ChangePin id="person-payroll" /> <GapPin id="which-timesheets" />
-          </>
-        ),
+        title: <>Payroll</>,
         render: ({ shifts }) => {
           const lines = PAYROLL_LINES.map(line => ({
             ...line,
@@ -1873,11 +1550,7 @@ function ShiftsTable({
     columns: [
       { title: 'Date', render: shift => formatDay(localStartDate(shift)) },
       {
-        title: (
-          <>
-            Time <ChangePin id="clock-out" />
-          </>
-        ),
+        title: <>Time</>,
         render: shift => (
           <span className={styles.nowrap}>
             {formatTime(shift.shift_started_at, shift.time_zone)} –{' '}
@@ -1887,11 +1560,7 @@ function ShiftsTable({
         ),
       },
       {
-        title: (
-          <>
-            Breaks <ChangePin id="missed-breaks" />
-          </>
-        ),
+        title: <>Breaks</>,
         render: shift => {
           const taken =
             shift.breaks
@@ -1909,11 +1578,7 @@ function ShiftsTable({
       },
       { title: 'Worked', justify: 'end', render: shift => formatHours(workedHours(shift)) },
       {
-        title: (
-          <>
-            Alerts <ChangePin id="alerts-column" />
-          </>
-        ),
+        title: <>Alerts</>,
         render: (shift: ApiShift) => {
           const alerts = shiftAlerts(shift, policy)
           if (alerts.length === 0) return '—'
@@ -1929,11 +1594,7 @@ function ShiftsTable({
         },
       },
       {
-        title: (
-          <>
-            Approval <ChangePin id="approval-binary" />
-          </>
-        ),
+        title: <>Approval</>,
         render: shift => {
           if (!shift.shift_ended_at)
             return <Components.Badge status="info">Clocked in</Components.Badge>
@@ -1953,11 +1614,7 @@ function ShiftsTable({
         },
       },
       {
-        title: (
-          <>
-            Payroll <ChangePin id="shift-sent-time" />
-          </>
-        ),
+        title: <>Payroll</>,
         render: shift => {
           const state = reviewState(shift)
           if (state === 'unsent') return <Components.Badge status="info">Not sent</Components.Badge>
