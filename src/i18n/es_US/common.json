@@ -50,7 +50,6 @@
     "menuLabel": "Menú",
     "openMenu": "Abrir menú",
     "paginationControlCountLabel": "Elementos por página",
-    "paginationNavLabel": "Paginación",
     "paginationFetchingLabel": "Obteniendo datos...",
     "removeItem": "Eliminar {{label}}",
     "selectedItems": "Seleccionado {{label}}",
