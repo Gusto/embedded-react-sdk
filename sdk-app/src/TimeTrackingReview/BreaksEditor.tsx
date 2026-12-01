@@ -102,9 +102,6 @@ export function BreaksEditor({
 
   return (
     <Flex flexDirection="column" gap={16}>
-      <Components.Heading as="h3" styledAs="h4">
-        Breaks <ChangePin id="break-times" />
-      </Components.Heading>
       {groups.length === 0 && (
         <Components.Text size="sm" variant="supporting">
           No breaks.
@@ -144,7 +141,7 @@ export function BreaksEditor({
         </div>
       ))}
       <Components.Text size="sm" variant="supporting">
-        Changing a start keeps the break’s length.
+        Changing a start keeps the break’s length. <ChangePin id="break-times" />
       </Components.Text>
     </Flex>
   )

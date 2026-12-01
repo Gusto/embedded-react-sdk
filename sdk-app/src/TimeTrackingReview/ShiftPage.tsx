@@ -32,6 +32,7 @@ import styles from './TimeTrackingReview.module.scss'
 import { nowIso, simId, type Preview } from './preview'
 import { Flex, Grid } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
+import { formatDateToStringDate, normalizeToDate } from '@/helpers/dateFormatting'
 
 export type ShiftPageMode =
   { kind: 'add'; personUuid: string | null } | { kind: 'edit'; shift: ApiShift; clockOut: boolean }
@@ -404,11 +405,21 @@ export function ShiftPage({
       </div>
       <div className={styles.formSection}>
         <Grid gridTemplateColumns={{ base: '1fr 1fr' }} gap={12}>
-          <Components.TextInput
-            type="date"
+          <Components.DatePicker
             label="Start date"
-            value={times.startDate}
-            onChange={setStartDate}
+            value={normalizeToDate(times.startDate)}
+            onChange={date => {
+              if (date) setStartDate(formatDateToStringDate(date) ?? times.startDate)
+            }}
+          />
+          <Components.DatePicker
+            label="End date"
+            value={normalizeToDate(times.endDate)}
+            onChange={date => {
+              if (!date) return
+              const endDate = formatDateToStringDate(date) ?? times.endDate
+              setTimes(w => ({ ...w, endDate }))
+            }}
           />
           <Components.TextInput
             type="time"
@@ -417,14 +428,6 @@ export function ShiftPage({
             {...saveErrors.fieldError(timeErrors.start)}
             onChange={startTime => {
               setTimes(w => ({ ...w, startTime }))
-            }}
-          />
-          <Components.TextInput
-            type="date"
-            label="End date"
-            value={times.endDate}
-            onChange={endDate => {
-              setTimes(w => ({ ...w, endDate }))
             }}
           />
           <Components.TextInput
