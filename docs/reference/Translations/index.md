@@ -83,6 +83,7 @@ Translation keys for the `common` i18n namespace.
 | `labels.openMenu` | `"Open menu"` |
 | `labels.paginationControlCountLabel` | `"Items per page"` |
 | `labels.paginationFetchingLabel` | `"Fetching data..."` |
+| `labels.paginationNavLabel` | `"Pagination"` |
 | `labels.removeItem` | `"Remove {{label}}"` |
 | `labels.selectedItems` | `"Selected {{label}}"` |
 | `labels.tabNavigation` | `"Tab navigation"` |
