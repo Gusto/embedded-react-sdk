@@ -1053,7 +1053,9 @@ function PolicyDetail({
           }
         >
           {onPolicy.length ? (
-            <DataView label={`People on ${policy.name}`} {...peopleView} />
+            <div className={styles.boxedTable}>
+              <DataView label={`People on ${policy.name}`} {...peopleView} />
+            </div>
           ) : (
             <Components.Text variant="supporting">No one is on this policy yet.</Components.Text>
           )}

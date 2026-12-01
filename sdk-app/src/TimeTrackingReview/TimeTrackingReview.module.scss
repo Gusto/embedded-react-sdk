@@ -796,3 +796,8 @@
 .banner.banner > div {
   margin-bottom: 0;
 }
+
+.boxedTable.boxedTable :global(.react-aria-Table.react-aria-Table) {
+  border: 0;
+  border-radius: 0;
+}
