@@ -37,6 +37,7 @@ export type ChangeId =
   | 'control-icons'
   | 'high-priority-fixes'
   | 'edit-unapproves'
+  | 'delete-dialog'
   | 'layer-order'
 
 export type ChangeRound = 'nov-19' | 'nov-20' | 'nov-24'
@@ -417,6 +418,16 @@ export const CHANGES: Change[] = [
     feedback: 'Editing an approved shift kept it approved, so changed hours skipped review.',
     what: 'Saving changes to an approved shift sets it back to not approved (the request sends status: pending), unless “Keep it approved” is checked.',
     where: 'Edit shift.',
+  },
+  {
+    id: 'delete-dialog',
+    round: 'nov-24',
+    tabs: ['review'],
+    title: 'Delete like the rest of the SDK',
+    feedback:
+      'Split “Edit or delete”, show Delete as destructive, and confirm in a modal like other workflows.',
+    what: 'A shift’s ⋮ menu has Edit and Delete as separate items. Delete, from the menu or the red Delete shift button in Edit shift, opens a destructive dialog (Keep shift / Delete shift), the same pattern as deleting a time off policy, a deduction or a bank account.',
+    where: 'A person’s shifts › row menu; Edit shift.',
   },
 ]
 

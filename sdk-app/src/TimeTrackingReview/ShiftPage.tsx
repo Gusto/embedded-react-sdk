@@ -80,7 +80,7 @@ export function ShiftPage({
   trail,
   onBack,
   onSave,
-  onDelete,
+  onRequestDelete,
 }: {
   mode: ShiftPageMode
   companyId: string
@@ -90,7 +90,7 @@ export function ShiftPage({
   trail: Crumb[]
   onBack: () => void
   onSave: (shift: ApiShift, preview: Preview) => void
-  onDelete: (shift: ApiShift, preview: Preview) => void
+  onRequestDelete: (shift: ApiShift) => void
 }) {
   const Components = useComponentContext()
   const existing = mode.kind === 'edit' ? mode.shift : null
@@ -106,7 +106,6 @@ export function ShiftPage({
   const timeZone = existing?.time_zone ?? personTimeZone(personUuid, shifts)
   const [times, setTimes] = useState(() => initialTimes(mode, period, timeZone))
   const [status, setStatus] = useState<ShiftStatus>('pending')
-  const [confirmDelete, setConfirmDelete] = useState(false)
   const [keepApproved, setKeepApproved] = useState(false)
 
   const person = people.find(p => p.employee.uuid === personUuid)
@@ -281,20 +280,6 @@ export function ShiftPage({
     )
   }
 
-  const deleteShift = () => {
-    if (!existing) return
-    onDelete(existing, {
-      title: 'Delete shift',
-      requests: [
-        {
-          method: 'DELETE',
-          path: `/v1/time_tracking/time_sheets/${existing.uuid}?version=${existing.version}`,
-        },
-      ],
-      gapIds: [],
-    })
-  }
-
   const title = existing
     ? `${mode.kind === 'edit' && mode.clockOut ? 'Clock out' : 'Edit shift'}: ${formatDay(localStartDate(existing))}`
     : 'Add shift'
@@ -317,36 +302,15 @@ export function ShiftPage({
     </Flex>
   )
 
-  const footer = confirmDelete ? (
-    <Flex flexDirection="column" gap={12}>
-      <Banner status="warning" label="Delete this shift?">
-        {existing?.synced_to_payroll_at
-          ? 'It was already sent. Its hours stay on payroll until you update this period.'
-          : 'It won’t be sent to payroll.'}
-      </Banner>
-      <Flex justifyContent="flex-end" gap={12}>
-        <Components.Button
-          variant="secondary"
-          onClick={() => {
-            setConfirmDelete(false)
-          }}
-        >
-          Keep shift
-        </Components.Button>
-        <Components.Button variant="error" onClick={deleteShift}>
-          Delete shift
-        </Components.Button>
-      </Flex>
-    </Flex>
-  ) : existing ? (
+  const footer = existing ? (
     <Flex justifyContent="space-between" gap={12}>
       <Components.Button
-        variant="tertiary"
+        variant="error"
         onClick={() => {
-          setConfirmDelete(true)
+          onRequestDelete(existing)
         }}
       >
-        Delete
+        Delete shift
       </Components.Button>
       {actions}
     </Flex>

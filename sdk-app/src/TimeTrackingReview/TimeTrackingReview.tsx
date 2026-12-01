@@ -68,6 +68,8 @@ import { nowIso, type NoticeStatus, type Preview } from './preview'
 import type { PolicyData } from './PoliciesTab'
 import styles from './TimeTrackingReview.module.scss'
 import CloseIcon from '@/assets/icons/close.svg?react'
+import EditIcon from '@/assets/icons/edit-02.svg?react'
+import TrashCanIcon from '@/assets/icons/trashcan.svg?react'
 import { DataView, Flex, HamburgerMenu, Loading, useDataView } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { GustoProvider } from '@/contexts/GustoProvider/GustoProvider'
@@ -129,6 +131,7 @@ function TimeTrackingPrototype() {
   }
 
   const [peopleUnsaved, setPeopleUnsaved] = useState(0)
+  const [pendingDelete, setPendingDelete] = useState<ApiShift | null>(null)
   const [pendingTab, setPendingTab] = useState<string | null>(null)
   const requestTab = (next: string) => {
     if (tab === 'people' && next !== 'people' && peopleUnsaved > 0) setPendingTab(next)
@@ -584,6 +587,27 @@ function TimeTrackingPrototype() {
     else sendNow()
   }
 
+  const confirmDelete = (deleted: ApiShift) => {
+    setPendingDelete(null)
+    setShiftPage(null)
+    removeShift(deleted.uuid)
+    notify(
+      deleted.synced_to_payroll_at
+        ? 'Shift deleted. Its hours stay on payroll until you update this period.'
+        : 'Shift deleted.',
+      {
+        title: 'Delete shift',
+        requests: [
+          {
+            method: 'DELETE',
+            path: `/v1/time_tracking/time_sheets/${deleted.uuid}?version=${deleted.version}`,
+          },
+        ],
+        gapIds: [],
+      },
+    )
+  }
+
   const overlappingProcessed = period
     ? (data?.periods ?? []).filter(
         p => p.pay_schedule_uuid !== scheduleUuid && p.payroll?.processed && overlaps(p, period),
@@ -1018,6 +1042,7 @@ function TimeTrackingPrototype() {
           onEdit={shift => {
             setShiftPage({ kind: 'edit', shift, clockOut: false })
           }}
+          onDelete={setPendingDelete}
           onClockOut={shift => {
             setShiftPage({ kind: 'edit', shift, clockOut: true })
           }}
@@ -1105,6 +1130,26 @@ function TimeTrackingPrototype() {
             )}
 
             <Components.Dialog
+              isOpen={pendingDelete !== null}
+              isDestructive
+              title="Delete this shift?"
+              primaryActionLabel="Delete shift"
+              closeActionLabel="Keep shift"
+              onClose={() => {
+                setPendingDelete(null)
+              }}
+              onPrimaryActionClick={() => {
+                if (pendingDelete) confirmDelete(pendingDelete)
+              }}
+            >
+              {pendingDelete &&
+                `${people.find(p => p.employee.uuid === pendingDelete.entity_uuid)?.name ?? 'This person'} · ${formatDay(localStartDate(pendingDelete))}, ${formatTime(pendingDelete.shift_started_at, pendingDelete.time_zone)} – ${pendingDelete.shift_ended_at ? formatTime(pendingDelete.shift_ended_at, pendingDelete.time_zone) : 'now'}. `}
+              {pendingDelete?.synced_to_payroll_at
+                ? 'It was already sent; its hours stay on payroll until you update this period.'
+                : 'It won’t be sent to payroll.'}{' '}
+              <ChangePin id="delete-dialog" />
+            </Components.Dialog>
+            <Components.Dialog
               isOpen={pendingTab !== null}
               isDestructive
               title="Leave without saving?"
@@ -1183,16 +1228,7 @@ function TimeTrackingPrototype() {
                                   request,
                                 )
                               }}
-                              onDelete={(deleted, request) => {
-                                setShiftPage(null)
-                                removeShift(deleted.uuid)
-                                notify(
-                                  deleted.synced_to_payroll_at
-                                    ? 'Shift deleted. Its hours stay on payroll until you update this period.'
-                                    : 'Shift deleted.',
-                                  request,
-                                )
-                              }}
+                              onRequestDelete={setPendingDelete}
                             />
                           </TabContent>
                         ) : (
@@ -1804,6 +1840,7 @@ function ShiftsTable({
   onSelectedChange,
   onStatus,
   onEdit,
+  onDelete,
   onClockOut,
   actions,
   filters,
@@ -1816,6 +1853,7 @@ function ShiftsTable({
   filters: ReactNode
   onStatus: (targets: ApiShift[], status: ShiftStatus, title: string) => void
   onEdit: (shift: ApiShift) => void
+  onDelete: (shift: ApiShift) => void
   onClockOut: (shift: ApiShift) => void
 }) {
   const Components = useComponentContext()
@@ -1946,7 +1984,8 @@ function ShiftsTable({
         triggerLabel={`Actions for ${label(shift)}`}
         items={[
           {
-            label: 'Edit or delete',
+            label: 'Edit',
+            icon: <EditIcon aria-hidden />,
             onClick: () => {
               onEdit(shift)
             },
@@ -1961,6 +2000,13 @@ function ShiftsTable({
                   },
                 },
               ]),
+          {
+            label: 'Delete',
+            icon: <TrashCanIcon aria-hidden />,
+            onClick: () => {
+              onDelete(shift)
+            },
+          },
         ]}
       />
     ),

@@ -645,6 +645,14 @@
   width: 100%;
 }
 
+.peopleSearch {
+  display: flex;
+  flex: 0 1 20rem;
+  align-items: center;
+  gap: 4px;
+  min-width: 12rem;
+}
+
 .assignControls {
   display: flex;
   align-items: center;

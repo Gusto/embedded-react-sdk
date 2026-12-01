@@ -6,6 +6,7 @@ import styles from './TimeTrackingReview.module.scss'
 import { EmployeeTable } from '@/components/TimeOff/shared/EmployeeTable/EmployeeTable'
 import type { EmployeeTableItem } from '@/components/TimeOff/shared/EmployeeTable/EmployeeTableTypes'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
+import SearchIcon from '@/assets/icons/search-lg.svg?react'
 
 const NO_BREAK_POLICY = 'none'
 
@@ -151,13 +152,19 @@ export function PeoplePolicies({
   return (
     <div className={styles.peoplePolicies}>
       <div className={styles.assignBar}>
-        <Components.Text size="sm" variant="supporting">
-          {eligiblePeople.length} people can be on a policy.{' '}
-          {changedCount > 0
-            ? `${changedCount} ${changedCount === 1 ? 'person' : 'people'} changed. Changes apply when you save.`
-            : 'Change a policy on a row.'}{' '}
+        <div className={styles.peopleSearch}>
+          <Components.TextInput
+            name="people-search"
+            type="search"
+            label="Search people"
+            shouldVisuallyHideLabel
+            placeholder="Search people"
+            value={search}
+            onChange={setSearch}
+            adornmentStart={<SearchIcon aria-hidden />}
+          />
           <GapPin id="eligibility" /> <ChangePin id="eligible-only" />
-        </Components.Text>
+        </div>
         <div className={styles.assignControls}>
           <Components.Button
             variant="secondary"
@@ -169,7 +176,7 @@ export function PeoplePolicies({
             Discard changes
           </Components.Button>
           <Components.Button isDisabled={changedCount === 0} onClick={save}>
-            Save
+            {changedCount > 0 ? `Save (${changedCount})` : 'Save'}
           </Components.Button>
         </div>
       </div>
@@ -177,12 +184,12 @@ export function PeoplePolicies({
       <EmployeeTable<PersonRow>
         label="People and their policies"
         data={rows}
+        hideSearch
         searchValue={search}
         onSearchChange={setSearch}
         onSearchClear={() => {
           setSearch('')
         }}
-        searchPlaceholder="Search people"
         additionalColumns={[
           {
             title: (
