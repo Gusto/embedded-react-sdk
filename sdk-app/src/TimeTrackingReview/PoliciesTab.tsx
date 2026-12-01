@@ -634,6 +634,14 @@ function OvertimeForm({
       }
     >
       <FormErrorSummary errors={errorList} isShown={saveErrors.isShown} />
+      {policy && (
+        <Banner status="warning" label="Changes apply to the current workweek">
+          {workweeks
+            .map(w => `${scheduleLabel(w.schedule)} from ${w.start ? formatDay(w.start) : '?'}`)
+            .join('; ')}
+          . A payroll that already covers part of that week may need a correction.{' '}
+        </Banner>
+      )}
       <Components.TextInput
         label="Name"
         value={name}
@@ -682,14 +690,6 @@ function OvertimeForm({
         There’s no field for which state this is for, so it can’t be checked against state law.{' '}
         <GapPin id="ot-state" />
       </Components.Text>
-      {policy && (
-        <Banner status="warning" label="Changes apply to the current workweek">
-          {workweeks
-            .map(w => `${scheduleLabel(w.schedule)} from ${w.start ? formatDay(w.start) : '?'}`)
-            .join('; ')}
-          . A payroll that already covers part of that week may need a correction.{' '}
-        </Banner>
-      )}
     </SubPage>
   )
 }

@@ -360,6 +360,28 @@ export function ShiftPage({
       footer={footer}
     >
       <FormErrorSummary errors={errorList} isShown={saveErrors.isShown} />
+      {clash && (
+        <Banner status="warning" label="This overlaps another shift">
+          It overlaps their {formatTime(clash.shift_started_at, clash.time_zone)} –{' '}
+          {clash.shift_ended_at ? formatTime(clash.shift_ended_at, clash.time_zone) : 'now'} shift.
+          You can still save it, since clock-in apps sometimes send overlapping shifts; check one of
+          them isn’t a duplicate. <ChangePin id="overnight-shifts" />
+        </Banner>
+      )}
+      {isLongShift && (
+        <Banner status="info" label={`This shift is ${(shiftMinutes / 60).toFixed(1)} hours long`}>
+          Long and overnight shifts save as they are. If it looks like a missed clock-out, fix the
+          end time. <ChangePin id="overnight-shifts" />
+        </Banner>
+      )}
+      {issues.length > 0 && person?.breakPolicy && (
+        <Banner status="warning" label={breakIssueLabel(issues)}>
+          {person.breakPolicy.pay_premium
+            ? `${person.breakPolicy.name} pays a premium for this, so the shift earns extra pay.`
+            : `${person.breakPolicy.name} doesn’t pay a premium for this.`}{' '}
+          <ChangePin id="missed-breaks" />
+        </Banner>
+      )}
       <div className={styles.formSection}>
         <Components.Select
           label="Person"
@@ -422,23 +444,6 @@ export function ShiftPage({
           {endsLaterDay && ' Ends the next day.'}
           {outsidePeriod && ` This date is outside ${formatPeriod(period)}.`}
         </Components.Text>
-        {clash && (
-          <Banner status="warning" label="This overlaps another shift">
-            It overlaps their {formatTime(clash.shift_started_at, clash.time_zone)} –{' '}
-            {clash.shift_ended_at ? formatTime(clash.shift_ended_at, clash.time_zone) : 'now'}{' '}
-            shift. You can still save it, since clock-in apps sometimes send overlapping shifts;
-            check one of them isn’t a duplicate. <ChangePin id="overnight-shifts" />
-          </Banner>
-        )}
-        {isLongShift && (
-          <Banner
-            status="info"
-            label={`This shift is ${(shiftMinutes / 60).toFixed(1)} hours long`}
-          >
-            Long and overnight shifts save as they are. If it looks like a missed clock-out, fix the
-            end time. <ChangePin id="overnight-shifts" />
-          </Banner>
-        )}
       </div>
 
       <div className={styles.formSection}>
@@ -451,14 +456,6 @@ export function ShiftPage({
           timeZone={timeZone}
           errors={saveErrors.isShown ? breakErrors : {}}
         />
-        {issues.length > 0 && person?.breakPolicy && (
-          <Banner status="warning" label={breakIssueLabel(issues)}>
-            {person.breakPolicy.pay_premium
-              ? `${person.breakPolicy.name} pays a premium for this, so the shift earns extra pay.`
-              : `${person.breakPolicy.name} doesn’t pay a premium for this.`}{' '}
-            <ChangePin id="missed-breaks" />
-          </Banner>
-        )}
       </div>
 
       <div className={styles.formSection}>

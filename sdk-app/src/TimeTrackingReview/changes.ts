@@ -438,7 +438,7 @@ export const CHANGES: Change[] = [
     title: 'Validation like SDK forms, and an approval checkbox that saves',
     feedback:
       'Checking a box should enable Save. Errors should show on the fields with a message, and also in a banner at the top of the form.',
-    what: 'Failed saves show the SDK’s “There was a problem with your submission” banner at the top of the form, list each error, mark each field with its own message, and focus the first one. Break errors land on that break’s Start or End. Add and Edit shift both use an “Approve this shift” checkbox; changing it enables Save, and changing an approved shift’s hours unticks it.',
+    what: 'Every form banner (submission errors, overlaps, long shifts, break problems, workweek notes) sits at the top of the form. Failed saves show the SDK’s “There was a problem with your submission” banner there, list each error, mark each field with its own message, and focus the first one. Break errors land on that break’s Start or End. Add and Edit shift both use an “Approve this shift” checkbox; changing it enables Save, and changing an approved shift’s hours unticks it.',
     where: 'Add shift, Edit shift, overtime and break policy forms.',
   },
   {
