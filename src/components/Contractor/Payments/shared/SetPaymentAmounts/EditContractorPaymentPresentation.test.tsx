@@ -192,3 +192,47 @@ describe('EditContractorPaymentPresentation hours pay hint initialization', () =
     })
   })
 })
+
+describe('EditContractorPaymentPresentation empty amounts', () => {
+  it('saves without a validation error after clearing hours, bonus, and reimbursement', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+
+    const Harness = () => {
+      const formMethods = useForm<EditContractorPaymentFormValues>({
+        resolver: zodResolver(createEditContractorPaymentFormSchema()),
+        defaultValues: {
+          wageType: 'Hourly',
+          paymentMethod: 'Check',
+          contractorUuid: 'contractor-1',
+          hours: 5,
+          bonus: 10,
+          reimbursement: 15,
+        },
+      })
+
+      return (
+        <EditContractorPaymentPresentation
+          isOpen
+          onClose={vi.fn()}
+          onSubmit={onSubmit}
+          formMethods={formMethods}
+          allowedPaymentMethods={['Check']}
+          dictionary={dictionary}
+        />
+      )
+    }
+
+    renderWithProviders(<Harness />)
+
+    await user.clear(await screen.findByLabelText(/Hours/))
+    await user.clear(screen.getByLabelText(/Bonus/))
+    await user.clear(screen.getByLabelText(/Reimbursement/))
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledTimes(1)
+    })
+    expect(screen.queryByText(/expected number/)).toBeNull()
+  })
+})

@@ -11,6 +11,9 @@ import {
   type EditContractorPaymentFormValues,
 } from './SetPaymentAmounts/EditContractorPaymentFormSchema'
 
+const amountOrZero = (amount: number | undefined) =>
+  amount === undefined || Number.isNaN(amount) ? 0 : amount
+
 /** @internal */
 export type VirtualContractorPayment = ContractorPayments & { isTouched: boolean }
 
@@ -167,21 +170,21 @@ export function usePaymentAmountsEditor({
       return
     }
 
-    const hasAnyPayment =
-      (data.wage ?? 0) > 0 ||
-      (data.hours ?? 0) > 0 ||
-      (data.bonus ?? 0) > 0 ||
-      (data.reimbursement ?? 0) > 0
+    const wage = amountOrZero(data.wage)
+    const hours = amountOrZero(data.hours)
+    const bonus = amountOrZero(data.bonus)
+    const reimbursement = amountOrZero(data.reimbursement)
+    const hasAnyPayment = wage > 0 || hours > 0 || bonus > 0 || reimbursement > 0
 
     setVirtualContractorPayments(prev =>
       prev.map(payment =>
         payment.contractorUuid === data.contractorUuid
           ? {
               contractorUuid: payment.contractorUuid,
-              wage: String(data.wage ?? 0),
-              hours: String(data.hours ?? 0),
-              bonus: String(data.bonus ?? 0),
-              reimbursement: String(data.reimbursement ?? 0),
+              wage: String(wage),
+              hours: String(hours),
+              bonus: String(bonus),
+              reimbursement: String(reimbursement),
               paymentMethod: data.paymentMethod,
               isTouched: hasAnyPayment,
             }
@@ -190,7 +193,7 @@ export function usePaymentAmountsEditor({
     )
 
     setIsModalOpen(false)
-    onEditSave?.(data)
+    onEditSave?.({ ...data, wage, hours, bonus, reimbursement })
   }
 
   return {

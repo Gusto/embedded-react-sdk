@@ -44,7 +44,7 @@ Routes through a **local GWS-Flows instance** at `http://localhost:7777`. You ne
 
 #### Prerequisites
 
-1. **ZenPayroll** must be running locally. See the Gusto [Developer Environment Setup](https://gustohq.atlassian.net/wiki/spaces/ED/pages/298615870/Developer+Environment+Setup) wiki. Start the server with `bin/server` in the zenpayroll repo.
+1. **ZenPayroll** must be running locally. See the Gusto [Developer Environment Setup](https://app.notion.com/p/Developer-Environment-Setup-0eaad673c6c2835e869381c9c149e4bc) wiki. Start the server with `bin/server` in the zenpayroll repo.
 
 2. **gws-flows** must be set up and running. Follow the setup instructions at [github.com/Gusto/gws-flows](https://github.com/Gusto/gws-flows):
    - Run `bin/rails partners_api:dev_setup_for_gws_onboarding` in the **zenpayroll** repo to create the GWS partner and OAuth application
