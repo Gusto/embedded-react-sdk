@@ -37,7 +37,7 @@ export interface APIConfig {
   headers?: HeadersInit
   /** Request interceptor hooks. Use these to inspect, modify, or react to requests and responses. See {@link SDKHooks}. */
   hooks?: SDKHooks
-  /** Observability hook for surfacing errors and metrics from the SDK to your monitoring stack. See {@link ObservabilityHook}. */
+  /** Observability hook for surfacing errors and metrics from the SDK to your monitoring stack. Must be referentially stable across renders; see {@link ObservabilityHook}. */
   observability?: ObservabilityHook
 }
 

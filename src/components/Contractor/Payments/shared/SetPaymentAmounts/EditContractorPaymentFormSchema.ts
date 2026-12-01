@@ -4,10 +4,10 @@ const SUPPORTED_PAYMENT_METHODS = ['Check', 'Direct Deposit', 'Historical Paymen
 
 const EditContractorPaymentFormSchema = z.object({
   wageType: z.enum(['Hourly', 'Fixed']),
-  hours: z.number().nonnegative().max(20000).optional(),
-  wage: z.number().nonnegative().optional(),
-  bonus: z.number().nonnegative().optional(),
-  reimbursement: z.number().nonnegative().optional(),
+  hours: z.union([z.number().nonnegative().max(20000), z.nan()]).optional(),
+  wage: z.union([z.number().nonnegative(), z.nan()]).optional(),
+  bonus: z.union([z.number().nonnegative(), z.nan()]).optional(),
+  reimbursement: z.union([z.number().nonnegative(), z.nan()]).optional(),
   paymentMethod: z.enum(SUPPORTED_PAYMENT_METHODS),
   hourlyRate: z.number().nonnegative().optional(),
   contractorUuid: z.string(),

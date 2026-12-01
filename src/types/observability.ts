@@ -149,6 +149,12 @@ export interface SanitizationConfig {
  * Select which payload fields to forward. This processing does not detect every PII value
  * or cover data independently collected by your monitoring tool.
  *
+ * Pass a referentially stable object: define it at module scope, or memoize it if it closes over
+ * component state. Creating the object inline during render (for example
+ * `config={{ baseUrl, observability: { onError } }}`) gives the SDK a new hook on every render,
+ * which makes effects inside SDK components refire repeatedly and can cause request loops. The
+ * SDK cannot detect this.
+ *
  * @public
  * @group Observability
  *

@@ -71,6 +71,36 @@ describe('usePaymentAmountsEditor', () => {
     ).toMatchObject({ wage: '100', isTouched: true })
   })
 
+  it('stores cleared (NaN) amounts as 0 and still counts the row as paid when another amount is set', () => {
+    const onEditSave = vi.fn()
+    const { result } = renderHook(() =>
+      usePaymentAmountsEditor({
+        contractors: [contractor],
+        allowedPaymentMethods: ['Check', 'Direct Deposit'],
+        onEditSave,
+      }),
+    )
+
+    act(() => {
+      result.current.editModal.submit({
+        wageType: 'Hourly',
+        hours: NaN,
+        wage: NaN,
+        bonus: 25,
+        reimbursement: NaN,
+        paymentMethod: 'Check',
+        contractorUuid: 'contractor-1',
+      })
+    })
+
+    expect(
+      result.current.virtualContractorPayments.find(p => p.contractorUuid === 'contractor-1'),
+    ).toMatchObject({ hours: '0', wage: '0', bonus: '25', reimbursement: '0', isTouched: true })
+    expect(onEditSave).toHaveBeenCalledWith(
+      expect.objectContaining({ hours: 0, wage: 0, bonus: 25, reimbursement: 0 }),
+    )
+  })
+
   it('defaults an unallowed on-file payment method to the first allowed method', () => {
     const { result } = renderHook(() =>
       usePaymentAmountsEditor({
