@@ -670,9 +670,7 @@ export const PayrollEditEmployeePresentation = ({
             </Heading>
             {isSmallOrGreater ? (
               <Flex flexDirection="column" gap={6}>
-                <Heading as="h2" styledAs="h3">
-                  {formattedCurrentGrossPay}
-                </Heading>
+                <span className={styles.grossPayAmount}>{formattedCurrentGrossPay}</span>
                 <Text className={styles.grossPayLabel}>{t('grossPayLabel')}</Text>
               </Flex>
             ) : (
