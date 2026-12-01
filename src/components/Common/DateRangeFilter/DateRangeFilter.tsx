@@ -119,7 +119,7 @@ export const DateRangeFilter = ({
         offset={8}
         shouldUpdatePosition
       >
-        <Dialog className={styles.dialog} aria-label={`${startDateLabel} – ${endDateLabel}`}>
+        <Dialog className={styles.dialog} aria-label={selectDatesLabel}>
           <div className={styles.popoverContent}>
             <DateRangePicker
               label={`${startDateLabel} – ${endDateLabel}`}

@@ -40,6 +40,14 @@ describe('DateRangeFilter', () => {
     })
   })
 
+  it('names the popover dialog descriptively', async () => {
+    renderWithProviders(<DateRangeFilter {...defaultProps} />)
+
+    await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
+
+    expect(await screen.findByRole('dialog', { name: 'Select dates' })).toBeInTheDocument()
+  })
+
   it('shows Apply and Reset buttons in popover', async () => {
     renderWithProviders(<DateRangeFilter {...defaultProps} />)
 
