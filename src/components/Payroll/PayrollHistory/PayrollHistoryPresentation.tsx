@@ -178,7 +178,14 @@ export const PayrollHistoryPresentation = ({
           },
         ]}
         data={payrollHistory}
-        itemMenu={(item: Payroll) => <HamburgerMenu items={getMenuItems(item)} />}
+        itemMenu={(item: Payroll) => (
+          <HamburgerMenu
+            items={getMenuItems(item)}
+            triggerLabel={t('rowActionsLabel', {
+              payPeriod: getPayPeriodOrCheckDateLabel(item, dateFormatter),
+            })}
+          />
+        )}
       />
 
       <Dialog

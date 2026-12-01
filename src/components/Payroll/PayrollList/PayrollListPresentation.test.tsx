@@ -129,7 +129,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       expect(hamburgerButton).toBeInTheDocument()
     })
 
@@ -137,7 +137,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} blockers={mockBlockers} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      expect(screen.queryByRole('button', { name: /open menu/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /payroll actions/i })).not.toBeInTheDocument()
     })
 
     it('does not show hamburger menu when pay period starts tomorrow', async () => {
@@ -157,7 +157,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} payrolls={[futurePayroll]} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      expect(screen.queryByRole('button', { name: /open menu/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /payroll actions/i })).not.toBeInTheDocument()
     })
 
     it('shows hamburger menu when pay period starts today', async () => {
@@ -176,7 +176,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} payrolls={[todayPayroll]} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       expect(hamburgerButton).toBeInTheDocument()
     })
 
@@ -197,7 +197,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} payrolls={[pastPayroll]} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       expect(hamburgerButton).toBeInTheDocument()
     })
 
@@ -213,7 +213,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} payrolls={[bonusPayroll]} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       await user.click(hamburgerButton)
 
       expect(screen.queryByText('Skip payroll')).not.toBeInTheDocument()
@@ -231,7 +231,7 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      expect(screen.queryByRole('button', { name: /open menu/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /payroll actions/i })).not.toBeInTheDocument()
     })
   })
 
@@ -256,7 +256,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} payrolls={[bonusPayroll]} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       await user.click(hamburgerButton)
 
       expect(screen.getByText('Cancel payroll')).toBeInTheDocument()
@@ -270,7 +270,7 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       await user.click(hamburgerButton)
 
       expect(screen.getByText('Cancel payroll')).toBeInTheDocument()
@@ -292,7 +292,7 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       await user.click(hamburgerButton)
       await user.click(screen.getByText('Cancel payroll'))
 
@@ -313,7 +313,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} payrolls={[bonusPayroll]} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       await user.click(hamburgerButton)
       await user.click(screen.getByText('Cancel payroll'))
 
@@ -334,7 +334,7 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const hamburgerButton = screen.getByRole('button', { name: /open menu/i })
+      const hamburgerButton = screen.getByRole('button', { name: /payroll actions/i })
       await user.click(hamburgerButton)
 
       expect(screen.getByText('Skip payroll')).toBeInTheDocument()

@@ -337,7 +337,9 @@ export const PayrollConfigurationPresentation = ({
                           ]
                         : []),
                     ]}
-                    triggerLabel={t('editMenu.edit')}
+                    triggerLabel={t('editMenu.triggerLabel', {
+                      name: getEmployeeName(item.employeeUuid || ''),
+                    })}
                   />
                 )}
                 pagination={pagination}

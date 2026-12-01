@@ -1271,7 +1271,7 @@ describe('PayrollConfiguration', () => {
       // unrelated submit clears that error as its first step (`baseSubmitHandler`), which
       // reopened the gate with no poll running to ever close it again -- the same "stuck on the
       // loading view forever" failure as SDK-1276, just reachable from a different trigger.
-      await user.click(screen.getByRole('button', { name: 'Edit' }))
+      await user.click(screen.getByRole('button', { name: /^More options for/ }))
       await user.click(await screen.findByRole('menuitem', { name: 'Skip employee' }))
 
       expect(await screen.findByText('Alice Anderson')).toBeInTheDocument()
@@ -1457,7 +1457,7 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      await user.click(screen.getByRole('button', { name: 'Edit' }))
+      await user.click(screen.getByRole('button', { name: /^More options for/ }))
       await user.click(await screen.findByRole('menuitem', { name: 'Edit' }))
 
       expect(onEvent).toHaveBeenCalledWith('runPayroll/employee/edit', {
@@ -1502,7 +1502,7 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      await user.click(screen.getByRole('button', { name: 'Edit' }))
+      await user.click(screen.getByRole('button', { name: /^More options for/ }))
       await user.click(await screen.findByRole('menuitem', { name: 'Skip employee' }))
 
       expect(onEvent).toHaveBeenCalledWith('runPayroll/employee/skip', { employeeId: 'emp-1' })
@@ -1540,7 +1540,7 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      await user.click(screen.getByRole('button', { name: 'Edit' }))
+      await user.click(screen.getByRole('button', { name: /^More options for/ }))
       await user.click(await screen.findByRole('menuitem', { name: 'Skip employee' }))
 
       await waitFor(() => {
@@ -1621,7 +1621,7 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      await user.click(screen.getByRole('button', { name: 'Edit' }))
+      await user.click(screen.getByRole('button', { name: /^More options for/ }))
       await user.click(await screen.findByRole('menuitem', { name: 'Set employee net earnings' }))
 
       expect(onEvent).toHaveBeenCalledWith('runPayroll/grossUp/selected', {
@@ -1638,7 +1638,7 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      await user.click(screen.getByRole('button', { name: 'Edit' }))
+      await user.click(screen.getByRole('button', { name: /^More options for/ }))
       await user.click(await screen.findByRole('menuitem', { name: 'Set employee net earnings' }))
 
       const netInput = await screen.findByLabelText('Net amount')

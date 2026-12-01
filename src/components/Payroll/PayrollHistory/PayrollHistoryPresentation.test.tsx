@@ -124,7 +124,7 @@ describe('PayrollHistoryPresentation', () => {
 
     const openRowMenu = async () => {
       const user = userEvent.setup()
-      await user.click(await screen.findByRole('button', { name: 'Open menu' }))
+      await user.click(await screen.findByRole('button', { name: /^Payroll actions/ }))
       await screen.findByRole('menuitem', { name: 'View payroll summary' })
     }
 

@@ -8562,6 +8562,8 @@ export namespace Translations {
     /** @defaultValue `"Unknown employee"` */
     unknownEmployeeFallback: string
     editMenu: {
+      /** @defaultValue `"More options for {{name}}"` */
+      triggerLabel: string
       /** @defaultValue `"Edit"` */
       edit: string
       /** @defaultValue `"Skip employee"` */
@@ -8772,6 +8774,8 @@ export namespace Translations {
       /** @defaultValue `"Filter by date, {{selection}}"` */
       triggerLabel: string
     }
+    /** @defaultValue `"Payroll actions - {{payPeriod}}"` */
+    rowActionsLabel: string
     dataView: {
       /** @defaultValue `"Payroll history"` */
       label: string
@@ -8900,6 +8904,8 @@ export namespace Translations {
     skipPayrollCta: string
     /** @defaultValue `"Payroll actions"` */
     payrollMenuLabel: string
+    /** @defaultValue `"Payroll actions - {{payPeriod}}"` */
+    payrollTriggerLabel: string
     skipPayrollDialog: {
       /** @defaultValue `"Skip payroll for {{payPeriod}}?"` */
       title: string

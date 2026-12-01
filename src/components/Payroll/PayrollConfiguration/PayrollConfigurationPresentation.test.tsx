@@ -283,7 +283,7 @@ describe('PayrollConfigurationPresentation', () => {
 
     renderWithProviders(<PayrollConfigurationPresentation {...defaultProps} onEdit={onEdit} />)
 
-    const button = await screen.findByRole('button', { name: 'Edit' })
+    const button = await screen.findByRole('button', { name: /^More options for/ })
     await user.click(button)
 
     const menuItem = await screen.findByRole('menuitem', { name: 'Edit' })
