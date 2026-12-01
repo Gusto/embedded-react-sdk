@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { getAllPages, withQuery } from './api'
 import {
@@ -16,12 +16,22 @@ import {
   type ApiShift,
   type Person,
 } from './model'
-import { Banner, FormErrorSummary, PlusIcon, SectionHeader, SubPage, type Crumb } from './parts'
+import {
+  Banner,
+  FormDivider,
+  FormErrorSummary,
+  PlusIcon,
+  SectionHeader,
+  SubPage,
+  type Crumb,
+} from './parts'
 import { useSaveErrors } from './useSaveErrors'
 import { PeoplePolicies, type PolicyMove } from './PeoplePolicies'
 import { simId, type Notify, type Preview } from './preview'
 import styles from './TimeTrackingReview.module.scss'
 import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
+import EyeSvg from '@/assets/icons/eye.svg?react'
+import PencilSvg from '@/assets/icons/pencil.svg?react'
 import TrashIcon from '@/assets/icons/trashcan.svg?react'
 import {
   ActionsLayout,
@@ -224,8 +234,10 @@ export function PoliciesTab({
       breakPolicies: reassign(breakPolicies, move => move.breakPolicy),
     })
     onNotify(
-      `Policies changed for ${moves.length} ${moves.length === 1 ? 'person' : 'people'}.`,
+      `Policies changed for ${moves.length} ${moves.length === 1 ? 'person' : 'people'}`,
       preview,
+      'success',
+      `${moves.map(move => nameOf(move.uuid)).join(', ')}.`,
     )
   }
 
@@ -273,18 +285,21 @@ export function PoliciesTab({
       items={[
         {
           label: 'View details',
+          icon: <EyeSvg aria-hidden />,
           onClick: () => {
             openPage(kind, policy.uuid, 'details')
           },
         },
         {
           label: 'Edit',
+          icon: <PencilSvg aria-hidden />,
           onClick: () => {
             openPage(kind, policy.uuid, 'edit')
           },
         },
         {
           label: 'Delete',
+          icon: <TrashCanSvg aria-hidden />,
           onClick: () => {
             setDeleting({ kind, policy })
           },
@@ -689,6 +704,7 @@ function OvertimeForm({
         onChange={setName}
         {...saveErrors.fieldError(errors.name)}
       />
+      <FormDivider />
       <div className={styles.ruleList}>
         <div className={styles.ruleRow}>
           <Components.Text weight="medium">Weekly overtime</Components.Text>
@@ -880,52 +896,64 @@ function BreakForm({
         onChange={setPayPremium}
       />
       {rules.map(rule => (
-        <Grid key={rule.key} gridTemplateColumns={{ base: '1fr', small: '1fr 1fr 1fr' }} gap={12}>
-          <Components.Select
-            label="Break"
-            placeholder="Type"
-            value={rule.break_type}
-            options={[
-              { value: 'meal', label: 'Meal' },
-              { value: 'rest', label: 'Rest' },
-            ]}
-            onChange={value => {
-              update(rule.key, { break_type: value as 'meal' | 'rest' })
-            }}
-          />
-          <Components.NumberInput
-            label="Minutes"
-            value={rule.duration}
-            {...saveErrors.fieldError(durationError(rule))}
-            onChange={value => {
-              update(rule.key, { duration: value })
-            }}
-          />
-          <Components.NumberInput
-            label="Every (hours worked)"
-            value={rule.everyHours}
-            {...saveErrors.fieldError(everyError(rule))}
-            onChange={value => {
-              update(rule.key, { everyHours: value })
-            }}
-          />
-          <Components.Checkbox
-            label="Paid"
-            value={rule.is_paid}
-            onChange={value => {
-              update(rule.key, { is_paid: value })
-            }}
-          />
-          <Components.ButtonIcon
-            variant="tertiary"
-            aria-label={`Remove ${rule.break_type} break rule`}
-            onClick={() => {
-              setRules(prev => prev.filter(r => r.key !== rule.key))
-            }}
-          >
-            <TrashCanSvg aria-hidden />
-          </Components.ButtonIcon>
-        </Grid>
+        <Fragment key={rule.key}>
+          <FormDivider />
+          <Flex flexDirection="column" gap={12}>
+            <Grid
+              gridTemplateColumns={{ base: '1fr 1fr 1fr auto' }}
+              gap={12}
+              alignItems="start"
+              className={styles.breakRow}
+            >
+              <Components.Select
+                label="Break"
+                placeholder="Type"
+                value={rule.break_type}
+                options={[
+                  { value: 'meal', label: 'Meal' },
+                  { value: 'rest', label: 'Rest' },
+                ]}
+                onChange={value => {
+                  update(rule.key, { break_type: value as 'meal' | 'rest' })
+                }}
+              />
+              <Components.NumberInput
+                label="Minutes"
+                value={rule.duration}
+                {...saveErrors.fieldError(durationError(rule))}
+                onChange={value => {
+                  update(rule.key, { duration: value })
+                }}
+              />
+              <Components.NumberInput
+                label="Every (hours worked)"
+                value={rule.everyHours}
+                {...saveErrors.fieldError(everyError(rule))}
+                onChange={value => {
+                  update(rule.key, { everyHours: value })
+                }}
+              />
+              <div className={styles.breakRemove}>
+                <Components.ButtonIcon
+                  variant="tertiary"
+                  aria-label={`Remove ${rule.break_type} break rule`}
+                  onClick={() => {
+                    setRules(prev => prev.filter(r => r.key !== rule.key))
+                  }}
+                >
+                  <TrashCanSvg aria-hidden />
+                </Components.ButtonIcon>
+              </div>
+            </Grid>
+            <Components.Checkbox
+              label="Paid"
+              value={rule.is_paid}
+              onChange={value => {
+                update(rule.key, { is_paid: value })
+              }}
+            />
+          </Flex>
+        </Fragment>
       ))}
       <Flex gap={8}>
         {(['meal', 'rest'] as const).map(type => (

@@ -26,7 +26,7 @@ import {
   type Person,
   type ShiftStatus,
 } from './model'
-import { Banner, FormErrorSummary, SubPage, type Crumb } from './parts'
+import { Banner, FormDivider, FormErrorSummary, SubPage, type Crumb } from './parts'
 import { useSaveErrors } from './useSaveErrors'
 import styles from './TimeTrackingReview.module.scss'
 import { nowIso, simId, type Preview } from './preview'
@@ -394,6 +394,7 @@ export function ShiftPage({
           }}
         />
       </div>
+      <FormDivider />
       <div className={styles.formSection}>
         <Grid gridTemplateColumns={{ base: '1fr 1fr' }} gap={12}>
           <Components.DatePicker
@@ -439,7 +440,7 @@ export function ShiftPage({
           {outsidePeriod && ` This date is outside ${formatPeriod(period)}.`}
         </Components.Text>
       </div>
-
+      <FormDivider />
       <div className={styles.formSection}>
         <BreaksEditor
           breaks={breaks}
@@ -451,7 +452,7 @@ export function ShiftPage({
           errors={saveErrors.isShown ? breakErrors : {}}
         />
       </div>
-
+      <FormDivider />
       <div className={styles.formSection}>
         <Components.Checkbox
           label="Approve this shift"

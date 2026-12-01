@@ -364,6 +364,11 @@ export function PeoplePolicies({
                   shouldVisuallyHideLabel
                   placeholder={overtimePolicies.length ? 'Choose a policy' : 'No policies yet'}
                   isDisabled={overtimePolicies.length === 0}
+                  {...(overtimePolicies.length > 0 &&
+                    !overtimeValue(row.person) && {
+                      isInvalid: true,
+                      errorMessage: 'Needs an overtime policy',
+                    })}
                   value={overtimeValue(row.person)}
                   options={overtimeOptions}
                   onChange={value => {
@@ -382,6 +387,11 @@ export function PeoplePolicies({
                   shouldVisuallyHideLabel
                   placeholder={breakPolicies.length ? 'Choose a policy' : 'No policies yet'}
                   isDisabled={breakToday.has(row.uuid) || breakPolicies.length === 0}
+                  description={
+                    breakToday.has(row.uuid)
+                      ? 'Took a break today, so fixed until tomorrow.'
+                      : undefined
+                  }
                   value={breakPolicies.length ? breakValue(row.person) : null}
                   options={breakOptions}
                   onChange={value => {
@@ -390,18 +400,6 @@ export function PeoplePolicies({
                 />
               </div>
             ),
-          },
-          {
-            title: 'Note',
-            render: row => {
-              if (drafts[row.uuid])
-                return <Components.Badge status="info">Changes not saved</Components.Badge>
-              if (!row.person.overtimePolicy && overtimePolicies.length > 0)
-                return <Components.Badge status="warning">No overtime policy</Components.Badge>
-              if (breakToday.has(row.uuid))
-                return 'Took a break today: break policy is fixed until tomorrow'
-              return ''
-            },
           },
         ]}
       />

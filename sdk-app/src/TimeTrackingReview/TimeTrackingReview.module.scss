@@ -4,6 +4,11 @@
   gap: 1.5rem;
   padding: 1.5rem 2rem 3rem;
   align-items: start;
+
+  // Native time pickers draw their clock icon from the color scheme, not the text color.
+  :global([data-theme='dark']) & input[type='time'] {
+    color-scheme: dark;
+  }
 }
 
 .withGaps {
@@ -344,7 +349,7 @@
 
 .toolbarFilters {
   display: flex;
-  flex: 0 1 auto;
+  flex: 1 1 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
@@ -354,9 +359,9 @@
 .toolbarSearch,
 .toolbarSchedule,
 .toolbarPeriod {
-  flex: 0 0 18.5rem;
+  flex: 1 1 11rem;
   min-width: 0;
-  max-width: 100%;
+  max-width: 18.5rem;
 }
 
 .reviewTable {
@@ -414,6 +419,7 @@
 
 .ruleList {
   display: flex;
+  width: 100%;
   flex-direction: column;
 }
 
@@ -428,6 +434,10 @@
   &:first-child {
     padding-top: 0;
     border-top: none;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
   }
 }
 
@@ -445,13 +455,13 @@
   width: 100%;
   flex-direction: column;
   gap: 1rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--g-colorBorderSecondary);
+}
 
-  &:first-child {
-    padding-top: 0;
-    border-top: none;
-  }
+.formDivider {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--g-colorBorderSecondary);
 }
 
 .breakGroup {
@@ -459,11 +469,6 @@
   width: 100%;
   flex-direction: column;
   gap: 12px;
-
-  & + & {
-    padding-top: 16px;
-    border-top: 1px solid var(--g-colorBorderSecondary);
-  }
 }
 
 .breakRow {
@@ -508,13 +513,13 @@
 
 .controlBar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   min-height: 2.5rem;
 
   > :first-child {
+    flex: 1 1 0;
     min-width: 0;
   }
 
@@ -524,13 +529,27 @@
   }
 }
 
-// 40rem is the SDK's small breakpoint.
-@container (max-width: 40rem) {
+// Inputs shrink to their minimum first; below this the actions move to their own row.
+@container (max-width: 56rem) {
   .controlBar {
     flex-direction: column;
     align-items: stretch;
 
+    > :first-child {
+      flex: none;
+    }
+
     > :last-child {
+      align-self: flex-end;
+    }
+  }
+}
+
+// 40rem is the SDK's small breakpoint.
+@container (max-width: 40rem) {
+  .controlBar {
+    > :last-child {
+      align-self: stretch;
       margin-left: 0;
     }
   }
@@ -550,6 +569,7 @@
   .controlActions > :not(.pin),
   .approveReject > :not(.pin) {
     flex: 1 1 100%;
+    max-width: none;
   }
 }
 
@@ -640,11 +660,38 @@
 
 .assignBar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   width: 100%;
+
+  > :first-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  > :last-child {
+    flex-shrink: 0;
+  }
+
+  @container (max-width: 56rem) {
+    flex-direction: column;
+    align-items: stretch;
+
+    > :first-child {
+      flex: none;
+    }
+
+    > :last-child {
+      align-self: flex-end;
+    }
+  }
+
+  @container (max-width: 40rem) {
+    > :last-child {
+      align-self: stretch;
+    }
+  }
 }
 
 .peopleSearch {
@@ -675,6 +722,7 @@
   flex-direction: column;
   gap: 16px;
   width: 100%;
+  container-type: inline-size;
 
   td:nth-child(2),
   td:nth-child(3) {
@@ -782,6 +830,14 @@
 }
 
 // Every table heading row is button height, with or without an action, so headings line up across tabs.
+// Same row height as a section header, so breadcrumbs and headings sit the same distance below the tabs.
+.trail {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  min-height: 40px;
+}
+
 .sectionHeader {
   display: flex;
   width: 100%;

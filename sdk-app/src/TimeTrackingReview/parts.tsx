@@ -36,6 +36,11 @@ export function SectionHeader({ title, action }: { title: ReactNode; action?: Re
   )
 }
 
+/** A rule between form sections. The form's own gap spaces it, so it sits evenly between them. */
+export function FormDivider() {
+  return <hr className={styles.formDivider} />
+}
+
 /** The SDK’s form error summary, shown at the top of a form after a failed save. Each error also shows on its field. */
 export function FormErrorSummary({ errors, isShown }: { errors: string[]; isShown: boolean }) {
   const Components = useComponentContext()
@@ -95,6 +100,21 @@ export function CalendarIcon() {
         stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function ClockIcon() {
+  return (
+    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M10 6v4l2.5 2.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   )
@@ -204,20 +224,22 @@ export interface Crumb {
 export function Trail({ trail, current }: { trail: Crumb[]; current: string }) {
   const Components = useComponentContext()
   return (
-    <Components.Breadcrumbs
-      breadcrumbs={[
-        ...trail.map((crumb, index) => ({ id: String(index), label: crumb.label })),
-        {
-          id: 'current',
-          label: <>{current}</>,
-          isClickable: false,
-        },
-      ]}
-      currentBreadcrumbId="current"
-      onClick={id => {
-        trail[Number(id)]?.onClick()
-      }}
-    />
+    <div className={styles.trail}>
+      <Components.Breadcrumbs
+        breadcrumbs={[
+          ...trail.map((crumb, index) => ({ id: String(index), label: crumb.label })),
+          {
+            id: 'current',
+            label: <>{current}</>,
+            isClickable: false,
+          },
+        ]}
+        currentBreadcrumbId="current"
+        onClick={id => {
+          trail[Number(id)]?.onClick()
+        }}
+      />
+    </div>
   )
 }
 

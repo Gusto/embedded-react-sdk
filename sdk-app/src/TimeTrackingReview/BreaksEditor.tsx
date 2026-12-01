@@ -1,4 +1,5 @@
-import { PlusIcon } from './parts'
+import { Fragment } from 'react'
+import { FormDivider, PlusIcon } from './parts'
 import {
   addMinutes,
   placeBreak,
@@ -107,38 +108,41 @@ export function BreaksEditor({
           No breaks.
         </Components.Text>
       )}
-      {groups.map(group => (
-        <div key={group.key} className={styles.breakGroup}>
-          <div>
-            <Components.Heading as="h4" styledAs="h5">
-              {group.title}
-            </Components.Heading>
-            <Components.Text size="sm" variant="supporting">
-              {group.detail}
-            </Components.Text>
-          </div>
-          {group.items.length === 0 && (
-            <Components.Text size="sm" variant="supporting">
-              None added.
-            </Components.Text>
-          )}
-          {group.items.map(row)}
-          {group.rule && (
+      {groups.map((group, index) => (
+        <Fragment key={group.key}>
+          {index > 0 && <FormDivider />}
+          <div className={styles.breakGroup}>
             <div>
-              <Components.Button
-                variant="secondary"
-                icon={<PlusIcon />}
-                isDisabled={!shiftStart || !shiftEnd}
-                onClick={() => {
-                  if (!shiftStart || !shiftEnd) return
-                  onChange([...breaks, placeBreak(breaks, group.rule, shiftStart, shiftEnd)])
-                }}
-              >
-                Add {group.rule.break_type} break
-              </Components.Button>
+              <Components.Heading as="h4" styledAs="h5">
+                {group.title}
+              </Components.Heading>
+              <Components.Text size="sm" variant="supporting">
+                {group.detail}
+              </Components.Text>
             </div>
-          )}
-        </div>
+            {group.items.length === 0 && (
+              <Components.Text size="sm" variant="supporting">
+                None added.
+              </Components.Text>
+            )}
+            {group.items.map(row)}
+            {group.rule && (
+              <div>
+                <Components.Button
+                  variant="secondary"
+                  icon={<PlusIcon />}
+                  isDisabled={!shiftStart || !shiftEnd}
+                  onClick={() => {
+                    if (!shiftStart || !shiftEnd) return
+                    onChange([...breaks, placeBreak(breaks, group.rule, shiftStart, shiftEnd)])
+                  }}
+                >
+                  Add {group.rule.break_type} break
+                </Components.Button>
+              </div>
+            )}
+          </div>
+        </Fragment>
       ))}
       <Components.Text size="sm" variant="supporting">
         Changing a start keeps the break’s length.

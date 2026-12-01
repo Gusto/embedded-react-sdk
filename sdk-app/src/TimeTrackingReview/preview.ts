@@ -13,7 +13,12 @@ export interface Preview {
 
 export type NoticeStatus = 'success' | 'error'
 
-export type Notify = (message: string, preview: Preview, status?: NoticeStatus) => void
+export type Notify = (
+  message: string,
+  preview: Preview,
+  status?: NoticeStatus,
+  detail?: string,
+) => void
 
 export function simId() {
   return `sim-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`

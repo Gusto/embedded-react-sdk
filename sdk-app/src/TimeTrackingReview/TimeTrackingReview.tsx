@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom'
+import { useBlocker, useNavigate, useOutletContext, useSearchParams } from 'react-router-dom'
 import type { EntityIds } from '../useEntities'
 import { useResolvedTheme } from '../useThemeModeContext'
 import { darkTheme } from '../darkTheme'
@@ -50,6 +50,7 @@ import {
   ApproveIcon,
   Banner,
   CalendarIcon,
+  ClockIcon,
   IconSelect,
   PlusIcon,
   RepeatIcon,
@@ -70,7 +71,8 @@ import {
 import styles from './TimeTrackingReview.module.scss'
 import CloseIcon from '@/assets/icons/close.svg?react'
 import SearchIcon from '@/assets/icons/search-lg.svg?react'
-import EditIcon from '@/assets/icons/edit-02.svg?react'
+import EyeSvg from '@/assets/icons/eye.svg?react'
+import PencilSvg from '@/assets/icons/pencil.svg?react'
 import TrashCanIcon from '@/assets/icons/trashcan.svg?react'
 import {
   ActionsLayout,
@@ -153,10 +155,14 @@ function TimeTrackingPrototype() {
 
   const [peopleUnsaved, setPeopleUnsaved] = useState(0)
   const [pendingDelete, setPendingDelete] = useState<ApiShift | null>(null)
-  const [pendingTab, setPendingTab] = useState<string | null>(null)
+  const leaveGuard = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      peopleUnsaved > 0 &&
+      (nextLocation.pathname !== currentLocation.pathname ||
+        new URLSearchParams(nextLocation.search).get('tab') !== 'people'),
+  )
   const requestTab = (next: string) => {
-    if (tab === 'people' && next !== 'people' && peopleUnsaved > 0) setPendingTab(next)
-    else setTab(next)
+    setTab(next)
   }
   useEffect(() => {
     if (peopleUnsaved === 0) return
@@ -232,6 +238,7 @@ function TimeTrackingPrototype() {
     message: string
     preview: Preview
     status: NoticeStatus
+    detail?: string
   } | null>(null)
   const [shiftPage, setShiftPage] = useState<ShiftPageMode | null>(null)
   const sendResultParam = searchParams.get('sendResult') ?? ''
@@ -442,8 +449,13 @@ function TimeTrackingPrototype() {
     )
   }, [shifts, sim, period, schedulePeople, scenario, people])
 
-  const notify = (message: string, nextPreview: Preview, status: NoticeStatus = 'success') => {
-    setNotice({ message, preview: nextPreview, status })
+  const notify = (
+    message: string,
+    nextPreview: Preview,
+    status: NoticeStatus = 'success',
+    detail?: string,
+  ) => {
+    setNotice({ message, preview: nextPreview, status, detail })
   }
 
   const putShifts = (next: ApiShift[]) => {
@@ -716,7 +728,9 @@ function TimeTrackingPrototype() {
       onDismiss={() => {
         setNotice(null)
       }}
-    />
+    >
+      {notice.detail}
+    </Banner>
   )
 
   const hasPolicies = Boolean(data?.overtimePolicies.length || data?.breakPolicies.length)
@@ -849,26 +863,22 @@ function TimeTrackingPrototype() {
       >
         Add shift
       </Components.Button>
-      <Components.Button
-        isDisabled={
-          !period ||
-          shifts.kind !== 'done' ||
-          Boolean(sendingHere) ||
-          confirmingSend ||
-          Boolean(period.payroll?.processed) ||
-          !hasSendable
-        }
-        icon={<SendIcon />}
-        onClick={requestSend}
-      >
-        {focused
-          ? lastSyncAt
-            ? 'Update payroll for everyone'
-            : 'Send everyone to payroll'
-          : lastSyncAt
-            ? 'Update payroll'
-            : 'Send to payroll'}
-      </Components.Button>
+      {!focused && (
+        <Components.Button
+          isDisabled={
+            !period ||
+            shifts.kind !== 'done' ||
+            Boolean(sendingHere) ||
+            confirmingSend ||
+            Boolean(period.payroll?.processed) ||
+            !hasSendable
+          }
+          icon={<SendIcon />}
+          onClick={requestSend}
+        >
+          {lastSyncAt ? 'Update payroll' : 'Send to payroll'}
+        </Components.Button>
+      )}
     </>
   )
 
@@ -1176,17 +1186,16 @@ function TimeTrackingPrototype() {
             : 'It won’t be sent to payroll.'}
         </Components.Dialog>
         <Components.Dialog
-          isOpen={pendingTab !== null}
+          isOpen={leaveGuard.state === 'blocked'}
           isDestructive
           title="Leave without saving?"
           primaryActionLabel="Discard changes"
           closeActionLabel="Keep editing"
           onClose={() => {
-            setPendingTab(null)
+            leaveGuard.reset?.()
           }}
           onPrimaryActionClick={() => {
-            if (pendingTab) setTab(pendingTab)
-            setPendingTab(null)
+            leaveGuard.proceed?.()
           }}
         >
           Policy changes for {peopleUnsaved}{' '}
@@ -1636,12 +1645,14 @@ function PeopleTable({
           items={[
             {
               label: `View shifts (${shifts.length})`,
+              icon: <EyeSvg aria-hidden />,
               onClick: () => {
                 void navigate(shiftsHref(person.employee.uuid))
               },
             },
             {
               label: 'Add shift',
+              icon: <PlusIcon />,
               onClick: () => {
                 onAddShift(person.employee.uuid)
               },
@@ -1841,7 +1852,7 @@ function ShiftsTable({
         items={[
           {
             label: 'Edit',
-            icon: <EditIcon aria-hidden />,
+            icon: <PencilSvg aria-hidden />,
             onClick: () => {
               onEdit(shift)
             },
@@ -1851,6 +1862,7 @@ function ShiftsTable({
             : [
                 {
                   label: 'Clock out now',
+                  icon: <ClockIcon />,
                   onClick: () => {
                     onClockOut(shift)
                   },
