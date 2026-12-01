@@ -11,6 +11,12 @@ const mockOptions = [
 ]
 
 describe('CheckboxGroup', () => {
+  it('names the group using the legend', () => {
+    renderWithProviders(<CheckboxGroup label="Test Group" options={mockOptions} />)
+
+    expect(screen.getByRole('group', { name: 'Test Group' })).toBeInTheDocument()
+  })
+
   it('renders all options with correct labels', () => {
     renderWithProviders(<CheckboxGroup label="Test Group" options={mockOptions} />)
 

@@ -19,6 +19,7 @@ export interface FieldsetProps extends Omit<
   legend: React.ReactNode
   shouldVisuallyHideLegend?: boolean
   className?: string
+  legendId?: string
 }
 
 /** @internal */
@@ -30,6 +31,7 @@ export const Fieldset: React.FC<FieldsetProps> = ({
   legend,
   shouldVisuallyHideLegend = false,
   className,
+  legendId,
   ...props
 }: FieldsetProps) => {
   const generatedErrorMessageId = useId()
@@ -52,7 +54,7 @@ export const Fieldset: React.FC<FieldsetProps> = ({
           isRequired={isRequired}
           isVisuallyHidden={shouldVisuallyHideLegend}
         >
-          {legend}
+          {legendId ? <span id={legendId}>{legend}</span> : legend}
         </FieldCaption>
         <FieldDescription>{description}</FieldDescription>
       </div>
