@@ -84,7 +84,7 @@ export function PoliciesTab({
 }: {
   onUnsavedChange?: (count: number) => void
   onOpenPolicies?: () => void
-  view: 'policies' | 'people'
+  view: PolicyKind | 'people'
   onOpenPeople?: () => void
   companyId: string
   people: Person[]
@@ -114,7 +114,7 @@ export function PoliciesTab({
 
   const policyHref = (kind: PolicyKind, uuid: string, view: PolicyView, from?: 'details') => {
     const params = new URLSearchParams(searchParams)
-    params.set('tab', 'policies')
+    params.set('tab', kind)
     params.set('policy', `${kind}:${uuid}`)
     params.set('view', view)
     if (from) params.set('from', from)
@@ -387,7 +387,10 @@ export function PoliciesTab({
     </Components.Dialog>
   )
 
-  const policiesCrumb: Crumb = { label: 'Policies', onClick: openList }
+  const policiesCrumb: Crumb = {
+    label: view === 'break' ? 'Break policies' : 'Overtime policies',
+    onClick: openList,
+  }
   const trail: Crumb[] =
     pageKind && pagePolicy
       ? [
@@ -410,7 +413,7 @@ export function PoliciesTab({
             label="No policies to assign yet"
             action={
               <Components.Button variant="secondary" onClick={onOpenPolicies}>
-                Go to Policies
+                Set up policies
               </Components.Button>
             }
           >
@@ -448,7 +451,7 @@ export function PoliciesTab({
     )
   }
 
-  if (pageKind && pageView === 'edit' && (pagePolicy || pageUuid === 'new')) {
+  if (pageKind === view && pageView === 'edit' && (pagePolicy || pageUuid === 'new')) {
     const afterSave = (policy: AnyPolicy, preview: Preview) => {
       savePolicy(pageKind, policy, preview)
       if (pageUuid === 'new') openPage(pageKind, policy.uuid, 'details')
@@ -477,7 +480,7 @@ export function PoliciesTab({
       />
     )
   }
-  if (pageKind && pageView === 'details' && pagePolicy) {
+  if (pageKind === view && pageView === 'details' && pagePolicy) {
     return (
       <>
         <PolicyDetail
@@ -500,48 +503,43 @@ export function PoliciesTab({
     )
   }
 
+  const listKind: PolicyKind = view === 'break' ? 'break' : 'overtime'
+  const listPolicies: AnyPolicy[] = listKind === 'overtime' ? overtimePolicies : breakPolicies
+  const peopleOnPolicies = new Set(listPolicies.flatMap(p => p.assigned_employees.map(a => a.uuid)))
+    .size
+  const listTitle = listKind === 'overtime' ? 'Overtime policies' : 'Break policies'
+
   return (
-    <Flex flexDirection="column" gap={32}>
-      <Flex flexDirection="column" gap={16}>
-        <SectionHeader
-          title="Overtime policies"
-          action={
-            <Components.Button
-              variant="secondary"
-              icon={<PlusIcon />}
-              onClick={() => {
-                openPage('overtime', 'new', 'edit')
-              }}
-            >
-              New overtime policy
-            </Components.Button>
-          }
-        />
-        <div className={styles.policyTable}>
-          <DataView label="Overtime policies" {...overtimeView} />
-        </div>
-      </Flex>
-
-      <Flex flexDirection="column" gap={16}>
-        <SectionHeader
-          title="Break policies"
-          action={
-            <Components.Button
-              variant="secondary"
-              icon={<PlusIcon />}
-              onClick={() => {
-                openPage('break', 'new', 'edit')
-              }}
-            >
-              New break policy
-            </Components.Button>
-          }
-        />
-        <div className={styles.policyTable}>
-          <DataView label="Break policies" {...breakView} />
-        </div>
-      </Flex>
-
+    <Flex flexDirection="column" gap={16}>
+      <SectionHeader
+        title={listTitle}
+        action={
+          <Components.Button
+            variant="secondary"
+            icon={<PlusIcon />}
+            onClick={() => {
+              openPage(listKind, 'new', 'edit')
+            }}
+          >
+            {listKind === 'overtime' ? 'New overtime policy' : 'New break policy'}
+          </Components.Button>
+        }
+      />
+      <Components.DescriptionList
+        className={styles.statLine}
+        showSeparators={false}
+        items={[
+          { term: 'Policies', description: String(listPolicies.length) },
+          { term: 'People on a policy', description: String(peopleOnPolicies) },
+        ]}
+      />
+      <div className={styles.policyTable}>
+        {listKind === 'overtime' ? (
+          <DataView label={listTitle} {...overtimeView} />
+        ) : (
+          <DataView label={listTitle} {...breakView} />
+        )}
+      </div>
       {deleteDialog}
     </Flex>
   )

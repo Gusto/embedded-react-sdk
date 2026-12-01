@@ -94,11 +94,12 @@ interface BaseData {
 
 type Load<T> = { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'done'; data: T }
 
-type Tab = 'review' | 'policies' | 'people'
+type Tab = 'review' | 'overtime' | 'break' | 'people'
 
 const TABS: Array<{ value: Tab; label: string }> = [
   { value: 'review', label: 'Timesheets' },
-  { value: 'policies', label: 'Policies' },
+  { value: 'overtime', label: 'Overtime policies' },
+  { value: 'break', label: 'Break policies' },
   { value: 'people', label: 'People' },
 ]
 
@@ -135,9 +136,8 @@ function TimeTrackingPrototype() {
   })
   const scenarioRef = useRef(scenario)
   scenarioRef.current = scenario
-  const tab: Tab = TABS.some(t => t.value === searchParams.get('tab'))
-    ? (searchParams.get('tab') as Tab)
-    : 'review'
+  const tabParam = searchParams.get('tab') === 'policies' ? 'overtime' : searchParams.get('tab')
+  const tab: Tab = TABS.find(t => t.value === tabParam)?.value ?? 'review'
   const setTab = (next: string) => {
     setSearchParams(prev => {
       const params = new URLSearchParams(prev)
@@ -730,7 +730,7 @@ function TimeTrackingPrototype() {
           <Components.Button
             variant="secondary"
             onClick={() => {
-              requestTab('policies')
+              requestTab('overtime')
             }}
           >
             Set up policies
@@ -1218,12 +1218,35 @@ function TimeTrackingPrototype() {
                     ),
                 },
                 {
-                  id: 'policies',
-                  label: 'Policies',
+                  id: 'overtime',
+                  label: 'Overtime policies',
                   content: (
                     <TabContent notice={noticeBanner}>
                       <PoliciesTab
-                        view="policies"
+                        view="overtime"
+                        onOpenPeople={() => {
+                          setTab('people')
+                        }}
+                        companyId={companyId}
+                        people={people}
+                        schedules={data.schedules}
+                        overtimePolicies={data.overtimePolicies}
+                        breakPolicies={data.breakPolicies}
+                        onPoliciesChange={(next: PolicyData) => {
+                          updateData(current => ({ ...current, ...next }))
+                        }}
+                        onNotify={notify}
+                      />
+                    </TabContent>
+                  ),
+                },
+                {
+                  id: 'break',
+                  label: 'Break policies',
+                  content: (
+                    <TabContent notice={noticeBanner}>
+                      <PoliciesTab
+                        view="break"
                         onOpenPeople={() => {
                           setTab('people')
                         }}
@@ -1258,7 +1281,7 @@ function TimeTrackingPrototype() {
                         onNotify={notify}
                         onUnsavedChange={setPeopleUnsaved}
                         onOpenPolicies={() => {
-                          setTab('policies')
+                          setTab('overtime')
                         }}
                       />
                     </TabContent>

@@ -205,7 +205,8 @@ function CategorySection({
 const TIME_TRACKING_PATH = '/tools/time-tracking-review'
 const TIME_TRACKING_SHORTCUTS = [
   { name: 'Timesheets', tab: 'review' },
-  { name: 'Policies', tab: 'policies' },
+  { name: 'Overtime policies', tab: 'overtime' },
+  { name: 'Break policies', tab: 'break' },
   { name: 'People', tab: 'people' },
 ]
 
