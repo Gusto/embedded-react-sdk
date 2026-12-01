@@ -69,6 +69,7 @@ import {
 } from './scenarios'
 import styles from './TimeTrackingReview.module.scss'
 import CloseIcon from '@/assets/icons/close.svg?react'
+import SearchIcon from '@/assets/icons/search-lg.svg?react'
 import EditIcon from '@/assets/icons/edit-02.svg?react'
 import TrashCanIcon from '@/assets/icons/trashcan.svg?react'
 import {
@@ -219,6 +220,7 @@ function TimeTrackingPrototype() {
   }, [navigate])
   const [selectedShifts, setSelectedShifts] = useState<Set<string>>(new Set())
   const [selectedPeople, setSelectedPeople] = useState<Set<string>>(new Set())
+  const [peopleSearch, setPeopleSearch] = useState('')
 
   const [sim, setSim] = useState<{ shifts: Record<string, ApiShift | null>; added: ApiShift[] }>({
     shifts: {},
@@ -413,6 +415,7 @@ function TimeTrackingPrototype() {
 
   useEffect(() => {
     setSelectedShifts(new Set())
+    setPeopleSearch('')
   }, [focusPerson, selectedPeriodKey])
 
   useEffect(() => {
@@ -760,9 +763,46 @@ function TimeTrackingPrototype() {
       </ActionsLayout>
     </EmptyData>
   )
+  const searchedPersonRows = personRows.filter(row =>
+    row.person.name.toLowerCase().includes(peopleSearch.trim().toLowerCase()),
+  )
+  const noSearchMatches = (
+    <EmptyData
+      title="No people match your search"
+      description={`No one in this period matches “${peopleSearch.trim()}”.`}
+    >
+      <ActionsLayout justifyContent="center">
+        <Components.Button
+          variant="secondary"
+          onClick={() => {
+            setPeopleSearch('')
+          }}
+        >
+          Clear search
+        </Components.Button>
+      </ActionsLayout>
+    </EmptyData>
+  )
 
   const filterControls = (
     <div className={styles.toolbarFilters}>
+      {!focusPerson && (
+        <div className={styles.toolbarSearch}>
+          <Components.TextInput
+            name="timesheets-people-search"
+            type="search"
+            label="Search people"
+            shouldVisuallyHideLabel
+            placeholder="Search people"
+            value={peopleSearch}
+            onChange={value => {
+              setPeopleSearch(value)
+              setSelectedPeople(new Set())
+            }}
+            adornmentStart={<SearchIcon aria-hidden />}
+          />
+        </div>
+      )}
       <div className={styles.toolbarSchedule}>
         <IconSelect icon={<RepeatIcon />}>
           <Components.Select
@@ -1020,10 +1060,12 @@ function TimeTrackingPrototype() {
       {shifts.kind === 'loading' && <Loading />}
       {shifts.kind === 'done' && !focused && (
         <PeopleTable
-          emptyState={emptyTimesheets}
+          emptyState={
+            personRows.length > 0 && peopleSearch.trim() ? noSearchMatches : emptyTimesheets
+          }
           actions={pageActions}
           filters={filterControls}
-          rows={personRows}
+          rows={searchedPersonRows}
           workweekStartDay={schedule?.workweek_start_day ?? null}
           shiftsHref={shiftsHref}
           selected={selectedPeople}

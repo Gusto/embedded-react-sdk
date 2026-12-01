@@ -350,13 +350,10 @@
   min-width: 0;
 }
 
-.toolbarSchedule {
-  flex: 0 1 15rem;
-  min-width: 9rem;
-}
-
+.toolbarSearch,
+.toolbarSchedule,
 .toolbarPeriod {
-  flex: 0 1 13.5rem;
+  flex: 0 1 14rem;
   min-width: 9rem;
 }
 
@@ -545,6 +542,7 @@
   }
 
   .toolbarFilters,
+  .toolbarSearch,
   .toolbarSchedule,
   .toolbarPeriod,
   .controlActions > :not(.pin),
