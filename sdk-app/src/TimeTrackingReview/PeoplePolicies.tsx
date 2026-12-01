@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { eligibility, type ApiBreakPolicy, type ApiOvertimePolicy, type Person } from './model'
 import type { Preview, PreviewRequest } from './preview'
 import styles from './TimeTrackingReview.module.scss'
+import { IconSelect } from './parts'
 import { EmployeeTable } from '@/components/TimeOff/shared/EmployeeTable/EmployeeTable'
 import type { EmployeeTableItem } from '@/components/TimeOff/shared/EmployeeTable/EmployeeTableTypes'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { ActionsLayout, EmptyData } from '@/components/Common'
 import SearchIcon from '@/assets/icons/search-lg.svg?react'
 import CloseIcon from '@/assets/icons/close.svg?react'
+import FilterIcon from '@/assets/icons/filter-funnel.svg?react'
 
 const NO_BREAK_POLICY = 'none'
 const ALL_POLICIES = 'all'
@@ -80,6 +82,22 @@ export function PeoplePolicies({
     setOvertimeFilter(ALL_POLICIES)
     setBreakFilter(ALL_POLICIES)
   }
+  const countOn = (policyOf: (person: Person) => string | undefined, uuid: string | undefined) =>
+    eligiblePeople.filter(person => policyOf(person) === uuid).length
+  const overtimeOf = (person: Person) => person.overtimePolicy?.uuid
+  const breakOf = (person: Person) => person.breakPolicy?.uuid
+  const filterOptions = (
+    policies: Array<{ uuid: string; name: string }>,
+    policyOf: (person: Person) => string | undefined,
+    kind: string,
+  ) => [
+    { value: ALL_POLICIES, label: `All ${kind} policies (${eligiblePeople.length})` },
+    ...policies.map(policy => ({
+      value: policy.uuid,
+      label: `${policy.name} (${countOn(policyOf, policy.uuid)})`,
+    })),
+    { value: NO_POLICY, label: `No ${kind} policy (${countOn(policyOf, undefined)})` },
+  ]
   const rows = eligiblePeople
     .filter(person => person.name.toLowerCase().includes(search.trim().toLowerCase()))
     .filter(person => matchesPolicy(overtimeFilter, person.overtimePolicy?.uuid))
@@ -259,35 +277,40 @@ export function PeoplePolicies({
                 />
               </div>
               <div className={styles.toolbarSchedule}>
-                <Components.Select
-                  label="Filter by overtime policy"
-                  placeholder="All overtime policies"
-                  shouldVisuallyHideLabel
-                  isDisabled={overtimePolicies.length === 0}
-                  value={overtimeFilter}
-                  options={[
-                    { value: ALL_POLICIES, label: 'All overtime policies' },
-                    ...overtimeOptions,
-                    { value: NO_POLICY, label: 'No overtime policy' },
-                  ]}
-                  onChange={setOvertimeFilter}
-                />
+                <IconSelect icon={<FilterIcon aria-hidden width={16} height={16} />}>
+                  <Components.Select
+                    label="Filter by overtime policy"
+                    placeholder="All overtime policies"
+                    shouldVisuallyHideLabel
+                    isDisabled={overtimePolicies.length === 0}
+                    value={overtimeFilter}
+                    options={filterOptions(overtimePolicies, overtimeOf, 'overtime')}
+                    onChange={setOvertimeFilter}
+                  />
+                </IconSelect>
               </div>
               <div className={styles.toolbarPeriod}>
-                <Components.Select
-                  label="Filter by break policy"
-                  placeholder="All break policies"
-                  shouldVisuallyHideLabel
-                  isDisabled={breakPolicies.length === 0}
-                  value={breakFilter}
-                  options={[
-                    { value: ALL_POLICIES, label: 'All break policies' },
-                    ...breakPolicies.map(policy => ({ value: policy.uuid, label: policy.name })),
-                    { value: NO_POLICY, label: 'No break policy' },
-                  ]}
-                  onChange={setBreakFilter}
-                />
+                <IconSelect icon={<FilterIcon aria-hidden width={16} height={16} />}>
+                  <Components.Select
+                    label="Filter by break policy"
+                    placeholder="All break policies"
+                    shouldVisuallyHideLabel
+                    isDisabled={breakPolicies.length === 0}
+                    value={breakFilter}
+                    options={filterOptions(breakPolicies, breakOf, 'break')}
+                    onChange={setBreakFilter}
+                  />
+                </IconSelect>
               </div>
+              {isFiltered && (
+                <Components.Button
+                  variant="tertiary"
+                  icon={<CloseIcon aria-hidden />}
+                  onClick={clearFilters}
+                >
+                  Clear filters
+                </Components.Button>
+              )}
             </div>
             <div className={styles.assignControls}>
               <Components.Button

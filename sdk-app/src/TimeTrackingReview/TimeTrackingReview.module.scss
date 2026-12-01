@@ -345,6 +345,7 @@
 .toolbarFilters {
   display: flex;
   flex: 0 1 auto;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   min-width: 0;
@@ -353,8 +354,9 @@
 .toolbarSearch,
 .toolbarSchedule,
 .toolbarPeriod {
-  flex: 0 1 14rem;
-  min-width: 9rem;
+  flex: 0 0 18.5rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .reviewTable {
