@@ -105,7 +105,7 @@ export function ShiftPage({
   )
   const timeZone = existing?.time_zone ?? personTimeZone(personUuid, shifts)
   const [times, setTimes] = useState(() => initialTimes(mode, period, timeZone))
-  const [status, setStatus] = useState<ShiftStatus>('approved')
+  const [status, setStatus] = useState<ShiftStatus>('pending')
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [keepApproved, setKeepApproved] = useState(false)
 
@@ -481,17 +481,12 @@ export function ShiftPage({
 
       <div className={styles.formSection}>
         {!existing && (
-          <Components.Select
-            label="Add as"
-            description="Admins can add shifts already approved. They go with the next send."
-            placeholder="Choose a status"
-            value={status}
-            options={[
-              { value: 'approved', label: 'Approved' },
-              { value: 'pending', label: 'Not approved' },
-            ]}
-            onChange={value => {
-              if (value === 'approved' || value === 'pending') setStatus(value)
+          <Components.Checkbox
+            label="Approve this shift"
+            description="Approved shifts go with the next send. Leave it unchecked to review it later."
+            value={status === 'approved'}
+            onChange={checked => {
+              setStatus(checked ? 'approved' : 'pending')
             }}
           />
         )}
