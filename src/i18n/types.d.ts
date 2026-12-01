@@ -9051,7 +9051,7 @@ export namespace Translations {
     payrollSummaryTitleWire: string
     /** @defaultValue `"Payroll summary (4-day direct deposit)"` */
     payrollSummaryTitleFourDay: string
-    /** @defaultValue `"Payroll summary table"` */
+    /** @defaultValue `"Payroll summary"` */
     payrollSummaryLabel: string
     dataViews: {
       /** @defaultValue `"Payroll details"` */
