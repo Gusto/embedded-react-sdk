@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { BreaksEditor } from './BreaksEditor'
 import {
-  breakProblems,
+  breakFieldErrors,
   breaksBody,
   draftsFromShift,
   draftsToBreaks,
@@ -26,7 +26,7 @@ import {
   type Person,
   type ShiftStatus,
 } from './model'
-import { Banner, ChangePin, GapPin, SubPage, type Crumb } from './parts'
+import { Banner, ChangePin, FormErrorSummary, GapPin, SubPage, type Crumb } from './parts'
 import { useSaveErrors } from './useSaveErrors'
 import styles from './TimeTrackingReview.module.scss'
 import { nowIso, simId, type Preview } from './preview'
@@ -105,8 +105,7 @@ export function ShiftPage({
   )
   const timeZone = existing?.time_zone ?? personTimeZone(personUuid, shifts)
   const [times, setTimes] = useState(() => initialTimes(mode, period, timeZone))
-  const [status, setStatus] = useState<ShiftStatus>('pending')
-  const [keepApproved, setKeepApproved] = useState(false)
+  const [approvalChoice, setApprovalChoice] = useState<boolean | null>(null)
 
   const person = people.find(p => p.employee.uuid === personUuid)
   const rulesByUuid = useMemo(
@@ -163,8 +162,22 @@ export function ShiftPage({
   const shiftMinutes = start && end && end > start ? minutesBetween(start, end) : 0
   const isLongShift = shiftMinutes > LONG_SHIFT_MINUTES
   const endsLaterDay = Boolean(start && end && end > start && times.endDate > times.startDate)
-  const breakErrors = start && end ? breakProblems(breaks, start, end) : []
-  const hasErrors = Boolean(timeErrors.start || timeErrors.end) || breakErrors.length > 0
+  const breakErrors = start && end ? breakFieldErrors(breaks, start, end) : {}
+  const hasErrors =
+    Boolean(timeErrors.start || timeErrors.end) || Object.keys(breakErrors).length > 0
+  const errorList = [
+    timeErrors.start && `Start: ${timeErrors.start}`,
+    timeErrors.end && `End: ${timeErrors.end}`,
+    ...breaks.flatMap(b => {
+      const e = breakErrors[b.key]
+      const kind = b.rule ? (b.rule.break_type === 'meal' ? 'Meal' : 'Rest') : 'Other'
+      const sameKind = breaks.filter(
+        x => (x.rule?.break_type ?? null) === (b.rule?.break_type ?? null),
+      )
+      const name = `${kind} break ${sameKind.indexOf(b) + 1}`
+      return [e?.start && `${name} start: ${e.start}`, e?.end && `${name} end: ${e.end}`]
+    }),
+  ].filter((error): error is string => Boolean(error))
 
   const nextBreaks = draftsToBreaks(breaks, () => '')
   const issues =
@@ -184,9 +197,17 @@ export function ShiftPage({
     const breakChanges = breaksBody(existing, breaks)
     if (breakChanges) editBody.breaks = breakChanges
   }
+  const hoursChanged = Object.keys(editBody).length > 1
+  const wasApproved = existing?.status === 'approved'
+  const autoUnapproved = wasApproved && hoursChanged && approvalChoice === null
+  const approved = approvalChoice ?? (existing ? wasApproved && !hoursChanged : false)
+  const nextStatus: ShiftStatus = approved
+    ? 'approved'
+    : existing && !wasApproved
+      ? existing.status
+      : 'pending'
+  if (existing && nextStatus !== existing.status) editBody.status = nextStatus
   const changed = !existing || Object.keys(editBody).length > 1
-  const unapprovesOnSave = existing?.status === 'approved' && changed && !keepApproved
-  if (unapprovesOnSave) editBody.status = 'pending'
   if (existing && changed && hours !== null && existing.entries[0]) {
     editBody.entries = [{ uuid: existing.entries[0].uuid, hours_worked: Number(hours.toFixed(3)) }]
   }
@@ -195,7 +216,7 @@ export function ShiftPage({
   const addBody = {
     entity_uuid: personUuid,
     entity_type: 'Employee',
-    status,
+    status: nextStatus,
     job_uuid: job?.uuid ?? null,
     time_zone: timeZone,
     shift_started_at: start,
@@ -222,7 +243,7 @@ export function ShiftPage({
               ? [{ ...existing.entries[0], hours_worked: hours.toFixed(3) }]
               : existing.entries,
           breaks: draftsToBreaks(breaks, simId),
-          status: unapprovesOnSave ? 'pending' : existing.status,
+          status: nextStatus,
           updated_at: nowIso(),
         },
         {
@@ -247,7 +268,7 @@ export function ShiftPage({
       {
         uuid: simId(),
         version: 'simulated',
-        status,
+        status: nextStatus,
         time_zone: timeZone,
         entity_type: 'Employee',
         entity_uuid: personUuid,
@@ -338,6 +359,7 @@ export function ShiftPage({
       description={`${formatPeriod(period)} · times in ${timeZone}`}
       footer={footer}
     >
+      <FormErrorSummary errors={errorList} isShown={saveErrors.isShown} />
       <div className={styles.formSection}>
         <Components.Select
           label="Person"
@@ -427,6 +449,7 @@ export function ShiftPage({
           shiftStart={start}
           shiftEnd={end}
           timeZone={timeZone}
+          errors={saveErrors.isShown ? breakErrors : {}}
         />
         {issues.length > 0 && person?.breakPolicy && (
           <Banner status="warning" label={breakIssueLabel(issues)}>
@@ -436,45 +459,23 @@ export function ShiftPage({
             <ChangePin id="missed-breaks" />
           </Banner>
         )}
-        {saveErrors.isShown && breakErrors.length > 0 && (
-          <Banner status="error" label="Fix the breaks before saving">
-            {breakErrors.join(' ')}
-          </Banner>
-        )}
       </div>
 
       <div className={styles.formSection}>
-        {!existing && (
-          <Components.Checkbox
-            label="Approve this shift"
-            description="Approved shifts go with the next send. Leave it unchecked to review it later."
-            value={status === 'approved'}
-            onChange={checked => {
-              setStatus(checked ? 'approved' : 'pending')
-            }}
-          />
-        )}
-        {existing?.status === 'approved' && (
-          <Components.Checkbox
-            label="Keep it approved"
-            description="Otherwise saving changes un-approves it, so it’s reviewed again before it’s sent."
-            value={keepApproved}
-            onChange={setKeepApproved}
-          />
-        )}
-        {existing && (
+        <Components.Checkbox
+          label="Approve this shift"
+          description={
+            autoUnapproved
+              ? 'Unticked because the hours changed, so it’s reviewed again. Tick it to keep it approved.'
+              : 'Approved shifts go with the next send.'
+          }
+          value={approved}
+          onChange={setApprovalChoice}
+        />
+        {existing?.synced_to_payroll_at && (
           <Components.Text size="sm" variant="supporting">
-            <ChangePin id="edit-unapproves" />{' '}
-            {existing.status === 'approved'
-              ? keepApproved
-                ? 'Stays approved after the edit.'
-                : 'Saving changes un-approves it.'
-              : 'Stays not approved after the edit.'}
-            {existing.synced_to_payroll_at &&
-              ' Already sent: payroll keeps the old hours until the next send.'}
-            {existing.synced_to_payroll_at && <GapPin id="which-timesheets" />} The page checks
-            breaks against the new times, since the API can skip that when only the start or end
-            moves. <GapPin id="break-timing" />
+            Already sent: payroll keeps the old hours until the next send.{' '}
+            <GapPin id="which-timesheets" />
           </Components.Text>
         )}
       </div>

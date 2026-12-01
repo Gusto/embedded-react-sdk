@@ -16,11 +16,12 @@ import {
   type ApiShift,
   type Person,
 } from './model'
-import { Banner, ChangePin, GapPin, PlusIcon, SubPage, type Crumb } from './parts'
+import { Banner, ChangePin, FormErrorSummary, GapPin, PlusIcon, SubPage, type Crumb } from './parts'
 import { useSaveErrors } from './useSaveErrors'
 import { PeoplePolicies, type PolicyMove } from './PeoplePolicies'
 import { simId, type Notify, type Preview } from './preview'
 import styles from './TimeTrackingReview.module.scss'
+import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
 import TrashIcon from '@/assets/icons/trashcan.svg?react'
 import { DataView, Flex, Grid, HamburgerMenu, useDataView } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
@@ -522,15 +523,6 @@ export function PoliciesTab({
   )
 }
 
-function FormErrors({ problems, isShown }: { problems: string[]; isShown: boolean }) {
-  if (!isShown || !problems.length) return null
-  return (
-    <Banner status="error" label="Fix this before saving">
-      {problems.join(' ')}
-    </Banner>
-  )
-}
-
 function OvertimeForm({
   companyId,
   policy,
@@ -588,6 +580,12 @@ function OvertimeForm({
           : undefined,
   }
   const hasErrors = Object.values(errors).some(Boolean)
+  const errorList = [
+    errors.name && `Name: ${errors.name}`,
+    errors.weekly && `Weekly overtime: ${errors.weekly}`,
+    errors.daily && `Daily overtime: ${errors.daily}`,
+    errors.double && `Double time: ${errors.double}`,
+  ].filter((error): error is string => Boolean(error))
 
   const body = {
     name: name.trim(),
@@ -635,6 +633,7 @@ function OvertimeForm({
         />
       }
     >
+      <FormErrorSummary errors={errorList} isShown={saveErrors.isShown} />
       <Components.TextInput
         label="Name"
         value={name}
@@ -753,6 +752,16 @@ function BreakForm({
     Boolean(nameError) ||
     formProblems.length > 0 ||
     rules.some(rule => durationError(rule) || everyError(rule))
+  const breakErrorList = [
+    nameError && `Name: ${nameError}`,
+    ...rules.flatMap((rule, index) => {
+      const name = `${rule.break_type === 'meal' ? 'Meal' : 'Rest'} break ${index + 1}`
+      const duration = durationError(rule)
+      const every = everyError(rule)
+      return [duration && `${name} minutes: ${duration}`, every && `${name} every: ${every}`]
+    }),
+    ...formProblems,
+  ].filter((error): error is string => Boolean(error))
 
   const body = {
     name: name.trim(),
@@ -813,6 +822,7 @@ function BreakForm({
         />
       }
     >
+      <FormErrorSummary errors={breakErrorList} isShown={saveErrors.isShown} />
       <Components.TextInput
         label="Name"
         value={name}
@@ -870,14 +880,15 @@ function BreakForm({
               update(rule.key, { is_paid: value })
             }}
           />
-          <Components.Button
+          <Components.ButtonIcon
             variant="tertiary"
+            aria-label={`Remove ${rule.break_type} break rule`}
             onClick={() => {
               setRules(prev => prev.filter(r => r.key !== rule.key))
             }}
           >
-            Remove
-          </Components.Button>
+            <TrashCanSvg aria-hidden />
+          </Components.ButtonIcon>
         </Grid>
       ))}
       <Flex gap={8}>
@@ -885,6 +896,7 @@ function BreakForm({
           <Components.Button
             key={type}
             variant="secondary"
+            icon={<PlusIcon />}
             onClick={() => {
               setRules(prev => [
                 ...prev,
@@ -906,7 +918,6 @@ function BreakForm({
         The API also returns a minimum shift length for each rule, which isn’t set here.{' '}
         {policy && ' Saving replaces the whole policy.'}
       </Components.Text>
-      <FormErrors problems={formProblems} isShown={saveErrors.isShown} />
     </SubPage>
   )
 }

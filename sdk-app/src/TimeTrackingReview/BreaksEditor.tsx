@@ -1,7 +1,14 @@
-import { ChangePin } from './parts'
-import { addMinutes, placeBreak, timeOnShift, type BreakDraft } from './breaks'
-import { breakRuleLabel, minutesBetween, zonedParts, type ApiBreakRule } from './model'
+import { ChangePin, PlusIcon } from './parts'
+import {
+  addMinutes,
+  placeBreak,
+  timeOnShift,
+  type BreakDraft,
+  type BreakFieldErrors,
+} from './breaks'
+import { breakRuleLabel, formatTime, minutesBetween, zonedParts, type ApiBreakRule } from './model'
 import styles from './TimeTrackingReview.module.scss'
+import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
 import { Flex, Grid } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 
@@ -12,7 +19,9 @@ export function BreaksEditor({
   shiftStart,
   shiftEnd,
   timeZone,
+  errors = {},
 }: {
+  errors?: Record<string, BreakFieldErrors>
   breaks: BreakDraft[]
   onChange: (next: BreakDraft[]) => void
   rules: ApiBreakRule[]
@@ -25,75 +34,108 @@ export function BreaksEditor({
     onChange(breaks.map(b => (b.key === key ? { ...b, ...patch } : b)))
   }
 
+  const groups = [
+    ...rules.map(rule => ({
+      key: rule.uuid,
+      title: breakRuleLabel(rule),
+      rule,
+      items: breaks.filter(b => b.rule?.uuid === rule.uuid),
+    })),
+    {
+      key: 'unlinked',
+      title: 'Other breaks · unpaid',
+      rule: undefined,
+      items: breaks.filter(b => !b.rule || !rules.some(rule => rule.uuid === b.rule?.uuid)),
+    },
+  ].filter(group => group.rule || group.items.length > 0)
+
+  const row = (b: BreakDraft) => (
+    <Grid
+      key={b.key}
+      gridTemplateColumns={{ base: '1fr 1fr auto' }}
+      gap={12}
+      alignItems="start"
+      className={styles.breakRow}
+    >
+      <Components.TextInput
+        type="time"
+        label="Start"
+        isInvalid={Boolean(errors[b.key]?.start)}
+        errorMessage={errors[b.key]?.start}
+        value={zonedParts(b.start, timeZone).time}
+        onChange={value => {
+          if (!value || !shiftStart) return
+          const start = timeOnShift(value, shiftStart, timeZone)
+          const length = b.end ? minutesBetween(b.start, b.end) : null
+          update(b.key, {
+            start,
+            end: length === null ? b.end : addMinutes(start, length),
+          })
+        }}
+      />
+      <Components.TextInput
+        type="time"
+        label="End"
+        isInvalid={Boolean(errors[b.key]?.end)}
+        errorMessage={errors[b.key]?.end}
+        value={b.end ? zonedParts(b.end, timeZone).time : ''}
+        onChange={value => {
+          if (!value || !shiftStart) return
+          update(b.key, { end: timeOnShift(value, shiftStart, timeZone) })
+        }}
+      />
+      <div className={styles.breakRemove}>
+        <Components.ButtonIcon
+          variant="tertiary"
+          aria-label={`Remove ${b.rule ? b.rule.break_type : ''} break starting ${formatTime(b.start, timeZone)}`}
+          onClick={() => {
+            onChange(breaks.filter(x => x.key !== b.key))
+          }}
+        >
+          <TrashCanSvg aria-hidden />
+        </Components.ButtonIcon>
+      </div>
+    </Grid>
+  )
+
   return (
-    <Flex flexDirection="column" gap={8}>
+    <Flex flexDirection="column" gap={16}>
       <Components.Text weight="medium">
         Breaks <ChangePin id="break-times" />
       </Components.Text>
-      {breaks.length === 0 && (
+      {groups.length === 0 && (
         <Components.Text size="sm" variant="supporting">
           No breaks.
         </Components.Text>
       )}
-      {breaks.length > 0 && (
-        <div className={styles.breakList}>
-          {breaks.map(b => (
-            <div key={b.key} className={styles.breakRow}>
-              <Components.Text size="sm" weight="medium">
-                {b.rule ? breakRuleLabel(b.rule) : 'Unlinked break · unpaid'}
-              </Components.Text>
-              <Grid gridTemplateColumns={{ base: '1fr 1fr auto' }} gap={12} alignItems="end">
-                <Components.TextInput
-                  type="time"
-                  label="Start"
-                  value={zonedParts(b.start, timeZone).time}
-                  onChange={value => {
-                    if (!value || !shiftStart) return
-                    const start = timeOnShift(value, shiftStart, timeZone)
-                    const length = b.end ? minutesBetween(b.start, b.end) : null
-                    update(b.key, {
-                      start,
-                      end: length === null ? b.end : addMinutes(start, length),
-                    })
-                  }}
-                />
-                <Components.TextInput
-                  type="time"
-                  label="End"
-                  value={b.end ? zonedParts(b.end, timeZone).time : ''}
-                  onChange={value => {
-                    if (!value || !shiftStart) return
-                    update(b.key, { end: timeOnShift(value, shiftStart, timeZone) })
-                  }}
-                />
-                <Components.Button
-                  variant="tertiary"
-                  onClick={() => {
-                    onChange(breaks.filter(x => x.key !== b.key))
-                  }}
-                >
-                  Remove
-                </Components.Button>
-              </Grid>
+      {groups.map(group => (
+        <div key={group.key} className={styles.breakGroup}>
+          <Components.Text size="sm" weight="medium">
+            {group.title}
+          </Components.Text>
+          {group.items.length === 0 && (
+            <Components.Text size="sm" variant="supporting">
+              None added.
+            </Components.Text>
+          )}
+          {group.items.map(row)}
+          {group.rule && (
+            <div>
+              <Components.Button
+                variant="secondary"
+                icon={<PlusIcon />}
+                isDisabled={!shiftStart || !shiftEnd}
+                onClick={() => {
+                  if (!shiftStart || !shiftEnd) return
+                  onChange([...breaks, placeBreak(breaks, group.rule, shiftStart, shiftEnd)])
+                }}
+              >
+                Add {group.rule.break_type} break
+              </Components.Button>
             </div>
-          ))}
+          )}
         </div>
-      )}
-      <Flex gap={8} flexWrap="wrap">
-        {rules.map(rule => (
-          <Components.Button
-            key={rule.uuid}
-            variant="secondary"
-            isDisabled={!shiftStart || !shiftEnd}
-            onClick={() => {
-              if (!shiftStart || !shiftEnd) return
-              onChange([...breaks, placeBreak(breaks, rule, shiftStart, shiftEnd)])
-            }}
-          >
-            Add {rule.break_type} break
-          </Components.Button>
-        ))}
-      </Flex>
+      ))}
       <Components.Text size="sm" variant="supporting">
         Changing a start keeps the break’s length.
       </Components.Text>

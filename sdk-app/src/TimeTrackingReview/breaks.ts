@@ -72,15 +72,33 @@ export function unpaidMinutes(drafts: BreakDraft[]) {
   )
 }
 
-export function breakProblems(drafts: BreakDraft[], shiftStart: string, shiftEnd: string) {
-  const problems: string[] = []
-  if (drafts.some(d => d.end && d.end <= d.start)) problems.push('A break ends before it starts.')
-  if (drafts.some(d => d.start < shiftStart || (d.end ?? d.start) > shiftEnd))
-    problems.push('A break falls outside the shift.')
+export interface BreakFieldErrors {
+  start?: string
+  end?: string
+}
+
+/** Errors per break, keyed by draft key, for the Start and End fields that cause them. */
+export function breakFieldErrors(
+  drafts: BreakDraft[],
+  shiftStart: string,
+  shiftEnd: string,
+): Record<string, BreakFieldErrors> {
+  const errors: Record<string, BreakFieldErrors> = {}
+  const set = (key: string, field: keyof BreakFieldErrors, message: string) => {
+    errors[key] = { ...errors[key], [field]: errors[key]?.[field] ?? message }
+  }
+  for (const d of drafts) {
+    if (d.end && d.end <= d.start) set(d.key, 'end', 'Must be after the break starts.')
+    if (d.start < shiftStart || d.start > shiftEnd) set(d.key, 'start', 'Must be during the shift.')
+    if (d.end && (d.end > shiftEnd || d.end < shiftStart))
+      set(d.key, 'end', 'Must be during the shift.')
+  }
   const sorted = [...drafts].sort((a, b) => a.start.localeCompare(b.start))
-  if (sorted.some((d, i) => i > 0 && d.start < (sorted[i - 1]?.end ?? sorted[i - 1]?.start ?? '')))
-    problems.push('Two breaks overlap.')
-  return problems
+  sorted.forEach((d, i) => {
+    const prev = sorted[i - 1]
+    if (prev && d.start < (prev.end ?? prev.start)) set(d.key, 'start', 'Overlaps another break.')
+  })
+  return errors
 }
 
 interface BreakChange {

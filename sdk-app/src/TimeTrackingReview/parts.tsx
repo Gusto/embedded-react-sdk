@@ -4,6 +4,7 @@ import { CHANGE_NUMBER, type ChangeId } from './changes'
 import { GAP_NUMBER, type GapId } from './gaps'
 import styles from './TimeTrackingReview.module.scss'
 import { Flex } from '@/components/Common'
+import PlusCircleSvg from '@/assets/icons/plus-circle.svg?react'
 import type { AlertProps } from '@/components/Common/UI/Alert/AlertTypes'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 
@@ -21,6 +22,28 @@ export function Banner({ onDismiss, ...props }: AlertProps) {
         onDismiss?.()
       }}
     />
+  )
+}
+
+/** The SDK’s form error summary, shown at the top of a form after a failed save. Each error also shows on its field. */
+export function FormErrorSummary({ errors, isShown }: { errors: string[]; isShown: boolean }) {
+  const Components = useComponentContext()
+  if (!isShown || errors.length === 0) return null
+  return (
+    <Banner
+      status="error"
+      label={
+        errors.length === 1
+          ? 'There was a problem with your submission'
+          : 'There were multiple problems with your submission'
+      }
+    >
+      <Components.UnorderedList
+        items={errors.map(error => (
+          <span key={error}>{error}</span>
+        ))}
+      />
+    </Banner>
   )
 }
 
@@ -175,12 +198,9 @@ export function IconSelect({ icon, children }: { icon: ReactNode; children: Reac
   )
 }
 
+/** The SDK’s add icon (plus in a circle), as used by Add buttons across SDK screens. */
 export function PlusIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-      <path d="M10 4V16M4 10H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
+  return <PlusCircleSvg aria-hidden />
 }
 
 export function ApproveIcon() {

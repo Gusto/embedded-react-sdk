@@ -10,6 +10,9 @@ export function useSaveErrors() {
     attempt: (hasErrors: boolean, save: () => void) => {
       if (hasErrors) {
         setIsShown(true)
+        requestAnimationFrame(() => {
+          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+        })
         return
       }
       save()

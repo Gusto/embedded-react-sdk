@@ -38,6 +38,8 @@ export type ChangeId =
   | 'high-priority-fixes'
   | 'edit-unapproves'
   | 'delete-dialog'
+  | 'form-validation'
+  | 'break-rows'
   | 'layer-order'
 
 export type ChangeRound = 'nov-19' | 'nov-20' | 'nov-24'
@@ -428,6 +430,26 @@ export const CHANGES: Change[] = [
       'Split “Edit or delete”, show Delete as destructive, and confirm in a modal like other workflows.',
     what: 'A shift’s ⋮ menu has Edit and Delete as separate items. Delete, from the menu or the red Delete shift button in Edit shift, opens a destructive dialog (Keep shift / Delete shift), the same pattern as deleting a time off policy, a deduction or a bank account.',
     where: 'A person’s shifts › row menu; Edit shift.',
+  },
+  {
+    id: 'form-validation',
+    round: 'nov-24',
+    tabs: ['review', 'policies'],
+    title: 'Validation like SDK forms, and an approval checkbox that saves',
+    feedback:
+      'Checking a box should enable Save. Errors should show on the fields with a message, and also in a banner at the top of the form.',
+    what: 'Failed saves show the SDK’s “There was a problem with your submission” banner at the top of the form, list each error, mark each field with its own message, and focus the first one. Break errors land on that break’s Start or End. Add and Edit shift both use an “Approve this shift” checkbox; changing it enables Save, and changing an approved shift’s hours unticks it.',
+    where: 'Add shift, Edit shift, overtime and break policy forms.',
+  },
+  {
+    id: 'break-rows',
+    round: 'nov-24',
+    tabs: ['review', 'policies'],
+    title: 'Break rows grouped by type, with SDK add and remove buttons',
+    feedback:
+      'Move Add meal/rest break into their sections, give them and Remove icons, and line Remove up with the inputs.',
+    what: 'Edit shift groups breaks under each break rule with its own Add button. Following the SDK’s repeating rows (payroll reimbursements), Add uses the plus-circle icon and Remove is a trash-can icon button aligned with the inputs, here and on break policy rules.',
+    where: 'Add and Edit shift › Breaks; break policy form.',
   },
 ]
 
