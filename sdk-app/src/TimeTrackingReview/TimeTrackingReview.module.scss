@@ -800,4 +800,8 @@
 .boxedTable.boxedTable :global(.react-aria-Table.react-aria-Table) {
   border: 0;
   border-radius: 0;
+
+  :global(.react-aria-Column.react-aria-Column) {
+    border-radius: 0;
+  }
 }
