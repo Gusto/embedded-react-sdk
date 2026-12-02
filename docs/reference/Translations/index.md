@@ -79,7 +79,7 @@ Translation keys for the `common` i18n namespace.
 | `inputs.ssn.placeholder` | `"***-**-****"` |
 | `inputs.workersCompensationRatePerHourAdornment` | `"/hr"` |
 | <a id="property-commonlabels"></a> `labels` | |
-| `labels.menuLabel` | `"Menu"` |
+| `labels.menuLabel` | `"Actions"` |
 | `labels.openMenu` | `"Open menu"` |
 | `labels.paginationControlCountLabel` | `"Items per page"` |
 | `labels.paginationFetchingLabel` | `"Fetching data..."` |

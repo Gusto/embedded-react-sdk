@@ -38,7 +38,7 @@
     "paginationNavLabel": "Pagination",
     "paginationFetchingLabel": "Fetching data...",
     "openMenu": "Open menu",
-    "menuLabel": "Menu",
+    "menuLabel": "Actions",
     "tabNavigation": "Tab navigation",
     "selectedItems": "Selected {{label}}",
     "removeItem": "Remove {{label}}"
