@@ -21,7 +21,7 @@ describe('HomeAddress (management block)', () => {
     renderWithProviders(<HomeAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
 
     expect(screen.getByText('Home address')).toBeInTheDocument()
@@ -33,10 +33,10 @@ describe('HomeAddress (management block)', () => {
     renderWithProviders(<HomeAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage home address/ }))
 
     await waitFor(
       () => {
@@ -56,10 +56,10 @@ describe('HomeAddress (management block)', () => {
     renderWithProviders(<HomeAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage home address/ }))
 
     await waitFor(
       () => {
@@ -71,7 +71,7 @@ describe('HomeAddress (management block)', () => {
     await user.click(screen.getByRole('button', { name: 'Back' }))
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeInTheDocument()
     })
 
     expect(screen.queryByRole('heading', { name: 'Manage home address' })).toBeNull()
@@ -102,9 +102,9 @@ describe('HomeAddress (management block)', () => {
     renderWithProviders(<HomeAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage home address/ }))
 
     const editButton = await screen.findByRole('button', { name: /^Edit$/ }, { timeout: 5000 })
     await user.click(editButton)
@@ -152,9 +152,9 @@ describe('HomeAddress (management block)', () => {
     renderWithProviders(<HomeAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage home address/ }))
 
     const editButton = await screen.findByRole('button', { name: /^Edit$/ }, { timeout: 5000 })
     await user.click(editButton)
@@ -179,9 +179,9 @@ describe('HomeAddress (management block)', () => {
     renderWithProviders(<HomeAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage home address/ }))
 
     // Fixture: 100 5th Ave is active, 644 Fay Vista is in history.
     await waitFor(
@@ -225,9 +225,9 @@ describe('HomeAddress (management block)', () => {
     renderWithProviders(<HomeAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage home address/ }))
 
     await waitFor(
       () => {

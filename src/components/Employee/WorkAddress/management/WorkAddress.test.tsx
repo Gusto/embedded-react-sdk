@@ -21,7 +21,7 @@ describe('WorkAddress (management block)', () => {
     renderWithProviders(<WorkAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage work address/ })).toBeEnabled()
     })
 
     expect(screen.getByText('Work address')).toBeInTheDocument()
@@ -33,10 +33,10 @@ describe('WorkAddress (management block)', () => {
     renderWithProviders(<WorkAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage work address/ })).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage work address/ }))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Back' })).toBeInTheDocument()
@@ -54,9 +54,9 @@ describe('WorkAddress (management block)', () => {
     renderWithProviders(<WorkAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage work address/ })).toBeEnabled()
     })
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage work address/ }))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Back' })).toBeInTheDocument()
@@ -64,7 +64,7 @@ describe('WorkAddress (management block)', () => {
     await user.click(screen.getByRole('button', { name: 'Back' }))
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /^Manage work address/ })).toBeInTheDocument()
     })
 
     expect(onEvent).toHaveBeenCalledWith(
@@ -85,9 +85,9 @@ describe('WorkAddress (management block)', () => {
     renderWithProviders(<WorkAddress employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage work address/ })).toBeEnabled()
     })
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage work address/ }))
 
     const menuButtons = await waitFor(
       () => {

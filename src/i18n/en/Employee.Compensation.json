@@ -43,7 +43,7 @@
     "Owner": "Owner's draw",
     "Salaried Nonexempt": "Salary/Eligible for overtime"
   },
-  "hamburgerTitle": "Job actions",
+  "hamburgerTitle": "Actions for {{title}}",
   "jobTitle": "Job Title",
   "paymentUnitDescription": "The period over which the compensation amount is tracked (e.g., hourly, daily, weekly, monthly, annually).",
   "wageLabel": "Wage",

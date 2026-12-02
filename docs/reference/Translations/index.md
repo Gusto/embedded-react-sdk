@@ -83,6 +83,7 @@ Translation keys for the `common` i18n namespace.
 | `labels.openMenu` | `"Open menu"` |
 | `labels.paginationControlCountLabel` | `"Items per page"` |
 | `labels.paginationFetchingLabel` | `"Fetching data..."` |
+| `labels.paginationNavLabel` | `"Pagination"` |
 | `labels.removeItem` | `"Remove {{label}}"` |
 | `labels.selectedItems` | `"Selected {{label}}"` |
 | `labels.tabNavigation` | `"Tab navigation"` |
@@ -2466,6 +2467,7 @@ Translation keys for the `Contractor.Management.Profile` i18n namespace.
 | <a id="property-contractormanagementprofilealerts"></a> `alerts` | |
 | `alerts.profileUpdated` | `"Profile updated"` |
 | <a id="property-contractormanagementprofileeditcta"></a> `editCta` | `"Edit"` |
+| <a id="property-contractormanagementprofileeditctalabel"></a> `editCtaLabel` | `"Edit basic details"` |
 | <a id="property-contractormanagementprofileemail"></a> `email` | `"Email"` |
 | <a id="property-contractormanagementprofileemployeridentificationnumber"></a> `employerIdentificationNumber` | `"Employer Identification Number (EIN)"` |
 | <a id="property-contractormanagementprofileform"></a> `form` | |
@@ -3363,7 +3365,7 @@ Translation keys for the `Employee.Compensation` i18n namespace.
 | `flsaStatusLabels.Owner` | `"Owner's draw"` |
 | `flsaStatusLabels.Salaried Nonexempt` | `"Salary/Eligible for overtime"` |
 | <a id="property-employeecompensationflsastatusplaceholder"></a> `flsaStatusPlaceholder` | `"Select classification..."` |
-| <a id="property-employeecompensationhamburgertitle"></a> `hamburgerTitle` | `"Job actions"` |
+| <a id="property-employeecompensationhamburgertitle"></a> `hamburgerTitle` | `"Actions for {{title}}"` |
 | <a id="property-employeecompensationhiredate"></a> `hireDate` | `"Start date"` |
 | <a id="property-employeecompensationjobtitle"></a> `jobTitle` | `"Job Title"` |
 | <a id="property-employeecompensationminimumwagedescription"></a> `minimumWageDescription` | `"What minimum wage requirement should compensation be adjusted to"` |
@@ -3515,7 +3517,7 @@ Translation keys for the `Employee.Deductions` i18n namespace.
 | <a id="property-employeedeductionsfrequencyrequired"></a> `frequencyRequired` | `"Frequency is required"` |
 | <a id="property-employeedeductionsgarnishmentoption"></a> `garnishmentOption` | `"Garnishment (a court-ordered deduction)"` |
 | <a id="property-employeedeductionsgarnishmenttype"></a> `garnishmentType` | `"Garnishment type"` |
-| <a id="property-employeedeductionshamburgertitle"></a> `hamburgerTitle` | `"Deduction actions menu"` |
+| <a id="property-employeedeductionshamburgertitle"></a> `hamburgerTitle` | `"Actions for {{description}}"` |
 | <a id="property-employeedeductionsincludedeductionsdescription"></a> `includeDeductionsDescription` | `"If you need to deduct money from this employee's paycheck (e.g. for Housing, Meals, or Transportation), you can choose either a one-time deduction or an ongoing deduction that occurs every pay period."` |
 | <a id="property-employeedeductionsincludedeductionsdescriptionv2"></a> `includeDeductionsDescriptionV2` | `"If you need to deduct money from this employee's paycheck (e.g. for child support, housing, meals, or transportation), you can choose either a one-time deduction or an ongoing deduction that occurs every pay period."` |
 | <a id="property-employeedeductionsincludedeductionsemptystate"></a> `includeDeductionsEmptyState` | `"You haven't added any deductions yet"` |
@@ -3774,7 +3776,7 @@ Translation keys for the `Employee.EmployeeList` i18n namespace.
 | <a id="property-employeeemployeelistemptytabledescription"></a> `emptyTableDescription` | `"Once you’ve added employees they will appear here"` |
 | <a id="property-employeeemployeelistemptytabletitle"></a> `emptyTableTitle` | `"No employees"` |
 | <a id="property-employeeemployeelistfederaltaxescta"></a> `federalTaxesCta` | `"Federal Taxes"` |
-| <a id="property-employeeemployeelisthamburgertitle"></a> `hamburgerTitle` | `"Employee actions menu"` |
+| <a id="property-employeeemployeelisthamburgertitle"></a> `hamburgerTitle` | `"Actions for {{name}}"` |
 | <a id="property-employeeemployeelistnamelabel"></a> `nameLabel` | `"Employee name"` |
 | <a id="property-employeeemployeelistreviewcta"></a> `reviewCta` | `"Review"` |
 | <a id="property-employeeemployeelistskipcta"></a> `skipCta` | `"I'll do this later"` |
@@ -4062,6 +4064,7 @@ Translation keys for the `Employee.Management.Compensation` i18n namespace.
 | `card.deleteJobDialog.description` | `"{{jobTitle}} will be permanently removed."` |
 | `card.deleteJobDialog.title` | `"Delete job?"` |
 | `card.editCta` | `"Edit"` |
+| `card.editCtaLabel` | `"Edit compensation"` |
 | `card.editJobCta` | `"Edit"` |
 | `card.effectiveDate` | `"Effective date"` |
 | `card.emptyState` | |
@@ -4366,7 +4369,7 @@ Translation keys for the `Employee.ManagementEmployeeList` i18n namespace.
 | `emptyState.onboarding` | |
 | `emptyState.onboarding.description` | `"Employees currently being onboarded will appear here"` |
 | `emptyState.onboarding.title` | `"There are no employees onboarding"` |
-| <a id="property-employeemanagementemployeelisthamburgertitle"></a> `hamburgerTitle` | `"Employee actions menu"` |
+| <a id="property-employeemanagementemployeelisthamburgertitle"></a> `hamburgerTitle` | `"Actions for {{name}}"` |
 | <a id="property-employeemanagementemployeelistjobtitlelabel"></a> `jobTitleLabel` | `"Job title"` |
 | <a id="property-employeemanagementemployeelistlastdaylabel"></a> `lastDayLabel` | `"Last day"` |
 | <a id="property-employeemanagementemployeelistnamelabel"></a> `nameLabel` | `"Employee name"` |
@@ -4449,6 +4452,7 @@ Translation keys for the `Employee.Management.HomeAddress` i18n namespace.
 | <a id="property-employeemanagementhomeaddresscancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementhomeaddresscard"></a> `card` | |
 | `card.manageCta` | `"Manage"` |
+| `card.manageCtaLabel` | `"Manage home address"` |
 | `card.noAddress` | `"No home address on file"` |
 | `card.title` | `"Home address"` |
 | <a id="property-employeemanagementhomeaddresschangecta"></a> `changeCta` | `"Change address"` |
@@ -4605,7 +4609,7 @@ Translation keys for the `Employee.Management.Paystubs` i18n namespace.
 | Property | Default value |
 | ------ | ------ |
 | <a id="property-employeemanagementpaystubscheckamount"></a> `checkAmount` | `"Check amount"` |
-| <a id="property-employeemanagementpaystubsdownloadcta"></a> `downloadCta` | `"Download paystub"` |
+| <a id="property-employeemanagementpaystubsdownloadcta"></a> `downloadCta` | `"Download paystub for {{payday}}"` |
 | <a id="property-employeemanagementpaystubsdownloaderror"></a> `downloadError` | `"Unable to download paystub"` |
 | <a id="property-employeemanagementpaystubsdownloadloadingmessage"></a> `downloadLoadingMessage` | `"Generating paystub…"` |
 | <a id="property-employeemanagementpaystubsemptystate"></a> `emptyState` | |
@@ -4635,6 +4639,7 @@ Translation keys for the `Employee.Management.Profile` i18n namespace.
 | `alerts.profileUpdated` | `"Profile updated"` |
 | <a id="property-employeemanagementprofiledateofbirth"></a> `dateOfBirth` | `"Date of birth"` |
 | <a id="property-employeemanagementprofileeditcta"></a> `editCta` | `"Edit"` |
+| <a id="property-employeemanagementprofileeditctalabel"></a> `editCtaLabel` | `"Edit basic details"` |
 | <a id="property-employeemanagementprofileform"></a> `form` | |
 | `form.cancelCta` | `"Cancel"` |
 | `form.dobLabel` | `"Date of birth"` |
@@ -4702,6 +4707,7 @@ Translation keys for the `Employee.Management.WorkAddress` i18n namespace.
 | <a id="property-employeemanagementworkaddressbackcta"></a> `backCta` | `"Back"` |
 | <a id="property-employeemanagementworkaddresscancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementworkaddresscardmanagecta"></a> `cardManageCta` | `"Manage"` |
+| <a id="property-employeemanagementworkaddresscardmanagectalabel"></a> `cardManageCtaLabel` | `"Manage work address"` |
 | <a id="property-employeemanagementworkaddresscardnoaddress"></a> `cardNoAddress` | `"No work address on file"` |
 | <a id="property-employeemanagementworkaddresscardtitle"></a> `cardTitle` | `"Work address"` |
 | <a id="property-employeemanagementworkaddresschangecta"></a> `changeCta` | `"Change address"` |
@@ -5776,6 +5782,10 @@ Translation keys for the `Payroll.PayrollEditEmployee` i18n namespace.
 | <a id="property-payrollpayrolleditemployeeadditionalhourscolumn"></a> `additionalHoursColumn` | `"Additional hours"` |
 | <a id="property-payrollpayrolleditemployeeaddreimbursementcta"></a> `addReimbursementCta` | `"Add one-time reimbursement"` |
 | <a id="property-payrollpayrolleditemployeeaddreimbursementlink"></a> `addReimbursementLink` | `"Add one-time reimbursement"` |
+| <a id="property-payrollpayrolleditemployeealreadysubmitted"></a> `alreadySubmitted` | |
+| `alreadySubmitted.backCta` | `"Back to payroll"` |
+| `alreadySubmitted.description` | `"It can no longer be edited. To make changes, cancel the payroll and run it again."` |
+| `alreadySubmitted.title` | `"This payroll has already been submitted"` |
 | <a id="property-payrollpayrolleditemployeebreadcrumblabel"></a> `breadcrumbLabel` | `"{{firstName}} {{lastName}}"` |
 | <a id="property-payrollpayrolleditemployeecancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-payrollpayrolleditemployeecancelreimbursementcta"></a> `cancelReimbursementCta` | `"Cancel reimbursement"` |
