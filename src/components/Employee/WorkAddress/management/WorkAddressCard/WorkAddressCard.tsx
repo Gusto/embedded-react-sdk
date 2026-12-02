@@ -68,7 +68,12 @@ function WorkAddressCardContent({ employeeId, onEvent, LoaderComponent }: WorkAd
           <Components.BoxHeader
             title={t('cardTitle')}
             action={
-              <Components.Button variant="secondary" onClick={handleEdit} isDisabled={isLoading}>
+              <Components.Button
+                variant="secondary"
+                aria-label={t('cardManageCtaLabel')}
+                onClick={handleEdit}
+                isDisabled={isLoading}
+              >
                 {t('cardManageCta')}
               </Components.Button>
             }

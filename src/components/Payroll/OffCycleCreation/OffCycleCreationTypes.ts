@@ -52,9 +52,9 @@ export interface OffCycleCreationPresentationProps {
   onViewBlockersClick?: () => void
   /** Whether the off-cycle create mutation is in flight. */
   isPending?: boolean
-  /** Earliest selectable payment date for direct deposit (today plus the ACH lead time). */
+  /** Earliest payment date the API accepts for direct deposit (Pacific time, bank business days). */
   minCheckDate: Date
-  /** Earliest selectable payment date when the payroll is check-only (today). */
+  /** Earliest selectable payment date when the payroll is check-only (today in Pacific time). */
   minCheckOnlyDate: Date
   /** Latest selectable date for start date, end date, and payment date (1 year from today). */
   maxDate: Date

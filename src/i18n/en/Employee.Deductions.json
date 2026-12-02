@@ -71,7 +71,7 @@
   "recurringAmount": "{{value}} per paycheck",
   "nonRecurringText": "One-time",
   "emptyListMessage": "Once added, your deductions will appear here.",
-  "hamburgerTitle": "Deduction actions menu",
+  "hamburgerTitle": "Actions for {{description}}",
   "editCta": "Edit deduction",
   "deleteCta": "Delete deduction",
   "deleteDeductionDialog": {

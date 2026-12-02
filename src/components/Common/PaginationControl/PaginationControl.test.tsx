@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, test, expect, vi } from 'vitest'
 import { PaginationControl } from './PaginationControl'
 import type { PaginationControlProps } from './PaginationControlTypes'
@@ -102,5 +102,13 @@ describe('PaginationControl page-size options', () => {
   test('never hides the currently selected itemsPerPage, even if it would otherwise be filtered out', () => {
     renderPaginationControl({ totalCount: 11, itemsPerPage: 50 })
     expect(getVisibleOptionValues()).toEqual(['5', '10', '25', '50'])
+  })
+})
+
+describe('PaginationControl semantics', () => {
+  test('renders a navigation landmark with the buttons in a list', () => {
+    renderPaginationControl({ totalCount: 20 })
+    const nav = screen.getByRole('navigation')
+    expect(within(nav).getAllByRole('listitem')).toHaveLength(4)
   })
 })

@@ -18,7 +18,7 @@ describe('ProfileCard', () => {
     renderWithProviders(<ProfileCard employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Edit' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Edit basic details/ })).toBeEnabled()
     })
 
     expect(screen.getByText('Basic details')).toBeInTheDocument()
@@ -29,10 +29,10 @@ describe('ProfileCard', () => {
     renderWithProviders(<ProfileCard employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Edit' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Edit basic details/ })).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByRole('button', { name: /^Edit basic details/ }))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.EMPLOYEE_MANAGEMENT_PROFILE_EDIT_REQUESTED,
