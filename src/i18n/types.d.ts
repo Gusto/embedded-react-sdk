@@ -6945,7 +6945,7 @@ export namespace Translations {
     paymentMethod: string
     /** @defaultValue `"Not available"` */
     noPaymentMethod: string
-    /** @defaultValue `"Download paystub"` */
+    /** @defaultValue `"Download paystub for {{payday}}"` */
     downloadCta: string
     /** @defaultValue `"Unable to download paystub"` */
     downloadError: string

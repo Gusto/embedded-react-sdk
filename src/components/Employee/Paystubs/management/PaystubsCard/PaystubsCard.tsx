@@ -200,7 +200,9 @@ function PaystubsCardReady({
       return (
         <Components.ButtonIcon
           variant="tertiary"
-          aria-label={t('downloadCta')}
+          aria-label={t('downloadCta', {
+            payday: formatDateLongWithYear(payStub.checkDate) || '',
+          })}
           isDisabled={!payStub.payrollUuid}
           isLoading={isDownloading}
           onClick={() => {
