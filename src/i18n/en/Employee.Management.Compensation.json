@@ -12,6 +12,7 @@
   "card": {
     "title": "Compensation",
     "editCta": "Edit",
+    "editCtaLabel": "Edit compensation",
     "jobTitle": "Job title",
     "type": "Type",
     "types": {

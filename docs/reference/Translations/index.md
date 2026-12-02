@@ -2467,6 +2467,7 @@ Translation keys for the `Contractor.Management.Profile` i18n namespace.
 | <a id="property-contractormanagementprofilealerts"></a> `alerts` | |
 | `alerts.profileUpdated` | `"Profile updated"` |
 | <a id="property-contractormanagementprofileeditcta"></a> `editCta` | `"Edit"` |
+| <a id="property-contractormanagementprofileeditctalabel"></a> `editCtaLabel` | `"Edit basic details"` |
 | <a id="property-contractormanagementprofileemail"></a> `email` | `"Email"` |
 | <a id="property-contractormanagementprofileemployeridentificationnumber"></a> `employerIdentificationNumber` | `"Employer Identification Number (EIN)"` |
 | <a id="property-contractormanagementprofileform"></a> `form` | |
@@ -4063,6 +4064,7 @@ Translation keys for the `Employee.Management.Compensation` i18n namespace.
 | `card.deleteJobDialog.description` | `"{{jobTitle}} will be permanently removed."` |
 | `card.deleteJobDialog.title` | `"Delete job?"` |
 | `card.editCta` | `"Edit"` |
+| `card.editCtaLabel` | `"Edit compensation"` |
 | `card.editJobCta` | `"Edit"` |
 | `card.effectiveDate` | `"Effective date"` |
 | `card.emptyState` | |
@@ -4450,6 +4452,7 @@ Translation keys for the `Employee.Management.HomeAddress` i18n namespace.
 | <a id="property-employeemanagementhomeaddresscancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementhomeaddresscard"></a> `card` | |
 | `card.manageCta` | `"Manage"` |
+| `card.manageCtaLabel` | `"Manage home address"` |
 | `card.noAddress` | `"No home address on file"` |
 | `card.title` | `"Home address"` |
 | <a id="property-employeemanagementhomeaddresschangecta"></a> `changeCta` | `"Change address"` |
@@ -4606,7 +4609,7 @@ Translation keys for the `Employee.Management.Paystubs` i18n namespace.
 | Property | Default value |
 | ------ | ------ |
 | <a id="property-employeemanagementpaystubscheckamount"></a> `checkAmount` | `"Check amount"` |
-| <a id="property-employeemanagementpaystubsdownloadcta"></a> `downloadCta` | `"Download paystub"` |
+| <a id="property-employeemanagementpaystubsdownloadcta"></a> `downloadCta` | `"Download paystub for {{payday}}"` |
 | <a id="property-employeemanagementpaystubsdownloaderror"></a> `downloadError` | `"Unable to download paystub"` |
 | <a id="property-employeemanagementpaystubsdownloadloadingmessage"></a> `downloadLoadingMessage` | `"Generating paystub…"` |
 | <a id="property-employeemanagementpaystubsemptystate"></a> `emptyState` | |
@@ -4636,6 +4639,7 @@ Translation keys for the `Employee.Management.Profile` i18n namespace.
 | `alerts.profileUpdated` | `"Profile updated"` |
 | <a id="property-employeemanagementprofiledateofbirth"></a> `dateOfBirth` | `"Date of birth"` |
 | <a id="property-employeemanagementprofileeditcta"></a> `editCta` | `"Edit"` |
+| <a id="property-employeemanagementprofileeditctalabel"></a> `editCtaLabel` | `"Edit basic details"` |
 | <a id="property-employeemanagementprofileform"></a> `form` | |
 | `form.cancelCta` | `"Cancel"` |
 | `form.dobLabel` | `"Date of birth"` |
@@ -4703,6 +4707,7 @@ Translation keys for the `Employee.Management.WorkAddress` i18n namespace.
 | <a id="property-employeemanagementworkaddressbackcta"></a> `backCta` | `"Back"` |
 | <a id="property-employeemanagementworkaddresscancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementworkaddresscardmanagecta"></a> `cardManageCta` | `"Manage"` |
+| <a id="property-employeemanagementworkaddresscardmanagectalabel"></a> `cardManageCtaLabel` | `"Manage work address"` |
 | <a id="property-employeemanagementworkaddresscardnoaddress"></a> `cardNoAddress` | `"No work address on file"` |
 | <a id="property-employeemanagementworkaddresscardtitle"></a> `cardTitle` | `"Work address"` |
 | <a id="property-employeemanagementworkaddresschangecta"></a> `changeCta` | `"Change address"` |

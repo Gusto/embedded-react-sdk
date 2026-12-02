@@ -6,7 +6,7 @@
   "grossPay": "Gross pay",
   "paymentMethod": "Payment method",
   "noPaymentMethod": "Not available",
-  "downloadCta": "Download paystub",
+  "downloadCta": "Download paystub for {{payday}}",
   "downloadError": "Unable to download paystub",
   "downloadLoadingMessage": "Generating paystub…",
   "listEmptyPlaceholder": "No value",

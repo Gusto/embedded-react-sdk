@@ -3574,6 +3574,8 @@ export namespace Translations {
     title: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit basic details"` */
+    editCtaLabel: string
     /** @defaultValue `"Legal name"` */
     legalName: string
     /** @defaultValue `"Start date"` */
@@ -6122,6 +6124,8 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Edit"` */
       editCta: string
+      /** @defaultValue `"Edit compensation"` */
+      editCtaLabel: string
       /** @defaultValue `"Job title"` */
       jobTitle: string
       /** @defaultValue `"Type"` */
@@ -6710,6 +6714,8 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Manage"` */
       manageCta: string
+      /** @defaultValue `"Manage home address"` */
+      manageCtaLabel: string
       /** @defaultValue `"No home address on file"` */
       noAddress: string
     }
@@ -6945,7 +6951,7 @@ export namespace Translations {
     paymentMethod: string
     /** @defaultValue `"Not available"` */
     noPaymentMethod: string
-    /** @defaultValue `"Download paystub"` */
+    /** @defaultValue `"Download paystub for {{payday}}"` */
     downloadCta: string
     /** @defaultValue `"Unable to download paystub"` */
     downloadError: string
@@ -6966,6 +6972,8 @@ export namespace Translations {
     title: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit basic details"` */
+    editCtaLabel: string
     /** @defaultValue `"Legal name"` */
     legalName: string
     /** @defaultValue `"Start date"` */
@@ -7056,6 +7064,8 @@ export namespace Translations {
     cardTitle: string
     /** @defaultValue `"Manage"` */
     cardManageCta: string
+    /** @defaultValue `"Manage work address"` */
+    cardManageCtaLabel: string
     /** @defaultValue `"No work address on file"` */
     cardNoAddress: string
     /** @defaultValue `"Work address"` */
