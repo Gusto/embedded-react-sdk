@@ -1,6 +1,7 @@
 {
   "title": "Basic details",
   "editCta": "Edit",
+  "editCtaLabel": "Edit basic details",
   "legalName": "Legal name",
   "startDate": "Start date",
   "socialSecurityNumber": "Social security number",

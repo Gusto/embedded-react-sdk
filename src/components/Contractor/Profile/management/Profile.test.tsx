@@ -41,7 +41,7 @@ describe('Profile (management block)', () => {
     renderWithProviders(<Profile contractorId="contractor-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Edit' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Edit basic details/ })).toBeEnabled()
     })
 
     expect(screen.getByText('Basic details')).toBeInTheDocument()
@@ -53,10 +53,10 @@ describe('Profile (management block)', () => {
     renderWithProviders(<Profile contractorId="contractor-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Edit' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Edit basic details/ })).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByRole('button', { name: /^Edit basic details/ }))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
@@ -74,9 +74,9 @@ describe('Profile (management block)', () => {
     renderWithProviders(<Profile contractorId="contractor-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Edit' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Edit basic details/ })).toBeEnabled()
     })
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByRole('button', { name: /^Edit basic details/ }))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument()
@@ -84,7 +84,7 @@ describe('Profile (management block)', () => {
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /^Edit basic details/ })).toBeInTheDocument()
     })
 
     expect(screen.queryByText('Profile updated')).toBeNull()
@@ -113,9 +113,9 @@ describe('Profile (management block)', () => {
     renderWithProviders(<Profile contractorId="contractor-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Edit' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Edit basic details/ })).toBeEnabled()
     })
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByRole('button', { name: /^Edit basic details/ }))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
@@ -130,7 +130,7 @@ describe('Profile (management block)', () => {
       { timeout: 5000 },
     )
 
-    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Edit basic details/ })).toBeInTheDocument()
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.CONTRACTOR_MANAGEMENT_PROFILE_UPDATED,
       expect.any(Object),

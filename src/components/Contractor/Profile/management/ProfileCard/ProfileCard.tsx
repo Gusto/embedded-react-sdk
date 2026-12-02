@@ -107,6 +107,7 @@ function ProfileCardContent({ contractorId, onEvent, LoaderComponent }: ProfileC
             action={
               <Components.Button
                 variant="secondary"
+                aria-label={t('editCtaLabel')}
                 onClick={handleEdit}
                 isDisabled={isContractorLoading}
               >

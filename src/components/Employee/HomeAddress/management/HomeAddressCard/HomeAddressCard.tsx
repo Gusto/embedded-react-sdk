@@ -69,7 +69,12 @@ function HomeAddressCardContent({ employeeId, onEvent, LoaderComponent }: HomeAd
           <Components.BoxHeader
             title={t('card.title')}
             action={
-              <Components.Button variant="secondary" onClick={handleManage} isDisabled={isLoading}>
+              <Components.Button
+                variant="secondary"
+                aria-label={t('card.manageCtaLabel')}
+                onClick={handleManage}
+                isDisabled={isLoading}
+              >
                 {t('card.manageCta')}
               </Components.Button>
             }
