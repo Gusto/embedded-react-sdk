@@ -117,7 +117,7 @@ describe('JobsListPresentation', () => {
 
     const cards = await screen.findAllByTestId('data-card')
     const primaryCard = cards.find(card => card.textContent.includes('Primary Job'))!
-    await user.click(within(primaryCard).getByRole('button', { name: 'Job actions' }))
+    await user.click(within(primaryCard).getByRole('button', { name: /^Actions for/ }))
 
     expect(screen.getByRole('menuitem', { name: 'Edit' })).toBeInTheDocument()
     expect(screen.queryByRole('menuitem', { name: 'Delete' })).not.toBeInTheDocument()
@@ -136,7 +136,7 @@ describe('JobsListPresentation', () => {
 
     const cards = await screen.findAllByTestId('data-card')
     const additionalCard = cards.find(card => card.textContent.includes('Additional Job'))!
-    await user.click(within(additionalCard).getByRole('button', { name: 'Job actions' }))
+    await user.click(within(additionalCard).getByRole('button', { name: /^Actions for/ }))
 
     await user.click(screen.getByRole('menuitem', { name: 'Delete' }))
 
@@ -150,7 +150,7 @@ describe('JobsListPresentation', () => {
 
     const cards = await screen.findAllByTestId('data-card')
     const card = cards[0]!
-    await user.click(within(card).getByRole('button', { name: 'Job actions' }))
+    await user.click(within(card).getByRole('button', { name: /^Actions for/ }))
 
     await user.click(screen.getByRole('menuitem', { name: 'Edit' }))
 

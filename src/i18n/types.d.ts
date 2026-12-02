@@ -3574,6 +3574,8 @@ export namespace Translations {
     title: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit basic details"` */
+    editCtaLabel: string
     /** @defaultValue `"Legal name"` */
     legalName: string
     /** @defaultValue `"Start date"` */
@@ -5065,7 +5067,7 @@ export namespace Translations {
       /** @defaultValue `"Salary/Eligible for overtime"` */
       'Salaried Nonexempt': string
     }
-    /** @defaultValue `"Job actions"` */
+    /** @defaultValue `"Actions for {{title}}"` */
     hamburgerTitle: string
     /** @defaultValue `"Job Title"` */
     jobTitle: string
@@ -5339,7 +5341,7 @@ export namespace Translations {
     nonRecurringText: string
     /** @defaultValue `"Once added, your deductions will appear here."` */
     emptyListMessage: string
-    /** @defaultValue `"Deduction actions menu"` */
+    /** @defaultValue `"Actions for {{description}}"` */
     hamburgerTitle: string
     /** @defaultValue `"Edit deduction"` */
     editCta: string
@@ -5722,7 +5724,7 @@ export namespace Translations {
     emptyTableTitle: string
     /** @defaultValue `"Federal Taxes"` */
     federalTaxesCta: string
-    /** @defaultValue `"Employee actions menu"` */
+    /** @defaultValue `"Actions for {{name}}"` */
     hamburgerTitle: string
     /** @defaultValue `"Employee name"` */
     nameLabel: string
@@ -6122,6 +6124,8 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Edit"` */
       editCta: string
+      /** @defaultValue `"Edit compensation"` */
+      editCtaLabel: string
       /** @defaultValue `"Job title"` */
       jobTitle: string
       /** @defaultValue `"Type"` */
@@ -6710,6 +6714,8 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Manage"` */
       manageCta: string
+      /** @defaultValue `"Manage home address"` */
+      manageCtaLabel: string
       /** @defaultValue `"No home address on file"` */
       noAddress: string
     }
@@ -6945,7 +6951,7 @@ export namespace Translations {
     paymentMethod: string
     /** @defaultValue `"Not available"` */
     noPaymentMethod: string
-    /** @defaultValue `"Download paystub"` */
+    /** @defaultValue `"Download paystub for {{payday}}"` */
     downloadCta: string
     /** @defaultValue `"Unable to download paystub"` */
     downloadError: string
@@ -6966,6 +6972,8 @@ export namespace Translations {
     title: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit basic details"` */
+    editCtaLabel: string
     /** @defaultValue `"Legal name"` */
     legalName: string
     /** @defaultValue `"Start date"` */
@@ -7056,6 +7064,8 @@ export namespace Translations {
     cardTitle: string
     /** @defaultValue `"Manage"` */
     cardManageCta: string
+    /** @defaultValue `"Manage work address"` */
+    cardManageCtaLabel: string
     /** @defaultValue `"No work address on file"` */
     cardNoAddress: string
     /** @defaultValue `"Work address"` */
@@ -7189,7 +7199,7 @@ export namespace Translations {
     cancelSelfOnboardingCta: string
     /** @defaultValue `"Delete employee"` */
     cancelCta: string
-    /** @defaultValue `"Employee actions menu"` */
+    /** @defaultValue `"Actions for {{name}}"` */
     hamburgerTitle: string
     /** @defaultValue `"List of employees"` */
     employeeListLabel: string
@@ -8738,6 +8748,14 @@ export namespace Translations {
     additionalHoursColumn: string
     /** @defaultValue `"Type"` */
     timeOffTypeColumn: string
+    alreadySubmitted: {
+      /** @defaultValue `"This payroll has already been submitted"` */
+      title: string
+      /** @defaultValue `"It can no longer be edited. To make changes, cancel the payroll and run it again."` */
+      description: string
+      /** @defaultValue `"Back to payroll"` */
+      backCta: string
+    }
   }
   /** Translation keys for the `Payroll.PayrollFlow` i18n namespace. */
   export interface PayrollPayrollFlow {
@@ -9605,6 +9623,14 @@ export namespace Translations {
     preapprovedHoursColumn: string
     /** @defaultValue `"Additional hours"` */
     additionalHoursColumn: string
+    alreadySubmitted: {
+      /** @defaultValue `"This payroll has already been submitted"` */
+      title: string
+      /** @defaultValue `"It can no longer be edited. To make changes, cancel the payroll and run it again."` */
+      description: string
+      /** @defaultValue `"Back to payroll"` */
+      backCta: string
+    }
   }
   /** Translation keys for the `Payroll.TransitionConfiguration` i18n namespace. */
   export interface PayrollTransitionConfiguration {
@@ -9814,6 +9840,8 @@ export namespace Translations {
     labels: {
       /** @defaultValue `"Items per page"` */
       paginationControlCountLabel: string
+      /** @defaultValue `"Pagination"` */
+      paginationNavLabel: string
       /** @defaultValue `"Fetching data..."` */
       paginationFetchingLabel: string
       /** @defaultValue `"Open menu"` */

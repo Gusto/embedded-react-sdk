@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { addBusinessDays, addYears } from '@/helpers/dateFormatting'
+import { addYears } from '@/helpers/dateFormatting'
+import { getPacificToday, getSoonestDirectDepositCheckDate } from '@/helpers/bankBusinessDays'
 
 const DEFAULT_ACH_LEAD_TIME_BUSINESS_DAYS = 2
 
@@ -20,16 +21,18 @@ export function useOffCyclePayPeriodDateValidation(
     return now
   }, [])
 
-  const minCheckDate = useMemo(() => {
-    return addBusinessDays(today, paymentSpeedDays)
-  }, [today, paymentSpeedDays])
+  const minCheckDate = useMemo(
+    () => getSoonestDirectDepositCheckDate(paymentSpeedDays),
+    [paymentSpeedDays],
+  )
+  const minCheckOnlyDate = useMemo(() => getPacificToday(), [])
 
   const maxDate = useMemo(() => addYears(today, PAY_PERIOD_WINDOW_YEARS), [today])
   const minPayPeriodDate = useMemo(() => addYears(today, -PAY_PERIOD_WINDOW_YEARS), [today])
 
   return {
-    today,
     minCheckDate,
+    minCheckOnlyDate,
     maxDate,
     minPayPeriodDate,
     paymentSpeedDays,

@@ -76,7 +76,11 @@ export const DataView = <T,>({
           isFetching={isFetching}
         />
       )}
-      {pagination && <PaginationControl {...pagination} isFetching={isFetching} />}
+      {pagination && (
+        <div className={isWithinBox ? styles.paginationWithinBox : undefined}>
+          <PaginationControl {...pagination} isFetching={isFetching} />
+        </div>
+      )}
     </div>
   )
 }

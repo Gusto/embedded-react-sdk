@@ -668,18 +668,20 @@ export const PayrollEditEmployeePresentation = ({
             <Heading as="h1" styledAs={isSmallOrGreater ? 'h2' : 'h4'}>
               {t('pageTitle', { employeeName })}
             </Heading>
-            {isSmallOrGreater ? (
-              <Flex flexDirection="column" gap={6}>
-                <Text as="span" size="lg" weight="semibold">
-                  {formattedCurrentGrossPay}
-                </Text>
-                <Text className={styles.grossPayLabel}>{t('grossPayLabel')}</Text>
-              </Flex>
-            ) : (
-              <Heading as="h2" styledAs="h6" className={styles.grossPayLabel}>
-                {t('grossPayLabelMobile', { grossPay: formattedCurrentGrossPay })}
-              </Heading>
-            )}
+            <div role="status">
+              {isSmallOrGreater ? (
+                <Flex flexDirection="column" gap={6}>
+                  <Text as="span" size="lg" weight="semibold">
+                    {formattedCurrentGrossPay}
+                  </Text>
+                  <Text className={styles.grossPayLabel}>{t('grossPayLabel')}</Text>
+                </Flex>
+              ) : (
+                <Heading as="h2" styledAs="h6" className={styles.grossPayLabel}>
+                  {t('grossPayLabelMobile', { grossPay: formattedCurrentGrossPay })}
+                </Heading>
+              )}
+            </div>
           </Flex>
           {isSmallOrGreater && actions}
         </Flex>

@@ -1,5 +1,48 @@
 # Changelog
 
+## [0.60.0](https://github.com/Gusto/embedded-react-sdk/compare/v0.59.2...v0.60.0) (2026-11-30)
+
+### ⚠ BREAKING CHANGES
+
+- In `EmployeeManagement.EmployeeList`, the "Edit employee" action for an employee who hasn't finished onboarding is now "Continue onboarding". For an employee who was invited to self-onboard, finished, and is awaiting admin review, it's now "Review employee". Both actions fire `employee/management/continueOnboarding` instead of `employee/update`, with `employeeId` and `onboardingStatus` in the event payload ([#3167](https://github.com/Gusto/embedded-react-sdk/issues/3167)).
+
+  `EmployeeManagement.EmployeeListFlow` handles this event for you by rendering `EmployeeOnboarding.OnboardingExecutionFlow` for that employee, so no change is needed if you use the flow. If you render `EmployeeManagement.EmployeeList` on its own and handle its events in `onEvent`, handle both events. "Edit employee" still fires `employee/update` for employees who finished onboarding:
+
+  ```tsx
+  // Before
+  onEvent={(eventType, data) => {
+    if (eventType === componentEvents.EMPLOYEE_UPDATE) {
+      openEmployee(data.employeeId)
+    }
+  }}
+
+  // After
+  onEvent={(eventType, data) => {
+    if (eventType === componentEvents.EMPLOYEE_UPDATE) {
+      // Employee finished onboarding (edit)
+      openEmployee(data.employeeId)
+    }
+    if (eventType === componentEvents.EMPLOYEE_MANAGEMENT_CONTINUE_ONBOARDING) {
+      // Employee still onboarding (continue or review)
+      continueOnboarding(data.employeeId)
+    }
+  }}
+  ```
+
+### Features & Enhancements
+
+- `EmployeeManagement.EmployeeList` now offers the same actions as `EmployeeOnboarding.EmployeeList` for employees who are still onboarding: "Continue onboarding", "Review employee", "Cancel self-onboarding" (with confirmation), and "Delete employee" (previously "Cancel onboarding"). "Edit employee" remains for employees who finished onboarding ([#3167](https://github.com/Gusto/embedded-react-sdk/issues/3167))
+
+### Fixes
+
+- Cap the upcoming payroll date range end date at 3 months out ([#3190](https://github.com/Gusto/embedded-react-sdk/issues/3190))
+- Treat cleared fields as zero in contractor payments ([#3213](https://github.com/Gusto/embedded-react-sdk/issues/3213))
+- Stabilize the `useSanitizedObservability` return value ([#3214](https://github.com/Gusto/embedded-react-sdk/issues/3214))
+
+### Chores & Maintenance
+
+- Bump dependencies (`@hookform/resolvers`, `dompurify`, `i18next`, `react-i18next`, `react-router-dom`) and dev tooling
+
 ## [0.59.2](https://github.com/Gusto/embedded-react-sdk/compare/v0.59.1...v0.59.2) (2026-11-24)
 
 ### Features & Enhancements

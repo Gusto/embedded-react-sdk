@@ -74,7 +74,7 @@ describe('EmployeeList', () => {
 
     await screen.findByText('Ada Lovelace')
 
-    await user.click(screen.getByRole('button', { name: 'Employee actions menu' }))
+    await user.click(screen.getByRole('button', { name: /^Actions for/ }))
     await user.click(await screen.findByText('Review'))
 
     await waitFor(() => {
@@ -91,6 +91,28 @@ describe('EmployeeList', () => {
         onboardingStatus: 'self_onboarding_awaiting_admin_review',
       }),
     )
+  })
+
+  it("labels the row menu button with the employee's name without HTML escaping", async () => {
+    server.use(
+      handleGetCompanyEmployees(() =>
+        HttpResponse.json([
+          {
+            uuid: 'employee-with-apostrophe',
+            first_name: 'Sean',
+            last_name: "O'Brien",
+            onboarded: false,
+            onboarding_status: 'self_onboarding_completed_by_employee',
+          },
+        ]),
+      ),
+    )
+
+    renderWithProviders(<EmployeeList companyId="some-company-uuid" onEvent={() => {}} />)
+
+    await screen.findByText("Sean O'Brien")
+
+    expect(screen.getByRole('button', { name: "Actions for Sean O'Brien" })).toBeInTheDocument()
   })
 
   it('hides Continue button by default when employees are present', async () => {
