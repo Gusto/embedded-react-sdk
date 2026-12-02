@@ -172,7 +172,7 @@ describe('PayrollLanding', () => {
       })
 
       // Click the menu button for the first payroll
-      const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+      const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
       await user.click(menuButtons[0]!)
 
       // Click "View payroll receipt"
@@ -202,7 +202,7 @@ describe('PayrollLanding', () => {
       })
 
       // Click the menu button for the first payroll
-      const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+      const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
       await user.click(menuButtons[0]!)
 
       // Click "View payroll summary"
@@ -242,7 +242,7 @@ describe('PayrollLanding', () => {
       })
 
       // Click menu and view receipt
-      const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+      const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
       await user.click(menuButtons[0]!)
 
       await waitFor(() => {

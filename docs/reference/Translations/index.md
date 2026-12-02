@@ -5747,6 +5747,7 @@ Translation keys for the `Payroll.PayrollConfiguration` i18n namespace.
 | `editMenu.edit` | `"Edit"` |
 | `editMenu.setNetEarnings` | `"Set employee net earnings"` |
 | `editMenu.skip` | `"Skip employee"` |
+| `editMenu.triggerLabel` | `"More options for {{name}}"` |
 | `editMenu.unskip` | `"Unskip employee"` |
 | <a id="property-payrollpayrollconfigurationemployeecompensationstitle"></a> `employeeCompensationsTitle` | `"Employee compensations"` |
 | <a id="property-payrollpayrollconfigurationexitflowcta"></a> `exitFlowCta` | `"Save and exit"` |
@@ -5903,6 +5904,7 @@ Translation keys for the `Payroll.PayrollHistory` i18n namespace.
 | `menu.cancelPayroll` | `"Cancel payroll"` |
 | `menu.viewReceipt` | `"View payroll receipt"` |
 | `menu.viewSummary` | `"View payroll summary"` |
+| <a id="property-payrollpayrollhistoryrowactionslabel"></a> `rowActionsLabel` | `"Payroll actions - {{payPeriod}}"` |
 | <a id="property-payrollpayrollhistorytitle"></a> `title` | `"Payroll history"` |
 
 ***
@@ -5971,6 +5973,7 @@ Translation keys for the `Payroll.PayrollList` i18n namespace.
 | `offCycleCta.title` | `"Run an off-cycle payroll"` |
 | <a id="property-payrollpayrolllistpayrollmenulabel"></a> `payrollMenuLabel` | `"Payroll actions"` |
 | <a id="property-payrollpayrolllistpayrollslistlabel"></a> `payrollsListLabel` | `"Payrolls"` |
+| <a id="property-payrollpayrolllistpayrolltriggerlabel"></a> `payrollTriggerLabel` | `"Payroll actions - {{payPeriod}}"` |
 | <a id="property-payrollpayrolllistrunpayrolltitle"></a> `runPayrollTitle` | `"Run Payroll"` |
 | <a id="property-payrollpayrolllistskippayrollcta"></a> `skipPayrollCta` | `"Skip payroll"` |
 | <a id="property-payrollpayrolllistskippayrolldialog"></a> `skipPayrollDialog` | |

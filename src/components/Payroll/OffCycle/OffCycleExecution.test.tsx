@@ -270,7 +270,7 @@ describe('OffCycleExecution - prepare call stability', () => {
 
     const configurationPrepareCount = prepareCallCount
 
-    const editButton = await screen.findByRole('button', { name: 'Edit' })
+    const editButton = await screen.findByRole('button', { name: /^More options for/ })
     await user.click(editButton)
     const editMenuItem = await screen.findByRole('menuitem', { name: 'Edit' })
     await user.click(editMenuItem)
@@ -344,7 +344,7 @@ describe('OffCycleExecution - edit employee hours round-trip', () => {
     })
     expect(screen.getByText('40.0')).toBeInTheDocument()
 
-    const editButton = await screen.findByRole('button', { name: 'Edit' })
+    const editButton = await screen.findByRole('button', { name: /^More options for/ })
     await user.click(editButton)
     const editMenuItem = await screen.findByRole('menuitem', { name: 'Edit' })
     await user.click(editMenuItem)

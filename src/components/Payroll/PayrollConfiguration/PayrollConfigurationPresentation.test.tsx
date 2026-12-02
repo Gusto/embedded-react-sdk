@@ -283,7 +283,7 @@ describe('PayrollConfigurationPresentation', () => {
 
     renderWithProviders(<PayrollConfigurationPresentation {...defaultProps} onEdit={onEdit} />)
 
-    const button = await screen.findByRole('button', { name: 'Edit' })
+    const button = await screen.findByRole('button', { name: /^More options for/ })
     await user.click(button)
 
     const menuItem = await screen.findByRole('menuitem', { name: 'Edit' })
@@ -291,6 +291,26 @@ describe('PayrollConfigurationPresentation', () => {
     await user.click(menuItem)
 
     expect(onEdit).toHaveBeenCalledWith(mockEmployeeDetails[0])
+  })
+
+  it('names the row menu button with the unescaped employee name', async () => {
+    const employeeWithApostrophe: Employee = {
+      uuid: 'emp-1',
+      firstName: 'Sean',
+      lastName: "O'Brien",
+      paymentMethod: EmployeePaymentMethod1.DirectDeposit,
+    }
+
+    renderWithProviders(
+      <PayrollConfigurationPresentation
+        {...defaultProps}
+        employeeDetails={[employeeWithApostrophe]}
+      />,
+    )
+
+    expect(
+      await screen.findByRole('button', { name: "More options for Sean O'Brien" }),
+    ).toBeInTheDocument()
   })
 
   it('disables calculate button when isCalculateDisabled is true', async () => {

@@ -9,6 +9,7 @@
     "selectDates": "Select dates",
     "triggerLabel": "Filter by date, {{selection}}"
   },
+  "rowActionsLabel": "Payroll actions - {{payPeriod}}",
   "dataView": {
     "label": "Payroll history"
   },

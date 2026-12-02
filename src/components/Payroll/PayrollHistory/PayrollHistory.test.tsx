@@ -118,7 +118,7 @@ describe('PayrollHistory', () => {
       })
 
       // Find and click the first hamburger menu
-      const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+      const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
       await user.click(menuButtons[0]!)
 
       // Click the view summary option
@@ -143,7 +143,7 @@ describe('PayrollHistory', () => {
         expect(screen.getByText('December 1–December 15, 2024')).toBeInTheDocument()
       })
 
-      const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+      const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
       await user.click(menuButtons[0]!)
 
       await waitFor(() => {
@@ -180,7 +180,7 @@ describe('PayrollHistory', () => {
         expect(screen.getByText('December 1–December 15, 2024')).toBeInTheDocument()
       })
 
-      const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+      const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
       await user.click(menuButtons[0]!)
 
       // Should show cancel option for processed payroll before cutoff
@@ -213,7 +213,7 @@ describe('PayrollHistory', () => {
         expect(screen.getByText('December 1–December 15, 2024')).toBeInTheDocument()
       })
 
-      const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+      const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
       await user.click(menuButtons[0]!)
 
       await waitFor(() => {
@@ -265,7 +265,7 @@ describe('PayrollHistory', () => {
         expect(screen.getByText('December 1–December 15, 2024')).toBeInTheDocument()
       })
 
-      const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+      const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
       await user.click(menuButtons[0]!)
 
       await waitFor(() => {
@@ -340,7 +340,7 @@ describe('PayrollHistory', () => {
       renderWithProviders(<PayrollHistory {...defaultProps} />)
 
       await waitFor(() => {
-        const menuButtons = screen.getAllByRole('button', { name: /open menu/i })
+        const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
         expect(menuButtons.length).toBeGreaterThan(0)
       })
     })

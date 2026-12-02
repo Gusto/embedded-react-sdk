@@ -399,7 +399,7 @@ describe('PayrollList', () => {
 
   describe('skip payroll', () => {
     const openSkipDialog = async (user: ReturnType<typeof userEvent.setup>) => {
-      await user.click(await screen.findByRole('button', { name: /open menu/i }))
+      await user.click(await screen.findByRole('button', { name: /payroll actions/i }))
       await user.click(screen.getByText('Skip payroll'))
       await user.click(await screen.findByRole('button', { name: 'Yes, skip payroll' }))
     }
@@ -488,7 +488,7 @@ describe('PayrollList', () => {
 
   describe('delete payroll', () => {
     const openDeleteDialog = async (user: ReturnType<typeof userEvent.setup>) => {
-      await user.click(await screen.findByRole('button', { name: /open menu/i }))
+      await user.click(await screen.findByRole('button', { name: /payroll actions/i }))
       await user.click(screen.getByText('Cancel payroll'))
       await user.click(await screen.findByRole('button', { name: 'Yes, cancel payroll' }))
     }
@@ -560,7 +560,7 @@ describe('PayrollList', () => {
       renderWithProviders(<PayrollList {...defaultProps} />)
 
       await screen.findByRole('button', { name: 'Run Payroll' })
-      expect(screen.queryByRole('button', { name: /open menu/i })).toBeNull()
+      expect(screen.queryByRole('button', { name: /payroll actions/i })).toBeNull()
     })
   })
 

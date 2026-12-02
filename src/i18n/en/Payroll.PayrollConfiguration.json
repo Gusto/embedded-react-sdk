@@ -22,6 +22,7 @@
   "skippedBadge": "Skipped",
   "unknownEmployeeFallback": "Unknown employee",
   "editMenu": {
+    "triggerLabel": "More options for {{name}}",
     "edit": "Edit",
     "skip": "Skip employee",
     "unskip": "Unskip employee",

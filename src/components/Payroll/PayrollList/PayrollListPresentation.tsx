@@ -436,6 +436,7 @@ export const PayrollListPresentation = ({
                 {hasMenuActions ? (
                   <HamburgerMenu
                     isLoading={canSkipPayroll ? isProcessingSkipPayroll : isProcessingDeletePayroll}
+                    triggerLabel={t('payrollTriggerLabel', { payPeriod: payPeriodString })}
                     menuLabel={t('payrollMenuLabel')}
                     items={menuItems}
                   />
