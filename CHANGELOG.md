@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.60.1](https://github.com/Gusto/embedded-react-sdk/compare/v0.60.0...v0.60.1) (2026-12-02)
+
+### Fixes
+
+- Fix missing horizontal padding on pagination inside a boxed `DataView` ([#3215](https://github.com/Gusto/embedded-react-sdk/issues/3215))
+- Only offer off-cycle payment dates the API accepts ([#3216](https://github.com/Gusto/embedded-react-sdk/issues/3216))
+- Stop calling payroll prepare once the payroll is submitted ([#3196](https://github.com/Gusto/embedded-react-sdk/issues/3196))
+- Improve screen reader support for radio and checkbox groups, which are now named by their legend ([#3226](https://github.com/Gusto/embedded-react-sdk/issues/3226))
+- Give row action menu buttons unique, row-specific accessible names, and name the menus "Actions" instead of "Menu" ([#3227](https://github.com/Gusto/embedded-react-sdk/issues/3227), [#3230](https://github.com/Gusto/embedded-react-sdk/issues/3230), [#3237](https://github.com/Gusto/embedded-react-sdk/issues/3237))
+- Give card Edit and Manage buttons descriptive accessible names ([#3232](https://github.com/Gusto/embedded-react-sdk/issues/3232))
+- Give paystub download buttons and the contractor W-9 download link unique, descriptive names ([#3231](https://github.com/Gusto/embedded-react-sdk/issues/3231), [#3240](https://github.com/Gusto/embedded-react-sdk/issues/3240))
+- Mark up pagination as a navigation landmark with list markup ([#3228](https://github.com/Gusto/embedded-react-sdk/issues/3228))
+- Hide decorative breadcrumb separators from screen readers ([#3234](https://github.com/Gusto/embedded-react-sdk/issues/3234))
+- Name the date range filter popover dialog ([#3235](https://github.com/Gusto/embedded-react-sdk/issues/3235))
+- Shorten the payroll summary table accessible name ([#3236](https://github.com/Gusto/embedded-react-sdk/issues/3236))
+- Use "Status" as the hidden column header on the pay schedule list ([#3238](https://github.com/Gusto/embedded-react-sdk/issues/3238))
+- Use correct heading levels on the Termination Summary, contractor document requirement titles, and gross pay amount ([#3225](https://github.com/Gusto/embedded-react-sdk/issues/3225), [#3223](https://github.com/Gusto/embedded-react-sdk/issues/3223), [#3233](https://github.com/Gusto/embedded-react-sdk/issues/3233))
+- Use description list markup on the employee documents overview ([#3229](https://github.com/Gusto/embedded-react-sdk/issues/3229))
+- Announce dynamic gross pay updates to screen readers ([#3224](https://github.com/Gusto/embedded-react-sdk/issues/3224))
+
+### Chores & Maintenance
+
+- Update dependencies including `i18next`, `@types/react`, and `@mswjs/interceptors` ([#3218](https://github.com/Gusto/embedded-react-sdk/issues/3218), [#3219](https://github.com/Gusto/embedded-react-sdk/issues/3219), [#3220](https://github.com/Gusto/embedded-react-sdk/issues/3220), [#3221](https://github.com/Gusto/embedded-react-sdk/issues/3221), [#3222](https://github.com/Gusto/embedded-react-sdk/issues/3222), [#3242](https://github.com/Gusto/embedded-react-sdk/issues/3242), [#3243](https://github.com/Gusto/embedded-react-sdk/issues/3243), [#3244](https://github.com/Gusto/embedded-react-sdk/issues/3244), [#3245](https://github.com/Gusto/embedded-react-sdk/issues/3245), [#3246](https://github.com/Gusto/embedded-react-sdk/issues/3246))
+
 ## [0.60.0](https://github.com/Gusto/embedded-react-sdk/compare/v0.59.2...v0.60.0) (2026-11-30)
 
 ### ⚠ BREAKING CHANGES
