@@ -230,7 +230,7 @@ describe('Dashboard', () => {
       expect(screen.getByText('Legal name')).toBeInTheDocument()
     })
 
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByRole('button', { name: /^Edit basic details/ }))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.EMPLOYEE_MANAGEMENT_PROFILE_EDIT_REQUESTED,
@@ -275,7 +275,7 @@ describe('Dashboard', () => {
       expect(screen.getByText('Legal name')).toBeInTheDocument()
     })
 
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByRole('button', { name: /^Edit basic details/ }))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
@@ -310,7 +310,7 @@ describe('Dashboard', () => {
       .getByRole('heading', { name: 'Home address' })
       .closest<HTMLElement>('[data-testid="data-box"]')
     assertDefined(homeAddressBox)
-    await user.click(within(homeAddressBox).getByRole('button', { name: 'Manage' }))
+    await user.click(within(homeAddressBox).getByRole('button', { name: /^Manage home address/ }))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.EMPLOYEE_MANAGEMENT_HOME_ADDRESS_EDIT_REQUESTED,
@@ -332,9 +332,11 @@ describe('Dashboard', () => {
       .closest<HTMLElement>('[data-testid="data-box"]')
     assertDefined(workAddressBox)
     await waitFor(() => {
-      expect(within(workAddressBox).getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(
+        within(workAddressBox).getByRole('button', { name: /^Manage work address/ }),
+      ).toBeEnabled()
     })
-    await user.click(within(workAddressBox).getByRole('button', { name: 'Manage' }))
+    await user.click(within(workAddressBox).getByRole('button', { name: /^Manage work address/ }))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.EMPLOYEE_MANAGEMENT_WORK_ADDRESS_EDIT_REQUESTED,
@@ -362,7 +364,7 @@ describe('Dashboard', () => {
 
     const addJobButton = screen.getByRole('button', { name: 'Add job' })
     expect(addJobButton).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Edit compensation/ })).toBeNull()
 
     await user.click(addJobButton)
 
@@ -489,7 +491,9 @@ describe('Dashboard', () => {
 
     const compensationHeading = screen.getByRole('heading', { name: 'Compensation' })
     const compensationCard = compensationHeading.closest('[data-testid="data-box"]')!
-    await user.click(within(compensationCard as HTMLElement).getByRole('button', { name: 'Edit' }))
+    await user.click(
+      within(compensationCard as HTMLElement).getByRole('button', { name: /^Edit compensation/ }),
+    )
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_EDIT_REQUESTED,
@@ -519,7 +523,9 @@ describe('Dashboard', () => {
       .getByRole('heading', { name: 'Compensation' })
       .closest('[data-testid="data-box"]')! as HTMLElement
 
-    expect(within(compensationCard).getByRole('button', { name: 'Edit' })).toBeInTheDocument()
+    expect(
+      within(compensationCard).getByRole('button', { name: /^Edit compensation/ }),
+    ).toBeInTheDocument()
     expect(
       within(compensationCard).queryByRole('button', { name: 'Add another job' }),
     ).not.toBeInTheDocument()
@@ -549,7 +555,9 @@ describe('Dashboard', () => {
     expect(within(compensationCard).getByText('Office Admin')).toBeInTheDocument()
     expect(within(compensationCard).getByText('Wage')).toBeInTheDocument()
     expect(within(compensationCard).getByText(/\$32\.00 per hour/)).toBeInTheDocument()
-    expect(within(compensationCard).getByRole('button', { name: 'Edit' })).toBeInTheDocument()
+    expect(
+      within(compensationCard).getByRole('button', { name: /^Edit compensation/ }),
+    ).toBeInTheDocument()
 
     const addAnother = within(compensationCard).getByRole('button', { name: 'Add another job' })
     await user.click(addAnother)
@@ -586,7 +594,9 @@ describe('Dashboard', () => {
     expect(within(compensationCard).getByText('Administrator')).toBeInTheDocument()
     expect(within(compensationCard).getByText('Administrative Supervisor')).toBeInTheDocument()
     expect(within(compensationCard).getAllByText('Paid by the hour').length).toBe(2)
-    expect(within(compensationCard).queryByRole('button', { name: 'Edit' })).not.toBeInTheDocument()
+    expect(
+      within(compensationCard).queryByRole('button', { name: /^Edit compensation/ }),
+    ).not.toBeInTheDocument()
     expect(
       within(compensationCard).getByRole('button', { name: 'Add another job' }),
     ).toBeInTheDocument()
@@ -1419,7 +1429,7 @@ describe('Dashboard', () => {
           .closest('[data-testid="data-box"]')! as HTMLElement
 
         expect(
-          within(compensationCard).queryByRole('button', { name: 'Edit' }),
+          within(compensationCard).queryByRole('button', { name: /^Edit compensation/ }),
         ).not.toBeInTheDocument()
         expect(
           within(compensationCard).getByRole('button', { name: 'Cancel change' }),
@@ -1455,13 +1465,15 @@ describe('Dashboard', () => {
           .closest('[data-testid="data-box"]')! as HTMLElement
 
         expect(
-          within(compensationCard).queryByRole('button', { name: 'Edit' }),
+          within(compensationCard).queryByRole('button', { name: /^Edit compensation/ }),
         ).not.toBeInTheDocument()
 
         await user.click(within(compensationCard).getByRole('button', { name: 'Cancel change' }))
 
         await waitFor(() => {
-          expect(within(compensationCard).getByRole('button', { name: 'Edit' })).toBeInTheDocument()
+          expect(
+            within(compensationCard).getByRole('button', { name: /^Edit compensation/ }),
+          ).toBeInTheDocument()
         })
       })
 

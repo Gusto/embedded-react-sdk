@@ -41,7 +41,7 @@ describe('Compensation (management block)', () => {
     renderWithProviders(<Compensation employeeId="employee-uuid" onEvent={onEvent} />)
 
     await screen.findByText('My Job')
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByRole('button', { name: /^Edit compensation/ }))
 
     expect(await screen.findByRole('heading', { name: 'Edit compensation' })).toBeInTheDocument()
 

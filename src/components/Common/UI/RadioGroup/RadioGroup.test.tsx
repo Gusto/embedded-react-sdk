@@ -26,6 +26,12 @@ describe('RadioGroup', () => {
     expect(screen.getByText(label)).toBeInTheDocument()
   })
 
+  it('names the radiogroup using the legend', () => {
+    renderWithProviders(<RadioGroup label="Test Group" options={mockOptions} />)
+
+    expect(screen.getByRole('radiogroup', { name: 'Test Group' })).toBeInTheDocument()
+  })
+
   it('associates error message with fieldset when error is present', () => {
     const errorMessage = 'This field is required'
     const { container } = renderWithProviders(

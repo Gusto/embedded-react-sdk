@@ -122,7 +122,7 @@ describe('DashboardFlow', () => {
 
     await screen.findByRole('heading', { name: 'Ada Lovelace' })
     await screen.findByText('Address')
-    const [profileEditButton] = screen.getAllByRole('button', { name: 'Edit' })
+    const profileEditButton = screen.getByRole('button', { name: /^Edit basic details/ })
     await user.click(profileEditButton!)
 
     await waitFor(() => {
@@ -166,7 +166,7 @@ describe('DashboardFlow', () => {
     renderWithProviders(<DashboardFlow contractorId="contractor-123" onEvent={onEvent} />)
 
     await screen.findByText('999 Kiera Stravenue')
-    const [, addressEditButton] = screen.getAllByRole('button', { name: 'Edit' })
+    const addressEditButton = screen.getByRole('button', { name: 'Edit' })
     await user.click(addressEditButton!)
 
     await waitFor(() => {
@@ -303,7 +303,7 @@ describe('DashboardFlow', () => {
 
     await screen.findByRole('heading', { name: 'Ada Lovelace' })
     await screen.findByText('Address')
-    const [profileEditButton] = screen.getAllByRole('button', { name: 'Edit' })
+    const profileEditButton = screen.getByRole('button', { name: /^Edit basic details/ })
     await user.click(profileEditButton!)
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()

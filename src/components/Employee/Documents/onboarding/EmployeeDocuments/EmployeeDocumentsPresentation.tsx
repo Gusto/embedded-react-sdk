@@ -38,7 +38,8 @@ export const EmployeeDocumentsPresentation = ({
 }: EmployeeDocumentsPresentationProps) => {
   useI18n('Employee.EmployeeDocuments')
   const { t } = useTranslation('Employee.EmployeeDocuments')
-  const { Alert, Heading, Text, Button, Link, UnorderedList } = useComponentContext()
+  const { Alert, Heading, Text, Button, Link, UnorderedList, DescriptionList } =
+    useComponentContext()
 
   const formMethods = useForm<EmployeeDocumentsFormValues>({
     resolver: zodResolver(EmployeeDocumentsSchema),
@@ -115,23 +116,23 @@ export const EmployeeDocumentsPresentation = ({
         <Heading as="h2">{t('notSelfOnboarding.title')}</Heading>
         <Text variant="supporting">{t('notSelfOnboarding.description')}</Text>
       </Flex>
-      <Flex flexDirection="column" gap={20}>
-        <FlexItem>
-          <Text weight="medium">{t('notSelfOnboarding.employmentEligibilityLabel')}</Text>
-          <Text variant="supporting">
-            {t('notSelfOnboarding.employmentEligibilityDescription')}
-          </Text>
-        </FlexItem>
-
-        <FlexItem>
-          <Text weight="medium">{t('notSelfOnboarding.taxWithholdingLabel')}</Text>
-          <Text variant="supporting">{t('notSelfOnboarding.taxWithholdingDescription')}</Text>
-        </FlexItem>
-        <FlexItem>
-          <Text weight="medium">{t('notSelfOnboarding.directDepositLabel')}</Text>
-          <Text variant="supporting">{t('notSelfOnboarding.directDepositDescription')}</Text>
-        </FlexItem>
-      </Flex>
+      <DescriptionList
+        showSeparators={false}
+        items={[
+          {
+            term: t('notSelfOnboarding.employmentEligibilityLabel'),
+            description: t('notSelfOnboarding.employmentEligibilityDescription'),
+          },
+          {
+            term: t('notSelfOnboarding.taxWithholdingLabel'),
+            description: t('notSelfOnboarding.taxWithholdingDescription'),
+          },
+          {
+            term: t('notSelfOnboarding.directDepositLabel'),
+            description: t('notSelfOnboarding.directDepositDescription'),
+          },
+        ]}
+      />
       <Alert status="info" label={t('notSelfOnboarding.alertTitle')} disableScrollIntoView></Alert>
     </Flex>
   )

@@ -334,6 +334,7 @@ function CompensationCardReady({
                 singleJobHasPendingUpdate ? null : (
                   <Components.Button
                     variant="secondary"
+                    aria-label={t('card.editCtaLabel')}
                     onClick={() => {
                       handleEdit(singleJob)
                     }}

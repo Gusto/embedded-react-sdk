@@ -165,7 +165,7 @@ describe('OffCycleCreation', () => {
   // (SDK-1274). System time is pinned because the bound is derived from today.
   describe('payment date minimum', () => {
     // Wed Sep 2 2026 + 2 business days (the mocked paymentSpeedDays) = Fri Sep 4 2026.
-    const TODAY = new Date(2026, 8, 2)
+    const TODAY = new Date('2026-09-02T12:00:00-07:00')
 
     beforeEach(() => {
       vi.useFakeTimers({ shouldAdvanceTime: true })
@@ -212,6 +212,50 @@ describe('OffCycleCreation', () => {
       // Today becomes selectable; the day before it stays out of range.
       expect(cellFor(cells, '2')).not.toHaveAttribute('aria-disabled')
       expect(cellFor(cells, '1')).toHaveAttribute('aria-disabled', 'true')
+    })
+
+    it('disables a bank holiday and offers the next business day', async () => {
+      vi.setSystemTime(new Date('2026-11-24T10:00:00-08:00'))
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const cells = await openPaymentDateCalendar(user)
+
+      expect(cellFor(cells, '26')).toHaveAttribute('aria-disabled', 'true')
+      expect(cellFor(cells, '27')).not.toHaveAttribute('aria-disabled')
+    })
+
+    it('does not submit a payment date that falls on a bank holiday', async () => {
+      vi.setSystemTime(new Date('2026-11-24T10:00:00-08:00'))
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const includeAll = await waitFor(() =>
+        screen.getByRole('switch', { name: /include all employees/i }),
+      )
+      await user.click(includeAll)
+
+      const typeDate = async (groupName: string, month: string, day: string, year: string) => {
+        const group = screen.getByRole('group', { name: groupName })
+        await user.type(within(group).getByRole('spinbutton', { name: /month/i }), month)
+        await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day)
+        await user.type(within(group).getByRole('spinbutton', { name: /year/i }), year)
+      }
+
+      await typeDate('Start date', '11', '09', '2026')
+      await typeDate('End date', '11', '22', '2026')
+      await typeDate('Payment date', '11', '26', '2026')
+
+      await user.click(screen.getByRole('button', { name: /continue/i }))
+
+      await waitFor(() => {
+        expect(
+          screen.getByText(
+            'Payment date must be at least 2 business days from today for direct deposit',
+          ),
+        ).toBeInTheDocument()
+      })
+      expect(mockCreateOffCyclePayroll).not.toHaveBeenCalled()
     })
   })
 
