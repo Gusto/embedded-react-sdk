@@ -46,7 +46,7 @@ export function PayScheduleList({ companyId, onEvent }: PayScheduleListProps) {
         },
       },
       {
-        title: <VisuallyHidden>{t('payScheduleList.active')}</VisuallyHidden>,
+        title: <VisuallyHidden>{t('payScheduleList.status')}</VisuallyHidden>,
         key: 'active',
         render: schedule => (
           <Flex alignItems="center" justifyContent="center">

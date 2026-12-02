@@ -1923,6 +1923,8 @@ export namespace Translations {
       active: string
       /** @defaultValue `"Inactive"` */
       inactive: string
+      /** @defaultValue `"Status"` */
+      status: string
       /** @defaultValue `"Edit"` */
       edit: string
     }
