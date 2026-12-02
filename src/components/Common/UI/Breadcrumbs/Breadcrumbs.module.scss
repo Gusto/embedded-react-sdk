@@ -25,7 +25,7 @@
   .separator {
     font-size: var(--g-fontSizeLarge);
     color: var(--g-colorBodySubContent);
-    margin-left: toRem(8);
+    margin-inline: toRem(4);
   }
 
   .clickable {
