@@ -50,6 +50,8 @@
     "currentBadge": "Current",
     "scheduledBadge": "Scheduled",
     "historicalBadge": "Historical",
+    "noRatesTitle": "No tax rates to manage",
+    "noRatesDescription": "This state does not have effective-dated tax rates that can be scheduled.",
     "emptyHistoryTitle": "No effective-dated rates yet",
     "emptyHistoryDescription": "Add a tax rate to schedule a future-dated configuration.",
     "addRateDialogTitle": "Add tax rate for {{state}}",

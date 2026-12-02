@@ -6,6 +6,8 @@ import {
   getJurisdictionLabel,
   type TaxPaymentStatus,
 } from '../shared/taxPaymentStatus'
+import { getTaxLiabilityLabelKey } from '../shared/taxLiabilityCode'
+import CaretLeftIcon from '@/assets/icons/caret-left.svg?react'
 import { DataView, EmptyData, Flex, useDataView } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { useI18n } from '@/i18n'
@@ -61,6 +63,10 @@ export function TaxPaymentDetailPresentation({
       {
         key: 'uniqueTaxId',
         title: t('liabilities.taxIdColumn'),
+        render: ({ uniqueTaxId }) => {
+          const labelKey = getTaxLiabilityLabelKey(uniqueTaxId)
+          return labelKey ? t(labelKey) : uniqueTaxId
+        },
       },
       {
         key: 'payrollUuid',
@@ -80,7 +86,7 @@ export function TaxPaymentDetailPresentation({
   return (
     <Flex className={className} flexDirection="column" gap={24}>
       <div>
-        <Button variant="secondary" onClick={onBack}>
+        <Button variant="secondary" onClick={onBack} icon={<CaretLeftIcon aria-hidden="true" />}>
           {t('backCta')}
         </Button>
       </div>
