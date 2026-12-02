@@ -293,6 +293,26 @@ describe('PayrollConfigurationPresentation', () => {
     expect(onEdit).toHaveBeenCalledWith(mockEmployeeDetails[0])
   })
 
+  it('names the row menu button with the unescaped employee name', async () => {
+    const employeeWithApostrophe: Employee = {
+      uuid: 'emp-1',
+      firstName: 'Sean',
+      lastName: "O'Brien",
+      paymentMethod: EmployeePaymentMethod1.DirectDeposit,
+    }
+
+    renderWithProviders(
+      <PayrollConfigurationPresentation
+        {...defaultProps}
+        employeeDetails={[employeeWithApostrophe]}
+      />,
+    )
+
+    expect(
+      await screen.findByRole('button', { name: "More options for Sean O'Brien" }),
+    ).toBeInTheDocument()
+  })
+
   it('disables calculate button when isCalculateDisabled is true', async () => {
     renderWithProviders(
       <PayrollConfigurationPresentation

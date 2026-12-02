@@ -339,6 +339,7 @@ export const PayrollConfigurationPresentation = ({
                     ]}
                     triggerLabel={t('editMenu.triggerLabel', {
                       name: getEmployeeName(item.employeeUuid || ''),
+                      interpolation: { escapeValue: false },
                     })}
                   />
                 )}
