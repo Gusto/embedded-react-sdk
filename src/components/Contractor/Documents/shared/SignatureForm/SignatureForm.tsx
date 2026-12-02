@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import {
   useContractorSignatureForm,
@@ -61,6 +61,8 @@ function Root({ documentUuid, dictionary }: SignatureFormProps) {
   const { t } = useTranslation('Contractor.SignatureForm')
   const { onEvent } = useBase()
   const Components = useComponentContext()
+  const titleId = useId()
+  const downloadLinkId = useId()
 
   const hookResult = useContractorSignatureForm({ documentUuid })
 
@@ -89,7 +91,7 @@ function Root({ documentUuid, dictionary }: SignatureFormProps) {
         <FormLayout onSubmit={handleFormSubmit}>
           <Flex flexDirection="column" gap={32} alignItems="stretch">
             <Flex flexDirection="column" gap={4}>
-              <Components.Heading as="h2">
+              <Components.Heading as="h2" id={titleId}>
                 {document.title ?? t('signatureRequired')}
               </Components.Heading>
               <Components.Text variant="supporting">
@@ -109,6 +111,8 @@ function Root({ documentUuid, dictionary }: SignatureFormProps) {
                     components={{
                       downloadLink: (
                         <Components.Link
+                          id={downloadLinkId}
+                          aria-labelledby={`${downloadLinkId} ${titleId}`}
                           href={pdfUrl}
                           target="_blank"
                           rel="noopener noreferrer"
