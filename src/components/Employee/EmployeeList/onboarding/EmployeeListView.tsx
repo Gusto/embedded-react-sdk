@@ -115,7 +115,15 @@ export function EmployeeListView({
         })
       }
 
-      return <HamburgerMenu items={menuItems} triggerLabel={t('hamburgerTitle')} />
+      return (
+        <HamburgerMenu
+          items={menuItems}
+          triggerLabel={t('hamburgerTitle', {
+            name: firstLastName({ first_name: employee.firstName, last_name: employee.lastName }),
+            interpolation: { escapeValue: false },
+          })}
+        />
+      )
     },
     isFetching,
     pagination,

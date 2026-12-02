@@ -2,6 +2,7 @@
   "card": {
     "title": "Home address",
     "manageCta": "Manage",
+    "manageCtaLabel": "Manage home address",
     "noAddress": "No home address on file"
   },
   "title": "Manage home address",

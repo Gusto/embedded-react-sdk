@@ -122,7 +122,7 @@ describe('CompensationCard (standalone)', () => {
     renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
 
     expect(await screen.findByText('No compensation')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Edit compensation/ })).toBeNull()
 
     await user.click(screen.getByRole('button', { name: 'Add job' }))
 
@@ -144,7 +144,7 @@ describe('CompensationCard (standalone)', () => {
 
     expect(await screen.findByText('My Job')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByRole('button', { name: /^Edit compensation/ }))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_EDIT_REQUESTED,

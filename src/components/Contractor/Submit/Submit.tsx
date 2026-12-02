@@ -220,7 +220,7 @@ const DocumentRequirementItem = ({
   document: Document | undefined
   downloadLabel: string
 }) => {
-  const { Text, Button } = useComponentContext()
+  const { Text, Heading, Button } = useComponentContext()
   const documentUuid = document?.uuid
   const { data: pdfData, isLoading: isPdfLoading } = useContractorDocumentsGetPdf(
     { documentUuid: documentUuid ?? '' },
@@ -231,7 +231,9 @@ const DocumentRequirementItem = ({
   return (
     <Flex gap={16} justifyContent="space-between" alignItems="center">
       <Flex flexDirection="column" gap={4}>
-        <Text weight="medium">{title}</Text>
+        <Heading as="h3" styledAs="h6">
+          {title}
+        </Heading>
         <Text variant="supporting">{description}</Text>
       </Flex>
       {(isPdfLoading || pdfUrl) && (

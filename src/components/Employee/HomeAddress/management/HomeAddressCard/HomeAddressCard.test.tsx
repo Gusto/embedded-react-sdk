@@ -21,7 +21,7 @@ describe('HomeAddressCard', () => {
     renderWithProviders(<HomeAddressCard employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
 
     expect(screen.getByText('Home address')).toBeInTheDocument()
@@ -39,7 +39,7 @@ describe('HomeAddressCard', () => {
     renderWithProviders(<HomeAddressCard employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
 
     expect(screen.getByText('No home address on file')).toBeInTheDocument()
@@ -50,10 +50,10 @@ describe('HomeAddressCard', () => {
     renderWithProviders(<HomeAddressCard employeeId="employee-123" onEvent={onEvent} />)
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Manage' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: /^Manage home address/ })).toBeEnabled()
     })
 
-    await user.click(screen.getByRole('button', { name: 'Manage' }))
+    await user.click(screen.getByRole('button', { name: /^Manage home address/ }))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.EMPLOYEE_MANAGEMENT_HOME_ADDRESS_EDIT_REQUESTED,

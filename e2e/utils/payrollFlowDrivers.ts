@@ -410,7 +410,7 @@ export async function terminateAndRunDismissalPayroll(
   await page.getByRole('button', { name: /terminate employee/i }).click()
   await waitForLoadingComplete(page, PAYROLL_CALCULATION_DEADLINE)
 
-  await expect(page.getByRole('heading', { name: /termination summary/i, level: 2 })).toBeVisible({
+  await expect(page.getByRole('heading', { name: /termination summary/i, level: 1 })).toBeVisible({
     timeout: PAYROLL_CALCULATION_DEADLINE,
   })
 

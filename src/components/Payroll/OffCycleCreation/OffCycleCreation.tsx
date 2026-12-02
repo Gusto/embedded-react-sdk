@@ -74,7 +74,7 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
 
   const { paymentSpeedDays } = useCompanyPaymentSpeed(companyId)
 
-  const { minCheckDate, maxDate, minPayPeriodDate, today } =
+  const { minCheckDate, minCheckOnlyDate, maxDate, minPayPeriodDate } =
     useOffCyclePayPeriodDateValidation(paymentSpeedDays)
   const { mutateAsync: createOffCyclePayroll, isPending } = usePayrollsCreateOffCycleMutation()
 
@@ -146,7 +146,7 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
 
     const dateSchema = createOffCyclePayPeriodDateFormSchema(
       translateValidation,
-      isCheckOnly ? today : minCheckDate,
+      isCheckOnly ? minCheckOnlyDate : minCheckDate,
       paymentSpeedDays,
     )
     const schema = z
@@ -245,7 +245,7 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
           onViewBlockersClick={handleViewBlockers}
           isPending={isPending}
           minCheckDate={minCheckDate}
-          minCheckOnlyDate={today}
+          minCheckOnlyDate={minCheckOnlyDate}
           maxDate={maxDate}
           minPayPeriodDate={minPayPeriodDate}
           taxWithholdingConfig={taxWithholdingConfig}
