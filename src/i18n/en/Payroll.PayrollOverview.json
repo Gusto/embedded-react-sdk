@@ -51,7 +51,7 @@
   "payrollSummaryTitle": "Payroll Summary",
   "payrollSummaryTitleWire": "Payroll summary (Wire funds)",
   "payrollSummaryTitleFourDay": "Payroll summary (4-day direct deposit)",
-  "payrollSummaryLabel": "Payroll summary table",
+  "payrollSummaryLabel": "Payroll summary",
   "dataViews": {
     "label": "Payroll details",
     "companyPaysTab": "Company pays",

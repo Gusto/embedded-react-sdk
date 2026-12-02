@@ -6066,7 +6066,7 @@ Translation keys for the `Payroll.PayrollOverview` i18n namespace.
 | <a id="property-payrollpayrolloverviewpagesubtitle"></a> `pageSubtitle` | `"{{payrollType}} payroll for <dateWrapper>{{payPeriod}}</dateWrapper>"` |
 | <a id="property-payrollpayrolloverviewpagesubtitledismissal"></a> `pageSubtitleDismissal` | `"{{payrollType}} payroll"` |
 | <a id="property-payrollpayrolloverviewpayrollreceiptcta"></a> `payrollReceiptCta` | `"View payroll receipt"` |
-| <a id="property-payrollpayrolloverviewpayrollsummarylabel"></a> `payrollSummaryLabel` | `"Payroll summary table"` |
+| <a id="property-payrollpayrolloverviewpayrollsummarylabel"></a> `payrollSummaryLabel` | `"Payroll summary"` |
 | <a id="property-payrollpayrolloverviewpayrollsummarytitle"></a> `payrollSummaryTitle` | `"Payroll Summary"` |
 | <a id="property-payrollpayrolloverviewpayrollsummarytitlefourday"></a> `payrollSummaryTitleFourDay` | `"Payroll summary (4-day direct deposit)"` |
 | <a id="property-payrollpayrolloverviewpayrollsummarytitlewire"></a> `payrollSummaryTitleWire` | `"Payroll summary (Wire funds)"` |
