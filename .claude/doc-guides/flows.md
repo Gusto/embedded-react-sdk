@@ -89,6 +89,7 @@ Every flow's `GUIDE.md` includes one Mermaid `flowchart` step-topology diagram (
 - `start@{ shape: sm-circ } --> <first>`
 - `<last> --> done@{ shape: fr-circ, label: " " }`
 - Hub/loop flows get `start` but no `done` — every path returns to the hub, there's no terminal state.
+- Hub/loop flows draw `start --> Hub` only. Don't add an initial branch for the first-run case (e.g. "has records?" → hub or create form); that's a one-time entry condition, not topology. Say in prose that the flow opens on the create screen when there's no record yet.
 - An event that bubbles out via `onEvent` with no machine transition still counts as a `done` if it ends the flow (e.g. a "Save & exit" CTA the machine ignores). Trace whether the machine handles the event (loop back) or ignores it (bubbling exit) — don't infer from the event name. Names lie: an event named `.../exit` can still transition back to a hub state rather than leaving the flow.
 
 ### Edges
