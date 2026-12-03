@@ -1,9 +1,10 @@
 import { useBankAccountsCreateMutation } from '@gusto/embedded-api/react-query/bankAccountsCreate'
 import { FormProvider, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Head } from './Head'
-import type { BankAccountFormInputs } from './Form'
-import { BankAccountFormSchema, Form } from './Form'
+import { Form } from './Form'
+import { createBankAccountFormSchema, type BankAccountFormInputs } from './bankAccountFormSchema'
 import { Actions } from './Actions'
 import { BankAccountFormProvider } from './context'
 import { Form as HtmlForm } from '@/components/Common/Form'
@@ -29,13 +30,14 @@ export function BankAccountForm(props: BankAccountFormProps) {
 }
 function Root({ companyId, className, children, isEditing = false }: BankAccountFormProps) {
   useI18n('Company.BankAccount')
+  const { t } = useTranslation('Company.BankAccount')
   const { onEvent, baseSubmitHandler } = useBase()
 
   const { mutateAsync: createBankAccount, isPending: isPendingCreate } =
     useBankAccountsCreateMutation()
 
   const { control, ...methods } = useForm<BankAccountFormInputs>({
-    resolver: zodResolver(BankAccountFormSchema),
+    resolver: zodResolver(createBankAccountFormSchema(t)),
     defaultValues: { accountNumber: '', routingNumber: '' },
   })
 

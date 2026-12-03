@@ -29,13 +29,13 @@ Signing a company form requires knowing who is looking at the dashboard. Pass `v
 
 The dashboard is a hub: the `Dashboard` cards view is the resting state. A card's Edit or Manage CTA opens that section's management surface, and a "Back to company settings" header returns to the cards. A successful save shows a dismissible success alert.
 
-Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens — for example `IndustryCard` with `IndustryEditForm`, `FederalTaxesCard` with `FederalTaxesEditForm`, and `SignatoryCard` with `SignatoryEditForm`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
+Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens — for example `IndustryCard` with `IndustryEditForm`, `FederalTaxesCard` with `FederalTaxesEditForm`, and `SignatoryCard` with `SignatoryEditForm`, and `LocationsCard` with `LocationsFlow`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
 
 ```mermaid
 flowchart LR
   start@{ shape: sm-circ } --> Dashboard
   Dashboard <--> IndustryEditForm
-  Dashboard <--> Locations
+  Dashboard <--> LocationsFlow
   Dashboard <--> BankAccount
   Dashboard <--> PayScheduleFlow
   Dashboard <--> FederalTaxesEditForm

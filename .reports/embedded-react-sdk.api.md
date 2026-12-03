@@ -1203,11 +1203,14 @@ declare namespace CompanyManagement {
         IndustryCardProps,
         IndustryEditForm,
         IndustryEditFormProps,
-        Locations_2 as Locations,
-        LocationsProps_2 as LocationsProps,
-        LocationsDictionary,
         LocationsCard,
         LocationsCardProps,
+        LocationsFlow,
+        LocationsFlowProps,
+        LocationsList,
+        LocationsListProps,
+        LocationForm,
+        LocationFormProps,
         FederalTaxesCard_2 as FederalTaxesCard,
         FederalTaxesCardProps_2 as FederalTaxesCardProps,
         FederalTaxesEditForm_2 as FederalTaxesEditForm,
@@ -4154,9 +4157,6 @@ interface LocationFormProps extends BaseComponentInterface<'Company.Locations'> 
 function Locations(input: LocationsProps): JSX;
 
 // @alpha
-function Locations_2(input: LocationsProps_2): JSX;
-
-// @alpha
 function LocationsCard(props: LocationsCardProps): JSX;
 
 // @alpha
@@ -4167,12 +4167,12 @@ interface LocationsCardProps {
 }
 
 // @alpha
-type LocationsDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.Locations'?: DeepPartial<Resources['Company.Management.Locations']>;
-        'Company.Locations'?: DeepPartial<Resources['Company.Locations']>;
-    };
-};
+const LocationsFlow: (input: LocationsFlowProps) => JSX;
+
+// @alpha
+interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent' | 'dictionary'> {
+    companyId: string;
+}
 
 // @public
 function LocationsList(props: LocationsListProps): JSX;
@@ -4180,17 +4180,12 @@ function LocationsList(props: LocationsListProps): JSX;
 // @public
 interface LocationsListProps extends BaseComponentInterface<'Company.Locations'> {
     companyId: string;
+    showContinueButton?: boolean;
 }
 
 // @public
 interface LocationsProps extends BaseComponentInterface<'Company.Locations'> {
     companyId: string;
-}
-
-// @alpha
-interface LocationsProps_2 extends Omit<BaseComponentInterface<'Company.Management.Locations'>, 'dictionary'> {
-    companyId: string;
-    dictionary?: LocationsDictionary;
 }
 
 // @public

@@ -219,7 +219,7 @@ export const dashboardStateMachine = {
     // actually leaves, via the back header.
     //
     // One management event stands in for both onboarding save events, translated by
-    // LocationsEditScreen. COMPANY_LOCATION_DONE is gone along with the Continue button
+    // LocationsFlow. COMPANY_LOCATION_DONE is gone along with the Continue button
     // that raised it: the spoke now opens on the Add-only management list, so the back
     // header is the only way out.
     transition(

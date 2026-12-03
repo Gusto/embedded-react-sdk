@@ -27,7 +27,9 @@
   },
   "validations": {
     "routingNumber": "Routing number is required",
+    "routingNumberInvalid": "Routing number must be 9 digits",
     "accountNumber": "Account number is required",
+    "accountNumberInvalid": "Account number must be 1 to 17 digits",
     "deposit1": "Deposit 1 is required",
     "deposit2": "Deposit 2 is required"
   },

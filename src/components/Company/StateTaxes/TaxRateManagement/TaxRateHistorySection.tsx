@@ -6,6 +6,8 @@ import { AddRateAction } from './AddRateAction'
 import { DataView, EmptyData, Flex, useDataView, VisuallyHidden } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { useDateFormatter } from '@/hooks/useDateFormatter'
+import { useLocale } from '@/contexts/LocaleProvider/useLocale'
+import { formatPercentLabel } from '@/helpers/percentageConversion'
 
 interface TaxRateHistorySectionProps {
   group: TaxRateKeyGroup
@@ -21,6 +23,8 @@ interface TaxRateHistorySectionProps {
    */
   showHeader?: boolean
 }
+
+const PERCENT_REQUIREMENT_TYPES = new Set(['tax_rate', 'percent'])
 
 type BadgeStatus = 'success' | 'info' | 'warning'
 
@@ -41,6 +45,7 @@ export function TaxRateHistorySection({ group, showHeader = true }: TaxRateHisto
   const { t } = useTranslation('Company.StateTaxes', { keyPrefix: 'manageRates' })
   const Components = useComponentContext()
   const dateFormatter = useDateFormatter()
+  const { locale } = useLocale()
   const { state } = useTaxRateManagement()
 
   const rows = useMemo(() => toHistoryRows(group.sets), [group.sets])
@@ -69,7 +74,12 @@ export function TaxRateHistorySection({ group, showHeader = true }: TaxRateHisto
         key: column.key,
         title: column.label ?? column.key,
         justify: 'end' as const,
-        render: (row: HistoryRow) => row.values[column.key] ?? '',
+        render: (row: HistoryRow) => {
+          const value = row.values[column.key] ?? ''
+          return value && PERCENT_REQUIREMENT_TYPES.has(column.type ?? '')
+            ? formatPercentLabel(value, locale)
+            : value
+        },
       })),
     ],
     emptyState: () => (

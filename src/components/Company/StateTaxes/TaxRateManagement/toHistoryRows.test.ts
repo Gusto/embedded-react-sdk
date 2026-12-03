@@ -101,3 +101,16 @@ describe('extractRequirementColumns', () => {
     ])
   })
 })
+
+describe('extractRequirementColumns requirement type', () => {
+  it('carries the requirement metadata type onto the column', () => {
+    const columns = extractRequirementColumns([
+      set({
+        requirements: [
+          { key: 'rate', label: 'Rate', editable: true, metadata: { type: 'tax_rate' } },
+        ],
+      }),
+    ])
+    expect(columns).toEqual([{ key: 'rate', label: 'Rate', type: 'tax_rate' }])
+  })
+})

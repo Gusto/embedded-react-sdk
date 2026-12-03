@@ -326,9 +326,11 @@ Translation keys for the `Company.BankAccount` i18n namespace.
 | <a id="property-companybankaccountroutingnumberlabel"></a> `routingNumberLabel` | `"Routing number"` |
 | <a id="property-companybankaccountvalidations"></a> `validations` | |
 | `validations.accountNumber` | `"Account number is required"` |
+| `validations.accountNumberInvalid` | `"Account number must be 1 to 17 digits"` |
 | `validations.deposit1` | `"Deposit 1 is required"` |
 | `validations.deposit2` | `"Deposit 2 is required"` |
 | `validations.routingNumber` | `"Routing number is required"` |
+| `validations.routingNumberInvalid` | `"Routing number must be 9 digits"` |
 | <a id="property-companybankaccountverificationalert"></a> `verificationAlert` | |
 | `verificationAlert.awaiting_deposits` | |
 | `verificationAlert.awaiting_deposits.description` | `"We're sending two test deposits to the bank account below. You should expect to see them in 1-2 business days. After receiving the deposits, please add them on the Bank verification step."` |
@@ -846,8 +848,6 @@ Translation keys for the `Company.Management.Locations` i18n namespace.
 
 | Property |
 | ------ |
-| <a id="property-companymanagementlocationsalerts"></a> `alerts` |
-| `alerts.locationsUpdated` |
 | <a id="property-companymanagementlocationscard"></a> `card` |
 | `card.addressColumn` |
 | `card.designationsColumn` |
@@ -860,8 +860,6 @@ Translation keys for the `Company.Management.Locations` i18n namespace.
 | `card.manageAriaLabel` |
 | `card.manageCta` |
 | `card.title` |
-| <a id="property-companymanagementlocationsheader"></a> `header` |
-| `header.backCta` |
 
 ***
 
@@ -1117,7 +1115,13 @@ Translation keys for the `Company.Management.TaxPaymentDetail` i18n namespace.
 | `liabilities.emptyState` | `"No tax liabilities."` |
 | `liabilities.payrollColumn` | `"Payroll"` |
 | `liabilities.tableLabel` | `"Tax liabilities"` |
-| `liabilities.taxIdColumn` | `"Tax ID"` |
+| `liabilities.taxCodes` | |
+| `liabilities.taxCodes.FIT` | `"Federal income tax"` |
+| `liabilities.taxCodes.FUTA` | `"Federal unemployment tax"` |
+| `liabilities.taxCodes.SDI` | `"State disability insurance"` |
+| `liabilities.taxCodes.SIT` | `"State income tax"` |
+| `liabilities.taxCodes.SUI` | `"State unemployment insurance"` |
+| `liabilities.taxIdColumn` | `"Tax"` |
 | `liabilities.title` | `"Tax liabilities"` |
 | <a id="property-companymanagementtaxpaymentdetailnotavailable"></a> `notAvailable` | `"—"` |
 | <a id="property-companymanagementtaxpaymentdetailoverduealert"></a> `overdueAlert` | |
@@ -1434,6 +1438,8 @@ Translation keys for the `Company.StateTaxes` i18n namespace.
 | `manageRates.historicalBadge` |
 | `manageRates.noEditableFieldsDescription` |
 | `manageRates.noEditableFieldsTitle` |
+| `manageRates.noRatesDescription` |
+| `manageRates.noRatesTitle` |
 | `manageRates.rateScheduledSuccess` |
 | `manageRates.saveRateCta` |
 | `manageRates.scheduledBadge` |

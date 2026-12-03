@@ -5,7 +5,7 @@ import PencilSvg from '@/assets/icons/pencil.svg?react'
 import { DataView, EmptyData, useDataView, VisuallyHidden } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { HamburgerMenu } from '@/components/Common/HamburgerMenu'
-import { getCityStateZip, getStreet } from '@/helpers/formattedStrings'
+import { formatStreetForDisplay, getCityStateZip } from '@/helpers/formattedStrings'
 
 /** @internal */
 export const List = () => {
@@ -37,7 +37,7 @@ export const List = () => {
           return (
             <address className={styles.addressCell}>
               <Components.Text size="sm" weight="medium">
-                {getStreet(location)}
+                {formatStreetForDisplay(location)}
               </Components.Text>
               <Components.Text size="sm">{getCityStateZip(location)}</Components.Text>
             </address>

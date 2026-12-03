@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Dashboard, type DashboardTab } from './Dashboard'
 import { useViewerSignatoryId } from './ViewerSignatoryContext'
 import { IndustryEditForm } from '@/components/Company/Industry/management/IndustryEditForm'
-import { LocationsEditScreen } from '@/components/Company/Locations/management/LocationsEditScreen'
+import { LocationsFlow } from '@/components/Company/Locations/LocationsFlow'
 import { FederalTaxesEditForm } from '@/components/Company/FederalTaxes/management/FederalTaxesEditForm'
 import { BankAccountEditScreen } from '@/components/Company/BankAccount/management/BankAccountEditScreen'
 import { PayScheduleFlow } from '@/components/Company/PaySchedule/management/PayScheduleFlow'
@@ -104,7 +104,7 @@ export function IndustryContextual() {
 /** @internal */
 export function LocationsContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
-  return <LocationsEditScreen companyId={ensureRequired(companyId)} onEvent={onEvent} />
+  return <LocationsFlow companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */

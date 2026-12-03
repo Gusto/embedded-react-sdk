@@ -48,7 +48,7 @@ export function Form() {
   if (sections.every(section => section === null)) {
     return (
       <Components.Alert status="info" label={t('noEditableRequirementsTitle')}>
-        {t('noEditableRequirementsDescription')}
+        <Components.Text size="sm">{t('noEditableRequirementsDescription')}</Components.Text>
       </Components.Alert>
     )
   }

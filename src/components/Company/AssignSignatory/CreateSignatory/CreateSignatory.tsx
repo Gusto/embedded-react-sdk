@@ -6,6 +6,7 @@ import { useSignatoriesListSuspense } from '@gusto/embedded-api/react-query/sign
 import { useSignatoriesCreateMutation } from '@gusto/embedded-api/react-query/signatoriesCreate'
 import { useSignatoriesUpdateMutation } from '@gusto/embedded-api/react-query/signatoriesUpdate'
 import { useSignatoriesDeleteMutation } from '@gusto/embedded-api/react-query/signatoriesDelete'
+import { normalizeSignatoryTitle } from '../shared/signatoryTitle'
 import { type CreateSignatoryInputs } from './CreateSignatoryForm'
 import { CreateSignatoryForm } from './CreateSignatoryForm'
 import { Actions } from './Actions'
@@ -87,7 +88,7 @@ function Root({
     firstName: currentSignatory?.firstName ?? defaultValues?.firstName ?? '',
     lastName: currentSignatory?.lastName ?? defaultValues?.lastName ?? '',
     email: currentSignatory?.email ?? defaultValues?.email ?? '',
-    title: currentSignatory?.title ?? defaultValues?.title ?? '',
+    title: normalizeSignatoryTitle(currentSignatory?.title ?? defaultValues?.title ?? ''),
     phone: transformPhone(currentSignatory?.phone ?? defaultValues?.phone ?? ''),
     ssn: currentSignatory?.hasSsn ? '' : defaultValues?.ssn,
     street1: currentSignatory?.homeAddress?.street1 ?? defaultValues?.street1,

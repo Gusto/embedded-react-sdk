@@ -42,6 +42,16 @@ describe('Company BankAccounts Form', () => {
     })
   })
 
+  it('asks for nine digits when the routing number is too short', async () => {
+    renderWithProviders(<BankAccountForm companyId="company-123" onEvent={onEvent} />)
+
+    await user.type(await screen.findByLabelText('Routing number'), '123')
+    await user.type(screen.getByLabelText('Account number'), '123456789')
+    await user.click(screen.getByTestId('bank-account-submit'))
+
+    expect(await screen.findByText('Routing number must be 9 digits')).toBeInTheDocument()
+  })
+
   it('shows cancel button when editing and calls the onEvent with the correct event', async () => {
     renderWithProviders(<BankAccountForm companyId="company-123" onEvent={onEvent} isEditing />)
 

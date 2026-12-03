@@ -30,13 +30,10 @@ export {
   IndustryEditForm,
   type IndustryEditFormProps,
 } from '../Industry/management/IndustryEditForm'
-export {
-  Locations,
-  type LocationsProps,
-  type LocationsDictionary,
-  LocationsCard,
-  type LocationsCardProps,
-} from '../Locations/management'
+export { LocationsCard, type LocationsCardProps } from '../Locations/management/LocationsCard'
+export { LocationsFlow, type LocationsFlowProps } from '../Locations/LocationsFlow'
+export { LocationsList, type LocationsListProps } from '../Locations/LocationsList'
+export { LocationForm, type LocationFormProps } from '../Locations/LocationForm'
 export {
   FederalTaxesCard,
   type FederalTaxesCardProps,
