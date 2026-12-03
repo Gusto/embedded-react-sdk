@@ -385,13 +385,6 @@
   }
 }
 
-.drillIn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  white-space: nowrap;
-}
-
 .peopleTable {
   :global(.react-aria-Column),
   :global(.react-aria-Cell) {
@@ -851,4 +844,35 @@
 // The SDK Alert adds its own 16px bottom margin; page gaps already space banners.
 .banner.banner > div {
   margin-bottom: 0;
+}
+
+.drillIn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cellError {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.cellErrorText {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--g-fontSizeSmall);
+  color: var(--g-colorErrorContent);
 }

@@ -51,6 +51,7 @@ import {
   Banner,
   CalendarIcon,
   ClockIcon,
+  RetryIcon,
   IconSelect,
   PlusIcon,
   RepeatIcon,
@@ -74,6 +75,7 @@ import SearchIcon from '@/assets/icons/search-lg.svg?react'
 import EyeSvg from '@/assets/icons/eye.svg?react'
 import PencilSvg from '@/assets/icons/pencil.svg?react'
 import TrashCanIcon from '@/assets/icons/trashcan.svg?react'
+import AlertCircleIcon from '@/assets/icons/alert-circle.svg?react'
 import {
   ActionsLayout,
   DataView,
@@ -709,6 +711,31 @@ function TimeTrackingPrototype() {
     : 'payroll'
   const focused = focusPerson ? personRows.find(r => r.person.employee.uuid === focusPerson) : null
 
+  const otherPayrolls = simulatedOtherPayrolls(scenario, personRows).map(({ row, kind }) => {
+    const worked = row.shifts.reduce((sum, shift) => sum + workedHours(shift), 0)
+    const estimate = estimateOvertime(
+      row.shifts,
+      row.person.overtimePolicy,
+      schedule?.workweek_start_day ?? null,
+    )
+    const overtime = estimate?.overtime ?? 0
+    const double = estimate?.double ?? 0
+    return {
+      uuid: row.person.employee.uuid,
+      name: row.person.name,
+      kind,
+      regular: worked - overtime - double,
+      overtime,
+      double,
+    }
+  })
+  const otherPayrollBadges = new Map(
+    otherPayrolls.map(entry => [
+      entry.uuid,
+      entry.kind === 'termination' ? 'Termination payroll' : 'Transition payroll',
+    ]),
+  )
+
   const alertCount = (list: ApiShift[]) =>
     list.reduce(
       (sum, shift) =>
@@ -1016,6 +1043,29 @@ function TimeTrackingPrototype() {
       {!sendingHere && !failure && lastSyncAt && (
         <Banner status="success" label={`Sent to the ${payrollName} ${formatDateTime(lastSyncAt)}`}>
           {sent.sent.length} shifts · {sent.rows.length} people · {formatHours(sent.hours)} hours.
+          {!focused &&
+            otherPayrolls.length > 0 &&
+            ` Check that ${namesList(otherPayrolls.map(entry => entry.name))} got paid on their own payroll.`}
+        </Banner>
+      )}
+      {!focused && otherPayrolls.length > 0 && (
+        <Banner
+          status="warning"
+          label={`${otherPayrolls.length} ${otherPayrolls.length === 1 ? 'person needs' : 'people need'} hours added by hand`}
+        >
+          <ul className={styles.skipList}>
+            {otherPayrolls.map(entry => (
+              <li key={entry.uuid}>
+                <strong>{entry.name}</strong>{' '}
+                {entry.kind === 'termination'
+                  ? 'is being offboarded and has a termination payroll in this period.'
+                  : 'is changing pay schedules and has a transition payroll in this period.'}{' '}
+                Add {formatHours(entry.regular)} regular, {formatHours(entry.overtime)} overtime and{' '}
+                {formatHours(entry.double)} double time hours to that payroll.
+              </li>
+            ))}
+          </ul>
+          Sending only reaches the regular payroll, so these hours have to be added there yourself.
         </Banner>
       )}
       {!sendingHere && changedCount > 0 && (
@@ -1078,6 +1128,9 @@ function TimeTrackingPrototype() {
           actions={pageActions}
           filters={filterControls}
           rows={searchedPersonRows}
+          loadKey={`${scenario}:${selectedPeriodKey}`}
+          payrollBadges={otherPayrollBadges}
+          overtimeFails={scenario === 'busy' || searchParams.get('overtimeResult') === 'error'}
           workweekStartDay={schedule?.workweek_start_day ?? null}
           shiftsHref={shiftsHref}
           selected={selectedPeople}
@@ -1457,7 +1510,10 @@ function deadlineState(deadline: string | undefined): 'upcoming' | 'soon' | 'pas
 
 function namesList(names: string[]) {
   const unique = [...new Set(names)].sort((a, b) => a.localeCompare(b))
-  if (unique.length <= 3) return unique.join(', ')
+  if (unique.length <= 3)
+    return unique.length > 1
+      ? `${unique.slice(0, -1).join(', ')} and ${unique[unique.length - 1]}`
+      : unique.join('')
   return `${unique.slice(0, 3).join(', ')} and ${unique.length - 3} more`
 }
 
@@ -1480,6 +1536,87 @@ interface PersonRow {
   shifts: ApiShift[]
 }
 
+/**
+ * Stands in for the per-employee classification preview call: each row's overtime arrives on its
+ * own, after the shifts. `failingUuid` fails on the first try so the error and retry can be seen.
+ */
+function useSimulatedOvertimeLoading(loadKey: string, personUuids: string[], failingUuid: string) {
+  const [state, setState] = useState<{
+    key: string
+    loaded: Set<string>
+    failed: Set<string>
+    retried: Set<string>
+  }>({ key: '', loaded: new Set(), failed: new Set(), retried: new Set() })
+  const current =
+    state.key === loadKey
+      ? state
+      : {
+          key: loadKey,
+          loaded: new Set<string>(),
+          failed: new Set<string>(),
+          retried: new Set<string>(),
+        }
+  const pendingKey = personUuids
+    .filter(uuid => !current.loaded.has(uuid) && !current.failed.has(uuid))
+    .join(',')
+  useEffect(() => {
+    if (!pendingKey) return
+    const timers = pendingKey.split(',').map((uuid, index) =>
+      setTimeout(
+        () => {
+          setState(prev => {
+            const base =
+              prev.key === loadKey
+                ? prev
+                : {
+                    key: loadKey,
+                    loaded: new Set<string>(),
+                    failed: new Set<string>(),
+                    retried: new Set<string>(),
+                  }
+            const fails = uuid === failingUuid && !base.retried.has(uuid)
+            return {
+              ...base,
+              loaded: fails ? base.loaded : new Set(base.loaded).add(uuid),
+              failed: fails ? new Set(base.failed).add(uuid) : base.failed,
+            }
+          })
+        },
+        600 + index * 350,
+      ),
+    )
+    return () => {
+      timers.forEach(clearTimeout)
+    }
+  }, [loadKey, pendingKey, failingUuid])
+  const retry = (uuid: string) => {
+    setState(prev => {
+      const failed = new Set(prev.failed)
+      failed.delete(uuid)
+      return { ...prev, failed, retried: new Set(prev.retried).add(uuid) }
+    })
+  }
+  return { loaded: current.loaded, failed: current.failed, retry }
+}
+
+/**
+ * Demo stand-in: the API can't say which payroll shifts reach, so two people get a termination or
+ * transition payroll in the period to show the hours-by-hand warning.
+ */
+function simulatedOtherPayrolls(
+  scenario: Scenario,
+  rows: PersonRow[],
+): Array<{ row: PersonRow; kind: 'termination' | 'transition' }> {
+  if (scenario === 'zero' || rows.length < 3) return []
+  const last = rows[rows.length - 1]
+  const secondLast = rows[rows.length - 2]
+  if (!last || !secondLast) return []
+  return [
+    { row: secondLast, kind: 'transition' },
+    { row: last, kind: 'termination' },
+  ]
+}
+
 function PeopleTable({
   actions,
   emptyState,
@@ -1491,8 +1628,14 @@ function PeopleTable({
   onSelectedChange,
   onBulk,
   onAddShift,
+  loadKey,
+  overtimeFails,
+  payrollBadges,
 }: {
+  payrollBadges: Map<string, string>
   rows: PersonRow[]
+  loadKey: string
+  overtimeFails: boolean
   workweekStartDay: string | null
   shiftsHref: (personUuid: string) => string
   selected: Set<string>
@@ -1505,6 +1648,11 @@ function PeopleTable({
 }) {
   const Components = useComponentContext()
   const navigate = useNavigate()
+  const overtime = useSimulatedOvertimeLoading(
+    loadKey,
+    rows.map(row => row.person.employee.uuid),
+    overtimeFails ? (rows[1]?.person.employee.uuid ?? '') : '',
+  )
   const dataView = useDataView<PersonRow>({
     data: rows,
     emptyState: () => emptyState,
@@ -1536,23 +1684,6 @@ function PeopleTable({
         ),
       },
       {
-        title: <>Shifts</>,
-        render: ({ person, shifts }) => (
-          <Components.Button
-            variant="tertiary"
-            aria-label={`View ${person.name}’s ${shifts.length} shifts`}
-            onClick={() => {
-              void navigate(shiftsHref(person.employee.uuid))
-            }}
-          >
-            <span className={styles.drillIn}>
-              View shifts ({shifts.length})
-              <ChevronRightIcon />
-            </span>
-          </Components.Button>
-        ),
-      },
-      {
         title: <>Worked</>,
         justify: 'end',
         render: ({ shifts }) => formatHours(shifts.reduce((sum, s) => sum + workedHours(s), 0)),
@@ -1561,6 +1692,33 @@ function PeopleTable({
         title: <>Overtime (est.)</>,
         justify: 'end',
         render: ({ person, shifts }) => {
+          if (overtime.failed.has(person.employee.uuid))
+            return (
+              <span className={styles.cellError}>
+                <span className={styles.cellErrorText}>
+                  <AlertCircleIcon aria-hidden width={16} height={16} />
+                  Couldn’t load
+                </span>
+                <Components.Button
+                  variant="tertiary"
+                  icon={<RetryIcon />}
+                  aria-label={`Retry loading ${person.name}’s overtime`}
+                  onClick={() => {
+                    overtime.retry(person.employee.uuid)
+                  }}
+                >
+                  Retry
+                </Components.Button>
+              </span>
+            )
+          if (!overtime.loaded.has(person.employee.uuid))
+            return (
+              <Components.LoadingSpinner
+                size="sm"
+                style="inline"
+                aria-label={`Loading ${person.name}’s overtime`}
+              />
+            )
           const estimate = estimateOvertime(shifts, person.overtimePolicy, workweekStartDay)
           if (!estimate) return '—'
           return (
@@ -1572,20 +1730,10 @@ function PeopleTable({
         },
       },
       {
-        title: <>Alerts</>,
-        render: ({ person, shifts }) => {
-          const alerts = personAlerts(shifts, person.breakPolicy)
-          if (alerts.length === 0) return '—'
-          return (
-            <span className={styles.alertStack}>
-              {alerts.map(alert => (
-                <Components.Badge key={alert} status="warning">
-                  {alert}
-                </Components.Badge>
-              ))}
-            </span>
-          )
-        },
+        title: <>Approved shifts</>,
+        justify: 'end',
+        render: ({ shifts }) =>
+          `${shifts.filter(shift => shift.status === 'approved').length}/${shifts.length}`,
       },
       {
         title: <>Approval</>,
@@ -1595,7 +1743,7 @@ function PeopleTable({
           const toUnapprove = toUnapproveOf(shifts)
           return (
             <Components.Switch
-              label={`Approve (${finished.length})`}
+              label="Approve all"
               isDisabled={finished.length === 0}
               value={finished.length > 0 && toApprove.length === 0}
               onChange={checked => {
@@ -1617,7 +1765,7 @@ function PeopleTable({
         },
       },
       {
-        title: <>Payroll</>,
+        title: <>Sent to payroll</>,
         render: ({ shifts }) => {
           const lines = PAYROLL_LINES.map(line => ({
             ...line,
@@ -1634,6 +1782,42 @@ function PeopleTable({
             </span>
           )
         },
+      },
+      {
+        title: <>Alerts</>,
+        render: ({ person, shifts }) => {
+          const alerts = personAlerts(shifts, person.breakPolicy)
+          const payrollBadge = payrollBadges.get(person.employee.uuid)
+          if (alerts.length === 0 && !payrollBadge) return '—'
+          return (
+            <span className={styles.alertStack}>
+              {payrollBadge && <Components.Badge status="info">{payrollBadge}</Components.Badge>}
+              {alerts.map(alert => (
+                <Components.Badge key={alert} status="warning">
+                  {alert}
+                </Components.Badge>
+              ))}
+            </span>
+          )
+        },
+      },
+      {
+        title: <span className={styles.visuallyHidden}>View shifts</span>,
+        justify: 'end',
+        render: ({ person }) => (
+          <Components.Button
+            variant="tertiary"
+            aria-label={`View ${person.name}’s shifts`}
+            onClick={() => {
+              void navigate(shiftsHref(person.employee.uuid))
+            }}
+          >
+            <span className={styles.drillIn}>
+              View shifts
+              <ChevronRightIcon />
+            </span>
+          </Components.Button>
+        ),
       },
     ],
     itemMenu: ({ person, shifts }) => {
@@ -1795,22 +1979,6 @@ function ShiftsTable({
       },
       { title: 'Worked', justify: 'end', render: shift => formatHours(workedHours(shift)) },
       {
-        title: <>Alerts</>,
-        render: (shift: ApiShift) => {
-          const alerts = shiftAlerts(shift, policy)
-          if (alerts.length === 0) return '—'
-          return (
-            <span className={styles.alertStack}>
-              {alerts.map(alert => (
-                <Components.Badge key={alert} status="warning">
-                  {alert}
-                </Components.Badge>
-              ))}
-            </span>
-          )
-        },
-      },
-      {
         title: <>Approval</>,
         render: shift => {
           if (!shift.shift_ended_at)
@@ -1831,7 +1999,7 @@ function ShiftsTable({
         },
       },
       {
-        title: <>Payroll</>,
+        title: <>Sent to payroll</>,
         render: shift => {
           const state = reviewState(shift)
           if (state === 'unsent') return <Components.Badge status="info">Not sent</Components.Badge>
@@ -1843,6 +2011,22 @@ function ShiftsTable({
               </Components.Badge>
             )
           return '—'
+        },
+      },
+      {
+        title: <>Alerts</>,
+        render: (shift: ApiShift) => {
+          const alerts = shiftAlerts(shift, policy)
+          if (alerts.length === 0) return '—'
+          return (
+            <span className={styles.alertStack}>
+              {alerts.map(alert => (
+                <Components.Badge key={alert} status="warning">
+                  {alert}
+                </Components.Badge>
+              ))}
+            </span>
+          )
         },
       },
     ],
