@@ -57,7 +57,7 @@ export interface PayScheduleFlowProps extends Omit<
 }
 
 /**
- * The pay schedule overview, form, employee assignment and AutoPilot screens as a single
+ * The pay schedule overview, schedule forms and employee assignment screens as a single
  * management surface.
  *
  * @remarks
@@ -65,19 +65,65 @@ export interface PayScheduleFlowProps extends Omit<
  * `company/management/paySchedule/editRequested` event to this flow, as
  * `CompanyManagement.DashboardFlow` does.
  *
- * A hub in its own right: the schedule form, assignment wizard and AutoPilot dialog each
- * return to its own overview, and it shows its own success alerts rather than raising a
- * completion event. That is why the hosting machines give it no save transition at all — the
- * back header is the only way out.
+ * The overview is the resting screen. Editing a schedule, adding one, and assigning employees
+ * all return to it, and it shows its own success alert after an assignment, so the flow raises
+ * no completion event. Leaving the flow is up to the surrounding app. AutoPilot opens as a
+ * dialog over the overview and needs no routing of its own.
  *
- * Opens on the create form when the company has no schedule yet, so a company without one
- * lands on the screen that creates it.
+ * Opens on the create form when the company has no schedule yet, without a Cancel action since
+ * there is nothing to return to.
+ *
+ * Events emitted by the blocks bubble up through the single `onEvent` handler.
  *
  * Requires the `managePaySchedules` unstable feature flag; mounting it without the flag throws.
+ *
+ * @events
+ * | Event | Description | Data |
+ * | ----- | ----------- | ---- |
+ * | `paySchedule/update` | A schedule's Edit action was used | `{ uuid: string }` |
+ * | `paySchedule/updated` | A schedule was saved | `{ paySchedule: PayScheduleShow }` |
+ * | `paySchedule/created` | A schedule was created | `{ paySchedule: PayScheduleShow }` |
+ * | `CANCEL` | Cancel was used on a schedule form | — |
+ * | `paySchedule/management/manageAssignment` | The Manage action was used | — |
+ * | `paySchedule/management/assignment/typeSelected` | An assignment type was chosen | `{ type: 'single' \| 'hourly_salaried' \| 'by_department' \| 'by_employee' }` |
+ * | `paySchedule/management/assignment/scheduleSelected` | The user continued to review with their picks | The picks for the assignment type |
+ * | `paySchedule/create` | The user chose to add a pay schedule while assigning | The current picks plus `assignmentType` |
+ * | `paySchedule/management/assignment/back` | The user went back from choosing schedules | The current picks |
+ * | `paySchedule/management/assignment/cancel` | The user backed out of choosing a type | — |
+ * | `paySchedule/management/assignment/assigned` | The assignment was submitted | The submitted selection (`type` plus its schedule uuids) and `employeeChanges` |
+ * | `paySchedule/management/autoPilotEdit` | An AutoPilot Edit action was used and the dialog opened | `{ schedule: PayScheduleShow }` |
+ * | `paySchedule/management/autoPilotEnabled` | AutoPilot was enabled from the dialog | Updated `PayScheduleShow` entity |
+ * | `paySchedule/management/autoPilotDisabled` | AutoPilot was disabled from the dialog | Updated `PayScheduleShow` entity |
+ * | `paySchedule/management/autoPilotDismissed` | The dialog was closed without a change | — |
+ * | `paySchedule/management/alertDismissed` | The success alert was dismissed | — |
+ *
+ * @components
+ * {@link PayScheduleOverview} - Lists the schedules, how employees are assigned to them, and the actions to change either.
+ * {@link PayScheduleEditForm} - Edits an existing schedule.
+ * {@link PayScheduleCreateForm} - Creates a schedule, first or during assignment.
+ * {@link PayScheduleAssignmentTypeSelect} - Chooses how employees are grouped for assignment.
+ * {@link PayScheduleAssignmentForm} - Picks a schedule per group, then reviews and submits.
  *
  * @param props - See {@link PayScheduleFlowProps}.
  * @returns The pay schedule surface.
  * @alpha
+ *
+ * @example
+ * ```tsx title="App.tsx"
+ * import { CompanyManagement, GustoProvider } from '@gusto/embedded-react-sdk'
+ *
+ * function MyApp() {
+ *   return (
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }} unstableFeatures={{ managePaySchedules: true }}>
+ *       <CompanyManagement.PayScheduleFlow
+ *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
+ *         enableMultipleSchedules
+ *         onEvent={() => {}}
+ *       />
+ *     </GustoProvider>
+ *   )
+ * }
+ * ```
  */
 export const PayScheduleFlow = ({
   companyId,
