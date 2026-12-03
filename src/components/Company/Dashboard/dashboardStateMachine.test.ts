@@ -167,6 +167,10 @@ describe('dashboardStateMachine — bankAccount', () => {
     send(service, componentEvents.COMPANY_BANK_ACCOUNT_VERIFIED)
     send(service, componentEvents.COMPANY_BANK_ACCOUNT_CANCEL)
     send(service, componentEvents.COMPANY_BANK_ACCOUNT_DONE)
+
+    expect(service.machine.current).toBe('bankAccount')
+    expect(service.context.pendingAlert).toBeNull()
+
     send(service, componentEvents.COMPANY_DASHBOARD_BACK)
 
     // Nothing was recorded, so leaving must not claim a change.

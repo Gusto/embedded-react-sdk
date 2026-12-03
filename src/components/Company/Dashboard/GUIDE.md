@@ -44,7 +44,7 @@ flowchart LR
   Dashboard <--> SignatoryEditForm
   Dashboard <--> DocumentSigner
 
-  class PayScheduleFlow,TaxPaymentsFlow flow
+  class LocationsFlow,BankAccountFlow,PayScheduleFlow,TaxPaymentsFlow flow
   linkStyle 1,2,3,4,5,6,7,8,9 stroke-width:2.5px
 ```
 

@@ -126,6 +126,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * - {@link FederalTaxesEditForm}
  * - {@link StateTaxesCard}
  * - {@link TaxPaymentsCard}
+ * - {@link TaxPaymentsFlow}
  * - {@link SignatoryCard}
  * - {@link SignatoryEditForm}
  * - {@link CompanyFormsCard}
