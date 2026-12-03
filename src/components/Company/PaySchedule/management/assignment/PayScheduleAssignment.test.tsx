@@ -3,7 +3,7 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { PayScheduleAssignmentForm } from '../PayScheduleAssignmentForm'
-import { AssignmentWizardHarness } from './AssignmentWizardHarness'
+import { renderAssignmentFlow } from './renderAssignmentFlow'
 import { server } from '@/test/mocks/server'
 import { componentEvents } from '@/shared/constants'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -52,12 +52,10 @@ const twoPaySchedulesMock = http.get(`${API_BASE_URL}/v1/companies/:company_id/p
   ]),
 )
 
-const renderAssignment = ({
+const renderAssignment = async ({
   onEvent = vi.fn(),
 }: { onEvent?: OnEventType<EventType, unknown> } = {}) => {
-  renderWithProviders(<AssignmentWizardHarness companyId="123" onEvent={onEvent} />, {
-    unstableFeatures: { managePaySchedules: true },
-  })
+  await renderAssignmentFlow(onEvent)
   return { onEvent }
 }
 
@@ -100,7 +98,7 @@ describe('PayScheduleAssignment', () => {
 
   it('starts on the type step and advances to the schedule step on Continue', async () => {
     const user = userEvent.setup()
-    const { onEvent } = renderAssignment()
+    const { onEvent } = await renderAssignment()
 
     await continueThroughTypeStep(user)
 
@@ -115,7 +113,7 @@ describe('PayScheduleAssignment', () => {
 
   it('selects the compensation type option on the type step', async () => {
     const user = userEvent.setup()
-    const { onEvent } = renderAssignment()
+    const { onEvent } = await renderAssignment()
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /choose schedule type/i })).toBeInTheDocument()
@@ -133,7 +131,7 @@ describe('PayScheduleAssignment', () => {
 
   it('fires PAY_SCHEDULE_ASSIGNMENT_CANCEL when Back is clicked on the type step', async () => {
     const user = userEvent.setup()
-    const { onEvent } = renderAssignment()
+    const { onEvent } = await renderAssignment()
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /choose schedule type/i })).toBeInTheDocument()
@@ -145,7 +143,7 @@ describe('PayScheduleAssignment', () => {
 
   it('returns to the type step when Back is clicked on the schedule step', async () => {
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
 
     await continueThroughTypeStep(user)
     await waitFor(() => {
@@ -161,7 +159,7 @@ describe('PayScheduleAssignment', () => {
 
   it('opens the create pay schedule form from Add pay schedule, and Cancel returns to the schedule step', async () => {
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
 
     await continueThroughTypeStep(user)
     await waitFor(() => {
@@ -183,7 +181,7 @@ describe('PayScheduleAssignment', () => {
 
   it('shows no employee changes when the preview returns none, and submits the assignment', async () => {
     const user = userEvent.setup()
-    const { onEvent } = renderAssignment()
+    const { onEvent } = await renderAssignment()
 
     await continueThroughTypeStep(user)
     await continueThroughScheduleStep(user)
@@ -224,7 +222,7 @@ describe('PayScheduleAssignment', () => {
     )
 
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
 
     await continueThroughTypeStep(user)
     await continueThroughScheduleStep(user)
@@ -236,7 +234,7 @@ describe('PayScheduleAssignment', () => {
 
   it('returns to the schedule step when Back is clicked on the review step', async () => {
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
 
     await continueThroughTypeStep(user)
     await continueThroughScheduleStep(user)
@@ -303,7 +301,7 @@ describe('PayScheduleAssignment', () => {
 
     it('offers a pay schedule dropdown for each compensation type', async () => {
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
 
       await continueThroughCompensationTypeStep(user)
 
@@ -313,7 +311,7 @@ describe('PayScheduleAssignment', () => {
 
     it('submits both schedules when hourly and salaried differ', async () => {
       const user = userEvent.setup()
-      const { onEvent } = renderAssignment()
+      const { onEvent } = await renderAssignment()
 
       await continueThroughCompensationTypeStep(user)
       await selectSchedule(user, /salaried employees/i, /biweekly schedule/i)
@@ -347,7 +345,7 @@ describe('PayScheduleAssignment', () => {
 
     it('collapses to a single assignment when both compensation types land on one schedule', async () => {
       const user = userEvent.setup()
-      const { onEvent } = renderAssignment()
+      const { onEvent } = await renderAssignment()
 
       await continueThroughCompensationTypeStep(user)
       // Both dropdowns default to the active schedule, so continuing without changing either
@@ -379,7 +377,7 @@ describe('PayScheduleAssignment', () => {
 
     it('keeps the picked schedules when the user re-confirms the same assignment type', async () => {
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
 
       await continueThroughCompensationTypeStep(user)
       await selectSchedule(user, /salaried employees/i, /biweekly schedule/i)
@@ -400,7 +398,7 @@ describe('PayScheduleAssignment', () => {
 
     it('resets the picked schedules when the assignment type changes away and back', async () => {
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
 
       await continueThroughCompensationTypeStep(user)
       await selectSchedule(user, /salaried employees/i, /biweekly schedule/i)
@@ -440,7 +438,7 @@ describe('PayScheduleAssignment', () => {
         salaried_pay_schedule_uuid: 'schedule-1',
       })
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
 
       await waitFor(() => {
         expect(screen.getByRole('heading', { name: /choose schedule type/i })).toBeInTheDocument()
@@ -464,7 +462,7 @@ describe('PayScheduleAssignment', () => {
     it('preselects the stored schedule for a single assignment', async () => {
       useStoredAssignment({ type: 'single', default_pay_schedule_uuid: 'schedule-2' })
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
 
       await continueThroughTypeStep(user)
 
@@ -477,7 +475,7 @@ describe('PayScheduleAssignment', () => {
     it('falls back to the active schedule when the stored schedule no longer exists', async () => {
       useStoredAssignment({ type: 'single', default_pay_schedule_uuid: 'schedule-gone' })
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
 
       await continueThroughTypeStep(user)
 
@@ -492,7 +490,7 @@ describe('PayScheduleAssignment', () => {
         http.get(`${API_BASE_URL}/v1/companies/:company_id/employees`, () => HttpResponse.json([])),
       )
       useStoredAssignment({ type: 'by_employee', employees: [] })
-      renderAssignment()
+      await renderAssignment()
 
       await waitFor(() => {
         expect(screen.getByRole('heading', { name: /choose schedule type/i })).toBeInTheDocument()

@@ -9,7 +9,7 @@ import {
   PayScheduleAssignmentFormContextual,
   type PayScheduleManagementContextInterface,
 } from '../PayScheduleManagementComponents'
-import { AssignmentWizardHarness } from './AssignmentWizardHarness'
+import { renderAssignmentFlow, renderTypeStep } from './renderAssignmentFlow'
 import { BaseComponent } from '@/components/Base'
 import { Flow } from '@/components/Flow/Flow'
 import { server } from '@/test/mocks/server'
@@ -37,11 +37,9 @@ const savedAssignment = {
   ],
 }
 
-function renderAssignment() {
+async function renderAssignment() {
   const onEvent = vi.fn()
-  renderWithProviders(<AssignmentWizardHarness companyId="123" onEvent={onEvent} />, {
-    unstableFeatures: { managePaySchedules: true },
-  })
+  await renderAssignmentFlow(onEvent)
   return onEvent
 }
 
@@ -81,7 +79,7 @@ describe('department pay schedule assignment', () => {
 
   it('prefills the stored department assignments and default, and preserves them through review and Back', async () => {
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
     expect(await screen.findByRole('radio', { name: /by department/i })).toBeChecked()
     await enterDepartments(user)
     expect(screen.getByRole('button', { name: /engineering/i })).toHaveTextContent('Monthly')
@@ -133,7 +131,7 @@ describe('department pay schedule assignment', () => {
         http.post(`${companyPath}/pay_schedules/assign`, assign),
       )
       const user = userEvent.setup()
-      const onEvent = renderAssignment()
+      const onEvent = await renderAssignment()
       await enterDepartments(user)
       if (sameDepartments) await selectSchedule(user, /engineering/i, /weekly/i)
       if (differentDefault) await selectSchedule(user, /uncategorized employees/i, /monthly/i)
@@ -157,7 +155,7 @@ describe('department pay schedule assignment', () => {
 
   it('preserves unsaved department selections when adding a schedule is cancelled', async () => {
     const user = userEvent.setup()
-    const onEvent = renderAssignment()
+    const onEvent = await renderAssignment()
     await enterDepartments(user)
     await selectSchedule(user, /sales/i, /monthly/i)
     await user.click(screen.getByRole('button', { name: /add pay schedule/i }))
@@ -210,7 +208,7 @@ describe('department pay schedule assignment', () => {
       }),
     )
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
     await enterDepartments(user)
     await selectSchedule(user, /sales/i, /monthly/i)
     await user.click(screen.getByRole('button', { name: /add pay schedule/i }))
@@ -237,7 +235,7 @@ describe('department pay schedule assignment', () => {
 
   it('preserves selections after returning to the type selector, and clears them when changing type', async () => {
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
     await enterDepartments(user)
     await selectSchedule(user, /sales/i, /monthly/i)
     await user.click(screen.getByRole('button', { name: /back/i }))
@@ -256,7 +254,7 @@ describe('department pay schedule assignment', () => {
 
   it('hides the department option for an empty company without redirecting', async () => {
     server.use(http.get(`${companyPath}/departments`, () => HttpResponse.json([])))
-    renderAssignment()
+    await renderAssignment()
     expect(await screen.findByRole('radio', { name: /everyone on one schedule/i })).toBeChecked()
     expect(screen.queryByRole('radio', { name: /by department/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /add pay schedule/i })).not.toBeInTheDocument()
@@ -293,7 +291,7 @@ describe('department pay schedule assignment', () => {
       resolveDepartments = resolve
     })
     server.use(http.get(`${companyPath}/departments`, () => response))
-    renderAssignment()
+    renderTypeStep()
     expect(await screen.findByRole('status', { name: /loading/i })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /add pay schedule/i })).not.toBeInTheDocument()
     resolveDepartments(HttpResponse.json(departments))
@@ -304,13 +302,13 @@ describe('department pay schedule assignment', () => {
     'surfaces an unexpected %s department response instead of treating it as empty',
     async status => {
       server.use(http.get(`${companyPath}/departments`, () => new HttpResponse(null, { status })))
-      renderAssignment()
+      renderTypeStep()
       expect(await screen.findByRole('alert')).toBeInTheDocument()
       expect(screen.queryByRole('heading', { name: /add pay schedule/i })).not.toBeInTheDocument()
     },
   )
 
-  it.each(['single', 'hourly_salaried', 'by_department'])(
+  it.each(['single', 'hourly_salaried'])(
     'keeps other choices available when department scope is missing for %s',
     async type => {
       server.use(
@@ -332,17 +330,39 @@ describe('department pay schedule assignment', () => {
         ),
       )
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
       await screen.findByRole('alert')
-      if (type === 'by_department') {
-        expect(screen.getByRole('radio', { name: /by department/i })).toBeChecked()
-        expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled()
-      }
       await user.click(screen.getByRole('radio', { name: /everyone on one schedule/i }))
       await user.click(screen.getByRole('button', { name: /continue/i }))
       expect(await screen.findByRole('button', { name: /weekly/i })).toBeInTheDocument()
     },
   )
+
+  it('keeps other choices available when department scope is missing for by_department', async () => {
+    const type = 'by_department'
+    server.use(
+      http.get(`${companyPath}/pay_schedules/assignments`, () =>
+        HttpResponse.json({ ...savedAssignment, type }),
+      ),
+      http.get(`${companyPath}/departments`, () =>
+        HttpResponse.json(
+          {
+            errors: [
+              {
+                category: 'missing_oauth_scopes',
+                metadata: { missing_scope_name: 'departments:read' },
+              },
+            ],
+          },
+          { status: 403 },
+        ),
+      ),
+    )
+    renderTypeStep()
+    await screen.findByRole('alert')
+    expect(screen.getByRole('radio', { name: /by department/i })).toBeChecked()
+    expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled()
+  })
 
   it('renders the department overview and routes Manage back to saved assignments', async () => {
     renderWithProviders(

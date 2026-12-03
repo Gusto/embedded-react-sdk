@@ -2,10 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { AssignmentWizardHarness } from './AssignmentWizardHarness'
+import { renderAssignmentFlow } from './renderAssignmentFlow'
 import { server } from '@/test/mocks/server'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
-import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { API_BASE_URL } from '@/test/constants'
 import { componentEvents } from '@/shared/constants'
 
@@ -43,9 +42,7 @@ describe('single-schedule assignment draft', () => {
   async function editSchedule() {
     const user = userEvent.setup()
     const onEvent = vi.fn()
-    renderWithProviders(<AssignmentWizardHarness companyId="123" onEvent={onEvent} />, {
-      unstableFeatures: { managePaySchedules: true },
-    })
+    await renderAssignmentFlow(onEvent)
     await user.click(await screen.findByRole('button', { name: /continue/i }))
     await user.click(await screen.findByRole('button', { name: /weekly/i }))
     await user.click(screen.getByRole('option', { name: /monthly/i }))
