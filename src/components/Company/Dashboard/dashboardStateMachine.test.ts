@@ -12,6 +12,8 @@ function createService(initialState: keyof typeof dashboardStateMachine = 'compa
       ...initialContext,
       component: DashboardViewContextual,
       companyId: 'company-123',
+      successAlert: null,
+      pendingAlert: null,
     }),
   )
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -59,6 +61,62 @@ describe('dashboardStateMachine — industry', () => {
     send(service, componentEvents.COMPANY_INDUSTRY_SELECTED)
 
     expect(service.machine.current).toBe('industry')
+  })
+})
+
+describe('dashboardStateMachine — locations', () => {
+  it('opens the locations spoke from the card with its own back header', () => {
+    const service = createService('index')
+    send(service, componentEvents.COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED)
+
+    expect(service.machine.current).toBe('locations')
+    expect(service.context.header).toMatchObject({
+      type: 'minimal',
+      back: { event: componentEvents.COMPANY_DASHBOARD_BACK },
+    })
+  })
+
+  it('stays on the locations spoke as addresses are saved, recording the alert rather than showing it', () => {
+    const service = createService('locations')
+    send(service, componentEvents.COMPANY_MANAGEMENT_LOCATIONS_UPDATED)
+
+    expect(service.machine.current).toBe('locations')
+    expect(service.context.pendingAlert).toBe('locationsUpdated')
+    expect(service.context.successAlert).toBeNull()
+  })
+
+  it('surfaces "Locations updated" on leaving after an address was saved', () => {
+    const service = createService('locations')
+    send(service, componentEvents.COMPANY_MANAGEMENT_LOCATIONS_UPDATED)
+    send(service, componentEvents.COMPANY_DASHBOARD_BACK)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBe('locationsUpdated')
+    expect(service.context.pendingAlert).toBeNull()
+  })
+
+  it('returns without an alert when nothing was saved during the visit', () => {
+    const service = createService('locations')
+    send(service, componentEvents.COMPANY_DASHBOARD_BACK)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBeNull()
+  })
+
+  it('ignores a generic CANCEL and the onboarding save events, which LocationsFlow translates', () => {
+    // The flow's own machine transitions on a bare CANCEL to return an address form to the
+    // list, and Flow re-emits that upward. A CANCEL transition here would close the whole spoke
+    // whenever a user cancelled a single address form.
+    const service = createService('locations')
+    send(service, componentEvents.CANCEL)
+    send(service, componentEvents.COMPANY_LOCATION_CREATED)
+    send(service, componentEvents.COMPANY_LOCATION_UPDATED)
+    send(service, componentEvents.COMPANY_LOCATION_DONE)
+    send(service, componentEvents.COMPANY_DASHBOARD_BACK)
+
+    // Nothing was recorded, so leaving must not claim a change.
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBeNull()
   })
 })
 
