@@ -3,7 +3,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { createMachine } from 'robot3'
-import { PayScheduleEditScreen } from '../PayScheduleEditScreen'
+import { PayScheduleFlow } from '../PayScheduleFlow'
 import { PayScheduleAssignment } from './PayScheduleAssignment'
 import { AssignmentScheduleStep } from './PayScheduleAssignmentComponents'
 import { payScheduleAssignmentStateMachine } from './payScheduleAssignmentStateMachine'
@@ -194,7 +194,7 @@ describe('employee pay schedule assignment', () => {
       ),
     )
     renderWithProviders(
-      <PayScheduleEditScreen companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
+      <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
       {
         unstableFeatures: { managePaySchedules: true },
       },
@@ -563,12 +563,7 @@ describe('employee pay schedule assignment', () => {
   it('groups the overview by schedule with eligible employee counts and routes row editing', async () => {
     const onEvent = vi.fn()
     renderWithProviders(
-      <PayScheduleEditScreen
-        companyId="123"
-        onEvent={onEvent}
-        enableAutoPilot
-        enableMultipleSchedules
-      />,
+      <PayScheduleFlow companyId="123" onEvent={onEvent} enableAutoPilot enableMultipleSchedules />,
       { unstableFeatures: { managePaySchedules: true } },
     )
     await screen.findByRole('grid', { name: /pay schedules by employee/i })
@@ -588,7 +583,7 @@ describe('employee pay schedule assignment', () => {
       ),
     )
     renderWithProviders(
-      <PayScheduleEditScreen companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
+      <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
       {
         unstableFeatures: { managePaySchedules: true },
       },
@@ -633,7 +628,7 @@ describe('employee pay schedule assignment', () => {
         </BaseComponent>,
       )
     } else {
-      renderWithProviders(<PayScheduleEditScreen companyId="123" onEvent={vi.fn()} />, {
+      renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />, {
         unstableFeatures: { managePaySchedules: true },
       })
     }
@@ -668,18 +663,15 @@ describe('employee pay schedule assignment', () => {
   })
 
   it('honors overview feature options and opens Manage on employee assignment', async () => {
-    const { unmount } = renderWithProviders(
-      <PayScheduleEditScreen companyId="123" onEvent={vi.fn()} />,
-      {
-        unstableFeatures: { managePaySchedules: true },
-      },
-    )
+    const { unmount } = renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />, {
+      unstableFeatures: { managePaySchedules: true },
+    })
     await screen.findByRole('grid', { name: /pay schedules by employee/i })
     expect(screen.queryByRole('button', { name: /manage/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/autopilot/i)).not.toBeInTheDocument()
     unmount()
     renderWithProviders(
-      <PayScheduleEditScreen companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
+      <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
       {
         unstableFeatures: { managePaySchedules: true },
       },

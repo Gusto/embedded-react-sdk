@@ -46,10 +46,9 @@ export interface UnstableFeatures {
   /**
    * Managing pay schedules and their employee assignments after onboarding.
    *
-   * When `true`, `CompanyManagement.PaySchedule` and `CompanyManagement.PayScheduleAssignment` can
-   * be mounted.
+   * When `true`, `CompanyManagement.PayScheduleFlow` can be mounted.
    *
-   * When `false`, both components throw when mounted. `CompanyOnboarding.PaySchedule` is not
+   * When `false`, the component throws when mounted. `CompanyOnboarding.PaySchedule` is not
    * affected.
    *
    * @defaultValue `false`

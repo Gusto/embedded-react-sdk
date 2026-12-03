@@ -40,7 +40,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * This is a hub-and-spoke surface with no terminal step, so it can stay mounted indefinitely. Each
  * spoke renders the same edit screen as the matching `CompanyManagement` block —
  * `CompanyManagement.Industry`, `CompanyManagement.Locations`, `CompanyManagement.FederalTaxes`,
- * `CompanyManagement.BankAccount`, `CompanyManagement.PaySchedule`,
+ * `CompanyManagement.BankAccount`, `CompanyManagement.PayScheduleFlow`,
  * `CompanyManagement.StateTaxes`, `CompanyManagement.TaxPaymentsFlow`,
  * `CompanyManagement.Signatory`, `CompanyManagement.CompanyForms` — beneath a "Back to company
  * settings" header, which is the reliable way back: those screens are submit-only or open

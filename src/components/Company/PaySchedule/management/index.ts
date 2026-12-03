@@ -1,3 +1,6 @@
-export { PaySchedule, type PayScheduleProps } from './PaySchedule'
-export { type PayScheduleDictionary } from './PayScheduleEditScreen'
+export {
+  PayScheduleFlow,
+  type PayScheduleFlowProps,
+  type PayScheduleDictionary,
+} from './PayScheduleFlow'
 export { PaySchedulesCard, type PaySchedulesCardProps } from './PaySchedulesCard'

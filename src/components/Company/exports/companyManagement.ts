@@ -1,6 +1,6 @@
 export {
-  PaySchedule,
-  type PayScheduleProps,
+  PayScheduleFlow,
+  type PayScheduleFlowProps,
   type PayScheduleDictionary,
   PaySchedulesCard,
   type PaySchedulesCardProps,

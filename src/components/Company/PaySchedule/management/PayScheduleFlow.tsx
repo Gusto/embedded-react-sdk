@@ -18,9 +18,9 @@ import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnsta
 import type { DeepPartial, Resources, SupportedLanguages } from '@/types/Helpers'
 
 /**
- * Translation overrides for {@link PaySchedule}, covering both its own namespace and
- * `Company.Management.AutoPilotDialog` — the AutoPilot dialog is an internal spoke of this
- * flow with no standalone `dictionary` prop of its own.
+ * Translation overrides for {@link PayScheduleFlow}, covering both its own namespace and
+ * `Company.Management.AutoPilotDialog` — the AutoPilot dialog is rendered by the overview
+ * and has no standalone `dictionary` prop of its own.
  *
  * @alpha
  */
@@ -34,11 +34,11 @@ export type PayScheduleDictionary = {
 }
 
 /**
- * Props for {@link PaySchedule}.
+ * Props for {@link PayScheduleFlow}.
  *
  * @alpha
  */
-export interface PayScheduleEditScreenProps extends Omit<
+export interface PayScheduleFlowProps extends Omit<
   BaseComponentInterface<'Company.Management.PaySchedule'>,
   'dictionary'
 > {
@@ -57,8 +57,9 @@ export interface PayScheduleEditScreenProps extends Omit<
  * management surface.
  *
  * @remarks
- * Mounted by both management orchestrators — the {@link PaySchedule} block and
- * `CompanyManagement.DashboardFlow`.
+ * Does not render `PaySchedulesCard`; mount the card separately and route its
+ * `company/management/paySchedule/editRequested` event to this flow, as
+ * `CompanyManagement.DashboardFlow` does.
  *
  * A hub in its own right: the schedule form, assignment wizard and AutoPilot dialog each
  * return to its own overview, and it shows its own success alerts rather than raising a
@@ -70,17 +71,17 @@ export interface PayScheduleEditScreenProps extends Omit<
  *
  * Requires the `managePaySchedules` unstable feature flag; mounting it without the flag throws.
  *
- * @param props - See {@link PayScheduleEditScreenProps}.
+ * @param props - See {@link PayScheduleFlowProps}.
  * @returns The pay schedule surface.
- * @internal
+ * @alpha
  */
-export const PayScheduleEditScreen = ({
+export const PayScheduleFlow = ({
   companyId,
   enableAutoPilot,
   enableMultipleSchedules,
   dictionary,
   ...props
-}: PayScheduleEditScreenProps) => {
+}: PayScheduleFlowProps) => {
   useUnstableFeature('managePaySchedules', { throwIfDisabled: true })
 
   return (
@@ -100,7 +101,7 @@ function Root({
   enableAutoPilot,
   enableMultipleSchedules,
   dictionary,
-}: Omit<PayScheduleEditScreenProps, BaseComponentKeys>) {
+}: Omit<PayScheduleFlowProps, BaseComponentKeys>) {
   useI18n('Company.Management.PaySchedule')
   useComponentDictionary(
     'Company.Management.PaySchedule',

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
-import { PayScheduleEditScreen } from './PayScheduleEditScreen'
+import { PayScheduleFlow } from './PayScheduleFlow'
 import { server } from '@/test/mocks/server'
 import { componentEvents } from '@/shared/constants'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -42,7 +42,7 @@ const renderPaySchedule = ({
   enableMultipleSchedules?: boolean
 } = {}) => {
   renderWithProviders(
-    <PayScheduleEditScreen
+    <PayScheduleFlow
       companyId="123"
       onEvent={onEvent}
       enableAutoPilot={enableAutoPilot}
@@ -53,7 +53,7 @@ const renderPaySchedule = ({
   return { onEvent }
 }
 
-describe('PayScheduleEditScreen', () => {
+describe('PayScheduleFlow', () => {
   beforeEach(() => {
     setupApiTestMocks()
     server.use(
