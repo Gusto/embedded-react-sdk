@@ -1603,14 +1603,6 @@ export namespace Translations {
       /** @defaultValue `"Review each state's tax setup and schedule upcoming tax rate changes."` */
       description: string
     }
-    header: {
-      /** @defaultValue `"Back to state taxes"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"State tax settings updated."` */
-      stateTaxesUpdated: string
-    }
   }
   /** Translation keys for the `Company.Management.TaxPaymentDetail` i18n namespace. */
   export interface CompanyManagementTaxPaymentDetail {

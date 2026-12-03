@@ -2203,6 +2203,36 @@
         "companyId"
       ]
     },
+    "CompanyManagement.StateTaxesList": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/tax_requirements",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements"
+        }
+      ],
+      "variables": [
+        "companyUuid"
+      ]
+    },
+    "CompanyManagement.StateTaxesForm": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/tax_requirements/:state",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements-state"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/companies/:companyUuid/tax_requirements/:state",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-tax_requirements-state"
+        }
+      ],
+      "variables": [
+        "companyUuid",
+        "state"
+      ]
+    },
     "CompanyManagement.TaxRateManagement": {
       "endpoints": [
         {
@@ -2843,6 +2873,12 @@
       "blocks": [
         "CompanyManagement.LocationsList",
         "CompanyOnboarding.Locations"
+      ]
+    },
+    "CompanyManagement.StateTaxesFlow": {
+      "blocks": [
+        "CompanyManagement.StateTaxesList",
+        "CompanyOnboarding.StateTaxes"
       ]
     },
     "CompanyManagement.TaxPaymentsFlow": {

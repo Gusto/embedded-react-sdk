@@ -6,7 +6,7 @@ import { LocationsFlow } from '@/components/Company/Locations/LocationsFlow'
 import { FederalTaxesEditForm } from '@/components/Company/FederalTaxes/management/FederalTaxesEditForm'
 import { BankAccountFlow } from '@/components/Company/BankAccount/BankAccountFlow'
 import { PayScheduleEditScreen } from '@/components/Company/PaySchedule/management/PayScheduleEditScreen'
-import { StateTaxesEditScreen } from '@/components/Company/StateTaxes/management/StateTaxesEditScreen'
+import { StateTaxesFlow } from '@/components/Company/StateTaxes/StateTaxesFlow'
 import { TaxPaymentsFlow } from '@/components/Company/TaxPayments'
 import { SignatoryEditForm } from '@/components/Company/AssignSignatory/management/SignatoryEditForm'
 import { CompanyFormsEditScreen } from '@/components/Company/DocumentSigner/management/CompanyFormsEditScreen'
@@ -136,7 +136,7 @@ export function PayScheduleContextual() {
 /** @internal */
 export function StateTaxesContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
-  return <StateTaxesEditScreen companyId={ensureRequired(companyId)} onEvent={onEvent} />
+  return <StateTaxesFlow companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */

@@ -27,8 +27,10 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.PaySchedulesCard': ['companyId'],
   'CompanyManagement.SignatoryCard': ['companyId'],
   'CompanyManagement.SignatoryEditForm': ['companyId'],
-  'CompanyManagement.StateTaxes': ['companyId'],
   'CompanyManagement.StateTaxesCard': ['companyId'],
+  'CompanyManagement.StateTaxesFlow': ['companyId'],
+  'CompanyManagement.StateTaxesForm': ['companyId'],
+  'CompanyManagement.StateTaxesList': ['companyId'],
   'CompanyManagement.TaxPaymentDetail': ['companyId'],
   'CompanyManagement.TaxPaymentsCard': ['companyId'],
   'CompanyManagement.TaxPaymentsFlow': ['companyId'],
@@ -197,6 +199,7 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
 
 export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
   'CompanyManagement.BankAccountVerifyForm': ['bankAccountId'],
+  'CompanyManagement.StateTaxesForm': ['state'],
   'CompanyManagement.TaxPaymentDetail': ['taxPaymentId'],
   'CompanyManagement.TaxRateManagement': ['state'],
   'CompanyOnboarding.SignatureForm': ['formId'],

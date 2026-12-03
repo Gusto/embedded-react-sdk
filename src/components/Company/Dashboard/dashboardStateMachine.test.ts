@@ -259,6 +259,28 @@ describe('dashboardStateMachine — signatory', () => {
 })
 
 describe('dashboardStateMachine — stateTaxes', () => {
+  it('opens the state taxes spoke from the card with its own back header', () => {
+    const service = createService('index')
+    send(service, componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED)
+
+    expect(service.machine.current).toBe('stateTaxes')
+    expect(service.context.header).toMatchObject({
+      type: 'minimal',
+      back: { event: componentEvents.COMPANY_DASHBOARD_BACK },
+    })
+  })
+
+  it("ignores the flow's inner navigation events, which StateTaxesFlow handles itself", () => {
+    // A state's requirements form and rate history both return to the flow's own list, so a
+    // CANCEL here would eject the user from the whole spoke whenever they backed out of one state.
+    const service = createService('stateTaxes')
+    send(service, componentEvents.COMPANY_STATE_TAX_EDIT)
+    send(service, componentEvents.COMPANY_STATE_TAX_MANAGE_RATES)
+    send(service, componentEvents.CANCEL)
+
+    expect(service.machine.current).toBe('stateTaxes')
+  })
+
   it('stays on the state taxes spoke as states are saved and rates scheduled', () => {
     const service = createService('stateTaxes')
     send(service, componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED)
@@ -273,7 +295,7 @@ describe('dashboardStateMachine — stateTaxes', () => {
     expect(service.context.successAlert).toBe('stateTaxesUpdated')
   })
 
-  it('ignores the onboarding save events, which StateTaxesEditScreen translates', () => {
+  it('ignores the onboarding save events, which StateTaxesFlow translates', () => {
     const service = createService('stateTaxes')
     send(service, componentEvents.COMPANY_STATE_TAX_UPDATED)
     send(service, componentEvents.COMPANY_STATE_TAX_RATE_SCHEDULED)
