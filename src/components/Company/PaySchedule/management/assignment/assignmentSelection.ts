@@ -3,8 +3,8 @@ import type { EmployeeSelection } from './AssignmentEmployeeStepPresentation'
 import type { DepartmentSelection } from './AssignmentDepartmentStepPresentation'
 import type {
   PayScheduleAssignmentDefaultValues,
-  SupportedAssignmentType,
-} from './usePayScheduleAssignment'
+  PayScheduleAssignmentMode,
+} from './assignmentTypes'
 import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
@@ -34,7 +34,7 @@ export type AssignmentSelection =
  * @internal
  */
 export function toAssignmentSelection(
-  assignmentType: SupportedAssignmentType,
+  assignmentType: PayScheduleAssignmentMode,
   {
     defaultPayScheduleUuid,
     hourlyPayScheduleUuid,

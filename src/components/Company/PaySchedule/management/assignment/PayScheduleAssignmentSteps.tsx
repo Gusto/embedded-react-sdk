@@ -28,8 +28,8 @@ import { getCompanyDepartments, isAssignmentAccessDenied } from './departmentAcc
 import type { AssignmentSelection } from './assignmentSelection'
 import type {
   PayScheduleAssignmentDefaultValues,
-  SupportedAssignmentType,
-} from './usePayScheduleAssignment'
+  PayScheduleAssignmentMode,
+} from './assignmentTypes'
 import { getPrimaryCompensation } from './employeeJob'
 import type { OnEventType } from '@/components/Base/useBase'
 import { useBase, BaseLayout } from '@/components/Base'
@@ -44,7 +44,7 @@ export function AssignmentTypeStep({
   onEvent,
 }: {
   companyId: string
-  defaultType: SupportedAssignmentType
+  defaultType: PayScheduleAssignmentMode
   onEvent: OnEventType<EventType, unknown>
 }) {
   const { data, error, isPending } = useDepartmentsGetAll(
@@ -75,7 +75,7 @@ export function AssignmentTypeStep({
 
 interface AssignmentScheduleStepProps {
   companyId: string
-  assignmentType: SupportedAssignmentType
+  assignmentType: PayScheduleAssignmentMode
   defaultValues: PayScheduleAssignmentDefaultValues
   onEvent: OnEventType<EventType, unknown>
   onContinue: (picks: PayScheduleAssignmentDefaultValues) => void

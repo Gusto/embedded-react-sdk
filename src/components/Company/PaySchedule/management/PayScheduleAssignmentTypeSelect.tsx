@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { usePaySchedulesGetAssignmentsSuspense } from '@gusto/embedded-api/react-query/paySchedulesGetAssignments'
-import { AssignmentTypeStep } from './PayScheduleAssignment/PayScheduleAssignmentSteps'
-import { toSupportedType } from './PayScheduleAssignment/currentAssignment'
-import type { SupportedAssignmentType } from './PayScheduleAssignment/usePayScheduleAssignment'
+import { AssignmentTypeStep } from './assignment/PayScheduleAssignmentSteps'
+import { toSupportedType } from './assignment/currentAssignment'
+import type { PayScheduleAssignmentMode } from './assignment/assignmentTypes'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import type { BaseComponentKeys } from '@/components/Base/Base'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
@@ -21,7 +21,7 @@ export interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInter
    * The assignment type selected when the screen opens. Defaults to the type of the company's
    * current assignment, or `single` when it has none.
    */
-  defaultType?: SupportedAssignmentType
+  defaultType?: PayScheduleAssignmentMode
 }
 
 /**
@@ -74,7 +74,7 @@ function Root({
    * Freeze the type shown on open. Any mutation invalidates the whole SDK namespace, and a
    * refetched assignment would otherwise move the selection under the user.
    */
-  const [initialType] = useState<SupportedAssignmentType>(
+  const [initialType] = useState<PayScheduleAssignmentMode>(
     () => defaultType ?? toSupportedType(data.payScheduleAssignment?.type) ?? 'single',
   )
 

@@ -4,8 +4,8 @@ import { PayScheduleAssignmentTypeSelect } from './PayScheduleAssignmentTypeSele
 import { PayScheduleAssignmentForm } from './PayScheduleAssignmentForm'
 import type {
   PayScheduleAssignmentDefaultValues,
-  SupportedAssignmentType,
-} from './PayScheduleAssignment/usePayScheduleAssignment'
+  PayScheduleAssignmentMode,
+} from './assignment/assignmentTypes'
 import { PayScheduleEditForm } from './PayScheduleEditForm'
 import { PayScheduleCreateForm } from './PayScheduleCreateForm'
 import { Flex } from '@/components/Common/Flex'
@@ -24,7 +24,7 @@ export interface PayScheduleManagementContextInterface extends FlowContextInterf
   enableAutoPilot?: boolean
   enableMultipleSchedules?: boolean
   successAlert?: PayScheduleManagementSuccessAlertCode | null
-  assignmentType?: SupportedAssignmentType
+  assignmentType?: PayScheduleAssignmentMode
   assignmentDraft?: PayScheduleAssignmentDefaultValues
   component: React.ComponentType | null
 }

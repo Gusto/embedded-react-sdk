@@ -3,20 +3,20 @@ import { useForm, FormProvider } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
 import { PayScheduleAssignmentBodyType } from '@gusto/embedded-api/models/components/payscheduleassignmentbody'
-import type { SupportedAssignmentType } from './usePayScheduleAssignment'
+import type { PayScheduleAssignmentMode } from './assignmentTypes'
 import { Flex, RadioGroupField, ActionsLayout } from '@/components/Common'
 import { Form } from '@/components/Common/Form'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 
 /** @internal */
 export interface AssignmentTypeStepPresentationProps {
-  defaultType?: SupportedAssignmentType
+  defaultType?: PayScheduleAssignmentMode
   hasEmployees?: boolean
   employeeAccessDenied?: boolean
   hasDepartments?: boolean
   departmentAccessDenied?: boolean
   onBack: () => void
-  onContinue: (type: SupportedAssignmentType) => void
+  onContinue: (type: PayScheduleAssignmentMode) => void
 }
 
 const TypeStepSchema = z.object({

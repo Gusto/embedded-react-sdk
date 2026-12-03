@@ -17,5 +17,5 @@ export {
 } from './PayScheduleAssignmentForm'
 export type {
   PayScheduleAssignmentDefaultValues,
-  SupportedAssignmentType,
-} from './PayScheduleAssignment/usePayScheduleAssignment'
+  PayScheduleAssignmentMode,
+} from './assignment/assignmentTypes'

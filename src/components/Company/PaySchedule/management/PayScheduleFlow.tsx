@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { usePaySchedulesGetAllSuspense } from '@gusto/embedded-api/react-query/paySchedulesGetAll'
 import { payScheduleManagementStateMachine } from './payScheduleManagementStateMachine'
 import type { PayScheduleManagementContextInterface } from './PayScheduleManagementComponents'
@@ -91,6 +91,7 @@ export const PayScheduleFlow = ({
   return (
     <BaseComponent {...props}>
       <Root
+        key={companyId}
         companyId={companyId}
         enableAutoPilot={enableAutoPilot}
         enableMultipleSchedules={enableMultipleSchedules}
@@ -130,38 +131,25 @@ function Root({
   const { data: paySchedules } = usePaySchedulesGetAllSuspense({ companyId })
 
   /**
-   * Freeze the initial routing decision. Recomputing it after a later refetch (e.g. once the
-   * first schedule is created) would re-seat the machine and orphan its interpreter.
+   * Built once. Recomputing the initial routing or the machine after a later refetch (e.g. once
+   * the first schedule is created) would re-seat the machine and orphan its interpreter.
    */
-  const [{ initialState, initialComponent }] = useState<{
-    initialState: keyof typeof payScheduleManagementStateMachine
-    initialComponent: typeof PayScheduleOverviewContextual | typeof PayScheduleCreateFormContextual
-  }>(() => {
+  const [machine] = useState(() => {
     const hasSchedules = (paySchedules.payScheduleShowResponse?.length ?? 0) > 0
-    return {
-      initialState: hasSchedules ? 'overview' : 'createSchedule',
-      initialComponent: hasSchedules
-        ? PayScheduleOverviewContextual
-        : PayScheduleCreateFormContextual,
-    }
-  })
 
-  const machine = useMemo(
-    () =>
-      createMachine(
-        initialState,
-        payScheduleManagementStateMachine,
-        (initialContext: PayScheduleManagementContextInterface) => ({
-          ...initialContext,
-          component: initialComponent,
-          companyId,
-          enableAutoPilot,
-          enableMultipleSchedules,
-          successAlert: null,
-        }),
-      ),
-    [companyId, enableAutoPilot, enableMultipleSchedules, initialState, initialComponent],
-  )
+    return createMachine(
+      hasSchedules ? 'overview' : 'createSchedule',
+      payScheduleManagementStateMachine,
+      (initialContext: PayScheduleManagementContextInterface) => ({
+        ...initialContext,
+        component: hasSchedules ? PayScheduleOverviewContextual : PayScheduleCreateFormContextual,
+        companyId,
+        enableAutoPilot,
+        enableMultipleSchedules,
+        successAlert: null,
+      }),
+    )
+  })
 
   return <Flow machine={machine} onEvent={onEvent} />
 }

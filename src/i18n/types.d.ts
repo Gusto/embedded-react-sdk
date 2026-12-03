@@ -1476,12 +1476,6 @@ export namespace Translations {
       /** @defaultValue `"Add pay schedule"` */
       addPayScheduleCta: string
     }
-    scheduleForm: {
-      /** @defaultValue `"The last date of the first pay period; can be the same as the first pay date."` */
-      anchorEndOfPayPeriodDescription: string
-      /** @defaultValue `"Run payroll by"` */
-      payrollDeadline: string
-    }
     /** @defaultValue `"Department schedules are unavailable because access to departments is missing. You can choose another schedule type or contact your administrator."` */
     departmentAccessDenied: string
     employeeStep: {

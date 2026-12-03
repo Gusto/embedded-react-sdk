@@ -17,7 +17,7 @@ export {
   PayScheduleAssignmentForm,
   type PayScheduleAssignmentFormProps,
   type PayScheduleAssignmentDefaultValues,
-  type SupportedAssignmentType,
+  type PayScheduleAssignmentMode,
 } from '../PaySchedule/management'
 export { TaxPaymentsFlow, TaxPaymentsList, TaxPaymentDetail } from '../TaxPayments'
 export type {

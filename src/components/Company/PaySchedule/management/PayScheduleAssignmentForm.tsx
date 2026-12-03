@@ -1,18 +1,15 @@
 import { useState } from 'react'
 import { usePaySchedulesGetAssignmentsSuspense } from '@gusto/embedded-api/react-query/paySchedulesGetAssignments'
-import {
-  toAssignmentSelection,
-  type AssignmentSelection,
-} from './PayScheduleAssignment/assignmentSelection'
-import { toDefaultValues, toSupportedType } from './PayScheduleAssignment/currentAssignment'
+import { toAssignmentSelection, type AssignmentSelection } from './assignment/assignmentSelection'
+import { toDefaultValues, toSupportedType } from './assignment/currentAssignment'
 import {
   AssignmentReviewStep,
   AssignmentScheduleStep,
-} from './PayScheduleAssignment/PayScheduleAssignmentSteps'
+} from './assignment/PayScheduleAssignmentSteps'
 import type {
   PayScheduleAssignmentDefaultValues,
-  SupportedAssignmentType,
-} from './PayScheduleAssignment/usePayScheduleAssignment'
+  PayScheduleAssignmentMode,
+} from './assignment/assignmentTypes'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import type { BaseComponentKeys } from '@/components/Base/Base'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
@@ -32,7 +29,7 @@ export interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'
    * How employees are grouped. Defaults to the type of the company's current assignment, or
    * `single` when it has none.
    */
-  assignmentType?: SupportedAssignmentType
+  assignmentType?: PayScheduleAssignmentMode
   /**
    * Schedule picks the form opens with. Defaults to the company's current picks when
    * `assignmentType` matches the type already in effect, and to empty otherwise.

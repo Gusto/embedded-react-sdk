@@ -2,8 +2,8 @@ import { PayScheduleAssignmentType } from '@gusto/embedded-api/models/components
 import type { PayScheduleAssignment } from '@gusto/embedded-api/models/components/payscheduleassignment'
 import type {
   PayScheduleAssignmentDefaultValues,
-  SupportedAssignmentType,
-} from './usePayScheduleAssignment'
+  PayScheduleAssignmentMode,
+} from './assignmentTypes'
 
 /**
  * Narrows the API's assignment type to one the management flow can edit.
@@ -12,7 +12,7 @@ import type {
  */
 export function toSupportedType(
   type: PayScheduleAssignmentType | null | undefined,
-): SupportedAssignmentType | undefined {
+): PayScheduleAssignmentMode | undefined {
   switch (type) {
     case PayScheduleAssignmentType.Single:
     case PayScheduleAssignmentType.HourlySalaried:
@@ -33,7 +33,7 @@ export function toSupportedType(
  */
 export function toDefaultValues(
   assignment: PayScheduleAssignment | undefined,
-  assignmentType: SupportedAssignmentType,
+  assignmentType: PayScheduleAssignmentMode,
 ): PayScheduleAssignmentDefaultValues {
   if (toSupportedType(assignment?.type) !== assignmentType) {
     return {}

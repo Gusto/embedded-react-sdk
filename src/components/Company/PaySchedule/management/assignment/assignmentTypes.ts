@@ -4,7 +4,7 @@ import type { PayScheduleAssignmentBodyType } from '@gusto/embedded-api/models/c
  *
  * @alpha
  */
-export type SupportedAssignmentType = Extract<
+export type PayScheduleAssignmentMode = Extract<
   PayScheduleAssignmentBodyType,
   'single' | 'hourly_salaried' | 'by_department' | 'by_employee'
 >
@@ -33,5 +33,5 @@ export type PayScheduleAssignmentDefaultValues = {
  * @alpha
  */
 export type AssignmentDraft = PayScheduleAssignmentDefaultValues & {
-  assignmentType?: SupportedAssignmentType
+  assignmentType?: PayScheduleAssignmentMode
 }

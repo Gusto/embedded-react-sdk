@@ -1192,7 +1192,7 @@ declare namespace CompanyManagement {
         PayScheduleAssignmentForm,
         PayScheduleAssignmentFormProps,
         PayScheduleAssignmentDefaultValues,
-        SupportedAssignmentType,
+        PayScheduleAssignmentMode,
         TaxPaymentsFlow,
         TaxPaymentsList,
         TaxPaymentDetail,
@@ -4971,10 +4971,13 @@ const PayScheduleAssignmentForm: (input: PayScheduleAssignmentFormProps) => JSX;
 
 // @alpha
 interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
-    assignmentType?: SupportedAssignmentType;
+    assignmentType?: PayScheduleAssignmentMode;
     companyId: string;
     defaultValues?: PayScheduleAssignmentDefaultValues;
 }
+
+// @alpha
+type PayScheduleAssignmentMode = Extract<PayScheduleAssignmentBodyType, 'single' | 'hourly_salaried' | 'by_department' | 'by_employee'>;
 
 // @alpha
 const PayScheduleAssignmentTypeSelect: (input: PayScheduleAssignmentTypeSelectProps) => JSX;
@@ -4982,7 +4985,7 @@ const PayScheduleAssignmentTypeSelect: (input: PayScheduleAssignmentTypeSelectPr
 // @alpha
 interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     companyId: string;
-    defaultType?: SupportedAssignmentType;
+    defaultType?: PayScheduleAssignmentMode;
 }
 
 // @alpha
@@ -6286,9 +6289,6 @@ export type SubmitStateForErrorHandling = {
 
 // @public
 export const SUPPORTED_REQUIRED_ATTR_KEYS: readonly ["case_number", "order_number", "remittance_number"];
-
-// @alpha
-type SupportedAssignmentType = Extract<PayScheduleAssignmentBodyType, 'single' | 'hourly_salaried' | 'by_department' | 'by_employee'>;
 
 // @public
 export type SupportedLanguages = 'en'

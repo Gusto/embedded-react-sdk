@@ -10,17 +10,14 @@ import {
   PayScheduleAssignmentFormContextual,
   PayScheduleAssignmentCreateScheduleContextual,
 } from './PayScheduleManagementComponents'
-import type {
-  AssignmentDraft,
-  SupportedAssignmentType,
-} from './PayScheduleAssignment/usePayScheduleAssignment'
+import type { AssignmentDraft, PayScheduleAssignmentMode } from './assignment/assignmentTypes'
 import { componentEvents } from '@/shared/constants'
 import type { MachineEventType, MachineTransition } from '@/types/Helpers'
 
 type EventPayloads = {
   [componentEvents.PAY_SCHEDULE_UPDATE]: { uuid: string }
   [componentEvents.PAY_SCHEDULE_CREATED]: { paySchedule: PayScheduleShow }
-  [componentEvents.PAY_SCHEDULE_ASSIGNMENT_TYPE_SELECTED]: { type: SupportedAssignmentType }
+  [componentEvents.PAY_SCHEDULE_ASSIGNMENT_TYPE_SELECTED]: { type: PayScheduleAssignmentMode }
   [componentEvents.PAY_SCHEDULE_CREATE]: AssignmentDraft | undefined
   [componentEvents.PAY_SCHEDULE_ASSIGNMENT_BACK]: AssignmentDraft | undefined
 }

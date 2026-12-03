@@ -7,8 +7,8 @@ import { usePaySchedulesGetAssignmentsSuspense } from '@gusto/embedded-api/react
 import { PayScheduleAssignmentType } from '@gusto/embedded-api/models/components/payscheduleassignment'
 import type { PayScheduleShow } from '@gusto/embedded-api/models/components/payschedulelistitem'
 import { PayScheduleEmployeeOverviewPresentation } from './PayScheduleEmployeeOverviewPresentation'
-import { useAssignableEmployeesSuspense } from './PayScheduleAssignment/useAssignableEmployees'
-import { getCompanyDepartments } from './PayScheduleAssignment/departmentAccess'
+import { useAssignableEmployeesSuspense } from './assignment/useAssignableEmployees'
+import { getCompanyDepartments } from './assignment/departmentAccess'
 import {
   PayScheduleDepartmentOverviewPresentation,
   type PayScheduleDepartmentRow,
