@@ -40,9 +40,12 @@ flowchart LR
   Dashboard <--> PaySchedule
   Dashboard <--> FederalTaxesEditForm
   Dashboard <--> StateTaxes
-  Dashboard <--> TaxPayments
+  Dashboard <--> TaxPaymentsFlow
   Dashboard <--> SignatoryEditForm
   Dashboard <--> DocumentSigner
+  class LocationsFlow flow
+  class BankAccountFlow flow
+  class TaxPaymentsFlow flow
   linkStyle 1,2,3,4,5,6,7,8,9 stroke-width:2.5px
 ```
 

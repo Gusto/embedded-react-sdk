@@ -8,6 +8,7 @@ import {
   getEmptyCompanyBankAccounts,
   handleGetCompanyBankAccounts,
   handlePutCompanyBankAccountVerify,
+  postCompanyBankAccount,
 } from '@/test/mocks/apis/company_bank_accounts'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { companyEvents, componentEvents } from '@/shared/constants'
@@ -82,6 +83,29 @@ describe('CompanyManagement.BankAccountFlow', () => {
 
     expect(await screen.findByLabelText('Routing number')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
+  })
+
+  it('raises the onboarding and management events when an account is added', async () => {
+    const user = userEvent.setup()
+    server.use(getEmptyCompanyBankAccounts, postCompanyBankAccount)
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await user.type(await screen.findByLabelText('Routing number'), '851070439')
+    await user.type(screen.getByLabelText('Account number'), '123456789')
+    await user.click(screen.getByTestId('bank-account-submit'))
+
+    await waitFor(() => {
+      expect(onEvent).toHaveBeenCalledWith(
+        componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED,
+        expect.anything(),
+      )
+    })
+    expect(onEvent).toHaveBeenCalledWith(
+      companyEvents.COMPANY_BANK_ACCOUNT_CREATED,
+      expect.anything(),
+    )
   })
 
   it('returns the verification form to the account details on cancel', async () => {
