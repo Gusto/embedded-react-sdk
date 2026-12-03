@@ -57,7 +57,51 @@ Export every piece. For compensation, the target set is:
 
 `CompensationCard`, `CompensationFlow`, `CompensationEditForm`, `CompensationAddJobForm`, `CompensationAddAnotherJobForm`, `CompensationHistory`
 
-The orchestrated `EmployeeManagement.Compensation` is not part of it.
+## How engineers use the exports
+
+Every piece is exported so engineers can build in four ways. They are listed from least to most control.
+
+### 1. Dashboard flow user
+
+Places the whole dashboard. Uses `DashboardFlow`. The SDK owns layout and navigation.
+
+```tsx
+<EmployeeManagement.DashboardFlow employeeId={employeeId} />
+```
+
+### 2. Standalone flow user
+
+Uses a card as the entrypoint and controls navigation to the flow. Uses a card and a flow. They own navigation to the flow. The SDK owns what happens inside it.
+
+```tsx
+// On the employee page
+<EmployeeManagement.CompensationCard employeeId={employeeId} onEvent={handleCardEvent} />
+
+// On the compensation page
+<EmployeeManagement.CompensationFlow employeeId={employeeId} />
+```
+
+### 3. DIY dashboard user
+
+Chooses where the cards show and handles navigation themselves. Uses cards, blocks, and flows. They own the layout and navigation. When a card asks to open, they show the destination in place of the cards.
+
+```tsx
+<EmployeeManagement.CompensationCard employeeId={employeeId} onEvent={handleCardEvent} />
+<EmployeeManagement.DeductionsCard employeeId={employeeId} onEvent={handleCardEvent} />
+```
+
+### 4. All blocks user
+
+Builds the flow piece by piece. Uses blocks. Each block gets its own route, and they handle every step. This is how we will build it in flows when implemented there.
+
+```text
+/employees/:id                        CompensationCard
+/employees/:id/compensation/edit      CompensationEditForm
+/employees/:id/compensation/add-job   CompensationAddJobForm
+/employees/:id/compensation/history   CompensationHistory
+```
+
+Builds 2 to 4 only work because cards own no navigation.
 
 ## How the dashboard connects them
 
