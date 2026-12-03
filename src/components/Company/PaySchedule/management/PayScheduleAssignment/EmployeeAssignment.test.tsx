@@ -4,10 +4,12 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { createMachine } from 'robot3'
 import { PayScheduleFlow } from '../PayScheduleFlow'
-import { PayScheduleAssignment } from './PayScheduleAssignment'
-import { AssignmentScheduleStep } from './PayScheduleAssignmentComponents'
-import { payScheduleAssignmentStateMachine } from './payScheduleAssignmentStateMachine'
-import type { PayScheduleAssignmentContextInterface } from './usePayScheduleAssignment'
+import { payScheduleManagementStateMachine } from '../payScheduleManagementStateMachine'
+import {
+  PayScheduleAssignmentFormContextual,
+  type PayScheduleManagementContextInterface,
+} from '../PayScheduleManagementComponents'
+import { AssignmentWizardHarness } from './AssignmentWizardHarness'
 import { BaseComponent } from '@/components/Base'
 import { Flow } from '@/components/Flow/Flow'
 import { server } from '@/test/mocks/server'
@@ -50,9 +52,12 @@ const savedAssignment = {
 }
 function renderAssignment() {
   const onEvent = vi.fn()
-  const result = renderWithProviders(<PayScheduleAssignment companyId="123" onEvent={onEvent} />, {
-    unstableFeatures: { managePaySchedules: true },
-  })
+  const result = renderWithProviders(
+    <AssignmentWizardHarness companyId="123" onEvent={onEvent} />,
+    {
+      unstableFeatures: { managePaySchedules: true },
+    },
+  )
   return { ...result, onEvent }
 }
 async function enterEmployees(user: ReturnType<typeof userEvent.setup>) {
@@ -499,19 +504,20 @@ describe('employee pay schedule assignment', () => {
   it('defensively enters schedule creation with single intent when employees disappear', async () => {
     server.use(http.get(`${companyPath}/employees`, () => HttpResponse.json([])))
     const machine = createMachine(
-      'assignmentSchedule',
-      payScheduleAssignmentStateMachine,
-      (context: PayScheduleAssignmentContextInterface) => ({
+      'assignmentForm',
+      payScheduleManagementStateMachine,
+      (context: PayScheduleManagementContextInterface) => ({
         ...context,
         companyId: '123',
         assignmentType: 'by_employee' as const,
-        component: AssignmentScheduleStep,
+        component: PayScheduleAssignmentFormContextual,
       }),
     )
     renderWithProviders(
       <BaseComponent onEvent={vi.fn()}>
         <Flow machine={machine} onEvent={vi.fn()} />
       </BaseComponent>,
+      { unstableFeatures: { managePaySchedules: true } },
     )
     await screen.findByRole('heading', { name: /add pay schedule/i })
     const user = userEvent.setup()
@@ -613,19 +619,20 @@ describe('employee pay schedule assignment', () => {
     server.use(http.get(`${companyPath}/employees`, list))
     if (surface === 'step') {
       const machine = createMachine(
-        'assignmentSchedule',
-        payScheduleAssignmentStateMachine,
-        (context: PayScheduleAssignmentContextInterface) => ({
+        'assignmentForm',
+        payScheduleManagementStateMachine,
+        (context: PayScheduleManagementContextInterface) => ({
           ...context,
           companyId: '123',
           assignmentType: 'by_employee' as const,
-          component: AssignmentScheduleStep,
+          component: PayScheduleAssignmentFormContextual,
         }),
       )
       renderWithProviders(
         <BaseComponent onEvent={vi.fn()}>
           <Flow machine={machine} onEvent={vi.fn()} />
         </BaseComponent>,
+        { unstableFeatures: { managePaySchedules: true } },
       )
     } else {
       renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />, {

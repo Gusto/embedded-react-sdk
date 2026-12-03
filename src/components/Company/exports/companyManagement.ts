@@ -12,9 +12,13 @@ export {
   type PaySchedulesCardProps,
 } from '../PaySchedule/management'
 export {
-  PayScheduleAssignment,
-  type PayScheduleAssignmentProps,
-} from '../PaySchedule/management/PayScheduleAssignment'
+  PayScheduleAssignmentTypeSelect,
+  type PayScheduleAssignmentTypeSelectProps,
+  PayScheduleAssignmentForm,
+  type PayScheduleAssignmentFormProps,
+  type PayScheduleAssignmentDefaultValues,
+  type SupportedAssignmentType,
+} from '../PaySchedule/management'
 export { TaxPaymentsFlow, TaxPaymentsList, TaxPaymentDetail } from '../TaxPayments'
 export type {
   TaxPaymentsFlowProps,

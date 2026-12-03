@@ -18,9 +18,10 @@ import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnsta
 import type { DeepPartial, Resources, SupportedLanguages } from '@/types/Helpers'
 
 /**
- * Translation overrides for {@link PayScheduleFlow}, covering both its own namespace and
+ * Translation overrides for {@link PayScheduleFlow}, covering its own namespace,
  * `Company.Management.AutoPilotDialog` — the AutoPilot dialog is rendered by the overview
- * and has no standalone `dictionary` prop of its own.
+ * and has no standalone `dictionary` prop of its own — and
+ * `Company.Management.PayScheduleAssignment`.
  *
  * @alpha
  */
@@ -29,6 +30,9 @@ export type PayScheduleDictionary = {
     'Company.Management.PaySchedule'?: DeepPartial<Resources['Company.Management.PaySchedule']>
     'Company.Management.AutoPilotDialog'?: DeepPartial<
       Resources['Company.Management.AutoPilotDialog']
+    >
+    'Company.Management.PayScheduleAssignment'?: DeepPartial<
+      Resources['Company.Management.PayScheduleAssignment']
     >
   }
 }
@@ -113,6 +117,11 @@ function Root({
   useComponentDictionary(
     'Company.Management.AutoPilotDialog',
     pickNamespaceDictionary(dictionary, 'Company.Management.AutoPilotDialog'),
+  )
+  useI18n('Company.Management.PayScheduleAssignment')
+  useComponentDictionary(
+    'Company.Management.PayScheduleAssignment',
+    pickNamespaceDictionary(dictionary, 'Company.Management.PayScheduleAssignment'),
   )
   // The schedule form contextuals reuse the onboarding PayScheduleForm, whose translations
   // live under its own namespace and are otherwise never loaded from this flow.

@@ -1,6 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { PayScheduleOverview } from './PayScheduleOverview'
-import { PayScheduleAssignment } from './PayScheduleAssignment'
+import { PayScheduleAssignmentTypeSelect } from './PayScheduleAssignmentTypeSelect'
+import { PayScheduleAssignmentForm } from './PayScheduleAssignmentForm'
+import type {
+  PayScheduleAssignmentDefaultValues,
+  SupportedAssignmentType,
+} from './PayScheduleAssignment/usePayScheduleAssignment'
 import { PayScheduleEditForm } from './PayScheduleEditForm'
 import { PayScheduleCreateForm } from './PayScheduleCreateForm'
 import { Flex } from '@/components/Common/Flex'
@@ -19,6 +24,8 @@ export interface PayScheduleManagementContextInterface extends FlowContextInterf
   enableAutoPilot?: boolean
   enableMultipleSchedules?: boolean
   successAlert?: PayScheduleManagementSuccessAlertCode | null
+  assignmentType?: SupportedAssignmentType
+  assignmentDraft?: PayScheduleAssignmentDefaultValues
   component: React.ComponentType | null
 }
 
@@ -51,10 +58,38 @@ export function PayScheduleOverviewContextual() {
 }
 
 /** @internal */
-export function PayScheduleAssignmentContextual() {
+export function PayScheduleAssignmentTypeSelectContextual() {
+  const { companyId, assignmentType, onEvent } = useFlow<PayScheduleManagementContextInterface>()
+
+  return (
+    <PayScheduleAssignmentTypeSelect
+      companyId={ensureRequired(companyId)}
+      defaultType={assignmentType}
+      onEvent={onEvent}
+    />
+  )
+}
+
+/** @internal */
+export function PayScheduleAssignmentFormContextual() {
+  const { companyId, assignmentType, assignmentDraft, onEvent } =
+    useFlow<PayScheduleManagementContextInterface>()
+
+  return (
+    <PayScheduleAssignmentForm
+      companyId={ensureRequired(companyId)}
+      assignmentType={assignmentType}
+      defaultValues={assignmentDraft}
+      onEvent={onEvent}
+    />
+  )
+}
+
+/** @internal */
+export function PayScheduleAssignmentCreateScheduleContextual() {
   const { companyId, onEvent } = useFlow<PayScheduleManagementContextInterface>()
 
-  return <PayScheduleAssignment companyId={ensureRequired(companyId)} onEvent={onEvent} />
+  return <PayScheduleCreateForm companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */

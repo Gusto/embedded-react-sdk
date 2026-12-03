@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
-import { PayScheduleAssignment } from './PayScheduleAssignment'
+import { PayScheduleAssignmentForm } from '../PayScheduleAssignmentForm'
+import { AssignmentWizardHarness } from './AssignmentWizardHarness'
 import { server } from '@/test/mocks/server'
 import { componentEvents } from '@/shared/constants'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -54,7 +55,7 @@ const twoPaySchedulesMock = http.get(`${API_BASE_URL}/v1/companies/:company_id/p
 const renderAssignment = ({
   onEvent = vi.fn(),
 }: { onEvent?: OnEventType<EventType, unknown> } = {}) => {
-  renderWithProviders(<PayScheduleAssignment companyId="123" onEvent={onEvent} />, {
+  renderWithProviders(<AssignmentWizardHarness companyId="123" onEvent={onEvent} />, {
     unstableFeatures: { managePaySchedules: true },
   })
   return { onEvent }
@@ -506,12 +507,11 @@ describe('PayScheduleAssignment', () => {
         salaried_pay_schedule_uuid: 'schedule-1',
       })
       const user = userEvent.setup()
-      const { onEvent } = renderAssignment()
-
-      await waitFor(() => {
-        expect(screen.getByRole('heading', { name: /choose schedule type/i })).toBeInTheDocument()
+      const onEvent = vi.fn()
+      renderWithProviders(<PayScheduleAssignmentForm companyId="123" onEvent={onEvent} />, {
+        unstableFeatures: { managePaySchedules: true },
       })
-      await user.click(screen.getByRole('button', { name: /continue/i }))
+
       await user.click(await screen.findByRole('button', { name: /continue/i }))
 
       await user.click(await screen.findByRole('button', { name: /submit/i }))
@@ -523,7 +523,7 @@ describe('PayScheduleAssignment', () => {
         )
       })
       // Submitting invalidates the SDK namespace, which refetches the assignment the flow was
-      // seeded from. A recomputed seed would re-seat the machine back to the type step.
+      // opened with. A recomputed seed would re-seat the form back on its first step.
       expect(screen.getByRole('button', { name: /submit/i })).toBeInTheDocument()
     })
   })

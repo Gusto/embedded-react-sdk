@@ -4,10 +4,12 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { createMachine } from 'robot3'
 import { PayScheduleFlow } from '../PayScheduleFlow'
-import { PayScheduleAssignment } from './PayScheduleAssignment'
-import { AssignmentScheduleStep } from './PayScheduleAssignmentComponents'
-import { payScheduleAssignmentStateMachine } from './payScheduleAssignmentStateMachine'
-import type { PayScheduleAssignmentContextInterface } from './usePayScheduleAssignment'
+import { payScheduleManagementStateMachine } from '../payScheduleManagementStateMachine'
+import {
+  PayScheduleAssignmentFormContextual,
+  type PayScheduleManagementContextInterface,
+} from '../PayScheduleManagementComponents'
+import { AssignmentWizardHarness } from './AssignmentWizardHarness'
 import { BaseComponent } from '@/components/Base'
 import { Flow } from '@/components/Flow/Flow'
 import { server } from '@/test/mocks/server'
@@ -37,7 +39,7 @@ const savedAssignment = {
 
 function renderAssignment() {
   const onEvent = vi.fn()
-  renderWithProviders(<PayScheduleAssignment companyId="123" onEvent={onEvent} />, {
+  renderWithProviders(<AssignmentWizardHarness companyId="123" onEvent={onEvent} />, {
     unstableFeatures: { managePaySchedules: true },
   })
   return onEvent
@@ -246,8 +248,10 @@ describe('department pay schedule assignment', () => {
     await user.click(screen.getByRole('button', { name: /continue/i }))
     await user.click(await screen.findByRole('button', { name: /back/i }))
     await enterDepartments(user)
+    // Sales' unsaved Monthly pick is cleared. Returning to the type already in effect reopens on
+    // the company's saved picks, so Engineering shows its saved Monthly rather than the default.
     expect(screen.getByRole('button', { name: /sales/i })).toHaveTextContent('Weekly')
-    expect(screen.getByRole('button', { name: /engineering/i })).toHaveTextContent('Weekly')
+    expect(screen.getByRole('button', { name: /engineering/i })).toHaveTextContent('Monthly')
   })
 
   it('hides the department option for an empty company without redirecting', async () => {
@@ -261,19 +265,20 @@ describe('department pay schedule assignment', () => {
   it('opens the creation form with single intent when department assignment is entered without departments', async () => {
     server.use(http.get(`${companyPath}/departments`, () => HttpResponse.json([])))
     const machine = createMachine(
-      'assignmentSchedule',
-      payScheduleAssignmentStateMachine,
-      (context: PayScheduleAssignmentContextInterface) => ({
+      'assignmentForm',
+      payScheduleManagementStateMachine,
+      (context: PayScheduleManagementContextInterface) => ({
         ...context,
         companyId: '123',
         assignmentType: 'by_department' as const,
-        component: AssignmentScheduleStep,
+        component: PayScheduleAssignmentFormContextual,
       }),
     )
     renderWithProviders(
       <BaseComponent onEvent={vi.fn()}>
         <Flow machine={machine} onEvent={vi.fn()} />
       </BaseComponent>,
+      { unstableFeatures: { managePaySchedules: true } },
     )
     await screen.findByRole('heading', { name: /add pay schedule/i })
     const user = userEvent.setup()

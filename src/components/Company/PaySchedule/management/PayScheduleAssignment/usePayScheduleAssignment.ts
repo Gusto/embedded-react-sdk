@@ -1,12 +1,11 @@
 import type { PayScheduleAssignmentBodyType } from '@gusto/embedded-api/models/components/payscheduleassignmentbody'
 import type { EmployeeSelection } from './AssignmentEmployeeStepPresentation'
 import type { DepartmentSelection } from './AssignmentDepartmentStepPresentation'
-import type { FlowContextInterface } from '@/components/Flow/useFlow'
 
 /**
  * The assignment types supported by the management flow.
  *
- * @internal
+ * @alpha
  */
 export type SupportedAssignmentType = Extract<
   PayScheduleAssignmentBodyType,
@@ -14,24 +13,26 @@ export type SupportedAssignmentType = Extract<
 >
 
 /**
- * Draft selections retained when moving between assignment steps.
+ * Schedule picks for an assignment, used to pre-fill the schedule step.
  *
- * @internal
+ * @alpha
  */
-export type AssignmentDraft = Partial<DepartmentSelection & EmployeeSelection> & {
-  assignmentType?: SupportedAssignmentType
+export type PayScheduleAssignmentDefaultValues = Partial<
+  DepartmentSelection & EmployeeSelection
+> & {
+  /** Schedule for everyone (`single`) or for employees outside every department (`by_department`). */
+  defaultPayScheduleUuid?: string
+  /** Schedule for hourly employees (`hourly_salaried`). */
   hourlyPayScheduleUuid?: string
+  /** Schedule for salaried employees (`hourly_salaried`). */
   salariedPayScheduleUuid?: string
 }
 
-/** @internal */
-export interface PayScheduleAssignmentContextInterface extends FlowContextInterface {
-  companyId: string
+/**
+ * Picks plus the type they were made under, as carried by the `create` and `back` events.
+ *
+ * @alpha
+ */
+export type AssignmentDraft = PayScheduleAssignmentDefaultValues & {
   assignmentType?: SupportedAssignmentType
-  defaultPayScheduleUuid?: string
-  hourlyPayScheduleUuid?: string
-  salariedPayScheduleUuid?: string
-  departments?: DepartmentSelection['departments']
-  employees?: EmployeeSelection['employees']
-  component: React.ComponentType | null
 }
