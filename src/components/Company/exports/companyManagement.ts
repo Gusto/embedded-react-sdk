@@ -25,13 +25,11 @@ export type {
   TaxPaymentsListProps,
   TaxPaymentDetailProps,
 } from '../TaxPayments'
+export { IndustryCard, type IndustryCardProps } from '../Industry/management/IndustryCard'
 export {
-  Industry,
-  type IndustryProps,
-  type IndustryDictionary,
-  IndustryCard,
-  type IndustryCardProps,
-} from '../Industry/management'
+  IndustryEditForm,
+  type IndustryEditFormProps,
+} from '../Industry/management/IndustryEditForm'
 export {
   Locations,
   type LocationsProps,
@@ -40,12 +38,13 @@ export {
   type LocationsCardProps,
 } from '../Locations/management'
 export {
-  FederalTaxes,
-  type FederalTaxesProps,
-  type FederalTaxesDictionary,
   FederalTaxesCard,
   type FederalTaxesCardProps,
-} from '../FederalTaxes/management'
+} from '../FederalTaxes/management/FederalTaxesCard'
+export {
+  FederalTaxesEditForm,
+  type FederalTaxesEditFormProps,
+} from '../FederalTaxes/management/FederalTaxesEditForm'
 export {
   BankAccount,
   type BankAccountProps,
@@ -65,13 +64,11 @@ export {
   TaxPaymentsCard,
   type TaxPaymentsCardProps,
 } from '../TaxPayments/management/TaxPaymentsCard'
+export { SignatoryCard, type SignatoryCardProps } from '../AssignSignatory/management/SignatoryCard'
 export {
-  Signatory,
-  type SignatoryProps,
-  type SignatoryDictionary,
-  SignatoryCard,
-  type SignatoryCardProps,
-} from '../AssignSignatory/management'
+  SignatoryEditForm,
+  type SignatoryEditFormProps,
+} from '../AssignSignatory/management/SignatoryEditForm'
 export {
   CompanyForms,
   type CompanyFormsProps,

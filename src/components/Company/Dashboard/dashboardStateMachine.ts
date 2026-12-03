@@ -202,9 +202,8 @@ export const dashboardStateMachine = {
   ),
   industry: state<MachineTransition>(
     // Returns on the management event rather than the onboarding COMPANY_INDUSTRY_SELECTED
-    // the form itself raises. IndustryEditScreen translates one into the other, so both the
-    // dashboard and the standalone Industry block transition on a signal scoped to the
-    // management surface; the onboarding event still reaches onEvent for partners listening
+    // the form itself raises. IndustryEditForm translates one into the other, so the dashboard
+    // transitions on a signal scoped to the management surface; the onboarding event still reaches onEvent for partners listening
     // to it.
     transition(
       componentEvents.COMPANY_MANAGEMENT_INDUSTRY_UPDATED,
@@ -261,9 +260,8 @@ export const dashboardStateMachine = {
   ),
   federalTaxes: state<MachineTransition>(
     // Returns on the management event rather than either onboarding event the form raises.
-    // FederalTaxesEditScreen translates COMPANY_FEDERAL_TAXES_UPDATED into it, so the
-    // dashboard and the standalone FederalTaxes block transition on one signal scoped to
-    // the management surface. COMPANY_FEDERAL_TAXES_DONE stays absent: it fires immediately
+    // FederalTaxesEditForm translates COMPANY_FEDERAL_TAXES_UPDATED into it, so the
+    // dashboard transitions on one signal scoped to the management surface. COMPANY_FEDERAL_TAXES_DONE stays absent: it fires immediately
     // after on the same save, so declaring it too would transition twice.
     transition(
       componentEvents.COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED,
@@ -305,10 +303,10 @@ export const dashboardStateMachine = {
     // inside the spoke.
     //
     // Returns on the management event rather than COMPANY_ASSIGN_SIGNATORY_DONE itself,
-    // which SignatoryEditScreen translates. That is what removes the cross-spoke hazard
+    // which SignatoryEditForm translates. That is what removes the cross-spoke hazard
     // the companyForms state below used to guard by omission: DocumentSigner's own
     // assign-signatory step raises the onboarding event but does not go through that
-    // wrapper, so it can no longer reach this transition at all.
+    // form, so it can no longer reach this transition at all.
     transition(
       componentEvents.COMPANY_MANAGEMENT_SIGNATORY_UPDATED,
       'index',

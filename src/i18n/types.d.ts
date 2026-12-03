@@ -1224,14 +1224,6 @@ export namespace Translations {
         description: string
       }
     }
-    header: {
-      /** @defaultValue `"Back to federal taxes"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Federal tax settings updated."` */
-      federalTaxesUpdated: string
-    }
   }
   /** Translation keys for the `Company.Management.Industry` i18n namespace. */
   export interface CompanyManagementIndustry {
@@ -1254,14 +1246,6 @@ export namespace Translations {
         /** @defaultValue `"Choose the industry that best represents this company's primary business activity."` */
         description: string
       }
-    }
-    header: {
-      /** @defaultValue `"Back to industry"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Industry updated."` */
-      industryUpdated: string
     }
   }
   /** Translation keys for the `Company.Management.Locations` i18n namespace. */
@@ -1581,14 +1565,6 @@ export namespace Translations {
         /** @defaultValue `"Assign a signatory so this company's tax and payroll forms can be signed."` */
         description: string
       }
-    }
-    header: {
-      /** @defaultValue `"Back to signatory"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Signatory updated."` */
-      signatoryUpdated: string
     }
   }
   /** Translation keys for the `Company.Management.StateTaxes` i18n namespace. */

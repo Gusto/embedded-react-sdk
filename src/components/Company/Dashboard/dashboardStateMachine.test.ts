@@ -22,6 +22,78 @@ function send(service: ReturnType<typeof createService>, type: string) {
   ;(service.send as SendFunction<string>)({ type })
 }
 
+describe('dashboardStateMachine — industry', () => {
+  it('opens the industry spoke from the card with its own back header', () => {
+    const service = createService('index')
+    send(service, componentEvents.COMPANY_MANAGEMENT_INDUSTRY_EDIT_REQUESTED)
+
+    expect(service.machine.current).toBe('industry')
+    expect(service.context.header).toMatchObject({
+      type: 'minimal',
+      back: { event: componentEvents.COMPANY_DASHBOARD_BACK },
+    })
+  })
+
+  it('returns to the cards with an alert on the management event', () => {
+    const service = createService('industry')
+    send(service, componentEvents.COMPANY_MANAGEMENT_INDUSTRY_UPDATED)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBe('industryUpdated')
+    expect(service.context.header).toBeNull()
+  })
+
+  it('returns without an alert on the back header', () => {
+    const service = createService('industry')
+    send(service, componentEvents.COMPANY_DASHBOARD_BACK)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBeNull()
+  })
+
+  it('ignores a generic CANCEL and the onboarding save event, which IndustryEditForm translates', () => {
+    // Flow re-emits every event raised inside the spoke to this machine. A CANCEL transition
+    // here would fire for a cancel on a screen inside the spoke and eject the user from it.
+    const service = createService('industry')
+    send(service, componentEvents.CANCEL)
+    send(service, componentEvents.COMPANY_INDUSTRY_SELECTED)
+
+    expect(service.machine.current).toBe('industry')
+  })
+})
+
+describe('dashboardStateMachine — federalTaxes', () => {
+  it('opens the federal taxes spoke from the card with its own back header', () => {
+    const service = createService('index')
+    send(service, componentEvents.COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED)
+
+    expect(service.machine.current).toBe('federalTaxes')
+    expect(service.context.header).toMatchObject({
+      type: 'minimal',
+      back: { event: componentEvents.COMPANY_DASHBOARD_BACK },
+    })
+  })
+
+  it('returns to the cards with an alert on the management event', () => {
+    const service = createService('federalTaxes')
+    send(service, componentEvents.COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBe('federalTaxesUpdated')
+    expect(service.context.header).toBeNull()
+  })
+
+  it('ignores both onboarding save events, which FederalTaxesEditForm translates', () => {
+    // Both fire on one save. Declaring either here as well would transition twice.
+    const service = createService('federalTaxes')
+    send(service, componentEvents.COMPANY_FEDERAL_TAXES_UPDATED)
+    send(service, componentEvents.COMPANY_FEDERAL_TAXES_DONE)
+    send(service, componentEvents.CANCEL)
+
+    expect(service.machine.current).toBe('federalTaxes')
+  })
+})
+
 describe('dashboardStateMachine — companyForms', () => {
   it('stays on the forms spoke when the signatory is reassigned from inside it', () => {
     const service = createService()
@@ -49,11 +121,11 @@ describe('dashboardStateMachine — companyForms', () => {
 })
 
 describe('dashboardStateMachine — signatory', () => {
-  it('ignores the onboarding completion event, which SignatoryEditScreen translates', () => {
+  it('ignores the onboarding completion event, which SignatoryEditForm translates', () => {
     // This is what structurally removes the cross-spoke hazard the companyForms spoke used
     // to guard by omission. company/signatory/assignSignatory/done is raised both by the
     // signatory surface and by DocumentSigner's own assign-signatory step; only saves routed
-    // through SignatoryEditScreen raise the management event, so only those return here.
+    // through SignatoryEditForm raise the management event, so only those return here.
     const service = createService('signatory')
     send(service, componentEvents.COMPANY_ASSIGN_SIGNATORY_DONE)
 

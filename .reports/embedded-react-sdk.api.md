@@ -1199,21 +1199,19 @@ declare namespace CompanyManagement {
         TaxPaymentsFlowProps,
         TaxPaymentsListProps,
         TaxPaymentDetailProps,
-        Industry_3 as Industry,
-        IndustryProps_2 as IndustryProps,
-        IndustryDictionary,
         IndustryCard,
         IndustryCardProps,
+        IndustryEditForm,
+        IndustryEditFormProps,
         Locations_2 as Locations,
         LocationsProps_2 as LocationsProps,
         LocationsDictionary,
         LocationsCard,
         LocationsCardProps,
-        FederalTaxes_4 as FederalTaxes,
-        FederalTaxesProps_4 as FederalTaxesProps,
-        FederalTaxesDictionary,
         FederalTaxesCard_2 as FederalTaxesCard,
         FederalTaxesCardProps_2 as FederalTaxesCardProps,
+        FederalTaxesEditForm_2 as FederalTaxesEditForm,
+        FederalTaxesEditFormProps_2 as FederalTaxesEditFormProps,
         BankAccount_2 as BankAccount,
         BankAccountProps_2 as BankAccountProps,
         BankAccountDictionary,
@@ -1228,11 +1226,10 @@ declare namespace CompanyManagement {
         TaxRateManagementProps,
         TaxPaymentsCard,
         TaxPaymentsCardProps,
-        Signatory_2 as Signatory,
-        SignatoryProps,
-        SignatoryDictionary,
         SignatoryCard,
         SignatoryCardProps,
+        SignatoryEditForm,
+        SignatoryEditFormProps,
         CompanyForms,
         CompanyFormsProps,
         CompanyFormsDictionary,
@@ -2773,6 +2770,12 @@ export interface DateRange {
 }
 
 // @public
+export interface DateRangeApiParams {
+    endDate?: string;
+    startDate?: string;
+}
+
+// @public
 export interface DateRangePickerProps {
     endDateLabel: string;
     label: string;
@@ -3376,9 +3379,6 @@ function FederalTaxes_2(input: FederalTaxesProps_2): JSX;
 // @public
 function FederalTaxes_3(props: FederalTaxesProps_3): JSX;
 
-// @alpha
-function FederalTaxes_4(input: FederalTaxesProps_4): JSX;
-
 // @public
 function FederalTaxesCard(props: FederalTaxesCardProps): JSX;
 
@@ -3406,21 +3406,21 @@ type FederalTaxesDefaultValues = RequireAtLeastOne<{
     legalName?: string;
 }>;
 
-// @alpha
-type FederalTaxesDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.FederalTaxes'?: DeepPartial<Resources['Company.Management.FederalTaxes']>;
-        'Company.FederalTaxes'?: DeepPartial<Resources['Company.FederalTaxes']>;
-    };
-};
-
 // @public
 function FederalTaxesEditForm(input: FederalTaxesEditFormProps): JSX;
+
+// @alpha
+function FederalTaxesEditForm_2(input: FederalTaxesEditFormProps_2): JSX;
 
 // @public
 interface FederalTaxesEditFormProps extends BaseComponentInterface<'Employee.Management.FederalTaxes'> {
     defaultValues?: Partial<FederalTaxesFormData>;
     employeeId: string;
+}
+
+// @alpha
+interface FederalTaxesEditFormProps_2 extends Omit<BaseComponentInterface<'Company.FederalTaxes'>, 'children' | 'defaultValues'> {
+    companyId: string;
 }
 
 // @public
@@ -3469,12 +3469,6 @@ interface FederalTaxesProps_2 extends BaseComponentInterface<'Employee.Managemen
 interface FederalTaxesProps_3 extends BaseComponentInterface<'Company.FederalTaxes'> {
     companyId: string;
     defaultValues?: FederalTaxesDefaultValues;
-}
-
-// @alpha
-interface FederalTaxesProps_4 extends Omit<BaseComponentInterface<'Company.Management.FederalTaxes'>, 'dictionary'> {
-    companyId: string;
-    dictionary?: FederalTaxesDictionary;
 }
 
 // @public
@@ -3888,9 +3882,6 @@ interface I9SignatureFormProps extends BaseComponentInterface<'Employee.I9Signat
 function Industry_2(input: IndustryProps): JSX;
 
 // @alpha
-function Industry_3(input: IndustryProps_2): JSX;
-
-// @alpha
 function IndustryCard(props: IndustryCardProps): JSX;
 
 // @alpha
@@ -3901,12 +3892,12 @@ interface IndustryCardProps {
 }
 
 // @alpha
-type IndustryDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.Industry'?: DeepPartial<Resources['Company.Management.Industry']>;
-        'Company.Industry'?: DeepPartial<Resources['Company.Industry']>;
-    };
-};
+function IndustryEditForm(input: IndustryEditFormProps): JSX;
+
+// @alpha
+interface IndustryEditFormProps extends Omit<BaseComponentInterface<'Company.Industry'>, 'children' | 'defaultValues'> {
+    companyId: string;
+}
 
 // @public
 export type IndustryErrorCode = (typeof IndustryErrorCodes)[keyof typeof IndustryErrorCodes];
@@ -3936,12 +3927,6 @@ export interface IndustryFormFields {
 // @public
 interface IndustryProps extends BaseComponentInterface<'Company.Industry'> {
     companyId: string;
-}
-
-// @alpha
-interface IndustryProps_2 extends Omit<BaseComponentInterface<'Company.Management.Industry'>, 'dictionary'> {
-    companyId: string;
-    dictionary?: IndustryDictionary;
 }
 
 // @public
@@ -4908,7 +4893,13 @@ interface PayrollLandingProps extends BaseComponentInterface<'Payroll.PayrollLan
 }
 
 // @public
-function PayrollList(props: PayrollListBlockProps): JSX;
+function PayrollList(input: PayrollListBlockProps): JSX;
+
+// @public
+export interface PayrollListActionResult {
+    payroll: Payroll_2;
+    payrollId: string;
+}
 
 // @public
 interface PayrollListBlockProps extends BaseComponentInterface<never> {
@@ -5921,9 +5912,6 @@ export interface SharedQuestionMetadata {
 }
 
 // @alpha
-function Signatory_2(input: SignatoryProps): JSX;
-
-// @alpha
 function SignatoryCard(props: SignatoryCardProps): JSX;
 
 // @alpha
@@ -5934,17 +5922,12 @@ interface SignatoryCardProps {
 }
 
 // @alpha
-type SignatoryDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.Signatory'?: DeepPartial<Resources['Company.Management.Signatory']>;
-        'Company.AssignSignatory'?: DeepPartial<Resources['Company.AssignSignatory']>;
-    };
-};
+function SignatoryEditForm(input: SignatoryEditFormProps): JSX;
 
 // @alpha
-interface SignatoryProps extends Omit<BaseComponentInterface<'Company.Management.Signatory'>, 'dictionary'> {
+interface SignatoryEditFormProps extends Omit<BaseComponentInterface<'Company.AssignSignatory'>, 'children' | 'defaultValues'> {
     companyId: string;
-    dictionary?: SignatoryDictionary;
+    signatoryId?: string;
 }
 
 // @public
@@ -7136,6 +7119,19 @@ export function useCurrentWorkAddressForm(props: UseCurrentWorkAddressFormProps)
 export type UseCurrentWorkAddressFormProps = Omit<UseWorkAddressFormProps, 'workAddressUuid'>;
 
 // @public
+export interface UseDateRangeFilterResult {
+    endDate: Date | null;
+    getApiDateParams: () => DateRangeApiParams;
+    getMaxEndDate: () => Date | undefined;
+    getMinStartDate: () => Date | undefined;
+    handleClearFilter: () => void;
+    handleEndDateChange: (date: Date | null) => void;
+    handleStartDateChange: (date: Date | null) => void;
+    isModified: boolean;
+    startDate: Date | null;
+}
+
+// @public
 export function useDeductionForm(input: UseDeductionFormProps): UseDeductionFormResult;
 
 // @public
@@ -7443,6 +7439,36 @@ export interface UsePaymentMethodFormReady extends BaseFormHookReady<PaymentMeth
 
 // @public
 export type UsePaymentMethodFormResult = HookLoadingResult | UsePaymentMethodFormReady;
+
+// @public
+export function usePayrollList(input: UsePayrollListProps): UsePayrollListResult;
+
+// @public
+export interface UsePayrollListProps {
+    companyId: string;
+}
+
+// @public
+export interface UsePayrollListReady extends BaseHookReady<{
+    payrolls: Payroll_2[];
+    paySchedules: PayScheduleShow[];
+    blockers: ApiPayrollBlocker[];
+    wireInRequests: WireInRequest[];
+}, {
+    hasUnprocessedTransitions: boolean;
+    skippingPayrollId: string | null;
+    deletingPayrollId: string | null;
+}> {
+    actions: {
+        onSkip: (payrollId: string) => Promise<HookSubmitResult<PayrollListActionResult> | undefined>;
+        onDelete: (payrollId: string) => Promise<HookSubmitResult<PayrollListActionResult> | undefined>;
+    };
+    dateRangeFilter: UseDateRangeFilterResult;
+    pagination: PaginationControlProps;
+}
+
+// @public
+export type UsePayrollListResult = HookLoadingResult | UsePayrollListReady;
 
 // @public
 export function usePayScheduleForm(input: UsePayScheduleFormProps): HookLoadingResult | UsePayScheduleFormReady;
