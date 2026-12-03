@@ -58,12 +58,12 @@ export {
   type SignatoryEditFormProps,
 } from '../AssignSignatory/management/SignatoryEditForm'
 export {
-  CompanyForms,
-  type CompanyFormsProps,
-  type CompanyFormsDictionary,
   CompanyFormsCard,
   type CompanyFormsCardProps,
-} from '../DocumentSigner/management'
+} from '../DocumentSigner/management/CompanyFormsCard'
+export { CompanyFormsFlow, type CompanyFormsFlowProps } from '../DocumentSigner/CompanyFormsFlow'
+export { DocumentList, type DocumentListProps } from '../DocumentSigner/DocumentList'
+export { SignatureForm, type SignatureFormProps } from '../DocumentSigner/SignatureForm'
 export {
   Dashboard,
   DashboardFlow,

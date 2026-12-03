@@ -2251,7 +2251,7 @@
         "state"
       ]
     },
-    "CompanyManagement.CompanyForms": {
+    "CompanyManagement.CompanyFormsFlow": {
       "endpoints": [
         {
           "method": "GET",
@@ -2261,6 +2261,30 @@
       ],
       "variables": [
         "companyUuid"
+      ]
+    },
+    "CompanyManagement.DocumentList": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/forms",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-forms"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/signatories",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/forms/:formId/pdf",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-form-pdf"
+        }
+      ],
+      "variables": [
+        "companyId",
+        "companyUuid",
+        "formId"
       ]
     },
     "CompanyManagement.Dashboard": {
@@ -2867,6 +2891,12 @@
       "blocks": [
         "CompanyManagement.BankAccountDetail",
         "CompanyOnboarding.BankAccount"
+      ]
+    },
+    "CompanyManagement.CompanyFormsFlow": {
+      "blocks": [
+        "CompanyManagement.DocumentList",
+        "CompanyOnboarding.DocumentSigner"
       ]
     },
     "CompanyManagement.LocationsFlow": {
