@@ -4200,10 +4200,6 @@ Translation keys for the `Employee.Management.Deductions` i18n namespace.
 | Property | Default value |
 | ------ | ------ |
 | <a id="property-employeemanagementdeductionsadddeductioncta"></a> `addDeductionCta` | `"Add deduction"` |
-| <a id="property-employeemanagementdeductionsalerts"></a> `alerts` | |
-| `alerts.deductionAdded` | `"Deduction successfully added."` |
-| `alerts.deductionDeleted` | `"Deduction successfully deleted."` |
-| `alerts.deductionUpdated` | `"Deduction successfully updated."` |
 | <a id="property-employeemanagementdeductionsamountperpaycheck"></a> `amountPerPaycheck` | `"{{value}} per paycheck"` |
 | <a id="property-employeemanagementdeductionscolumns"></a> `columns` | |
 | `columns.deduction` | `"Deduction"` |
@@ -4396,8 +4392,6 @@ Translation keys for the `Employee.Management.FederalTaxes` i18n namespace.
 
 | Property | Default value |
 | ------ | ------ |
-| <a id="property-employeemanagementfederaltaxesalerts"></a> `alerts` | |
-| `alerts.federalTaxesUpdated` | `"Federal tax settings successfully updated."` |
 | <a id="property-employeemanagementfederaltaxescancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementfederaltaxescard"></a> `card` | |
 | `card.deductions` | `"Deductions"` |
@@ -4520,10 +4514,6 @@ Translation keys for the `Employee.Management.PaymentMethod` i18n namespace.
 | <a id="property-employeemanagementpaymentmethodaccounttypecolumn"></a> `accountTypeColumn` | `"Account type"` |
 | <a id="property-employeemanagementpaymentmethodaddanothercta"></a> `addAnotherCta` | `"Add another bank account"` |
 | <a id="property-employeemanagementpaymentmethodaddbankaccountcta"></a> `addBankAccountCta` | `"Add bank account"` |
-| <a id="property-employeemanagementpaymentmethodalerts"></a> `alerts` | |
-| `alerts.bankAccountAdded` | `"Bank account successfully added."` |
-| `alerts.bankAccountDeleted` | `"Bank account successfully deleted."` |
-| `alerts.splitUpdated` | `"Split payment successfully updated."` |
 | <a id="property-employeemanagementpaymentmethodbankaccountslistlabel"></a> `bankAccountsListLabel` | `"List of employee bank accounts"` |
 | <a id="property-employeemanagementpaymentmethodchecklabel"></a> `checkLabel` | `"Check"` |
 | <a id="property-employeemanagementpaymentmethoddeletebankaccountcta"></a> `deleteBankAccountCta` | `"Delete"` |
@@ -4634,8 +4624,6 @@ Translation keys for the `Employee.Management.Profile` i18n namespace.
 
 | Property | Default value |
 | ------ | ------ |
-| <a id="property-employeemanagementprofilealerts"></a> `alerts` | |
-| `alerts.profileUpdated` | `"Profile updated"` |
 | <a id="property-employeemanagementprofiledateofbirth"></a> `dateOfBirth` | `"Date of birth"` |
 | <a id="property-employeemanagementprofileeditcta"></a> `editCta` | `"Edit"` |
 | <a id="property-employeemanagementprofileeditctalabel"></a> `editCtaLabel` | `"Edit basic details"` |
@@ -4674,8 +4662,6 @@ Translation keys for the `Employee.Management.StateTaxes` i18n namespace.
 
 | Property | Default value |
 | ------ | ------ |
-| <a id="property-employeemanagementstatetaxesalerts"></a> `alerts` | |
-| `alerts.stateTaxesUpdated` | `"Successfully updated state tax settings."` |
 | <a id="property-employeemanagementstatetaxescancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementstatetaxescard"></a> `card` | |
 | `card.editCta` | `"Edit"` |

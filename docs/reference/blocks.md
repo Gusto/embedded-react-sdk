@@ -73,33 +73,25 @@ Individual form and UI components with SDK logic built in — use these for cust
 | [EmployeeManagement.CompensationCard](employee/management/blocks#compensationcard) | Standalone "Compensation" management card that displays an employee's current jobs and compensation, surfaces pending future-dated changes, and exposes edit, add, and delete affordances. |
 | [EmployeeManagement.CompensationEditForm](employee/management/blocks#compensationeditform) | Standalone form that edits the compensation for a single job, branching automatically between editing the current compensation and an already-scheduled future-dated change. |
 | [EmployeeManagement.Dashboard](employee/management/blocks#dashboard) | Employee self-service dashboard summarizing a single employee's basic details, job and pay, taxes, and documents. |
-| [EmployeeManagement.Deductions](employee/management/blocks#deductions) | Self-contained block for viewing and managing an employee's post-tax deductions — the same experience the dashboard surfaces, but as a drop-in component that doesn't require the surrounding dashboard chrome. |
 | [EmployeeManagement.DeductionsCard](employee/management/blocks#deductionscard) | Standalone read-only card listing an employee's active deductions, with affordances to add, edit, or delete a deduction. |
 | [EmployeeManagement.DeductionsEditForm](employee/management/blocks#deductionseditform) | Standalone add/edit surface for a single employee deduction. |
 | [EmployeeManagement.DocumentManager](employee/management/blocks#documentmanager) | Read-only document viewer for the admin-facing employee dashboard. Renders the selected form's PDF — including unsigned forms, which are shown as-is. Signing is intentionally not offered here; forms are signed by the employee during onboarding, not by an admin viewing the dashboard. |
-| [EmployeeManagement.Documents](employee/management/blocks#documents) | Standalone employee documents management flow. |
 | [EmployeeManagement.DocumentsCard](employee/management/blocks#documentscard) | Standalone "Documents" (forms) card. Owns its own data fetch via useDocumentsList and renders the employee's forms in a table with a per-row "View" action. Emits `employee/management/documents/card/viewRequested` with `{ employeeId, formId }` when a row's View CTA is clicked. The card is read-only — viewing or signing a form happens in the screen the parent routes to — and renders no alerts: alert rendering is the parent's responsibility. |
 | [EmployeeManagement.EmployeeList](employee/management/blocks#employeelist) | Renders a tabbed list of a company's employees split across Active, Onboarding, and Dismissed tabs, with per-row actions tailored to each tab. Dismissed rows have no available actions, so no menu is rendered for them. |
-| [EmployeeManagement.FederalTaxes](employee/management/blocks#federaltaxes) | Self-contained block for viewing and editing an employee's federal tax (W-4) withholdings — the same experience the dashboard surfaces, but as a drop-in component that doesn't require the surrounding dashboard chrome. |
 | [EmployeeManagement.FederalTaxesCard](employee/management/blocks#federaltaxescard) | Standalone "Federal taxes" card. Owns its own data fetch via `useFederalTaxesSummary` and emits `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_CARD_EDIT_REQUESTED` when the Edit button is clicked. The card has no alert API — alert rendering (when introduced) is the orchestrator's responsibility. |
 | [EmployeeManagement.FederalTaxesEditForm](employee/management/blocks#federaltaxeseditform) | Standalone form for editing an employee's federal tax (W-4) withholdings — filing status, multiple-jobs flag, dependents, other income, deductions, and extra withholding. |
-| [EmployeeManagement.HomeAddress](employee/management/blocks#homeaddress) | Standalone employee home address management flow. |
 | [EmployeeManagement.HomeAddressCard](employee/management/blocks#homeaddresscard) | Standalone employee home address summary card. |
 | [EmployeeManagement.HomeAddressEditForm](employee/management/blocks#homeaddresseditform) | Standalone employee home address edit form for creating, updating, and deleting addresses. |
-| [EmployeeManagement.PaymentMethod](employee/management/blocks#paymentmethod) | Management flow for editing an employee's payment method. |
 | [EmployeeManagement.PaymentMethodBankForm](employee/management/blocks#paymentmethodbankform) | Standalone bank-account form for the management flow. |
 | [EmployeeManagement.PaymentMethodCard](employee/management/blocks#paymentmethodcard) | Standalone "Payment" card. |
 | [EmployeeManagement.PaymentMethodSplitForm](employee/management/blocks#paymentmethodsplitform) | Standalone split-paycheck form for the management flow. |
 | [EmployeeManagement.PaystubsCard](employee/management/blocks#paystubscard) | Standalone "Paystubs" card. Owns its own data fetch via usePaystubsList and renders the paginated paystubs table with a per-row PDF download action. Emits the management block's scoped events (`EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_*`) on download request and on download success. The card has no edit transitions and no alert API — paystubs is a read-only surface whose only action is a download side effect that opens the PDF in a new tab. |
-| [EmployeeManagement.Profile](employee/management/blocks#profile) | Management surface for viewing and editing an employee's basic profile details after onboarding. |
 | [EmployeeManagement.ProfileCard](employee/management/blocks#profilecard) | Read-only card showing an employee's basic profile details with an Edit action. |
 | [EmployeeManagement.ProfileEditForm](employee/management/blocks#profileeditform) | Standalone edit form for an employee's basic profile details. |
-| [EmployeeManagement.StateTaxes](employee/management/blocks#statetaxes) | Standalone state-tax management flow for a given employee. Renders the read-only summary card and the edit form, switching between them as the partner-emitted events from [StateTaxesCard](employee/management/blocks.md#statetaxescard) and [StateTaxesEditForm](employee/management/blocks.md#statetaxeseditform) drive the internal state machine. |
 | [EmployeeManagement.StateTaxesCard](employee/management/blocks#statetaxescard) | Standalone read-only summary card showing an employee's per-state tax withholding answers. Fetches its own data and surfaces an Edit button that emits an event for the orchestrator to swap in the edit form. |
 | [EmployeeManagement.StateTaxesEditForm](employee/management/blocks#statetaxeseditform) | Standalone edit screen for the state-tax management flow. Renders the shared state-tax form against the `Employee.Management.StateTaxes` namespace and emits scoped management events on submit and cancel, so partner copy overrides on the management namespace do not leak into the onboarding flow. |
 | [EmployeeManagement.TerminateEmployee](employee/management/blocks#terminateemployee) | Standalone form for capturing an employee's termination details — last day of work and how to process final payroll. |
 | [EmployeeManagement.TerminationSummary](employee/management/blocks#terminationsummary) | Termination summary with edit, cancel, and run-payroll actions plus an offboarding checklist. |
-| [EmployeeManagement.WorkAddress](employee/management/blocks#workaddress) | Standalone employee work address management flow. |
 | [EmployeeManagement.WorkAddressCard](employee/management/blocks#workaddresscard) | Standalone employee work address summary card. |
 | [EmployeeManagement.WorkAddressEditForm](employee/management/blocks#workaddresseditform) | Standalone employee work address edit form for creating, updating, and deleting addresses. |
 | [EmployeeOnboarding.Compensation](employee/onboarding/blocks#compensation) | Onboarding step for collecting an employee's role and compensation details. |
@@ -217,22 +209,14 @@ shape mixed into every public SDK feature component.
 - [`PaymentMethodProps`](employee/onboarding/blocks.md#paymentmethodprops)
 - [`ManagementEmployeeListProps`](employee/management/blocks.md#managementemployeelistprops)
 - [`EmployeeListFlowProps`](employee/management/employee-list-flow.md#employeelistflowprops)
-- [`DocumentsProps`](employee/management/blocks.md#documentsprops)
 - [`DocumentManagerProps`](employee/management/blocks.md#documentmanagerprops)
 - [`DashboardFlowProps`](employee/management/dashboard-flow.md#dashboardflowprops)
 - [`DashboardProps`](employee/management/blocks.md#dashboardprops)
-- [`HomeAddressProps`](employee/management/blocks.md#homeaddressprops)
 - [`HomeAddressEditFormProps`](employee/management/blocks.md#homeaddresseditformprops)
-- [`WorkAddressProps`](employee/management/blocks.md#workaddressprops)
 - [`WorkAddressEditFormProps`](employee/management/blocks.md#workaddresseditformprops)
-- [`FederalTaxesProps`](employee/management/blocks.md#federaltaxesprops)
 - [`FederalTaxesEditFormProps`](employee/management/blocks.md#federaltaxeseditformprops)
-- [`StateTaxesProps`](employee/management/blocks.md#statetaxesprops)
 - [`StateTaxesEditFormProps`](employee/management/blocks.md#statetaxeseditformprops)
-- [`ProfileProps`](employee/management/blocks.md#profileprops)
 - [`ProfileEditFormProps`](employee/management/blocks.md#profileeditformprops)
-- [`PaymentMethodProps`](employee/management/blocks.md#paymentmethodprops)
-- [`DeductionsProps`](employee/management/blocks.md#deductionsprops)
 - [`DeductionsEditFormProps`](employee/management/blocks.md#deductionseditformprops)
 - [`CompensationProps`](employee/management/blocks.md#compensationprops)
 - [`TerminateEmployeeProps`](employee/management/blocks.md#terminateemployeeprops)

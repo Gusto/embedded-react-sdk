@@ -5,43 +5,21 @@ export {
 } from '../EmployeeList/management/ManagementEmployeeList'
 export { EmployeeListFlow } from '../EmployeeListFlow'
 export type { EmployeeListFlowProps } from '../EmployeeListFlow'
-export { Documents, DocumentsCard, DocumentManager } from '../Documents/management'
-export type {
-  DocumentsProps,
-  DocumentsCardProps,
-  DocumentManagerProps,
-} from '../Documents/management'
+export { DocumentsCard, DocumentManager } from '../Documents/management'
+export type { DocumentsCardProps, DocumentManagerProps } from '../Documents/management'
 export { DashboardFlow, Dashboard } from '../Dashboard'
 export type { DashboardFlowProps, DashboardProps, DashboardTab } from '../Dashboard'
-export { HomeAddress, HomeAddressCard, HomeAddressEditForm } from '../HomeAddress/management'
-export type {
-  HomeAddressProps,
-  HomeAddressCardProps,
-  HomeAddressEditFormProps,
-} from '../HomeAddress/management'
-export { WorkAddress, WorkAddressCard, WorkAddressEditForm } from '../WorkAddress/management'
-export type {
-  WorkAddressProps,
-  WorkAddressCardProps,
-  WorkAddressEditFormProps,
-} from '../WorkAddress/management'
-export { FederalTaxes, FederalTaxesCard, FederalTaxesEditForm } from '../FederalTaxes/management'
-export type {
-  FederalTaxesProps,
-  FederalTaxesCardProps,
-  FederalTaxesEditFormProps,
-} from '../FederalTaxes/management'
-export { StateTaxes, StateTaxesCard, StateTaxesEditForm } from '../StateTaxes/management'
-export type {
-  StateTaxesProps,
-  StateTaxesCardProps,
-  StateTaxesEditFormProps,
-} from '../StateTaxes/management'
-export { Profile, ProfileCard, ProfileEditForm } from '../Profile/management'
-export type { ProfileProps, ProfileCardProps, ProfileEditFormProps } from '../Profile/management'
+export { HomeAddressCard, HomeAddressEditForm } from '../HomeAddress/management'
+export type { HomeAddressCardProps, HomeAddressEditFormProps } from '../HomeAddress/management'
+export { WorkAddressCard, WorkAddressEditForm } from '../WorkAddress/management'
+export type { WorkAddressCardProps, WorkAddressEditFormProps } from '../WorkAddress/management'
+export { FederalTaxesCard, FederalTaxesEditForm } from '../FederalTaxes/management'
+export type { FederalTaxesCardProps, FederalTaxesEditFormProps } from '../FederalTaxes/management'
+export { StateTaxesCard, StateTaxesEditForm } from '../StateTaxes/management'
+export type { StateTaxesCardProps, StateTaxesEditFormProps } from '../StateTaxes/management'
+export { ProfileCard, ProfileEditForm } from '../Profile/management'
+export type { ProfileCardProps, ProfileEditFormProps } from '../Profile/management'
 export {
-  PaymentMethod,
-  type PaymentMethodProps,
   PaymentMethodCard,
   type PaymentMethodCardProps,
   PaymentMethodBankForm,
@@ -51,12 +29,8 @@ export {
 } from '../PaymentMethod/management'
 export { PaystubsCard } from '../Paystubs/management'
 export type { PaystubsCardProps } from '../Paystubs/management'
-export { Deductions, DeductionsCard, DeductionsEditForm } from '../Deductions/management'
-export type {
-  DeductionsProps,
-  DeductionsCardProps,
-  DeductionsEditFormProps,
-} from '../Deductions/management'
+export { DeductionsCard, DeductionsEditForm } from '../Deductions/management'
+export type { DeductionsCardProps, DeductionsEditFormProps } from '../Deductions/management'
 export {
   Compensation,
   CompensationCard,

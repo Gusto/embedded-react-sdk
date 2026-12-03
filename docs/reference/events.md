@@ -249,7 +249,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_EDIT_FORM_SUBMITTED` | `"employee/management/compensation/editForm/submitted"` |
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_HISTORY_CLOSED` | `"employee/management/compensation/history/closed"` |
 | `EMPLOYEE_MANAGEMENT_CONTINUE_ONBOARDING` | `"employee/management/continueOnboarding"` |
-| `EMPLOYEE_MANAGEMENT_DEDUCTIONS_ALERT_DISMISSED` | `"employee/management/deductions/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_CARD_ADD_REQUESTED` | `"employee/management/deductions/card/addRequested"` |
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_CARD_DELETED` | `"employee/management/deductions/card/deleted"` |
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_CARD_EDIT_REQUESTED` | `"employee/management/deductions/card/editRequested"` |
@@ -257,7 +256,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_CREATED` | `"employee/management/deductions/editForm/created"` |
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_UPDATED` | `"employee/management/deductions/editForm/updated"` |
 | `EMPLOYEE_MANAGEMENT_DOCUMENTS_CARD_VIEW_REQUESTED` | `"employee/management/documents/card/viewRequested"` |
-| `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_ALERT_DISMISSED` | `"employee/management/federalTaxes/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_CARD_EDIT_REQUESTED` | `"employee/management/federalTaxes/card/editRequested"` |
 | `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_CANCELLED` | `"employee/management/federalTaxes/editForm/cancelled"` |
 | `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_SUBMITTED` | `"employee/management/federalTaxes/editForm/submitted"` |
@@ -266,7 +264,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_HOME_ADDRESS_EDIT_CANCELLED` | `"employee/management/homeAddress/editCancelled"` |
 | `EMPLOYEE_MANAGEMENT_HOME_ADDRESS_EDIT_REQUESTED` | `"employee/management/homeAddress/editRequested"` |
 | `EMPLOYEE_MANAGEMENT_HOME_ADDRESS_UPDATED` | `"employee/management/homeAddress/updated"` |
-| `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_ALERT_DISMISSED` | `"employee/management/paymentMethod/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_BANK_FORM_CANCELLED` | `"employee/management/paymentMethod/bankForm/cancelled"` |
 | `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_BANK_FORM_SUBMITTED` | `"employee/management/paymentMethod/bankForm/submitted"` |
 | `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_CARD_ADD_REQUESTED` | `"employee/management/paymentMethod/card/addRequested"` |
@@ -276,11 +273,9 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_SPLIT_FORM_SUBMITTED` | `"employee/management/paymentMethod/splitForm/submitted"` |
 | `EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOAD_REQUESTED` | `"employee/management/paystubs/card/downloadRequested"` |
 | `EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOADED` | `"employee/management/paystubs/card/downloaded"` |
-| `EMPLOYEE_MANAGEMENT_PROFILE_ALERT_DISMISSED` | `"employee/management/profile/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_PROFILE_EDIT_CANCELLED` | `"employee/management/profile/editCancelled"` |
 | `EMPLOYEE_MANAGEMENT_PROFILE_EDIT_REQUESTED` | `"employee/management/profile/editRequested"` |
 | `EMPLOYEE_MANAGEMENT_PROFILE_UPDATED` | `"employee/management/profile/updated"` |
-| `EMPLOYEE_MANAGEMENT_STATE_TAXES_ALERT_DISMISSED` | `"employee/management/stateTaxes/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_CANCELLED` | `"employee/management/stateTaxes/editCancelled"` |
 | `EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED` | `"employee/management/stateTaxes/editRequested"` |
 | `EMPLOYEE_MANAGEMENT_STATE_TAXES_UPDATED` | `"employee/management/stateTaxes/updated"` |

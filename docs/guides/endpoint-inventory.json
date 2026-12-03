@@ -1310,7 +1310,7 @@
         "employeeId"
       ]
     },
-    "EmployeeManagement.Documents": {
+    "EmployeeManagement.DocumentsCard": {
       "endpoints": [
         {
           "method": "GET",
@@ -1345,7 +1345,7 @@
         "employeeId"
       ]
     },
-    "EmployeeManagement.HomeAddress": {
+    "EmployeeManagement.HomeAddressCard": {
       "endpoints": [
         {
           "method": "GET",
@@ -1368,7 +1368,7 @@
         "homeAddressUuid"
       ]
     },
-    "EmployeeManagement.WorkAddress": {
+    "EmployeeManagement.WorkAddressCard": {
       "endpoints": [
         {
           "method": "GET",
@@ -1391,7 +1391,7 @@
         "workAddressUuid"
       ]
     },
-    "EmployeeManagement.FederalTaxes": {
+    "EmployeeManagement.FederalTaxesCard": {
       "endpoints": [
         {
           "method": "GET",
@@ -1408,7 +1408,7 @@
         "employeeUuid"
       ]
     },
-    "EmployeeManagement.StateTaxes": {
+    "EmployeeManagement.StateTaxesCard": {
       "endpoints": [
         {
           "method": "GET",
@@ -1425,7 +1425,7 @@
         "employeeUuid"
       ]
     },
-    "EmployeeManagement.Profile": {
+    "EmployeeManagement.ProfileCard": {
       "endpoints": [
         {
           "method": "POST",
@@ -1453,7 +1453,7 @@
         "employeeId"
       ]
     },
-    "EmployeeManagement.PaymentMethod": {
+    "EmployeeManagement.PaymentMethodCard": {
       "endpoints": [
         {
           "method": "GET",
@@ -2846,15 +2846,15 @@
     "EmployeeManagement.DashboardFlow": {
       "blocks": [
         "EmployeeManagement.Compensation",
-        "EmployeeManagement.Deductions",
-        "EmployeeManagement.Documents",
-        "EmployeeManagement.FederalTaxes",
-        "EmployeeManagement.HomeAddress",
-        "EmployeeManagement.PaymentMethod",
+        "EmployeeManagement.DeductionsCard",
+        "EmployeeManagement.DocumentsCard",
+        "EmployeeManagement.FederalTaxesCard",
+        "EmployeeManagement.HomeAddressCard",
+        "EmployeeManagement.PaymentMethodCard",
         "EmployeeManagement.PaystubsCard",
-        "EmployeeManagement.Profile",
-        "EmployeeManagement.StateTaxes",
-        "EmployeeManagement.WorkAddress"
+        "EmployeeManagement.ProfileCard",
+        "EmployeeManagement.StateTaxesCard",
+        "EmployeeManagement.WorkAddressCard"
       ]
     },
     "EmployeeManagement.EmployeeListFlow": {

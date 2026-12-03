@@ -67,7 +67,6 @@ export const employeeEvents = {
   EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: 'employee/management/stateTaxes/editRequested',
   EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_CANCELLED: 'employee/management/stateTaxes/editCancelled',
   EMPLOYEE_MANAGEMENT_STATE_TAXES_UPDATED: 'employee/management/stateTaxes/updated',
-  EMPLOYEE_MANAGEMENT_STATE_TAXES_ALERT_DISMISSED: 'employee/management/stateTaxes/alertDismissed',
   EMPLOYEE_SPLIT_PAYCHECK: 'employee/bankAccount/split',
   EMPLOYEE_JOB_CREATED: 'employee/job/created',
   EMPLOYEE_JOB_UPDATED: 'employee/job/updated',
@@ -89,7 +88,6 @@ export const employeeEvents = {
   EMPLOYEE_MANAGEMENT_PROFILE_EDIT_REQUESTED: 'employee/management/profile/editRequested',
   EMPLOYEE_MANAGEMENT_PROFILE_UPDATED: 'employee/management/profile/updated',
   EMPLOYEE_MANAGEMENT_PROFILE_EDIT_CANCELLED: 'employee/management/profile/editCancelled',
-  EMPLOYEE_MANAGEMENT_PROFILE_ALERT_DISMISSED: 'employee/management/profile/alertDismissed',
   EMPLOYEE_MANAGEMENT_WORK_ADDRESS_EDIT_REQUESTED: 'employee/management/workAddress/editRequested',
   EMPLOYEE_MANAGEMENT_WORK_ADDRESS_CREATED: 'employee/management/workAddress/created',
   EMPLOYEE_MANAGEMENT_WORK_ADDRESS_UPDATED: 'employee/management/workAddress/updated',
@@ -109,8 +107,6 @@ export const employeeEvents = {
     'employee/management/paymentMethod/splitForm/submitted',
   EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_SPLIT_FORM_CANCELLED:
     'employee/management/paymentMethod/splitForm/cancelled',
-  EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_ALERT_DISMISSED:
-    'employee/management/paymentMethod/alertDismissed',
   EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOAD_REQUESTED:
     'employee/management/paystubs/card/downloadRequested',
   EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOADED: 'employee/management/paystubs/card/downloaded',
@@ -125,15 +121,12 @@ export const employeeEvents = {
     'employee/management/deductions/editForm/updated',
   EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_CANCELLED:
     'employee/management/deductions/editForm/cancelled',
-  EMPLOYEE_MANAGEMENT_DEDUCTIONS_ALERT_DISMISSED: 'employee/management/deductions/alertDismissed',
   EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_CARD_EDIT_REQUESTED:
     'employee/management/federalTaxes/card/editRequested',
   EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_SUBMITTED:
     'employee/management/federalTaxes/editForm/submitted',
   EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_CANCELLED:
     'employee/management/federalTaxes/editForm/cancelled',
-  EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_ALERT_DISMISSED:
-    'employee/management/federalTaxes/alertDismissed',
   EMPLOYEE_MANAGEMENT_DOCUMENTS_CARD_VIEW_REQUESTED:
     'employee/management/documents/card/viewRequested',
   EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_EDIT_REQUESTED:
