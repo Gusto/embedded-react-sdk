@@ -15,7 +15,6 @@ import type { BaseComponentKeys } from '@/components/Base/Base'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { useComponentDictionary } from '@/i18n/I18n'
-import { componentEvents } from '@/shared/constants'
 
 /**
  * Props for {@link PayScheduleAssignmentForm}.
@@ -56,7 +55,6 @@ export interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
- * | `paySchedule/management/assignment/scheduleSelected` | The user continued to review with their picks | The picks for the assignment type |
  * | `paySchedule/create` | The user chose to add a new pay schedule | The current picks plus `assignmentType` |
  * | `paySchedule/management/assignment/back` | The user went back from choosing schedules | The current picks |
  * | `paySchedule/management/assignment/assigned` | The assignment was submitted successfully | The submitted selection (`type` plus its schedule uuids) and `employeeChanges: PayScheduleAssignmentEmployeeChange[]` |
@@ -117,7 +115,6 @@ function Root({
     const nextDraft = { ...draft, ...picks }
     setDraft(nextDraft)
     setSelection(toAssignmentSelection(type, nextDraft))
-    onEvent(componentEvents.PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED, picks)
   }
 
   if (selection) {

@@ -86,7 +86,6 @@ export interface PayScheduleFlowProps extends Omit<
  * | `CANCEL` | Cancel was used on a schedule form | — |
  * | `paySchedule/management/manageAssignment` | The Manage action was used | — |
  * | `paySchedule/management/assignment/typeSelected` | An assignment type was chosen | `{ type: 'single' \| 'hourly_salaried' \| 'by_department' \| 'by_employee' }` |
- * | `paySchedule/management/assignment/scheduleSelected` | The user continued to review with their picks | The picks for the assignment type |
  * | `paySchedule/create` | The user chose to add a pay schedule while assigning | The current picks plus `assignmentType` |
  * | `paySchedule/management/assignment/back` | The user went back from choosing schedules | The current picks |
  * | `paySchedule/management/assignment/cancel` | The user backed out of choosing a type | — |
