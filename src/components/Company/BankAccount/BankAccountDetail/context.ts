@@ -6,6 +6,7 @@ type BankAccountListContextType = {
   handleVerification: () => void
   handleContinue: () => void
   handleChange: () => void
+  showContinueButton: boolean
 }
 
 const [useBankAccount, BankAccountProvider] =
