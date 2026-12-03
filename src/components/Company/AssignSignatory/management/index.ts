@@ -1,2 +1,2 @@
-export { Signatory, type SignatoryProps, type SignatoryDictionary } from './Signatory'
 export { SignatoryCard, type SignatoryCardProps } from './SignatoryCard'
+export { SignatoryEditForm, type SignatoryEditFormProps } from './SignatoryEditForm'
