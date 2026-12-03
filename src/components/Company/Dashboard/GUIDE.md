@@ -29,19 +29,19 @@ Signing a company form requires knowing who is looking at the dashboard. Pass `v
 
 The dashboard is a hub: the `Dashboard` cards view is the resting state. A card's Edit or Manage CTA opens that section's management surface, and a "Back to company settings" header returns to the cards. A successful save shows a dismissible success alert.
 
-Each section is also available on its own, as a card paired with a block that switches between the card and its editor — `CompanyManagement.Industry`, `CompanyManagement.Locations` and so on. Those blocks are not used here: the dashboard composes the cards directly, so a card's CTA routes within the dashboard rather than opening a second, nested editor with its own back affordance.
+Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens — for example `IndustryCard` with `IndustryEditForm`, `FederalTaxesCard` with `FederalTaxesEditForm`, and `SignatoryCard` with `SignatoryEditForm`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
 
 ```mermaid
 flowchart LR
   start@{ shape: sm-circ } --> Dashboard
-  Dashboard <--> Industry
+  Dashboard <--> IndustryEditForm
   Dashboard <--> Locations
   Dashboard <--> BankAccount
   Dashboard <--> PaySchedule
-  Dashboard <--> FederalTaxes
+  Dashboard <--> FederalTaxesEditForm
   Dashboard <--> StateTaxes
   Dashboard <--> TaxPayments
-  Dashboard <--> AssignSignatory
+  Dashboard <--> SignatoryEditForm
   Dashboard <--> DocumentSigner
   linkStyle 1,2,3,4,5,6,7,8,9 stroke-width:2.5px
 ```
@@ -54,7 +54,7 @@ For the single-form sections — Industry, Federal taxes and Signatory — a sav
 
 The documents spoke is a hub too, and the one case where a spoke contains a screen the dashboard also reaches directly: changing the signatory from the document list opens its own assign-signatory screen, which raises the same `company/signatory/assignSignatory/done` the Signatory spoke's screens raise. Only saves made through the Signatory spoke raise `company/management/signatory/updated`, so changing the signatory mid-review returns you to the document list rather than to the cards. Signing is the same: a company signs its forms one at a time, so each signature keeps the screen open and the "Documents signed" alert surfaces only once you leave.
 
-`AssignSignatory` offers two routes to the same outcome — fill in the signatory's details directly, or invite them to supply their own — and `company/signatory/assignSignatory/done` fires for both, which is why the dashboard returns on that event rather than on the create and invite events behind it. The signatory card's `company/management/signatory/editRequested` carries the current `signatoryId` so the spoke amends that record; assigning someone new from the empty state carries no identifier and creates one.
+`SignatoryEditForm` offers two routes to the same outcome — fill in the signatory's details directly, or invite them to supply their own — and `company/signatory/assignSignatory/done` fires for both, which is why the dashboard returns on that event rather than on the create and invite events behind it. The signatory card's `company/management/signatory/editRequested` carries the current `signatoryId` so the spoke amends that record; assigning someone new from the empty state carries no identifier and creates one.
 
 `PaySchedule` is a hub in its own right and has no completion event at all: its schedule form, employee assignment wizard, and AutoPilot dialog each return to its own overview, and it shows its own success alerts rather than the dashboard's. The back header is the only way from it to the dashboard.
 

@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { Dashboard, type DashboardTab } from './Dashboard'
 import { useViewerSignatoryId } from './ViewerSignatoryContext'
-import { IndustryEditScreen } from '@/components/Company/Industry/management/IndustryEditScreen'
+import { IndustryEditForm } from '@/components/Company/Industry/management/IndustryEditForm'
 import { LocationsEditScreen } from '@/components/Company/Locations/management/LocationsEditScreen'
-import { FederalTaxesEditScreen } from '@/components/Company/FederalTaxes/management/FederalTaxesEditScreen'
+import { FederalTaxesEditForm } from '@/components/Company/FederalTaxes/management/FederalTaxesEditForm'
 import { BankAccountEditScreen } from '@/components/Company/BankAccount/management/BankAccountEditScreen'
 import { PayScheduleEditScreen } from '@/components/Company/PaySchedule/management/PayScheduleEditScreen'
 import { StateTaxesEditScreen } from '@/components/Company/StateTaxes/management/StateTaxesEditScreen'
 import { TaxPaymentsFlow } from '@/components/Company/TaxPayments'
-import { SignatoryEditScreen } from '@/components/Company/AssignSignatory/management/SignatoryEditScreen'
+import { SignatoryEditForm } from '@/components/Company/AssignSignatory/management/SignatoryEditForm'
 import { CompanyFormsEditScreen } from '@/components/Company/DocumentSigner/management/CompanyFormsEditScreen'
 import { useFlow, type FlowContextInterface } from '@/components/Flow/useFlow'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
@@ -98,7 +98,7 @@ export function DashboardViewContextual() {
 /** @internal */
 export function IndustryContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
-  return <IndustryEditScreen companyId={ensureRequired(companyId)} onEvent={onEvent} />
+  return <IndustryEditForm companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */
@@ -110,7 +110,7 @@ export function LocationsContextual() {
 /** @internal */
 export function FederalTaxesContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
-  return <FederalTaxesEditScreen companyId={ensureRequired(companyId)} onEvent={onEvent} />
+  return <FederalTaxesEditForm companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */
@@ -167,7 +167,7 @@ export function CompanyFormsContextual() {
 export function AssignSignatoryContextual() {
   const { companyId, signatoryId, onEvent } = useFlow<DashboardContextInterface>()
   return (
-    <SignatoryEditScreen
+    <SignatoryEditForm
       companyId={ensureRequired(companyId)}
       signatoryId={signatoryId}
       onEvent={onEvent}

@@ -37,20 +37,19 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * Edit or Manage CTA to the matching company component, and surfaces success alerts at the top of
  * the dashboard after a successful edit. Wraps the dashboard in error and suspense boundaries.
  *
- * This is a hub-and-spoke surface with no terminal step, so it can stay mounted indefinitely. Each
- * spoke renders the same edit screen as the matching `CompanyManagement` block —
- * `CompanyManagement.Industry`, `CompanyManagement.Locations`, `CompanyManagement.FederalTaxes`,
- * `CompanyManagement.BankAccount`, `CompanyManagement.PaySchedule`,
- * `CompanyManagement.StateTaxes`, `CompanyManagement.TaxPaymentsFlow`,
- * `CompanyManagement.Signatory`, `CompanyManagement.CompanyForms` — beneath a "Back to company
- * settings" header, which is the reliable way back: those screens are submit-only or open
- * directly into a form, and their own Cancel affordances belong to screens inside them.
+ * This is a hub-and-spoke surface with no terminal step, so it can stay mounted indefinitely. A
+ * card's Edit or Manage CTA opens that section's destination beneath a "Back to company settings"
+ * header, which is the reliable way back: the single-form destinations —
+ * {@link IndustryEditForm}, {@link FederalTaxesEditForm} and {@link SignatoryEditForm} — are
+ * submit-only, and the others open directly into a form when there is no record yet. The other
+ * destinations are `CompanyManagement.Locations`, `CompanyManagement.BankAccount`,
+ * `CompanyManagement.PaySchedule`, `CompanyManagement.StateTaxes`,
+ * `CompanyManagement.TaxPaymentsFlow` and `CompanyManagement.CompanyForms`.
  *
- * Every card is also exported on its own (see the components below), as are the section blocks
- * listed above and the tabbed {@link Dashboard} layout without the navigation. Each section block
- * except `TaxPaymentsFlow` pairs its card with its edit screen and owns the swap between them and
- * its success alert; using a bare card means owning that swap, any success alerts, and
- * cross-component state yourself.
+ * Every card is also exported on its own (see the components below), as are the destinations
+ * listed above and the tabbed {@link Dashboard} layout without the navigation. Cards own no
+ * navigation, so using a bare card means owning the swap to its destination, any success alerts,
+ * and cross-component state yourself.
  *
  * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
  * throws. The Pay schedules and Tax payments cards and their spokes additionally require
@@ -117,13 +116,16 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * @components
  * - {@link Dashboard}
  * - {@link IndustryCard}
+ * - {@link IndustryEditForm}
  * - {@link LocationsCard}
  * - {@link BankAccountCard}
  * - {@link PaySchedulesCard}
  * - {@link FederalTaxesCard}
+ * - {@link FederalTaxesEditForm}
  * - {@link StateTaxesCard}
  * - {@link TaxPaymentsCard}
  * - {@link SignatoryCard}
+ * - {@link SignatoryEditForm}
  * - {@link CompanyFormsCard}
  *
  * @param props - See {@link DashboardFlowProps}.
