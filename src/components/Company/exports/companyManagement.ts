@@ -33,12 +33,16 @@ export {
   type FederalTaxesEditFormProps,
 } from '../FederalTaxes/management/FederalTaxesEditForm'
 export {
-  BankAccount,
-  type BankAccountProps,
-  type BankAccountDictionary,
   BankAccountCard,
   type BankAccountCardProps,
-} from '../BankAccount/management'
+} from '../BankAccount/management/BankAccountCard'
+export { BankAccountFlow, type BankAccountFlowProps } from '../BankAccount/BankAccountFlow'
+export { BankAccountDetail, type BankAccountDetailProps } from '../BankAccount/BankAccountDetail'
+export { BankAccountForm, type BankAccountFormProps } from '../BankAccount/BankAccountForm'
+export {
+  BankAccountVerifyForm,
+  type BankAccountVerifyFormProps,
+} from '../BankAccount/BankAccountVerifyForm'
 export {
   StateTaxes,
   type StateTaxesProps,

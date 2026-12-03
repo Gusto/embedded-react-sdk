@@ -15,12 +15,40 @@ import { useI18n } from '@/i18n/I18n'
 import { Flex } from '@/components/Common/Flex/Flex'
 import { componentEvents } from '@/shared/constants'
 
-interface BankAccountFormProps extends BaseComponentInterface<'Company.BankAccount'> {
+/**
+ * Props for {@link BankAccountForm}.
+ *
+ * @alpha
+ */
+export interface BankAccountFormProps extends BaseComponentInterface<'Company.BankAccount'> {
+  /** The associated company identifier. */
   companyId: string
+  /**
+   * Whether the form replaces an existing account. When `true`, a Cancel button is shown that
+   * raises `company/bankAccount/cancel`.
+   *
+   * @defaultValue `false`
+   */
   isEditing?: boolean
 }
 
-/** @internal */
+/**
+ * Collects the routing and account number for the company's bank account.
+ *
+ * @remarks
+ * Creates a checking account for the company. A new account starts with micro-deposit
+ * verification pending, which {@link BankAccountVerifyForm} completes.
+ *
+ * @events
+ * | Event | Description | Data |
+ * | ----- | ----------- | ---- |
+ * | `company/bankAccount/created` | The bank account was created | The created {@link APIModels.CompanyBankAccount} |
+ * | `company/bankAccount/cancel` | The user cancelled while replacing an existing account. Only raised when `isEditing` is `true` | — |
+ *
+ * @param props - See {@link BankAccountFormProps}.
+ * @returns The rendered bank account form.
+ * @alpha
+ */
 export function BankAccountForm(props: BankAccountFormProps) {
   return (
     <BaseComponent {...props}>

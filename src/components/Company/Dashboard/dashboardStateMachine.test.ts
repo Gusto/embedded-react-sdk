@@ -124,6 +124,57 @@ describe('dashboardStateMachine — locations', () => {
   })
 })
 
+describe('dashboardStateMachine — bankAccount', () => {
+  it('opens the bank account spoke from the card with its own back header', () => {
+    const service = createService('index')
+    send(service, componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_EDIT_REQUESTED)
+
+    expect(service.machine.current).toBe('bankAccount')
+    expect(service.context.header).toMatchObject({
+      type: 'minimal',
+      back: { event: componentEvents.COMPANY_DASHBOARD_BACK },
+    })
+  })
+
+  it('stays on the bank account spoke across add and verify, recording the alert rather than showing it', () => {
+    // Adding an account and verifying its micro-deposits are separate steps of one visit, so
+    // returning to the cards on the first would strand the user before the second.
+    const service = createService('bankAccount')
+    send(service, componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED)
+
+    expect(service.machine.current).toBe('bankAccount')
+    expect(service.context.pendingAlert).toBe('bankAccountUpdated')
+    expect(service.context.successAlert).toBeNull()
+  })
+
+  it('surfaces "Bank account updated" on leaving after a change', () => {
+    const service = createService('bankAccount')
+    send(service, componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED)
+    send(service, componentEvents.COMPANY_DASHBOARD_BACK)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBe('bankAccountUpdated')
+    expect(service.context.pendingAlert).toBeNull()
+  })
+
+  it('ignores a generic CANCEL and the onboarding events, which BankAccountFlow translates', () => {
+    // The flow's own machine transitions on a bare CANCEL to return the verification form to
+    // the account details, and Flow re-emits that upward. A CANCEL transition here would close
+    // the whole spoke whenever a user backed out of verification.
+    const service = createService('bankAccount')
+    send(service, componentEvents.CANCEL)
+    send(service, componentEvents.COMPANY_BANK_ACCOUNT_CREATED)
+    send(service, componentEvents.COMPANY_BANK_ACCOUNT_VERIFIED)
+    send(service, componentEvents.COMPANY_BANK_ACCOUNT_CANCEL)
+    send(service, componentEvents.COMPANY_BANK_ACCOUNT_DONE)
+    send(service, componentEvents.COMPANY_DASHBOARD_BACK)
+
+    // Nothing was recorded, so leaving must not claim a change.
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBeNull()
+  })
+})
+
 describe('dashboardStateMachine — federalTaxes', () => {
   it('opens the federal taxes spoke from the card with its own back header', () => {
     const service = createService('index')

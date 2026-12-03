@@ -240,7 +240,7 @@ export const dashboardStateMachine = {
     // real change. The component's own COMPANY_BANK_ACCOUNT_CANCEL stays absent: it
     // fires on screens inside the sub-flow and must not eject the user either.
     // One management event stands in for both onboarding save events, translated by
-    // BankAccountEditScreen. COMPANY_BANK_ACCOUNT_DONE is gone along with the Continue
+    // BankAccountFlow. COMPANY_BANK_ACCOUNT_DONE is gone along with the Continue
     // button that raised it: the spoke now opens on the Change-only management view, so
     // the back header is the only way out.
     transition(

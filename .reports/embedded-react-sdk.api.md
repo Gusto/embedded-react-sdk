@@ -806,9 +806,6 @@ export interface BadgeProps extends Pick<HTMLAttributes<HTMLSpanElement>, 'class
 function BankAccount(props: BankAccountProps): JSX;
 
 // @alpha
-function BankAccount_2(input: BankAccountProps_2): JSX;
-
-// @alpha
 function BankAccountCard(props: BankAccountCardProps): JSX;
 
 // @alpha
@@ -819,12 +816,31 @@ interface BankAccountCardProps {
 }
 
 // @alpha
-type BankAccountDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.BankAccount'?: DeepPartial<Resources['Company.Management.BankAccount']>;
-        'Company.BankAccount'?: DeepPartial<Resources['Company.BankAccount']>;
-    };
-};
+function BankAccountDetail(props: BankAccountDetailProps): JSX;
+
+// @alpha
+interface BankAccountDetailProps extends BaseComponentInterface<'Company.BankAccount'> {
+    companyId: string;
+    showContinueButton?: boolean;
+    showVerifiedMessage?: boolean;
+}
+
+// @alpha
+const BankAccountFlow: (props: BankAccountFlowProps) => JSX;
+
+// @alpha
+interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+    companyId: string;
+}
+
+// @alpha
+function BankAccountForm(props: BankAccountFormProps): JSX;
+
+// @alpha
+interface BankAccountFormProps extends BaseComponentInterface<'Company.BankAccount'> {
+    companyId: string;
+    isEditing?: boolean;
+}
 
 // @public
 interface BankAccountProps extends BaseComponentInterface<'Company.BankAccount'> {
@@ -832,9 +848,12 @@ interface BankAccountProps extends BaseComponentInterface<'Company.BankAccount'>
 }
 
 // @alpha
-interface BankAccountProps_2 extends Omit<BaseComponentInterface<'Company.Management.BankAccount'>, 'dictionary'> {
+function BankAccountVerifyForm(props: BankAccountVerifyFormProps): JSX;
+
+// @alpha
+interface BankAccountVerifyFormProps extends BaseComponentInterface<'Company.BankAccount'> {
+    bankAccountId: string;
     companyId: string;
-    dictionary?: BankAccountDictionary;
 }
 
 // @public
@@ -1205,11 +1224,16 @@ declare namespace CompanyManagement {
         FederalTaxesCardProps_2 as FederalTaxesCardProps,
         FederalTaxesEditForm_2 as FederalTaxesEditForm,
         FederalTaxesEditFormProps_2 as FederalTaxesEditFormProps,
-        BankAccount_2 as BankAccount,
-        BankAccountProps_2 as BankAccountProps,
-        BankAccountDictionary,
         BankAccountCard,
         BankAccountCardProps,
+        BankAccountFlow,
+        BankAccountFlowProps,
+        BankAccountDetail,
+        BankAccountDetailProps,
+        BankAccountForm,
+        BankAccountFormProps,
+        BankAccountVerifyForm,
+        BankAccountVerifyFormProps,
         StateTaxes_4 as StateTaxes,
         StateTaxesProps_4 as StateTaxesProps,
         StateTaxesDictionary,
