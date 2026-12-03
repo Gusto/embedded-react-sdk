@@ -1,7 +1,4 @@
 import type { PayScheduleAssignmentBodyType } from '@gusto/embedded-api/models/components/payscheduleassignmentbody'
-import type { EmployeeSelection } from './AssignmentEmployeeStepPresentation'
-import type { DepartmentSelection } from './AssignmentDepartmentStepPresentation'
-
 /**
  * The assignment types supported by the management flow.
  *
@@ -17,9 +14,11 @@ export type SupportedAssignmentType = Extract<
  *
  * @alpha
  */
-export type PayScheduleAssignmentDefaultValues = Partial<
-  DepartmentSelection & EmployeeSelection
-> & {
+export type PayScheduleAssignmentDefaultValues = {
+  /** Schedule per department (`by_department`). */
+  departments?: { departmentUuid: string; payScheduleUuid: string }[]
+  /** Schedule per employee (`by_employee`). */
+  employees?: { employeeUuid: string; payScheduleUuid: string }[]
   /** Schedule for everyone (`single`) or for employees outside every department (`by_department`). */
   defaultPayScheduleUuid?: string
   /** Schedule for hourly employees (`hourly_salaried`). */

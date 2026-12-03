@@ -2002,7 +2002,7 @@
         "signatoryUuid"
       ]
     },
-    "CompanyManagement.PaySchedule": {
+    "CompanyManagement.PayScheduleFlow": {
       "endpoints": [
         {
           "method": "GET",
@@ -2051,7 +2051,7 @@
         "payScheduleId"
       ]
     },
-    "CompanyManagement.PayScheduleAssignment": {
+    "CompanyManagement.PayScheduleAssignmentTypeSelect": {
       "endpoints": [
         {
           "method": "GET",
@@ -2062,6 +2062,16 @@
           "method": "GET",
           "path": "/v1/companies/:companyId/pay_schedules",
           "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules/:payScheduleId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-pay_schedule_id"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/companies/:companyId/pay_schedules/:payScheduleId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-pay_schedules-pay_schedule_id"
         },
         {
           "method": "POST",
@@ -2086,7 +2096,8 @@
       ],
       "variables": [
         "companyId",
-        "companyUuid"
+        "companyUuid",
+        "payScheduleId"
       ]
     },
     "CompanyManagement.TaxPaymentsFlow": {
@@ -2761,6 +2772,12 @@
     }
   },
   "flows": {
+    "CompanyManagement.PayScheduleFlow": {
+      "blocks": [
+        "CompanyManagement.PayScheduleAssignmentTypeSelect",
+        "CompanyOnboarding.PaySchedule"
+      ]
+    },
     "CompanyManagement.TaxPaymentsFlow": {
       "blocks": []
     },
