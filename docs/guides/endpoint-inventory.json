@@ -2119,6 +2119,41 @@
         "uuid"
       ]
     },
+    "CompanyManagement.LocationsList": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/locations",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-locations"
+        }
+      ],
+      "variables": [
+        "companyId"
+      ]
+    },
+    "CompanyManagement.LocationForm": {
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/companies/:companyId/locations",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-locations"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/locations/:locationId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-locations-location_id"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/locations/:locationId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-locations-location_id"
+        }
+      ],
+      "variables": [
+        "companyId",
+        "locationId"
+      ]
+    },
     "CompanyManagement.BankAccount": {
       "endpoints": [
         {
@@ -2761,6 +2796,12 @@
     }
   },
   "flows": {
+    "CompanyManagement.LocationsFlow": {
+      "blocks": [
+        "CompanyManagement.LocationsList",
+        "CompanyOnboarding.Locations"
+      ]
+    },
     "CompanyManagement.TaxPaymentsFlow": {
       "blocks": []
     },
