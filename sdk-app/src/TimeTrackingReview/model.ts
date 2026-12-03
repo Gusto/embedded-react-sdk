@@ -375,23 +375,25 @@ export function crossesMidnight(shift: ApiShift) {
   return zonedParts(shift.shift_ended_at, shift.time_zone).date !== localStartDate(shift)
 }
 
-export type ReviewState = 'open' | 'unapproved' | 'sent' | 'changed' | 'unsent'
+export type ReviewState = 'open' | 'pending' | 'rejected' | 'sent' | 'changed' | 'unsent'
 
-/** Pending and rejected behave the same in the API (neither syncs), so the page treats both as not approved. */
-export function isApproved(shift: ApiShift) {
-  return shift.status === 'approved'
-}
+export const SHIFT_STATUSES: Array<{ status: ShiftStatus; label: string }> = [
+  { status: 'pending', label: 'Pending' },
+  { status: 'approved', label: 'Approved' },
+  { status: 'rejected', label: 'Rejected' },
+]
 
 export function reviewState(shift: ApiShift): ReviewState {
   if (!shift.shift_ended_at) return 'open'
-  if (!isApproved(shift)) return 'unapproved'
+  if (shift.status !== 'approved') return shift.status
   if (!shift.synced_to_payroll_at) return 'unsent'
   return Date.parse(shift.updated_at) > Date.parse(shift.synced_to_payroll_at) ? 'changed' : 'sent'
 }
 
 export const REVIEW_STATE_LABEL: Record<ReviewState, string> = {
   open: 'Still clocked in',
-  unapproved: 'Not approved',
+  pending: 'Pending',
+  rejected: 'Rejected',
   unsent: 'Approved · not sent',
   sent: 'Approved · sent',
   changed: 'Approved · changed since send?',

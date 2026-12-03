@@ -137,7 +137,6 @@ export function PeoplePolicies({
       if (change.breakPolicy !== undefined && breakToday.has(person.employee.uuid)) continue
       setDraft(person, change)
     }
-    setSelected(new Set())
   }
 
   const overtimeOptions = overtimePolicies.map(policy => ({
@@ -197,6 +196,7 @@ export function PeoplePolicies({
       requests,
     })
     setDrafts({})
+    setSelected(new Set())
   }
 
   const noMatches = (
@@ -207,6 +207,24 @@ export function PeoplePolicies({
         </Components.Button>
       </ActionsLayout>
     </EmptyData>
+  )
+
+  const saveButtons = (
+    <>
+      <Components.Button
+        variant="secondary"
+        isDisabled={changedCount === 0}
+        onClick={() => {
+          setDrafts({})
+          setSelected(new Set())
+        }}
+      >
+        Cancel
+      </Components.Button>
+      <Components.Button isDisabled={changedCount === 0} onClick={save}>
+        {changedCount > 0 ? `Save (${changedCount})` : 'Save'}
+      </Components.Button>
+    </>
   )
 
   return (
@@ -259,6 +277,7 @@ export function PeoplePolicies({
                   }}
                 />
               </div>
+              {saveButtons}
             </div>
           </>
         ) : (
@@ -312,20 +331,7 @@ export function PeoplePolicies({
                 </Components.Button>
               )}
             </div>
-            <div className={styles.assignControls}>
-              <Components.Button
-                variant="secondary"
-                isDisabled={changedCount === 0}
-                onClick={() => {
-                  setDrafts({})
-                }}
-              >
-                Discard changes
-              </Components.Button>
-              <Components.Button isDisabled={changedCount === 0} onClick={save}>
-                {changedCount > 0 ? `Save (${changedCount})` : 'Save'}
-              </Components.Button>
-            </div>
+            <div className={styles.assignControls}>{saveButtons}</div>
           </>
         )}
       </div>
@@ -364,11 +370,6 @@ export function PeoplePolicies({
                   shouldVisuallyHideLabel
                   placeholder={overtimePolicies.length ? 'Choose a policy' : 'No policies yet'}
                   isDisabled={overtimePolicies.length === 0}
-                  {...(overtimePolicies.length > 0 &&
-                    !overtimeValue(row.person) && {
-                      isInvalid: true,
-                      errorMessage: 'Needs an overtime policy',
-                    })}
                   value={overtimeValue(row.person)}
                   options={overtimeOptions}
                   onChange={value => {

@@ -185,7 +185,7 @@ export function ApproveIcon() {
   )
 }
 
-export function UnapproveIcon() {
+export function RejectIcon() {
   return (
     <span className={styles.unapproveIcon}>
       <XIcon />
@@ -193,40 +193,11 @@ export function UnapproveIcon() {
   )
 }
 
-export function ApprovalActions({
-  label,
-  approveCount,
-  unapproveCount,
-  onApprove,
-  onUnapprove,
-}: {
-  label: string
-  approveCount: number
-  unapproveCount: number
-  onApprove: () => void
-  onUnapprove: () => void
-}) {
-  const Components = useComponentContext()
+export function PendingIcon() {
   return (
-    <div className={styles.approveReject}>
-      <Components.Button
-        variant="secondary"
-        aria-label={`Unapprove ${label}`}
-        isDisabled={unapproveCount === 0}
-        onClick={onUnapprove}
-        icon={<UnapproveIcon />}
-      >
-        Unapprove ({unapproveCount})
-      </Components.Button>
-      <Components.Button
-        aria-label={`Approve ${label}`}
-        isDisabled={approveCount === 0}
-        onClick={onApprove}
-        icon={<ApproveIcon />}
-      >
-        Approve ({approveCount})
-      </Components.Button>
-    </div>
+    <span className={styles.pendingIcon}>
+      <ClockIcon />
+    </span>
   )
 }
 

@@ -536,8 +536,8 @@ export function PoliciesTab({
           onEdit={() => {
             openPage(pageKind, pagePolicy.uuid, 'edit', 'details')
           }}
-          onEditPeople={() => {
-            onOpenPeople?.(`${pageKind}:${pagePolicy.uuid}`)
+          onEditPeople={hasPeople => {
+            onOpenPeople?.(hasPeople ? `${pageKind}:${pagePolicy.uuid}` : '')
           }}
           onDelete={() => {
             setDeleting({ kind: pageKind, policy: pagePolicy })
@@ -996,7 +996,7 @@ function PolicyDetail({
   people: Person[]
   trail: Crumb[]
   onEdit: () => void
-  onEditPeople: () => void
+  onEditPeople: (hasPeople: boolean) => void
   onDelete: () => void
 }) {
   const Components = useComponentContext()
@@ -1076,8 +1076,13 @@ function PolicyDetail({
             <Components.BoxHeader
               title={`People (${onPolicy.length})`}
               action={
-                <Components.Button variant="secondary" onClick={onEditPeople}>
-                  Edit people
+                <Components.Button
+                  variant="secondary"
+                  onClick={() => {
+                    onEditPeople(onPolicy.length > 0)
+                  }}
+                >
+                  {onPolicy.length ? 'Edit people' : 'Add people'}
                 </Components.Button>
               }
             />

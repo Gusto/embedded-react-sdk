@@ -19,13 +19,11 @@ import {
   localStartDate,
   overlaps,
   periodKey,
-  sentSummary,
-  type SentSummary,
   primaryJob,
   resolvePaySchedule,
   reviewState,
   type ReviewState,
-  isApproved,
+  SHIFT_STATUSES,
   scheduleLabel,
   syncEffect,
   willSync,
@@ -46,8 +44,6 @@ import {
 import { PoliciesTab } from './PoliciesTab'
 import { ShiftPage, type ShiftPageMode } from './ShiftPage'
 import {
-  ApprovalActions,
-  ApproveIcon,
   Banner,
   CalendarIcon,
   ClockIcon,
@@ -58,8 +54,9 @@ import {
   SectionHeader,
   SendIcon,
   Trail,
-  UnapproveIcon,
 } from './parts'
+import { STATUS_ACTIONS, statusMenuItems, statusTargets } from './statusActions'
+import { SendPage, type SendFailure, type SendPhase } from './SendPage'
 import { nowIso, type NoticeStatus, type Preview } from './preview'
 import type { PolicyData } from './PoliciesTab'
 import {
@@ -245,11 +242,10 @@ function TimeTrackingPrototype() {
   const [shiftPage, setShiftPage] = useState<ShiftPageMode | null>(null)
   const sendResultParam = searchParams.get('sendResult') ?? ''
   const sendOutcome: SendOutcome = isOutcome(sendResultParam) ? sendResultParam : 'success'
-  const [confirmingSend, setConfirmingSend] = useState(false)
+  const [sendPage, setSendPage] = useState<{ attempted: boolean } | null>(null)
   const [sending, setSending] = useState<{ key: string; startedAt: string } | null>(null)
   const [sendFailures, setSendFailures] = useState<Record<string, SendFailure>>({})
   const [dismissedDates, setDismissedDates] = useState<Set<string>>(new Set())
-  const [sendSnapshots, setSendSnapshots] = useState<Record<string, SentSummary>>({})
   const sendTimer = useRef<number | null>(null)
   useEffect(
     () => () => {
@@ -496,11 +492,10 @@ function TimeTrackingPrototype() {
     })
     if (rawBase.current) setBase({ kind: 'done', data: applyScenarioToBase(rawBase.current, next) })
     setSim({ shifts: {}, added: [] })
-    setSendSnapshots({})
     setSendFailures({})
     setNotice(null)
     setShiftPage(null)
-    setConfirmingSend(false)
+    setSendPage(null)
     setSelectedShifts(new Set())
     setSelectedPeople(new Set())
     setSelectedPeriodKey('')
@@ -515,9 +510,6 @@ function TimeTrackingPrototype() {
   const hasSendable = periodShifts.some(willSync)
   const sendKey = period ? `${scheduleUuid}:${periodKey(period)}` : ''
   const sendingHere = sending?.key === sendKey ? sending : null
-  const sent =
-    sendSnapshots[sendKey] ??
-    sentSummary(periodShifts, schedulePeople, schedule?.workweek_start_day ?? null)
 
   const setSendFailure = (key: string, failure: SendFailure | null) => {
     setSendFailures(prev =>
@@ -529,7 +521,6 @@ function TimeTrackingPrototype() {
 
   const startSend = (included: ApiShift[], request: Preview, outcome: SendOutcome) => {
     const key = sendKey
-    setConfirmingSend(false)
     if (period?.payroll?.processed) {
       setSendFailure(key, { kind: 'processed' })
       return
@@ -549,14 +540,15 @@ function TimeTrackingPrototype() {
       const sentShifts = included
         .filter(shift => !failedShifts.includes(shift))
         .map(shift => ({ ...shift, synced_to_payroll_at: now }))
-      setSendSnapshots(prev => ({
-        ...prev,
-        [key]: sentSummary(sentShifts, schedulePeople, schedule?.workweek_start_day ?? null),
-      }))
       putShifts(sentShifts)
       if (failedShifts.length > 0) {
         const name = people.find(p => p.employee.uuid === firstPerson)?.name ?? 'One person'
-        setSendFailure(key, { kind: 'partial', names: [name], shifts: failedShifts.length })
+        setSendFailure(key, {
+          kind: 'partial',
+          uuids: firstPerson ? [firstPerson] : [],
+          names: [name],
+          shifts: failedShifts.length,
+        })
         return
       }
     }, 2500)
@@ -577,7 +569,6 @@ function TimeTrackingPrototype() {
       ),
     }
   }).filter(group => group.count > 0)
-  const leftOutCount = leftOut.reduce((sum, group) => sum + group.count, 0)
 
   const sendNow = () => {
     if (!period || !schedule) return
@@ -604,8 +595,7 @@ function TimeTrackingPrototype() {
 
   const requestSend = () => {
     setSendFailure(sendKey, null)
-    if (leftOutCount > 0) setConfirmingSend(true)
-    else sendNow()
+    setSendPage({ attempted: false })
   }
 
   const confirmDelete = (deleted: ApiShift) => {
@@ -735,6 +725,42 @@ function TimeTrackingPrototype() {
       entry.kind === 'termination' ? 'Termination payroll' : 'Transition payroll',
     ]),
   )
+
+  const sendPhase: SendPhase = sendingHere
+    ? 'sending'
+    : failure
+      ? 'failed'
+      : sendPage?.attempted
+        ? 'sent'
+        : 'review'
+  const handAddedNames = namesList(otherPayrolls.map(entry => entry.name))
+  const sendWarnings = [
+    ...leftOut.map(group => (
+      <>
+        <strong>{group.label} won’t be sent:</strong> {group.names}.{' '}
+        {group.state === 'open'
+          ? 'They can be sent once they’re clocked out and approved.'
+          : 'Approve them first if they should be paid on this payroll.'}
+      </>
+    )),
+    ...otherPayrolls.map(entry => (
+      <>
+        <strong>{entry.name}</strong>{' '}
+        {entry.kind === 'termination' ? 'has a termination payroll' : 'has a transition payroll'}{' '}
+        this period. Add {formatHours(entry.regular)} regular, {formatHours(entry.overtime)}{' '}
+        overtime and {formatHours(entry.double)} double time hours to it by hand.
+      </>
+    )),
+  ]
+  const deadlineNote = period?.payroll
+    ? deadline === 'passed'
+      ? `The send deadline passed ${formatDateTime(period.payroll.payroll_deadline)}. Hours may miss this payroll.`
+      : `Send by ${formatDateTime(period.payroll.payroll_deadline)} to be paid ${formatShortDate(period.payroll.check_date)}.`
+    : null
+  const closeSendPage = () => {
+    setSendFailure(sendKey, null)
+    setSendPage(null)
+  }
 
   const alertCount = (list: ApiShift[]) =>
     list.reduce(
@@ -896,7 +922,6 @@ function TimeTrackingPrototype() {
             !period ||
             shifts.kind !== 'done' ||
             Boolean(sendingHere) ||
-            confirmingSend ||
             Boolean(period.payroll?.processed) ||
             !hasSendable
           }
@@ -950,38 +975,6 @@ function TimeTrackingPrototype() {
         />
       )}
       {noticeBanner}
-      {confirmingSend && (
-        <Components.Alert
-          disableScrollIntoView
-          className={styles.banner}
-          status="warning"
-          label={`${leftOutCount} ${leftOutCount === 1 ? 'shift won’t' : 'shifts won’t'} be sent`}
-          onDismiss={() => {
-            setConfirmingSend(false)
-          }}
-        >
-          <ul className={styles.skipList}>
-            {leftOut.map(group => (
-              <li key={group.state}>
-                <strong>{group.label}:</strong> {group.names}
-              </li>
-            ))}
-          </ul>
-          Only approved, finished shifts are sent. Hours left out aren’t paid on this payroll unless
-          you approve them and send again.
-          <div className={styles.alertActions}>
-            <Components.Button
-              variant="secondary"
-              onClick={() => {
-                setConfirmingSend(false)
-              }}
-            >
-              Cancel
-            </Components.Button>
-            <Components.Button onClick={sendNow}>Send anyway</Components.Button>
-          </div>
-        </Components.Alert>
-      )}
       {period?.payroll && !period.payroll.processed && !dismissedDates.has(sendKey) && (
         <Banner
           status={deadline === 'upcoming' ? 'info' : 'warning'}
@@ -1002,50 +995,6 @@ function TimeTrackingPrototype() {
               ? `Hours sent by then are paid ${formatShortDate(period.payroll.check_date)}.`
               : `Send them by ${formatDateTime(period.payroll.payroll_deadline)}.`}
           {!lastSyncAt && !sendingHere && ' Nothing has been sent yet.'}
-        </Banner>
-      )}
-      {sendingHere && (
-        <Banner status="info" label="Sending hours to payroll…">
-          <Flex alignItems="center" gap={8}>
-            <Components.LoadingSpinner size="sm" style="inline" />
-            <span>
-              Started {formatDateTime(sendingHere.startedAt)}. You can keep working; the Payroll
-              column updates when it’s done.
-            </span>
-          </Flex>
-        </Banner>
-      )}
-      {!sendingHere && failure && (
-        <Banner
-          status="error"
-          label={
-            failure.kind === 'partial'
-              ? `${failure.names.join(', ')} wasn’t sent`
-              : failure.kind === 'processed'
-                ? `The ${payrollName} was already processed`
-                : 'The send failed'
-          }
-          action={
-            failure.kind === 'processed' ? undefined : (
-              <Components.Button variant="secondary" onClick={requestSend}>
-                Try again
-              </Components.Button>
-            )
-          }
-        >
-          {failure.kind === 'partial' &&
-            `${failure.shifts} ${failure.shifts === 1 ? 'shift' : 'shifts'} didn’t reach payroll; everyone else was sent. `}
-          {failure.kind === 'processed' &&
-            'There’s no open payroll for these dates, so their hours can’t change. '}
-          {failure.kind === 'error' && 'Payroll didn’t accept any hours, so nothing changed.'}
-        </Banner>
-      )}
-      {!sendingHere && !failure && lastSyncAt && (
-        <Banner status="success" label={`Sent to the ${payrollName} ${formatDateTime(lastSyncAt)}`}>
-          {sent.sent.length} shifts · {sent.rows.length} people · {formatHours(sent.hours)} hours.
-          {!focused &&
-            otherPayrolls.length > 0 &&
-            ` Check that ${namesList(otherPayrolls.map(entry => entry.name))} got paid on their own payroll.`}
         </Banner>
       )}
       {!focused && otherPayrolls.length > 0 && (
@@ -1254,7 +1203,33 @@ function TimeTrackingPrototype() {
           Policy changes for {peopleUnsaved}{' '}
           {peopleUnsaved === 1 ? 'person aren’t' : 'people aren’t'} saved yet.
         </Components.Dialog>
-        {data && (
+        {data && sendPage && period && (
+          <SendPage
+            trail={[{ label: 'Timesheets', onClick: closeSendPage }]}
+            period={period}
+            payrollName={payrollName}
+            deadlineNote={deadlineNote}
+            included={periodShifts.filter(willSync)}
+            people={schedulePeople}
+            workweekStartDay={schedule?.workweek_start_day ?? null}
+            isUpdate={Boolean(lastSyncAt) && sendPhase === 'review'}
+            phase={sendPhase}
+            failure={failure}
+            warnings={sendWarnings}
+            handAdded={
+              otherPayrolls.length > 0
+                ? `Add hours for ${handAddedNames} to their own payrolls by hand.`
+                : null
+            }
+            onSend={() => {
+              setSendFailure(sendKey, null)
+              setSendPage({ attempted: true })
+              sendNow()
+            }}
+            onBack={closeSendPage}
+          />
+        )}
+        {data && !(sendPage && period) && (
           <div className={styles.pageTabs}>
             <Components.Tabs
               aria-label="Time tracking"
@@ -1465,24 +1440,7 @@ function TabContent({ notice, children }: { notice: ReactNode; children: ReactNo
   )
 }
 
-function ChevronRightIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-      <path
-        d="M8 5L13 10L8 15"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
 type SendOutcome = 'success' | 'partial' | 'error'
-
-type SendFailure =
-  { kind: 'processed' } | { kind: 'error' } | { kind: 'partial'; names: string[]; shifts: number }
 
 const OUTCOME_OPTIONS: Array<{ value: SendOutcome; label: string }> = [
   { value: 'success', label: 'Everything sends' },
@@ -1495,8 +1453,12 @@ function isOutcome(value: string): value is SendOutcome {
 }
 
 const LEFT_OUT_REASONS: Array<{ state: ReviewState; label: (count: number) => string }> = [
-  { state: 'unapproved', label: count => `${count} not approved` },
-  { state: 'open', label: count => `${count} still clocked in` },
+  { state: 'pending', label: count => `${count} pending ${count === 1 ? 'shift' : 'shifts'}` },
+  { state: 'rejected', label: count => `${count} rejected ${count === 1 ? 'shift' : 'shifts'}` },
+  {
+    state: 'open',
+    label: count => `${count} ${count === 1 ? 'shift' : 'shifts'} still clocked in`,
+  },
 ]
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -1527,9 +1489,11 @@ const PAYROLL_LINES: Array<{
   { state: 'unsent', label: 'Not sent', status: 'info' },
 ]
 
-const toApproveOf = (shifts: ApiShift[]) =>
-  shifts.filter(shift => !isApproved(shift) && shift.shift_ended_at)
-const toUnapproveOf = (shifts: ApiShift[]) => shifts.filter(isApproved)
+const STATUS_BADGE: Record<ShiftStatus, 'info' | 'success' | 'error'> = {
+  pending: 'info',
+  approved: 'success',
+  rejected: 'error',
+}
 
 interface PersonRow {
   person: Person
@@ -1729,41 +1693,11 @@ function PeopleTable({
           )
         },
       },
-      {
-        title: <>Approved shifts</>,
-        justify: 'end',
-        render: ({ shifts }) =>
-          `${shifts.filter(shift => shift.status === 'approved').length}/${shifts.length}`,
-      },
-      {
-        title: <>Approval</>,
-        render: ({ person, shifts }) => {
-          const finished = shifts.filter(shift => shift.shift_ended_at)
-          const toApprove = toApproveOf(shifts)
-          const toUnapprove = toUnapproveOf(shifts)
-          return (
-            <Components.Switch
-              label="Approve all"
-              isDisabled={finished.length === 0}
-              value={finished.length > 0 && toApprove.length === 0}
-              onChange={checked => {
-                if (checked)
-                  onBulk(
-                    toApprove,
-                    'approved',
-                    `Approve ${person.name}’s ${toApprove.length} shifts`,
-                  )
-                else
-                  onBulk(
-                    toUnapprove,
-                    'pending',
-                    `Unapprove ${person.name}’s ${toUnapprove.length} shifts`,
-                  )
-              }}
-            />
-          )
-        },
-      },
+      ...SHIFT_STATUSES.map(({ status, label }) => ({
+        title: <>{label}</>,
+        justify: 'end' as const,
+        render: ({ shifts }: PersonRow) => shifts.filter(shift => shift.status === status).length,
+      })),
       {
         title: <>Sent to payroll</>,
         render: ({ shifts }) => {
@@ -1801,75 +1735,34 @@ function PeopleTable({
           )
         },
       },
-      {
-        title: <span className={styles.visuallyHidden}>View shifts</span>,
-        justify: 'end',
-        render: ({ person }) => (
-          <Components.Button
-            variant="tertiary"
-            aria-label={`View ${person.name}’s shifts`}
-            onClick={() => {
-              void navigate(shiftsHref(person.employee.uuid))
-            }}
-          >
-            <span className={styles.drillIn}>
-              View shifts
-              <ChevronRightIcon />
-            </span>
-          </Components.Button>
-        ),
-      },
     ],
-    itemMenu: ({ person, shifts }) => {
-      const toApprove = toApproveOf(shifts)
-      const toUnapprove = toUnapproveOf(shifts)
-      return (
-        <HamburgerMenu
-          triggerLabel={`More actions for ${person.name}`}
-          items={[
-            {
-              label: `View shifts (${shifts.length})`,
-              icon: <EyeSvg aria-hidden />,
-              onClick: () => {
-                void navigate(shiftsHref(person.employee.uuid))
-              },
+    itemMenu: ({ person, shifts }) => (
+      <HamburgerMenu
+        triggerLabel={`More actions for ${person.name}`}
+        items={[
+          {
+            label: `View shifts (${shifts.length})`,
+            icon: <EyeSvg aria-hidden />,
+            onClick: () => {
+              void navigate(shiftsHref(person.employee.uuid))
             },
-            {
-              label: 'Add shift',
-              icon: <PlusIcon />,
-              onClick: () => {
-                onAddShift(person.employee.uuid)
-              },
+          },
+          {
+            label: 'Add shift',
+            icon: <PlusIcon />,
+            onClick: () => {
+              onAddShift(person.employee.uuid)
             },
-            {
-              label: `Approve (${toApprove.length})`,
-              icon: <ApproveIcon />,
-              isDisabled: toApprove.length === 0,
-              onClick: () => {
-                onBulk(toApprove, 'approved', `Approve ${person.name}’s ${toApprove.length} shifts`)
-              },
-            },
-            {
-              label: `Unapprove (${toUnapprove.length})`,
-              icon: <UnapproveIcon />,
-              isDisabled: toUnapprove.length === 0,
-              onClick: () => {
-                onBulk(
-                  toUnapprove,
-                  'pending',
-                  `Unapprove ${person.name}’s ${toUnapprove.length} shifts`,
-                )
-              },
-            },
-          ]}
-        />
-      )
-    },
+          },
+          ...statusMenuItems(shifts, (targets, status, action) => {
+            onBulk(targets, status, `${action}: ${person.name}’s ${targets.length} shifts`)
+          }),
+        ]}
+      />
+    ),
   })
   const selectedRows = rows.filter(row => selected.has(row.person.employee.uuid))
   const selectedShifts = selectedRows.flatMap(row => row.shifts)
-  const toApprove = toApproveOf(selectedShifts)
-  const toUnapprove = toUnapproveOf(selectedShifts)
   const who = `${selectedRows.length} ${selectedRows.length === 1 ? 'person' : 'people'}`
 
   return (
@@ -1884,15 +1777,10 @@ function PeopleTable({
         actions={actions}
         filters={filters}
         bulkActions={
-          <ApprovalActions
-            label={`the selected shifts for ${who}`}
-            approveCount={toApprove.length}
-            unapproveCount={toUnapprove.length}
-            onApprove={() => {
-              onBulk(toApprove, 'approved', `Approve ${toApprove.length} shifts for ${who}`)
-            }}
-            onUnapprove={() => {
-              onBulk(toUnapprove, 'pending', `Unapprove ${toUnapprove.length} shifts for ${who}`)
+          <StatusActions
+            shifts={selectedShifts}
+            onStatus={(targets, status, action) => {
+              onBulk(targets, status, `${action}: ${targets.length} shifts for ${who}`)
             }}
           />
         }
@@ -1931,8 +1819,6 @@ function ShiftsTable({
   const rules = new Map(person.breakPolicy?.rules.map(rule => [rule.uuid, rule]))
   const label = (shift: ApiShift) => `${person.name}, ${formatDay(localStartDate(shift))}`
   const selectedShifts = shifts.filter(s => selected.has(s.uuid))
-  const selectedToApprove = toApproveOf(selectedShifts)
-  const selectedToUnapprove = toUnapproveOf(selectedShifts)
   const policy = person.breakPolicy
 
   const dataView = useDataView<ApiShift>({
@@ -1979,22 +1865,14 @@ function ShiftsTable({
       },
       { title: 'Worked', justify: 'end', render: shift => formatHours(workedHours(shift)) },
       {
-        title: <>Approval</>,
+        title: <>Status</>,
         render: shift => {
           if (!shift.shift_ended_at)
             return <Components.Badge status="info">Clocked in</Components.Badge>
           return (
-            <Components.Switch
-              label="Approve"
-              value={isApproved(shift)}
-              onChange={checked => {
-                onStatus(
-                  [shift],
-                  checked ? 'approved' : 'pending',
-                  `${checked ? 'Approve' : 'Unapprove'}: ${label(shift)}`,
-                )
-              }}
-            />
+            <Components.Badge status={STATUS_BADGE[shift.status]}>
+              {SHIFT_STATUSES.find(({ status }) => status === shift.status)?.label}
+            </Components.Badge>
           )
         },
       },
@@ -2041,6 +1919,9 @@ function ShiftsTable({
               onEdit(shift)
             },
           },
+          ...statusMenuItems([shift], (targets, status, action) => {
+            onStatus(targets, status, `${action}: ${label(shift)}`)
+          }),
           ...(shift.shift_ended_at
             ? []
             : [
@@ -2078,19 +1959,10 @@ function ShiftsTable({
         actions={actions}
         filters={filters}
         bulkActions={
-          <ApprovalActions
-            label={`${selectedShifts.length} selected shifts`}
-            approveCount={selectedToApprove.length}
-            unapproveCount={selectedToUnapprove.length}
-            onApprove={() => {
-              onStatus(selectedToApprove, 'approved', `Approve ${selectedToApprove.length} shifts`)
-            }}
-            onUnapprove={() => {
-              onStatus(
-                selectedToUnapprove,
-                'pending',
-                `Unapprove ${selectedToUnapprove.length} shifts`,
-              )
+          <StatusActions
+            shifts={selectedShifts}
+            onStatus={(targets, status, action) => {
+              onStatus(targets, status, `${action}: ${targets.length} shifts`)
             }}
           />
         }
@@ -2099,5 +1971,36 @@ function ShiftsTable({
         <DataView label={`${person.name}’s shifts`} {...dataView} />
       </div>
     </Flex>
+  )
+}
+
+/** The bulk bar's status buttons, with Approve as the primary action on the right. */
+function StatusActions({
+  shifts,
+  onStatus,
+}: {
+  shifts: ApiShift[]
+  onStatus: (targets: ApiShift[], status: ShiftStatus, label: string) => void
+}) {
+  const Components = useComponentContext()
+  return (
+    <div className={styles.approveReject}>
+      {[...STATUS_ACTIONS].reverse().map(action => {
+        const targets = statusTargets(shifts, action.status)
+        return (
+          <Components.Button
+            key={action.status}
+            variant={action.status === 'approved' ? 'primary' : 'secondary'}
+            isDisabled={targets.length === 0}
+            onClick={() => {
+              onStatus(targets, action.status, action.label)
+            }}
+            icon={action.icon}
+          >
+            {action.label} ({targets.length})
+          </Components.Button>
+        )
+      })}
+    </div>
   )
 }

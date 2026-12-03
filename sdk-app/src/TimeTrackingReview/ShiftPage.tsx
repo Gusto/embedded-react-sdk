@@ -24,6 +24,7 @@ import {
   type ApiPayPeriod,
   type ApiShift,
   type Person,
+  SHIFT_STATUSES,
   type ShiftStatus,
 } from './model'
 import { Banner, FormDivider, FormErrorSummary, SubPage, type Crumb } from './parts'
@@ -103,7 +104,7 @@ export function ShiftPage({
   )
   const timeZone = existing?.time_zone ?? personTimeZone(personUuid, shifts)
   const [times, setTimes] = useState(() => initialTimes(mode, period, timeZone))
-  const [approvalChoice, setApprovalChoice] = useState<boolean | null>(null)
+  const [statusChoice, setStatusChoice] = useState<ShiftStatus | null>(null)
 
   const person = people.find(p => p.employee.uuid === personUuid)
   const rulesByUuid = useMemo(
@@ -200,13 +201,9 @@ export function ShiftPage({
   }
   const hoursChanged = Object.keys(editBody).length > 1
   const wasApproved = existing?.status === 'approved'
-  const autoUnapproved = wasApproved && hoursChanged && approvalChoice === null
-  const approved = approvalChoice ?? (existing ? wasApproved && !hoursChanged : false)
-  const nextStatus: ShiftStatus = approved
-    ? 'approved'
-    : existing && !wasApproved
-      ? existing.status
-      : 'pending'
+  const autoUnapproved = wasApproved && hoursChanged && statusChoice === null
+  const nextStatus: ShiftStatus =
+    statusChoice ?? (!existing || autoUnapproved ? 'pending' : existing.status)
   if (existing && nextStatus !== existing.status) editBody.status = nextStatus
   const changed = !existing || Object.keys(editBody).length > 1
   if (existing && changed && hours !== null && existing.entries[0]) {
@@ -454,15 +451,23 @@ export function ShiftPage({
       </div>
       <FormDivider />
       <div className={styles.formSection}>
-        <Components.Checkbox
-          label="Approve this shift"
+        <Components.RadioGroup
+          label="Status"
           description={
             autoUnapproved
-              ? 'Unticked because the hours changed, so it’s reviewed again. Tick it to keep it approved.'
-              : 'Approved shifts go with the next send.'
+              ? 'Back to pending because the hours changed, so it’s reviewed again. Choose Approved to keep it approved.'
+              : 'Only approved shifts go with the next send.'
           }
-          value={approved}
-          onChange={setApprovalChoice}
+          options={SHIFT_STATUSES.map(({ status, label }) => ({
+            value: status,
+            label,
+            isDisabled: status !== 'pending' && !end,
+          }))}
+          value={nextStatus}
+          onChange={value => {
+            const choice = SHIFT_STATUSES.find(({ status }) => status === value)
+            if (choice) setStatusChoice(choice.status)
+          }}
         />
         {existing?.synced_to_payroll_at && (
           <Components.Text size="sm" variant="supporting">

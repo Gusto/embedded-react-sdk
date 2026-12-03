@@ -239,7 +239,8 @@
 }
 
 .approveIcon,
-.unapproveIcon {
+.unapproveIcon,
+.pendingIcon {
   display: inline-flex;
 
   svg {
@@ -258,8 +259,10 @@
 
 [disabled] .approveIcon,
 [disabled] .unapproveIcon,
+[disabled] .pendingIcon,
 [data-disabled] .approveIcon,
-[data-disabled] .unapproveIcon {
+[data-disabled] .unapproveIcon,
+[data-disabled] .pendingIcon {
   opacity: 0.3;
 }
 
@@ -846,21 +849,7 @@
   margin-bottom: 0;
 }
 
-.drillIn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  white-space: nowrap;
-}
 
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 .cellError {
   display: inline-flex;
