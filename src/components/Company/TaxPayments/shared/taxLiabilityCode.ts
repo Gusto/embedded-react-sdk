@@ -1,9 +1,12 @@
 const TAX_CODE_LABEL_KEYS = {
   FIT: 'liabilities.taxCodes.FIT',
   FUTA: 'liabilities.taxCodes.FUTA',
+  ER_FUTA: 'liabilities.taxCodes.FUTA',
   SIT: 'liabilities.taxCodes.SIT',
   SUI: 'liabilities.taxCodes.SUI',
+  ER_SUTA: 'liabilities.taxCodes.SUI',
   SDI: 'liabilities.taxCodes.SDI',
+  ER_SDI: 'liabilities.taxCodes.SDI',
 } as const
 
 type TaxCodeLabelKey = (typeof TAX_CODE_LABEL_KEYS)[keyof typeof TAX_CODE_LABEL_KEYS]
