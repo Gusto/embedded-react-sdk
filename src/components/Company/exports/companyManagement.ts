@@ -53,13 +53,10 @@ export {
   BankAccountVerifyForm,
   type BankAccountVerifyFormProps,
 } from '../BankAccount/BankAccountVerifyForm'
-export {
-  StateTaxes,
-  type StateTaxesProps,
-  type StateTaxesDictionary,
-  StateTaxesCard,
-  type StateTaxesCardProps,
-} from '../StateTaxes/management'
+export { StateTaxesCard, type StateTaxesCardProps } from '../StateTaxes/management/StateTaxesCard'
+export { StateTaxesFlow, type StateTaxesFlowProps } from '../StateTaxes/StateTaxesFlow'
+export { StateTaxesList, type StateTaxesListProps } from '../StateTaxes/StateTaxesList'
+export { StateTaxesForm, type StateTaxesFormProps } from '../StateTaxes/StateTaxesForm'
 export { TaxRateManagement, type TaxRateManagementProps } from '../StateTaxes/TaxRateManagement'
 export {
   TaxPaymentsCard,
