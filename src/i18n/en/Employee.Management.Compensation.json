@@ -73,9 +73,6 @@
       }
     }
   },
-  "alerts": {
-    "jobAdded": "Job successfully added."
-  },
   "jobTitle": "Job Title",
   "hireDate": "Start date",
   "effectiveDate": "Effective date",

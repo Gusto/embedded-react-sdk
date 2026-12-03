@@ -12,9 +12,6 @@
   "noWithholding": "No state income tax withholding is required for this employee's work state.",
   "saveCta": "Save",
   "cancelCta": "Cancel",
-  "alerts": {
-    "stateTaxesUpdated": "Successfully updated state tax settings."
-  },
   "validations": {
     "required": "This field is a required field. Please enter a value."
   }

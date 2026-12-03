@@ -1210,8 +1210,8 @@ declare namespace CompanyManagement {
         BankAccountDictionary,
         BankAccountCard,
         BankAccountCardProps,
-        StateTaxes_4 as StateTaxes,
-        StateTaxesProps_4 as StateTaxesProps,
+        StateTaxes_3 as StateTaxes,
+        StateTaxesProps_3 as StateTaxesProps,
         StateTaxesDictionary,
         StateTaxesCard_2 as StateTaxesCard,
         StateTaxesCardProps_2 as StateTaxesCardProps,
@@ -1263,11 +1263,11 @@ declare namespace CompanyOnboarding {
         PayScheduleProps,
         PayScheduleDefaultValues,
         PayScheduleDefaultFields,
-        FederalTaxes_3 as FederalTaxes,
-        FederalTaxesProps_3 as FederalTaxesProps,
+        FederalTaxes_2 as FederalTaxes,
+        FederalTaxesProps_2 as FederalTaxesProps,
         FederalTaxesDefaultValues,
-        StateTaxes_3 as StateTaxes,
-        StateTaxesProps_3 as StateTaxesProps,
+        StateTaxes_2 as StateTaxes,
+        StateTaxesProps_2 as StateTaxesProps,
         StateTaxesForm,
         StateTaxesFormProps,
         StateTaxesList,
@@ -1291,9 +1291,6 @@ function Compensation_2(props: CompensationProps): JSX;
 
 // @public
 function Compensation_3(input: CompensationProps_2): JSX;
-
-// @public
-function Compensation_4(input: CompensationProps_3): JSX;
 
 // @public
 function CompensationAddAnotherJobForm(input: CompensationAddAnotherJobFormProps): JSX;
@@ -1429,12 +1426,7 @@ interface CompensationProps extends BaseComponentInterface<'Employee.Compensatio
 }
 
 // @public
-interface CompensationProps_2 extends BaseComponentInterface<'Employee.Management.Compensation'> {
-    employeeId: string;
-}
-
-// @public
-interface CompensationProps_3 extends BaseComponentInterface<'Contractor.Management.Compensation'> {
+interface CompensationProps_2 extends BaseComponentInterface<'Contractor.Management.Compensation'> {
     contractorId: string;
 }
 
@@ -1770,7 +1762,6 @@ export const componentEvents: {
     readonly EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: "employee/management/stateTaxes/editRequested";
     readonly EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_CANCELLED: "employee/management/stateTaxes/editCancelled";
     readonly EMPLOYEE_MANAGEMENT_STATE_TAXES_UPDATED: "employee/management/stateTaxes/updated";
-    readonly EMPLOYEE_MANAGEMENT_STATE_TAXES_ALERT_DISMISSED: "employee/management/stateTaxes/alertDismissed";
     readonly EMPLOYEE_SPLIT_PAYCHECK: "employee/bankAccount/split";
     readonly EMPLOYEE_JOB_CREATED: "employee/job/created";
     readonly EMPLOYEE_JOB_UPDATED: "employee/job/updated";
@@ -1792,7 +1783,6 @@ export const componentEvents: {
     readonly EMPLOYEE_MANAGEMENT_PROFILE_EDIT_REQUESTED: "employee/management/profile/editRequested";
     readonly EMPLOYEE_MANAGEMENT_PROFILE_UPDATED: "employee/management/profile/updated";
     readonly EMPLOYEE_MANAGEMENT_PROFILE_EDIT_CANCELLED: "employee/management/profile/editCancelled";
-    readonly EMPLOYEE_MANAGEMENT_PROFILE_ALERT_DISMISSED: "employee/management/profile/alertDismissed";
     readonly EMPLOYEE_MANAGEMENT_WORK_ADDRESS_EDIT_REQUESTED: "employee/management/workAddress/editRequested";
     readonly EMPLOYEE_MANAGEMENT_WORK_ADDRESS_CREATED: "employee/management/workAddress/created";
     readonly EMPLOYEE_MANAGEMENT_WORK_ADDRESS_UPDATED: "employee/management/workAddress/updated";
@@ -1805,7 +1795,6 @@ export const componentEvents: {
     readonly EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_BANK_FORM_CANCELLED: "employee/management/paymentMethod/bankForm/cancelled";
     readonly EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_SPLIT_FORM_SUBMITTED: "employee/management/paymentMethod/splitForm/submitted";
     readonly EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_SPLIT_FORM_CANCELLED: "employee/management/paymentMethod/splitForm/cancelled";
-    readonly EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_ALERT_DISMISSED: "employee/management/paymentMethod/alertDismissed";
     readonly EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOAD_REQUESTED: "employee/management/paystubs/card/downloadRequested";
     readonly EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOADED: "employee/management/paystubs/card/downloaded";
     readonly EMPLOYEE_MANAGEMENT_DEDUCTIONS_CARD_ADD_REQUESTED: "employee/management/deductions/card/addRequested";
@@ -1814,11 +1803,9 @@ export const componentEvents: {
     readonly EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_CREATED: "employee/management/deductions/editForm/created";
     readonly EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_UPDATED: "employee/management/deductions/editForm/updated";
     readonly EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_CANCELLED: "employee/management/deductions/editForm/cancelled";
-    readonly EMPLOYEE_MANAGEMENT_DEDUCTIONS_ALERT_DISMISSED: "employee/management/deductions/alertDismissed";
     readonly EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_CARD_EDIT_REQUESTED: "employee/management/federalTaxes/card/editRequested";
     readonly EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_SUBMITTED: "employee/management/federalTaxes/editForm/submitted";
     readonly EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_CANCELLED: "employee/management/federalTaxes/editForm/cancelled";
-    readonly EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_ALERT_DISMISSED: "employee/management/federalTaxes/alertDismissed";
     readonly EMPLOYEE_MANAGEMENT_DOCUMENTS_CARD_VIEW_REQUESTED: "employee/management/documents/card/viewRequested";
     readonly EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_EDIT_REQUESTED: "employee/management/compensation/card/editRequested";
     readonly EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_ADD_REQUESTED: "employee/management/compensation/card/addRequested";
@@ -1833,7 +1820,6 @@ export const componentEvents: {
     readonly EMPLOYEE_MANAGEMENT_COMPENSATION_ADD_JOB_FORM_CANCELLED: "employee/management/compensation/addJobForm/cancelled";
     readonly EMPLOYEE_MANAGEMENT_COMPENSATION_ADD_ANOTHER_JOB_FORM_SUBMITTED: "employee/management/compensation/addAnotherJobForm/submitted";
     readonly EMPLOYEE_MANAGEMENT_COMPENSATION_ADD_ANOTHER_JOB_FORM_CANCELLED: "employee/management/compensation/addAnotherJobForm/cancelled";
-    readonly EMPLOYEE_MANAGEMENT_COMPENSATION_ALERT_DISMISSED: "employee/management/compensation/alertDismissed";
     readonly ROBOT_MACHINE_DONE: "done";
     readonly ERROR: "ERROR";
     readonly CANCEL: "CANCEL";
@@ -2183,10 +2169,10 @@ declare namespace ContractorManagement {
         DashboardFlowProps_3 as DashboardFlowProps,
         DashboardProps_3 as DashboardProps,
         DashboardTab_3 as DashboardTab,
-        Profile_3 as Profile,
+        Profile_2 as Profile,
         ProfileCard_2 as ProfileCard,
         ProfileEditForm_2 as ProfileEditForm,
-        ProfileProps_3 as ProfileProps,
+        ProfileProps_2 as ProfileProps,
         ProfileCardProps_2 as ProfileCardProps,
         ProfileEditFormProps_2 as ProfileEditFormProps,
         Address_2 as Address,
@@ -2195,16 +2181,16 @@ declare namespace ContractorManagement {
         AddressProps_2 as AddressProps,
         AddressCardProps,
         AddressEditFormProps,
-        PaymentMethod_4 as PaymentMethod,
+        PaymentMethod_3 as PaymentMethod,
         PaymentMethodCard_2 as PaymentMethodCard,
         PaymentMethodEditForm,
-        PaymentMethodProps_4 as PaymentMethodProps,
+        PaymentMethodProps_3 as PaymentMethodProps,
         PaymentMethodCardProps_2 as PaymentMethodCardProps,
         PaymentMethodEditFormProps,
-        Compensation_4 as Compensation,
+        Compensation_3 as Compensation,
         CompensationCard_2 as CompensationCard,
         CompensationEditForm_2 as CompensationEditForm,
-        CompensationProps_3 as CompensationProps,
+        CompensationProps_2 as CompensationProps,
         CompensationCardProps_2 as CompensationCardProps,
         CompensationEditFormProps_2 as CompensationEditFormProps,
         DocumentsCard_2 as DocumentsCard,
@@ -2260,8 +2246,8 @@ declare namespace ContractorOnboarding {
         Address,
         AddressProps,
         AddressDefaultValues,
-        PaymentMethod_3 as PaymentMethod,
-        PaymentMethodProps_3 as PaymentMethodProps,
+        PaymentMethod_2 as PaymentMethod,
+        PaymentMethodProps_2 as PaymentMethodProps,
         NewHireReport,
         NewHireReportProps,
         ContractorSubmit,
@@ -2853,9 +2839,6 @@ export type DeductionFormRequiredValidation = typeof DeductionFormErrorCodes.REQ
 function Deductions_2(input: DeductionsProps): JSX;
 
 // @public
-function Deductions_3(input: DeductionsProps_2): JSX;
-
-// @public
 function DeductionsCard(input: DeductionsCardProps): JSX;
 
 // @public
@@ -2880,11 +2863,6 @@ export type DeductionsFieldProps = HookFieldProps<NumberInputHookFieldProps<Fede
 
 // @public
 interface DeductionsProps extends BaseComponentInterface<'Employee.Deductions'> {
-    employeeId: string;
-}
-
-// @public
-interface DeductionsProps_2 extends BaseComponentInterface<'Employee.Management.Deductions'> {
     employeeId: string;
 }
 
@@ -2994,9 +2972,6 @@ interface DocumentManagerProps extends BaseComponentInterface<'Employee.Document
 }
 
 // @public
-function Documents(input: DocumentsProps): JSX;
-
-// @public
 function DocumentsCard(props: DocumentsCardProps): JSX;
 
 // @public
@@ -3049,11 +3024,6 @@ function DocumentsList(props: DocumentsListProps): JSX;
 // @public
 interface DocumentsListProps extends BaseComponentInterface<'Contractor.DocumentsList'> {
     contractorId: string;
-}
-
-// @public
-interface DocumentsProps extends BaseComponentInterface<'Employee.Management.Documents'> {
-    employeeId: string;
 }
 
 // @public
@@ -3162,10 +3132,8 @@ declare namespace EmployeeManagement {
         EmployeeTab,
         EmployeeListFlow,
         EmployeeListFlowProps,
-        Documents,
         DocumentsCard,
         DocumentManager,
-        DocumentsProps,
         DocumentsCardProps,
         DocumentManagerProps,
         DashboardFlow,
@@ -3173,38 +3141,26 @@ declare namespace EmployeeManagement {
         DashboardFlowProps,
         DashboardProps,
         DashboardTab,
-        HomeAddress,
         HomeAddressCard,
         HomeAddressEditForm,
-        HomeAddressProps,
         HomeAddressCardProps,
         HomeAddressEditFormProps,
-        WorkAddress,
         WorkAddressCard,
         WorkAddressEditForm,
-        WorkAddressProps,
         WorkAddressCardProps,
         WorkAddressEditFormProps,
-        FederalTaxes_2 as FederalTaxes,
         FederalTaxesCard,
         FederalTaxesEditForm,
-        FederalTaxesProps_2 as FederalTaxesProps,
         FederalTaxesCardProps,
         FederalTaxesEditFormProps,
-        StateTaxes_2 as StateTaxes,
         StateTaxesCard,
         StateTaxesEditForm,
-        StateTaxesProps_2 as StateTaxesProps,
         StateTaxesCardProps,
         StateTaxesEditFormProps,
-        Profile_2 as Profile,
         ProfileCard,
         ProfileEditForm,
-        ProfileProps_2 as ProfileProps,
         ProfileCardProps,
         ProfileEditFormProps,
-        PaymentMethod_2 as PaymentMethod,
-        PaymentMethodProps_2 as PaymentMethodProps,
         PaymentMethodCard,
         PaymentMethodCardProps,
         PaymentMethodBankForm,
@@ -3213,19 +3169,15 @@ declare namespace EmployeeManagement {
         PaymentMethodSplitFormProps,
         PaystubsCard,
         PaystubsCardProps,
-        Deductions_3 as Deductions,
         DeductionsCard,
         DeductionsEditForm,
-        DeductionsProps_2 as DeductionsProps,
         DeductionsCardProps,
         DeductionsEditFormProps,
-        Compensation_3 as Compensation,
         CompensationCard,
         CompensationEditForm,
         CompensationAddJobForm,
         CompensationAddAnotherJobForm,
         CompensationHistory,
-        CompensationProps_2 as CompensationProps,
         CompensationCardProps,
         CompensationEditFormProps,
         CompensationAddJobFormProps,
@@ -3369,10 +3321,7 @@ export interface _Features {
 function FederalTaxes(input: FederalTaxesProps): JSX;
 
 // @public
-function FederalTaxes_2(input: FederalTaxesProps_2): JSX;
-
-// @public
-function FederalTaxes_3(props: FederalTaxesProps_3): JSX;
+function FederalTaxes_2(props: FederalTaxesProps_2): JSX;
 
 // @public
 function FederalTaxesCard(props: FederalTaxesCardProps): JSX;
@@ -3456,12 +3405,7 @@ interface FederalTaxesProps extends BaseComponentInterface<'Employee.FederalTaxe
 }
 
 // @public
-interface FederalTaxesProps_2 extends BaseComponentInterface<'Employee.Management.FederalTaxes'> {
-    employeeId: string;
-}
-
-// @public
-interface FederalTaxesProps_3 extends BaseComponentInterface<'Company.FederalTaxes'> {
+interface FederalTaxesProps_2 extends BaseComponentInterface<'Company.FederalTaxes'> {
     companyId: string;
     defaultValues?: FederalTaxesDefaultValues;
 }
@@ -3761,9 +3705,6 @@ interface HolidaySelectionFormProps extends BaseComponentInterface<'Company.Time
 }
 
 // @public
-function HomeAddress(input: HomeAddressProps): JSX;
-
-// @public
 function HomeAddressCard(props: HomeAddressCardProps): JSX;
 
 // @public
@@ -3815,11 +3756,6 @@ export interface HomeAddressFormFields {
 
 // @public
 export type HomeAddressOptionalFieldsToRequire = { create?: "street2"[] | undefined; update?: "street2"[] | undefined; };
-
-// @public
-interface HomeAddressProps extends BaseComponentInterface<'Employee.Management.HomeAddress'> {
-    employeeId: string;
-}
 
 // @public
 export type HomeAddressRequiredValidation = typeof HomeAddressErrorCodes.REQUIRED;
@@ -4581,9 +4517,6 @@ function PaymentMethod_2(input: PaymentMethodProps_2): JSX;
 function PaymentMethod_3(input: PaymentMethodProps_3): JSX;
 
 // @public
-function PaymentMethod_4(input: PaymentMethodProps_4): JSX;
-
-// @public
 function PaymentMethodBankForm(input: PaymentMethodBankFormProps): JSX;
 
 // @public
@@ -4656,20 +4589,12 @@ interface PaymentMethodProps extends BaseComponentInterface<'Employee.PaymentMet
 }
 
 // @public
-interface PaymentMethodProps_2 extends BaseComponentInterface<'Employee.Management.PaymentMethod'> {
-    defaultValues?: never;
-    employeeId: string;
-    initialState?: 'list' | 'add' | 'split';
-    isAdmin?: boolean;
-}
-
-// @public
-interface PaymentMethodProps_3 extends BaseComponentInterface<'Contractor.PaymentMethod'> {
+interface PaymentMethodProps_2 extends BaseComponentInterface<'Contractor.PaymentMethod'> {
     contractorId: string;
 }
 
 // @public
-interface PaymentMethodProps_4 extends BaseComponentInterface<'Contractor.Management.PaymentMethod'> {
+interface PaymentMethodProps_3 extends BaseComponentInterface<'Contractor.Management.PaymentMethod'> {
     contractorId: string;
 }
 
@@ -5192,9 +5117,6 @@ function Profile(input: ProfileProps): JSX;
 function Profile_2(input: ProfileProps_2): JSX;
 
 // @public
-function Profile_3(input: ProfileProps_3): JSX;
-
-// @public
 function ProfileCard(input: ProfileCardProps): JSX;
 
 // @public
@@ -5259,12 +5181,7 @@ interface ProfileProps extends BaseComponentInterface<'Employee.Profile'> {
 }
 
 // @public
-interface ProfileProps_2 extends BaseComponentInterface<'Employee.Management.Profile'> {
-    employeeId: string;
-}
-
-// @public
-interface ProfileProps_3 extends BaseComponentInterface<'Contractor.Management.Profile'> {
+interface ProfileProps_2 extends BaseComponentInterface<'Contractor.Management.Profile'> {
     contractorId: string;
 }
 
@@ -6073,11 +5990,8 @@ function StateTaxes(input: StateTaxesProps): JSX;
 // @public
 function StateTaxes_2(input: StateTaxesProps_2): JSX;
 
-// @public
-function StateTaxes_3(input: StateTaxesProps_3): JSX;
-
 // @alpha
-function StateTaxes_4(input: StateTaxesProps_4): JSX;
+function StateTaxes_3(input: StateTaxesProps_3): JSX;
 
 // @public
 function StateTaxesCard(input: StateTaxesCardProps): JSX;
@@ -6140,18 +6054,13 @@ interface StateTaxesProps extends BaseComponentInterface<'Employee.StateTaxes'> 
 }
 
 // @public
-interface StateTaxesProps_2 extends BaseComponentInterface<'Employee.Management.StateTaxes'> {
-    employeeId: string;
-}
-
-// @public
-interface StateTaxesProps_3 extends BaseComponentInterface<'Company.StateTaxes'> {
+interface StateTaxesProps_2 extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
     showContinueButton?: boolean;
 }
 
 // @alpha
-interface StateTaxesProps_4 extends Omit<BaseComponentInterface<'Company.Management.StateTaxes'>, 'dictionary'> {
+interface StateTaxesProps_3 extends Omit<BaseComponentInterface<'Company.Management.StateTaxes'>, 'dictionary'> {
     companyId: string;
     dictionary?: StateTaxesDictionary;
 }
@@ -7619,9 +7528,6 @@ export type WARiskClassCode = {
 type WithholdingType = 'supplemental' | 'regular';
 
 // @public
-function WorkAddress(input: WorkAddressProps): JSX;
-
-// @public
 function WorkAddressCard(props: WorkAddressCardProps): JSX;
 
 // @public
@@ -7664,11 +7570,6 @@ export interface WorkAddressFormFields {
 
 // @public
 export type WorkAddressOptionalFieldsToRequire = { create?: never[] | undefined; update?: never[] | undefined; };
-
-// @public
-interface WorkAddressProps extends BaseComponentInterface<'Employee.Management.WorkAddress'> {
-    employeeId: string;
-}
 
 // @public
 export type WorkAddressRequiredValidation = typeof WorkAddressErrorCodes.REQUIRED;
