@@ -78,6 +78,36 @@ describe('CompanyManagement.LocationsFlow', () => {
     expect(onEvent).toHaveBeenCalledWith(componentEvents.CANCEL, undefined)
   })
 
+  it('raises the onboarding and management events when an address is added', async () => {
+    const user = userEvent.setup()
+    server.use(
+      http.post(`${API_BASE_URL}/v1/companies/:company_id/locations`, () =>
+        HttpResponse.json({ ...basicLocation, uuid: 'new-location-uuid' }, { status: 201 }),
+      ),
+    )
+    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await user.click(await screen.findByRole('button', { name: ADD_ADDRESS_CTA }))
+    await user.type(await screen.findByLabelText('Street 1'), '123 Main Street')
+    await user.type(screen.getByLabelText('City'), 'New York')
+    await user.click(screen.getByLabelText('State'))
+    await user.click(await screen.findByRole('option', { name: 'New York' }))
+    await user.type(screen.getByLabelText('Zip'), '10005')
+    await user.type(screen.getByLabelText(/Phone number/i), '9558799898')
+    await user.click(await screen.findByTestId('location-submit'))
+
+    await waitFor(() => {
+      expect(onEvent).toHaveBeenCalledWith(
+        componentEvents.COMPANY_MANAGEMENT_LOCATIONS_UPDATED,
+        expect.anything(),
+      )
+    })
+    expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_LOCATION_CREATED, expect.anything())
+    expect(await screen.findByRole('button', { name: ADD_ADDRESS_CTA })).toBeInTheDocument()
+  })
+
   it('keeps the list open on save and raises the onboarding and management events', async () => {
     const user = userEvent.setup()
     renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {

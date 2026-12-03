@@ -112,6 +112,10 @@ describe('dashboardStateMachine — locations', () => {
     send(service, componentEvents.COMPANY_LOCATION_CREATED)
     send(service, componentEvents.COMPANY_LOCATION_UPDATED)
     send(service, componentEvents.COMPANY_LOCATION_DONE)
+
+    expect(service.machine.current).toBe('locations')
+    expect(service.context.pendingAlert).toBeNull()
+
     send(service, componentEvents.COMPANY_DASHBOARD_BACK)
 
     // Nothing was recorded, so leaving must not claim a change.
