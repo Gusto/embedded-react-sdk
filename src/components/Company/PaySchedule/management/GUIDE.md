@@ -4,25 +4,18 @@
 
 ## Step flow <!-- slot: appendix -->
 
-`PayScheduleFlow` centers on `PayScheduleOverview` as its hub. Editing a schedule, adding one, and assigning employees each open their own screen and return to the overview. When the company has no pay schedule yet, the flow opens on the create form instead, without a Cancel action.
+`PayScheduleFlow` centers on `PayScheduleOverview` as its hub. Editing a schedule, adding one, and assigning employees each open their own screen and return to the overview. When the company has no pay schedule yet, the flow opens on the create form instead, without a Cancel action, and moves to the overview once the schedule is saved.
 
 ```mermaid
 flowchart LR
-  start@{ shape: sm-circ } --> hasSchedules{{"Has pay schedules?"}}
-  hasSchedules -.->|"yes"| PayScheduleOverview
-  hasSchedules -.->|"no"| FirstCreate["PayScheduleCreateForm"]
-  FirstCreate -->|"paySchedule/created"| PayScheduleOverview
-  PayScheduleOverview -->|"paySchedule/update"| PayScheduleEditForm
-  PayScheduleEditForm -->|"paySchedule/updated<br/>CANCEL"| PayScheduleOverview
-  PayScheduleOverview -->|"paySchedule/management/<br/>manageAssignment"| PayScheduleAssignmentTypeSelect
-  PayScheduleAssignmentTypeSelect -->|"assignment/typeSelected"| PayScheduleAssignmentForm
-  PayScheduleAssignmentTypeSelect -->|"assignment/cancel"| PayScheduleOverview
-  PayScheduleAssignmentForm -->|"assignment/back"| PayScheduleAssignmentTypeSelect
-  PayScheduleAssignmentForm -->|"paySchedule/create"| DetourCreate["PayScheduleCreateForm"]
-  DetourCreate -->|"paySchedule/created<br/>CANCEL"| PayScheduleAssignmentForm
-  PayScheduleAssignmentForm -->|"assignment/assigned"| PayScheduleOverview
+  start@{ shape: sm-circ } --> PayScheduleOverview
+  PayScheduleOverview <--> PayScheduleEditForm
+  PayScheduleOverview <--> PayScheduleAssignmentTypeSelect
+  PayScheduleAssignmentTypeSelect <--> PayScheduleAssignmentForm
+  PayScheduleAssignmentForm --> PayScheduleOverview
+  PayScheduleAssignmentForm <--> PayScheduleCreateForm
 
-  class hasSchedules branch
+  linkStyle 1,2,3,5 stroke-width:2.5px
 ```
 
 The flow has no terminal step. The overview shows a dismissible success alert after an assignment is saved. Unmount the flow when you no longer need it.
