@@ -2843,6 +2843,11 @@
         "ContractorOnboarding.PaymentMethod"
       ]
     },
+    "EmployeeManagement.CompensationFlow": {
+      "blocks": [
+        "EmployeeManagement.Compensation"
+      ]
+    },
     "EmployeeManagement.DashboardFlow": {
       "blocks": [
         "EmployeeManagement.Compensation",

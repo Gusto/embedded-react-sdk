@@ -47,6 +47,12 @@ export type {
   CompensationAddAnotherJobFormProps,
   CompensationHistoryProps,
 } from '../Compensation/management'
+export { CompensationFlow } from '../Compensation/management/CompensationFlow'
+export type {
+  CompensationFlowProps,
+  CompensationFlowBaseProps,
+  CompensationFlowBlock,
+} from '../Compensation/management/CompensationFlow'
 export { TerminateEmployee } from '../Terminations/TerminateEmployee/TerminateEmployee'
 export type { TerminateEmployeeProps } from '../Terminations/TerminateEmployee/TerminateEmployee'
 export { TerminationSummary } from '../Terminations/TerminationSummary/TerminationSummary'

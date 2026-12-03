@@ -219,6 +219,7 @@ shape mixed into every public SDK feature component.
 - [`ProfileEditFormProps`](employee/management/blocks.md#profileeditformprops)
 - [`DeductionsEditFormProps`](employee/management/blocks.md#deductionseditformprops)
 - [`CompensationProps`](employee/management/blocks.md#compensationprops)
+- [`CompensationFlowBaseProps`](employee/management/blocks.md#compensationflowbaseprops)
 - [`TerminateEmployeeProps`](employee/management/blocks.md#terminateemployeeprops)
 - [`TerminationSummaryProps`](employee/management/blocks.md#terminationsummaryprops)
 - [`TerminationFlowProps`](employee/management/termination-flow.md#terminationflowprops)

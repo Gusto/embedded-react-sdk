@@ -246,6 +246,7 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 
 | Flow | Blocks included |
 | --- | --- |
+| **EmployeeManagement.CompensationFlow** | EmployeeManagement.Compensation |
 | **EmployeeManagement.DashboardFlow** | EmployeeManagement.Compensation, EmployeeManagement.DeductionsCard, EmployeeManagement.DocumentsCard, EmployeeManagement.FederalTaxesCard, EmployeeManagement.HomeAddressCard, EmployeeManagement.PaymentMethodCard, EmployeeManagement.PaystubsCard, EmployeeManagement.ProfileCard, EmployeeManagement.StateTaxesCard, EmployeeManagement.WorkAddressCard |
 | **EmployeeManagement.EmployeeListFlow** | EmployeeManagement.DashboardFlow, EmployeeManagement.EmployeeList, EmployeeManagement.TerminationFlow, EmployeeOnboarding.OnboardingExecutionFlow |
 | **EmployeeManagement.TerminationFlow** | EmployeeManagement.TerminateEmployee, EmployeeManagement.TerminationSummary, Payroll.DismissalFlow, Payroll.PayrollLanding |

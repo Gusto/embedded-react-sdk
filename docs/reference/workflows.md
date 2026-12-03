@@ -22,6 +22,7 @@ Full multi-step user experiences as a single component — the fastest path to a
 | [ContractorManagement.PaymentFlow](contractor/management/payment-flow) | Hub for creating and managing contractor payments for a company. |
 | [ContractorOnboarding.OnboardingFlow](contractor/onboarding/onboarding-flow) | Guided flow for admins to onboard a contractor to the company. |
 | [ContractorOnboarding.SelfOnboardingFlow](contractor/onboarding/self-onboarding-flow) | Guided flow for contractors to complete their own onboarding. |
+| [EmployeeManagement.CompensationFlow](employee/management/compensation-flow) | Flow for the compensation blocks a [CompensationCard](employee/management/blocks.md#compensationcard) leads to: editing a job's compensation, adding a first job, adding another job, and viewing compensation history. |
 | [EmployeeManagement.DashboardFlow](employee/management/dashboard-flow) | Hub for viewing and managing a single employee's profile, pay, and documents. |
 | [EmployeeManagement.EmployeeListFlow](employee/management/employee-list-flow) | Hub for viewing and managing all employees, including onboarding new ones. |
 | [EmployeeManagement.TerminationFlow](employee/management/termination-flow) | Guided flow to terminate an employee and arrange their final paycheck. |

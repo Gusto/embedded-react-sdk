@@ -22,6 +22,7 @@ import { EmployeeManagement } from '@gusto/embedded-react-sdk'
 
 | Component | Description |
 | --------- | ----------- |
+| [CompensationFlow](compensation-flow.md) | Flow for the compensation blocks a [CompensationCard](blocks.md#compensationcard) leads to: editing a job's compensation, adding a first job, adding another job, and viewing compensation history. |
 | [DashboardFlow](dashboard-flow.md) | Hub for viewing and managing a single employee's profile, pay, and documents. |
 | [EmployeeListFlow](employee-list-flow.md) | Hub for viewing and managing all employees, including onboarding new ones. |
 | [TerminationFlow](termination-flow.md) | Guided flow to terminate an employee and arrange their final paycheck. |

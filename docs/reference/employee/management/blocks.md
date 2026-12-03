@@ -1213,6 +1213,57 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 
 ## Utility types
 
+<a id="compensationflowbaseprops"></a>
+
+### CompensationFlowBaseProps
+
+Props shared by every [CompensationFlow](compensation-flow.md) starting block.
+
+#### Extends
+
+- [`BaseComponentInterface`](../../blocks.md#basecomponentinterface)\<`"Employee.Management.Compensation"`\>
+
+#### Properties
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `employeeId` | `string` | The associated employee identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `children?` | `ReactNode` | Optional child content rendered inside the component's layout. |
+| `className?` | `string` | CSS class name applied to the component's root element. |
+| `defaultValues?` | `unknown` | Initial values pre-populated into the component's form fields before the user interacts. The exact shape depends on the specific component — refer to each component's own props type. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`EmployeeManagementCompensation`](../../Translations/index.md#employeemanagementcompensation)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| `FallbackComponent?` | (`props`: `FallbackProps`) => `Element` | Custom React component rendered in place of the component when an unhandled error is caught by the component-level error boundary. Receives `error` and `resetErrorBoundary` as props. Defaults to the SDK's built-in `InternalError` fallback. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while the component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this component instance only. |
+
+***
+
+<a id="compensationflowblock"></a>
+
+### CompensationFlowBlock
+
+> **CompensationFlowBlock** = `"edit"` \| `"addJob"` \| `"addAnotherJob"` \| `"history"`
+
+The block [CompensationFlow](compensation-flow.md) opens on.
+
+***
+
+<a id="compensationflowprops"></a>
+
+### CompensationFlowProps
+
+> **CompensationFlowProps** = [`CompensationFlowBaseProps`](#compensationflowbaseprops) & \{ `initialBlock`: `Extract`\<[`CompensationFlowBlock`](#compensationflowblock), `"edit"`\>; `jobId`: `string`; \} \| \{ `initialBlock`: `Exclude`\<[`CompensationFlowBlock`](#compensationflowblock), `"edit"`\>; \}
+
+Props for [CompensationFlow](compensation-flow.md).
+
+#### Remarks
+
+`initialBlock` picks the block the flow opens on. `'edit'` also needs the `jobId` of the job to
+edit, such as the `jobId` from the [CompensationCard](#compensationcard)
+`employee/management/compensation/card/editRequested` payload.
+
+***
+
 <a id="dashboardtab"></a>
 
 ### DashboardTab

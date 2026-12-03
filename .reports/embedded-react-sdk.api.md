@@ -1384,6 +1384,25 @@ export const CompensationErrorCodes: {
 export type CompensationFieldsMetadata = { title: FieldMetadata; effectiveDate: FieldMetadata; flsaStatus: FieldMetadataWithOptions<FlsaStatusType>; rate: FieldMetadata; paymentUnit: FieldMetadataWithOptions<PaymentUnit>; adjustForMinimumWage: FieldMetadata; minimumWageId: FieldMetadataWithOptions<MinimumWage>; };
 
 // @public
+function CompensationFlow(input: CompensationFlowProps): JSX;
+
+// @public
+interface CompensationFlowBaseProps extends BaseComponentInterface<'Employee.Management.Compensation'> {
+    employeeId: string;
+}
+
+// @public
+type CompensationFlowBlock = 'edit' | 'addJob' | 'addAnotherJob' | 'history';
+
+// @public
+type CompensationFlowProps = CompensationFlowBaseProps & ({
+    initialBlock: Extract<CompensationFlowBlock, 'edit'>;
+    jobId: string;
+} | {
+    initialBlock: Exclude<CompensationFlowBlock, 'edit'>;
+});
+
+// @public
 export type CompensationFormData = {
     title: string
     flsaStatus: "Exempt" | "Salaried Nonexempt" | "Nonexempt" | "Owner" | "Commission Only Exempt" | "Commission Only Nonexempt" | undefined
@@ -3191,6 +3210,10 @@ declare namespace EmployeeManagement {
         CompensationAddJobFormProps,
         CompensationAddAnotherJobFormProps,
         CompensationHistoryProps,
+        CompensationFlow,
+        CompensationFlowProps,
+        CompensationFlowBaseProps,
+        CompensationFlowBlock,
         TerminateEmployee,
         TerminateEmployeeProps,
         TerminationSummary,
