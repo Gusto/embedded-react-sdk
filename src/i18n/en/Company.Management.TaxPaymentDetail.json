@@ -26,7 +26,14 @@
   "liabilities": {
     "title": "Tax liabilities",
     "tableLabel": "Tax liabilities",
-    "taxIdColumn": "Tax ID",
+    "taxIdColumn": "Tax",
+    "taxCodes": {
+      "FIT": "Federal income tax",
+      "FUTA": "Federal unemployment tax",
+      "SIT": "State income tax",
+      "SUI": "State unemployment insurance",
+      "SDI": "State disability insurance"
+    },
     "payrollColumn": "Payroll",
     "amountColumn": "Amount",
     "emptyState": "No tax liabilities."

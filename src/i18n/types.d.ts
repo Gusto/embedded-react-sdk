@@ -474,8 +474,12 @@ export namespace Translations {
     validations: {
       /** @defaultValue `"Routing number is required"` */
       routingNumber: string
+      /** @defaultValue `"Routing number must be 9 digits"` */
+      routingNumberInvalid: string
       /** @defaultValue `"Account number is required"` */
       accountNumber: string
+      /** @defaultValue `"Account number must be 1 to 17 digits"` */
+      accountNumberInvalid: string
       /** @defaultValue `"Deposit 1 is required"` */
       deposit1: string
       /** @defaultValue `"Deposit 2 is required"` */
@@ -1673,8 +1677,20 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Tax liabilities"` */
       tableLabel: string
-      /** @defaultValue `"Tax ID"` */
+      /** @defaultValue `"Tax"` */
       taxIdColumn: string
+      taxCodes: {
+        /** @defaultValue `"Federal income tax"` */
+        FIT: string
+        /** @defaultValue `"Federal unemployment tax"` */
+        FUTA: string
+        /** @defaultValue `"State income tax"` */
+        SIT: string
+        /** @defaultValue `"State unemployment insurance"` */
+        SUI: string
+        /** @defaultValue `"State disability insurance"` */
+        SDI: string
+      }
       /** @defaultValue `"Payroll"` */
       payrollColumn: string
       /** @defaultValue `"Amount"` */
@@ -2149,6 +2165,10 @@ export namespace Translations {
       scheduledBadge: string
       /** @defaultValue `"Historical"` */
       historicalBadge: string
+      /** @defaultValue `"No tax rates to manage"` */
+      noRatesTitle: string
+      /** @defaultValue `"This state does not have effective-dated tax rates that can be scheduled."` */
+      noRatesDescription: string
       /** @defaultValue `"No effective-dated rates yet"` */
       emptyHistoryTitle: string
       /** @defaultValue `"Add a tax rate to schedule a future-dated configuration."` */

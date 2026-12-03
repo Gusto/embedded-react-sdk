@@ -8,7 +8,7 @@ import { TaxRateManagementProvider, type TaxRateKeyGroup } from './context'
 import type { BaseComponentInterface } from '@/components/Base/Base'
 import { BaseComponent } from '@/components/Base/Base'
 import { useI18n } from '@/i18n/I18n'
-import { DetailViewLayout, Flex } from '@/components/Common'
+import { DetailViewLayout, EmptyData, Flex } from '@/components/Common'
 import { componentEvents, type STATES_ABBR } from '@/shared/constants'
 import { useBase } from '@/components/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
@@ -182,12 +182,16 @@ function Root({ companyId, state, className, children }: TaxRateManagementProps)
         >
           <Flex flexDirection="column" gap={32} alignItems="stretch">
             {children ??
-              groups.map(group => (
-                <TaxRateHistorySection
-                  key={group.key}
-                  group={group}
-                  showHeader={groups.length > 1}
-                />
+              (groups.length === 0 ? (
+                <EmptyData title={t('noRatesTitle')} description={t('noRatesDescription')} />
+              ) : (
+                groups.map(group => (
+                  <TaxRateHistorySection
+                    key={group.key}
+                    group={group}
+                    showHeader={groups.length > 1}
+                  />
+                ))
               ))}
           </Flex>
         </DetailViewLayout>

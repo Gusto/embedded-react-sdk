@@ -135,7 +135,7 @@ describe('TaxPaymentsFlow', () => {
     })
     expect(await screen.findByRole('heading', { name: 'Payment details' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Tax liabilities' })).toBeInTheDocument()
-    expect(screen.getByText('00-000-0000-FIT-000')).toBeInTheDocument()
+    expect(screen.getByText('Federal income tax')).toBeInTheDocument()
     expect(screen.getAllByText('Aug 22–Sep 4, 2026')).toHaveLength(2)
 
     await user.click(screen.getByRole('button', { name: 'Back to tax payments' }))

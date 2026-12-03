@@ -17,6 +17,7 @@ export interface HistoryRow {
 export interface RequirementColumn {
   key: string
   label?: string
+  type?: string
 }
 
 function isEffectiveDated(
@@ -77,7 +78,11 @@ export function extractRequirementColumns(sets: TaxRequirementSet[]): Requiremen
       if (!requirement.key || requirement.editable === false) return
       const columnKey = getUniqueRhfKey(requirement, index, requirements)
       if (!seen.has(columnKey)) {
-        seen.set(columnKey, { key: columnKey, label: requirement.label })
+        seen.set(columnKey, {
+          key: columnKey,
+          label: requirement.label,
+          type: requirement.metadata?.type,
+        })
       }
     })
   }
