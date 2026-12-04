@@ -43,7 +43,6 @@
   "frequencyRequired": "La frecuencia es obligatoria",
   "garnishmentOption": "Embargo (una deducción ordenada por la corte)",
   "garnishmentType": "Tipo de embargo",
-  "hamburgerTitle": "Menú de acciones de deducción",
   "includeDeductionsDescriptionV2": "Si necesita descontar dinero del cheque de este empleado (por ejemplo, por manutención de menores, vivienda, comidas o transporte), puede elegir entre una deducción única o una deducción continua que ocurra en cada período de pago.",
   "includeDeductionsEmptyState": "Todavía no ha agregado ninguna deducción",
   "includeDeductionsFormLabel": "¿Incluir deducciones para este empleado?",

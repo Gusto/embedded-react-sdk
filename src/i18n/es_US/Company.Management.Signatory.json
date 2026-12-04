@@ -1,0 +1,21 @@
+{
+  "card": {
+    "assignCta": "Asignar firmante",
+    "editAriaLabel": "Editar firmante",
+    "email": "Correo electrónico",
+    "emptyState": {
+      "description": "Asigne un firmante para que se puedan firmar los formularios fiscales y de nómina de esta empresa.",
+      "title": "No se asignó ningún firmante"
+    },
+    "identityVerification": "Verificación de identidad",
+    "identityVerificationStatus": {
+      "Fail": "Verificación fallida",
+      "Pass": "Verificado",
+      "Skipped": "Se requiere firma manuscrita",
+      "pending": "Verificación pendiente"
+    },
+    "jobTitle": "Cargo",
+    "listEmptyPlaceholder": "Sin valor",
+    "title": "Firmante"
+  }
+}

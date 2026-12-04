@@ -43,8 +43,6 @@
     "dob": "La fecha de nacimiento es obligatoria",
     "email": "El correo electrónico es obligatorio y debe ser válido",
     "emailMismatch": "Las direcciones de correo electrónico deben coincidir",
-    "firstName": "El nombre es obligatorio",
-    "lastName": "El apellido es obligatorio",
     "phone": "El número de teléfono debe tener 10 dígitos",
     "title": "El título es obligatorio"
   }

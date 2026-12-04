@@ -1,0 +1,20 @@
+{
+  "actions": {
+    "submit": "Despedir al contratista"
+  },
+  "alert": {
+    "label": "Esto se puede cancelar",
+    "text": "El despido se puede cancelar desde la lista de contratistas en cualquier momento antes de que entre en vigencia la fecha de despido."
+  },
+  "form": {
+    "endDate": {
+      "label": "Fecha de despido"
+    }
+  },
+  "subtitle": "Programa una fecha de despido para este contratista.",
+  "successMessage": "Despido programado",
+  "title": "Despedir a {{name}}",
+  "validation": {
+    "endDateRequired": "Ingresa una fecha de despido"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "allJurisdictions": "Todas las jurisdicciones",
+  "allStatuses": "Todos los estados",
+  "columns": {
+    "agency": "Agencia",
+    "dueDate": "Fecha de vencimiento",
+    "jurisdiction": "Jurisdicción",
+    "period": "Período"
+  },
+  "emptyState": {
+    "description": "Los pagos de impuestos aparecerán aquí después de que se procese la nómina.",
+    "title": "Aún no hay pagos de impuestos"
+  },
+  "federal": "Federal",
+  "federalJurisdictionOption": "Federal (EE. UU.)",
+  "jurisdictionFilterLabel": "Jurisdicción",
+  "noResults": {
+    "description": "Prueba con otra búsqueda o ajusta los filtros.",
+    "title": "No hay pagos de impuestos coincidentes"
+  },
+  "notAvailable": "—",
+  "overdueAlert": {
+    "label_one": "El pago de impuestos de {{count}} está vencido y puede requerir atención inmediata.",
+    "label_other": "Los pagos de impuestos de {{count}} están vencidos y pueden requerir atención inmediata."
+  },
+  "searchLabel": "Buscar pagos de impuestos",
+  "searchPlaceholder": "Buscar por agencia...",
+  "state": "Estatal · {{jurisdiction}}",
+  "status": {
+    "overdue": "Vencido",
+    "paid": "Pagado",
+    "refund": "Reembolso \/ Crédito",
+    "scheduled": "Programado"
+  },
+  "tableLabel": "Pagos de impuestos",
+  "title": "Pagos de impuestos",
+  "truncatedAlert": {
+    "label": "Se muestran los pagos de impuestos más recientes. No se incluyen los pagos anteriores."
+  },
+  "unknownAgency": "Agencia desconocida",
+  "viewPaymentLabel": "Ver pago de impuestos de {{agency}}"
+}

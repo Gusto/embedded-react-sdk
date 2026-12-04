@@ -1,0 +1,43 @@
+{
+  "alerts": {
+    "assignmentUpdated": "Se actualizó la asignación del calendario de nómina."
+  },
+  "autoPilot": {
+    "disabled": "Desactivado",
+    "enabled": "Activado",
+    "label": "AutoPilot"
+  },
+  "compensationDescription": "Has asignado empleados a calendarios de pago por tipo de compensación.",
+  "compensationTableLabel": "Calendarios de pago por tipo de compensación",
+  "compensationTypes": {
+    "hourly": "Por hora",
+    "salaried": "Con salario fijo"
+  },
+  "departmentDescription": "Has asignado empleados a calendarios de pago por departamento.",
+  "departmentTableLabel": "Calendarios de pago por departamento",
+  "description": "Has asignado a todas las personas a un solo calendario de nómina.",
+  "editAutoPilotAriaLabel": "Editar AutoPilot",
+  "editScheduleAriaLabel": "Editar calendario de nómina",
+  "editScheduleCta": "Editar calendario",
+  "employeeAccessDenied": "Las asignaciones de empleados no están disponibles porque faltan datos obligatorios de empleados o compensación. Verifica el acceso a employees:read y compensations:read, o contacta a tu administrador.",
+  "employeeCount_one": "{{count}} empleado",
+  "employeeCount_other": "{{count}} empleados",
+  "employeeDescription": "Has asignado calendarios de pago a cada empleado.",
+  "employeeTableLabel": "Calendarios de pago por empleado",
+  "header": {
+    "backCta": "Volver a los calendarios de pago"
+  },
+  "labels": {
+    "department": "Departamento",
+    "schedule": "Calendario"
+  },
+  "manageCta": "Administrar",
+  "rowMenuTriggerLabel": "Acciones del calendario de pago",
+  "scheduleForm": {
+    "anchorEndOfPayPeriodDescription": "La última fecha del primer período de pago; puede ser la misma que la primera fecha de pago.",
+    "payrollDeadline": "Procesar nómina antes del"
+  },
+  "title": "Calendario de nómina",
+  "uncategorizedEmployees": "Empleados sin categoría",
+  "unnamedDepartment": "Departamento sin nombre"
+}

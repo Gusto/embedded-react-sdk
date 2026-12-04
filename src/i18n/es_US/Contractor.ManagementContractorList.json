@@ -36,6 +36,7 @@
   "nameLabel": "Nombre del contratista",
   "onboardingStatusLabel": "Estado de incorporación",
   "rateHourly": "Por hora: {{rate}}\/h",
+  "rehireBadge": "Volver a contratar a {{date}}",
   "rehireCta": "Volver a contratar contratista",
   "removeDialog": {
     "confirmCta": "Eliminar contratista",

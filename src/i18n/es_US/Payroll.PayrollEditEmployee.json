@@ -2,6 +2,12 @@
   "addReimbursementCta": "Agregar reembolso único",
   "addReimbursementLink": "Agregar reembolso único",
   "additionalEarningsTitle": "Ganancias adicionales",
+  "additionalHoursColumn": "Horas adicionales",
+  "alreadySubmitted": {
+    "backCta": "Volver a la nómina",
+    "description": "Ya no se puede editar. Para hacer cambios, cancele la nómina y ejecútela de nuevo.",
+    "title": "Esta nómina ya se envió"
+  },
   "breadcrumbLabel": "{{firstName}} {{lastName}}",
   "cancelReimbursementCta": "Cancelar reembolso",
   "compensationNames": {
@@ -24,6 +30,7 @@
     "directDeposit": "Depósito directo"
   },
   "paymentMethodTitle": "Pago",
+  "preapprovedHoursColumn": "Horas preaprobadas",
   "recurringReimbursementLabel": "{{description}} (reembolso recurrente)",
   "recurringReimbursementTooltip": "Los reembolsos recurrentes se administran fuera de la nómina.",
   "regularHoursTitle": "Horas regulares",
@@ -42,6 +49,8 @@
   "timeOffTitle": "Tiempo libre",
   "timeOffTitleDismissal": "Horas de tiempo libre usadas en este período de pago",
   "validations": {
+    "maxHours": "Las horas deben ser menores o iguales que 99,999",
+    "maxReimbursementAmount": "El importe debe ser menor o igual que 1,000,000",
     "negativeAmount": "El monto no puede ser negativo",
     "reimbursementAmount": "El monto debe ser mayor que cero"
   }

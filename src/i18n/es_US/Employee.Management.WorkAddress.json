@@ -1,5 +1,6 @@
 {
   "cardManageCta": "Administrar",
+  "cardManageCtaLabel": "Administrar dirección laboral",
   "cardNoAddress": "No hay una dirección de trabajo registrada",
   "changeCta": "Cambiar dirección",
   "changeModalDescription": "Esta información se usa para nómina, beneficios y RR. HH., así que asegúrate de que sea correcta.",

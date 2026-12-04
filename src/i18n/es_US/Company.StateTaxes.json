@@ -2,6 +2,10 @@
   "form": {
     "cancelCta": "Cancelar",
     "effectiveFromLabel": "Válido desde: {{date}}",
+    "errors": {
+      "incompleteRequirementSet": "{{section}} para {{state}} está incompleto. Completa todos los campos obligatorios e inténtalo de nuevo.",
+      "invalidRequirementSet": "Algunos valores en {{section}} para {{state}} no son válidos. Corrige los campos resaltados e inténtalo de nuevo."
+    },
     "noEditableRequirementsDescription": "Este estado no tiene requisitos fiscales editables.",
     "noEditableRequirementsTitle": "No hay requisitos editables",
     "saveCta": "Guardar",
@@ -49,6 +53,8 @@
     "historicalBadge": "Histórico",
     "noEditableFieldsDescription": "Este estado no muestra requisitos de impuestos editables con fecha de vigencia.",
     "noEditableFieldsTitle": "No hay campos editables",
+    "noRatesDescription": "Este estado no tiene tasas impositivas con fecha de vigencia que se puedan programar.",
+    "noRatesTitle": "No hay tasas impositivas para administrar",
     "rateScheduledSuccess": "La tasa de impuesto está programada para entrar en vigor el {{date}}.",
     "saveRateCta": "Guardar tasa de impuesto",
     "scheduledBadge": "Programado",
