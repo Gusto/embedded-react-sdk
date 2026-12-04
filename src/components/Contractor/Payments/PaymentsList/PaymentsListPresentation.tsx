@@ -12,7 +12,6 @@ import { useDateFormatter } from '@/hooks/useDateFormatter'
 import { ConfirmWireDetails } from '@/components/Payroll/ConfirmWireDetails'
 import type { EventType } from '@/shared/constants'
 import type { PaginationControlProps } from '@/components/Common/PaginationControl/PaginationControlTypes'
-import { WithUnstableFeature } from '@/contexts/UnstableFeaturesProvider/WithUnstableFeature'
 
 interface ContractorPaymentPaymentsListPresentationProps {
   /** CSS class name applied to the root element. */
@@ -182,23 +181,21 @@ export const PaymentsListPresentation = ({
 
       <DataView label={t('subtitle')} {...dataViewProps} />
 
-      <WithUnstableFeature feature="historicalPayments">
-        <div className={styles.historicalPaymentCta}>
-          <Box
-            header={
-              <Flex flexDirection="column" gap={4}>
-                <Text weight="semibold">{t('historicalPaymentCta.title')}</Text>
-                <Text variant="supporting">{t('historicalPaymentCta.description')}</Text>
-              </Flex>
-            }
-            footer={
-              <Button variant="secondary" onClick={onCreateHistoricalPayment}>
-                {t('historicalPaymentCta.button')}
-              </Button>
-            }
-          />
-        </div>
-      </WithUnstableFeature>
+      <div className={styles.historicalPaymentCta}>
+        <Box
+          header={
+            <Flex flexDirection="column" gap={4}>
+              <Text weight="semibold">{t('historicalPaymentCta.title')}</Text>
+              <Text variant="supporting">{t('historicalPaymentCta.description')}</Text>
+            </Flex>
+          }
+          footer={
+            <Button variant="secondary" onClick={onCreateHistoricalPayment}>
+              {t('historicalPaymentCta.button')}
+            </Button>
+          }
+        />
+      </div>
     </Flex>
   )
 }

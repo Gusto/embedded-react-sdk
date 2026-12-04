@@ -17,20 +17,6 @@ import { createContext, useContext } from 'react'
  */
 export interface UnstableFeatures {
   /**
-   * Recording contractor payments that were made outside of Gusto.
-   *
-   * When `true`, `ContractorManagement.PaymentsList` (and `ContractorManagement.PaymentFlow`, which
-   * renders it) shows a "Record a historical payment" call to action that opens the historical
-   * payment flow. `ContractorManagement.HistoricalPaymentFlow`,
-   * `ContractorManagement.CreateHistoricalPayment`, and
-   * `ContractorManagement.HistoricalPaymentSummary` can be mounted.
-   *
-   * When `false`, the call to action is hidden and those three components throw when mounted.
-   *
-   * @defaultValue `false`
-   */
-  historicalPayments?: boolean
-  /**
    * Reviewing a single contractor's payment history.
    *
    * When `true`, `ContractorManagement.PaymentsCard` can be mounted, and the contractor
