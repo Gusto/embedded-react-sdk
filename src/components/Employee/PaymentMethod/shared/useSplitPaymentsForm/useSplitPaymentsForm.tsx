@@ -8,6 +8,7 @@ import type { EmployeePaymentMethod } from '@gusto/embedded-api/models/component
 import { useEmployeePaymentMethodGet } from '@gusto/embedded-api/react-query/employeePaymentMethodGet'
 import { useEmployeePaymentMethodsGetBankAccounts } from '@gusto/embedded-api/react-query/employeePaymentMethodsGetBankAccounts'
 import { useEmployeePaymentMethodUpdateMutation } from '@gusto/embedded-api/react-query/employeePaymentMethodUpdate'
+import { parseSplitAmount } from '../parseSplitAmount'
 import {
   PERCENTAGE_TOTAL_PATH,
   SPLIT_BY_VALUES,
@@ -34,7 +35,6 @@ import type {
 } from '@/partner-hook-utils/types'
 import { useBaseSubmit } from '@/components/Base/useBaseSubmit'
 import { SDKInternalError } from '@/types/sdkError'
-import { centsToDollars, dollarsToCents } from '@/helpers/currencyHelpers'
 import { PAYMENT_METHODS, SPLIT_BY } from '@/shared/constants'
 
 /**
@@ -43,8 +43,8 @@ import { PAYMENT_METHODS, SPLIT_BY } from '@/shared/constants'
  * @remarks
  * Surfaced on `data.splits` from {@link useSplitPaymentsForm}. Derived from
  * `paymentMethod.splits` when present, otherwise from the employee's bank
- * accounts (one entry per account, no allocated amount). Carries the raw
- * domain data — use it for label construction or lookups by uuid.
+ * accounts (one entry per account, no allocated amount). Carries normalized
+ * allocation data — use it for label construction or lookups by uuid.
  *
  * @public
  */
@@ -55,7 +55,7 @@ export interface WorkingSplit {
   name: string | null
   /** Masked account number suffix, when available. */
   hiddenAccountNumber: string | null
-  /** Allocation amount — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. */
+  /** Allocation in dollars for Amount mode or whole-number percent for Percentage mode — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. */
   splitAmount: number | null
   /** Ordering value — splits are processed in ascending priority; the highest priority is the remainder. */
   priority: number
@@ -151,7 +151,7 @@ const buildWorkingSplits = (
       uuid: split.uuid,
       name: split.name ?? null,
       hiddenAccountNumber: split.hiddenAccountNumber ?? null,
-      splitAmount: split.splitAmount ?? null,
+      splitAmount: parseSplitAmount(split.splitAmount),
       priority: split.priority ?? 0,
     }))
   }
@@ -171,7 +171,8 @@ const buildWorkingSplits = (
  * Supports two split modes: Percentage (whole-number shares that sum to 100)
  * and Amount (dollar amounts, with the last-priority split absorbing the
  * remainder). Always operates in update mode against the employee's existing
- * payment method.
+ * payment method. Amount inputs use numeric dollars; requests serialize them as
+ * decimal dollar strings, while Percentage allocations remain numeric integers.
  *
  * The Percentage sum-to-100 invariant is surfaced via
  * `status.hasPercentageImbalance` (not as a per-field error). With the default
@@ -251,13 +252,10 @@ export function useSplitPaymentsForm({
   )
 
   const resolvedDefaults: SplitPaymentsFormData = useMemo(() => {
-    const isAmountSplit = paymentMethod?.splitBy === SPLIT_BY.amount
     const splitAmount: Record<string, number | null> = {}
     const priority: Record<string, number> = {}
     splits.forEach(split => {
-      splitAmount[split.uuid] = isAmountSplit
-        ? centsToDollars(split.splitAmount)
-        : split.splitAmount
+      splitAmount[split.uuid] = split.splitAmount
       priority[split.uuid] = split.priority
     })
     return {
@@ -476,7 +474,10 @@ export function useSplitPaymentsForm({
                   uuid: split.uuid,
                   name: split.name ?? undefined,
                   hiddenAccountNumber: split.hiddenAccountNumber ?? undefined,
-                  splitAmount: isAmountSplit ? dollarsToCents(splitAmountValue) : splitAmountValue,
+                  splitAmount:
+                    isAmountSplit && splitAmountValue !== null
+                      ? splitAmountValue.toFixed(2)
+                      : splitAmountValue,
                   priority: payload.priority[split.uuid],
                 }
               }),
