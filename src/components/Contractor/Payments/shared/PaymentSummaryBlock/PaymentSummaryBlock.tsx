@@ -10,8 +10,7 @@ import {
 import { DataView, Flex } from '@/components/Common'
 import { formatHoursDisplay } from '@/components/Payroll/helpers'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
-
-const ZERO_HOURS_DISPLAY = '0.000'
+import { useDateFormatter } from '@/hooks/useDateFormatter'
 
 /**
  * The subset of a contractor payment record `PaymentSummaryBlock` renders. Both
@@ -98,6 +97,7 @@ export const PaymentSummaryBlock = ({
   dictionary,
 }: PaymentSummaryBlockProps) => {
   const currencyFormatter = useNumberFormatter()
+  const { formatLongWithYear } = useDateFormatter()
 
   const formatWageType = (contractor: PaymentSummaryBlockContractorPayment) => {
     if (contractor.wageType === 'Hourly' && contractor.hourlyRate) {
@@ -155,13 +155,15 @@ export const PaymentSummaryBlock = ({
                 },
                 {
                   title: dictionary.debitDate ?? '',
-                  render: () => contractorPaymentGroup.debitDate || dictionary.notAvailable,
+                  render: () =>
+                    formatLongWithYear(contractorPaymentGroup.debitDate) || dictionary.notAvailable,
                 },
               ]
             : []),
           {
             title: dictionary.contractorPayDate,
-            render: () => contractorPaymentGroup.checkDate || dictionary.notAvailable,
+            render: () =>
+              formatLongWithYear(contractorPaymentGroup.checkDate) || dictionary.notAvailable,
           },
         ]}
         data={[contractorPaymentGroup]}
@@ -192,9 +194,9 @@ export const PaymentSummaryBlock = ({
               title: dictionary.hours,
               justify: 'end',
               render: contractorPayment =>
-                contractorPayment.wageType === 'Hourly' && contractorPayment.hours
-                  ? formatHoursDisplay(parseFloat(contractorPayment.hours))
-                  : ZERO_HOURS_DISPLAY,
+                contractorPayment.wageType === 'Fixed'
+                  ? dictionary.notAvailable
+                  : formatHoursDisplay(Number(contractorPayment.hours || '0')),
             },
             {
               title: dictionary.wage,
