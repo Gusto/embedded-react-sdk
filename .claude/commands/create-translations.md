@@ -45,7 +45,7 @@ This command creates a new translation file following the i18n guidelines from C
    - If no Figma: Add placeholder text values that describe the key's purpose
 
 6. **Generate types**:
-   - Run `npm run i18n:generate` to regenerate the checked-in `src/i18n/types.d.ts` (the `Translations` namespace + `Resources` map that type i18next). Commit it alongside the JSON — CI's `derive-check-i18n` check fails if it's stale.
+   - Run `npm run derive:i18n` to regenerate the checked-in `src/i18n/types.d.ts` (the `Translations` namespace + `Resources` map that type i18next). Commit it alongside the JSON — CI's `derive-check-i18n` check fails if it's stale.
    - A new namespace also adds a page to the browsable Translations reference (`docs/reference/Translations`); run `npm run derive` to regenerate that locally.
    - Verify no errors
 
@@ -119,7 +119,7 @@ This command creates a new translation file following the i18n guidelines from C
 3. Inspects Figma design to extract actual text content
 4. Generates translation keys with actual copy from design
 5. Creates `src/i18n/en/Employee.ProfileForm.json`
-6. Runs `npm run i18n:generate`
+6. Runs `npm run derive:i18n`
 7. Shows usage example
 
 ### Without Figma URL
@@ -135,7 +135,7 @@ This command creates a new translation file following the i18n guidelines from C
    - Custom
 3. Generates appropriate template with placeholders
 4. Creates `src/i18n/en/Employee.ProfileForm.json`
-5. Runs `npm run i18n:generate`
+5. Runs `npm run derive:i18n`
 6. Shows usage example
 
 ## Notes

@@ -11,7 +11,7 @@ npm run storybook      # Start Storybook on port 6006
 npm run e2e:serve      # Start E2E test app
 npm run test:e2e       # Run E2E tests (requires gws-flows + ZenPayroll running)
 npm run dev:setup      # Link SDK into gws-flows for local development
-npm run i18n:generate  # Generate translation types
+npm run derive:i18n   # Generate translation types
 npm run derive         # Regenerate all derived files (runs build first; standalone)
                        # Prerequisite: cd typedoc && npm ci (if typedoc deps not yet installed)
 ```
@@ -115,7 +115,7 @@ GustoProvider → ComponentsProvider → ThemeProvider → LocaleProvider / I18n
 
 ### i18n
 
-All user-facing text uses i18next. Run `npm run i18n:generate` after changing translations. Use the `useTranslation` hook.
+All user-facing text uses i18next. Run `npm run derive:i18n` after changing translations. Use the `useTranslation` hook.
 
 Only hand-edit `src/i18n/en/**.json` (the source strings). **Never hand-write or edit translations under `src/i18n/es_US/**` (or any other non-`en` locale)** — those files are populated exclusively by the Lokalise sync (`Pull Translations` workflow, PRs branched `lokalise-update-<hash>` and labeled `lokalise-translation`). A CI check (`.github/workflows/check-manual-translations.yaml`) fails any other PR that touches `src/i18n/es_US/**`. Add the new key only to `en`; the translation lands in other locales on the next Lokalise sync.
 
@@ -156,7 +156,7 @@ A zero-transition state is fine for a genuine one-way terminal step with no hub 
 
 Durable conventions that apply SDK-wide to any component or feature:
 
-- **One i18n namespace per self-contained component.** A self-contained component owns a single translation namespace and reads only from it — never reach across namespaces. Run `npm run i18n:generate` after changing translations.
+- **One i18n namespace per self-contained component.** A self-contained component owns a single translation namespace and reads only from it — never reach across namespaces. Run `npm run derive:i18n` after changing translations.
 - **Scoped, unique events.** Prefer unique event names scoped to the component/surface that fires them over sharing or borrowing names across flows (e.g. don't reuse an onboarding event from a different surface).
 - **Standalone components take IDs, not entities.** Public/standalone components accept entity IDs (e.g. `employeeId`, `jobId`) and fetch their own data rather than receiving full entity objects across the public API. Passing data structures is fine for internal-only components.
 - **Partner-facing component APIs stay minimal.** The primary prop is typically an entity ID; feature flags and opt-in behaviors (e.g. `withI9`, `isSelfOnboardingEnabled`) are fine as named booleans. Internal implementation details — sub-component props, internal state shapes, handler signatures — shouldn't leak into the public surface. If a new prop doesn't clearly belong in a partner integration contract, question it.
