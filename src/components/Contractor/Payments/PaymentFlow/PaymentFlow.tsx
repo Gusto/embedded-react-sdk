@@ -13,7 +13,7 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * Hub for creating and managing contractor payments for a company.
  *
  * @remarks
- * Composes the contractor payment blocks into a complete experience with breadcrumb navigation between the payments list, the create-payment form, the post-creation summary, the payment-history detail view, and individual contractor payment statements. Also routes into the information-requests flow when a payment-related request needs a response, and surfaces wire-transfer confirmation alerts after a wire details submission.
+ * Composes the contractor payment blocks into a complete experience with breadcrumb navigation between the payments list and three sub-flows: `CreatePaymentFlow` to create a payment and review its summary, `ViewPaymentFlow` to inspect a payment group's history and individual contractor statements, and `HistoricalPaymentFlow` to record a payment that was made outside of Gusto. Also routes into the information-requests flow when a payment-related request needs a response, and surfaces wire-transfer confirmation alerts after a wire details submission.
  *
  * Events emitted by the blocks bubble up through the single `onEvent` handler.
  *
@@ -21,11 +21,13 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
  * | `contractor/payments/create` | Fired when the user chooses to create a new payment | — |
+ * | `contractor/historicalPayments/create` | Fired when the user chooses to record a historical payment | — |
  * | `contractor/payments/created` | Fired when a payment group is successfully created | The created `ContractorPaymentGroup` |
  * | `contractor/payments/view` | Fired when the user selects a payment group to view | `{ paymentId: string }` |
  * | `contractor/payments/view/details` | Fired when the user views a specific contractor payment | `{ contractor: Contractor, paymentGroupId: string }` |
  * | `contractor/payments/cancel` | Fired when a payment is cancelled | `{ paymentId: string }` |
  * | `contractor/payments/exit` | Fired when the user completes the payment flow | `{ uuid?: string | null }` |
+ * | `contractor/historicalPayments/exit` | Fired when the user is done reviewing a recorded historical payment; the flow returns to the payments list | — |
  * | `contractor/payments/rfi/respond` | Fired when the user clicks to respond to a pending information request | — |
  * | `payroll/wire/form/done` | Fired when wire transfer details are submitted | `{ wireInRequest: WireInRequest, confirmationAlert: { title: string, content?: string } }` |
  * | `informationRequest/form/done` | Fired when the information-requests flow completes | — |
@@ -34,10 +36,9 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  *
  * @components
  * - {@link PaymentsList}
- * - {@link CreatePayment}
- * - {@link PaymentSummary}
- * - {@link PaymentHistory}
- * - {@link PaymentStatement}
+ * - {@link CreatePaymentFlow}
+ * - {@link ViewPaymentFlow}
+ * - {@link HistoricalPaymentFlow}
  * - {@link InformationRequests.InformationRequestsFlow | InformationRequestsFlow}
  *
  * @param props - See {@link PaymentFlowProps}.

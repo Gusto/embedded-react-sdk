@@ -49,7 +49,7 @@ export interface ViewPaymentInternalFlowProps extends ViewPaymentFlowProps {
  *
  * @param props - See {@link ViewPaymentFlowProps}.
  * @returns The composed view-payment flow.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
