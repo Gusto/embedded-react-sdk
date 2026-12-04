@@ -10,6 +10,7 @@ import {
 import { DataView, Flex } from '@/components/Common'
 import { formatHoursDisplay } from '@/components/Payroll/helpers'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
+import { useDateFormatter } from '@/hooks/useDateFormatter'
 
 /**
  * The subset of a contractor payment record `PaymentSummaryBlock` renders. Both
@@ -96,6 +97,7 @@ export const PaymentSummaryBlock = ({
   dictionary,
 }: PaymentSummaryBlockProps) => {
   const currencyFormatter = useNumberFormatter()
+  const { formatLongWithYear } = useDateFormatter()
 
   const formatWageType = (contractor: PaymentSummaryBlockContractorPayment) => {
     if (contractor.wageType === 'Hourly' && contractor.hourlyRate) {
@@ -153,13 +155,15 @@ export const PaymentSummaryBlock = ({
                 },
                 {
                   title: dictionary.debitDate ?? '',
-                  render: () => contractorPaymentGroup.debitDate || dictionary.notAvailable,
+                  render: () =>
+                    formatLongWithYear(contractorPaymentGroup.debitDate) || dictionary.notAvailable,
                 },
               ]
             : []),
           {
             title: dictionary.contractorPayDate,
-            render: () => contractorPaymentGroup.checkDate || dictionary.notAvailable,
+            render: () =>
+              formatLongWithYear(contractorPaymentGroup.checkDate) || dictionary.notAvailable,
           },
         ]}
         data={[contractorPaymentGroup]}
