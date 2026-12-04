@@ -17,7 +17,7 @@ reference). Site rendering, navigation, and publishing are handled elsewhere.
 | `npm run docs:lint:links`       | Verify every relative link in `docs/**/*.md` resolves to a file                 |
 | `npm run docs:lint:markdown`    | markdownlint over `docs/**/*.md`                                                |
 | `npm run docs:lint:spell`       | cspell over `docs/**/*.md`                                                      |
-| `npm run derive:reference-docs`     | Regenerate **reference docs only** (TypeDoc, via `typedoc/`). Fast iterate path |
+| `npm run derive:reference-docs` | Regenerate **reference docs only** (TypeDoc, via `typedoc/`). Fast iterate path |
 | `npm run derive`                | Full derived pipeline: SDK build + endpoint inventory + api report + reference  |
 
 `derive:reference-docs`/`derive` need `typedoc/` deps installed:
