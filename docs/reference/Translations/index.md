@@ -760,8 +760,6 @@ Translation keys for the `Company.Management.CompanyForms` i18n namespace.
 
 | Property |
 | ------ |
-| <a id="property-companymanagementcompanyformsalerts"></a> `alerts` |
-| `alerts.formsSigned` |
 | <a id="property-companymanagementcompanyformscard"></a> `card` |
 | `card.allSigned` |
 | `card.awaitingCount_one` |
@@ -778,8 +776,6 @@ Translation keys for the `Company.Management.CompanyForms` i18n namespace.
 | `card.signatures` |
 | `card.title` |
 | `card.untitledForm` |
-| <a id="property-companymanagementcompanyformsheader"></a> `header` |
-| `header.backCta` |
 
 ***
 
@@ -1060,8 +1056,6 @@ Translation keys for the `Company.Management.StateTaxes` i18n namespace.
 
 | Property |
 | ------ |
-| <a id="property-companymanagementstatetaxesalerts"></a> `alerts` |
-| `alerts.stateTaxesUpdated` |
 | <a id="property-companymanagementstatetaxescard"></a> `card` |
 | `card.defaultRatesApplied` |
 | `card.emptyState` |
@@ -1079,8 +1073,6 @@ Translation keys for the `Company.Management.StateTaxes` i18n namespace.
 | `card.statusColumn` |
 | `card.title` |
 | `card.unknownState` |
-| <a id="property-companymanagementstatetaxesheader"></a> `header` |
-| `header.backCta` |
 | <a id="property-companymanagementstatetaxesmanage"></a> `manage` |
 | `manage.description` |
 | `manage.title` |

@@ -1165,9 +1165,6 @@ export interface CommonComponentInterface<TResourceKey extends keyof Resources =
 }
 
 // @alpha
-function CompanyForms(input: CompanyFormsProps): JSX;
-
-// @alpha
 function CompanyFormsCard(props: CompanyFormsCardProps): JSX;
 
 // @alpha
@@ -1178,18 +1175,11 @@ interface CompanyFormsCardProps {
 }
 
 // @alpha
-type CompanyFormsDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.CompanyForms'?: DeepPartial<Resources['Company.Management.CompanyForms']>;
-        'Company.DocumentList'?: DeepPartial<Resources['Company.DocumentList']>;
-        'Company.SignatureForm'?: DeepPartial<Resources['Company.SignatureForm']>;
-    };
-};
+const CompanyFormsFlow: (props: CompanyFormsFlowProps) => JSX;
 
 // @alpha
-interface CompanyFormsProps extends Omit<BaseComponentInterface<'Company.Management.CompanyForms'>, 'dictionary'> {
+interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
-    dictionary?: CompanyFormsDictionary;
     viewerSignatoryId?: string;
 }
 
@@ -1234,11 +1224,14 @@ declare namespace CompanyManagement {
         BankAccountFormProps,
         BankAccountVerifyForm,
         BankAccountVerifyFormProps,
-        StateTaxes_4 as StateTaxes,
-        StateTaxesProps_4 as StateTaxesProps,
-        StateTaxesDictionary,
         StateTaxesCard_2 as StateTaxesCard,
         StateTaxesCardProps_2 as StateTaxesCardProps,
+        StateTaxesFlow,
+        StateTaxesFlowProps,
+        StateTaxesList,
+        StateTaxesListProps,
+        StateTaxesForm,
+        StateTaxesFormProps,
         TaxRateManagement,
         TaxRateManagementProps,
         TaxPaymentsCard,
@@ -1247,11 +1240,14 @@ declare namespace CompanyManagement {
         SignatoryCardProps,
         SignatoryEditForm,
         SignatoryEditFormProps,
-        CompanyForms,
-        CompanyFormsProps,
-        CompanyFormsDictionary,
         CompanyFormsCard,
         CompanyFormsCardProps,
+        CompanyFormsFlow,
+        CompanyFormsFlowProps,
+        DocumentList_2 as DocumentList,
+        DocumentListProps_2 as DocumentListProps,
+        SignatureForm_2 as SignatureForm,
+        SignatureFormProps_2 as SignatureFormProps,
         Dashboard_2 as Dashboard,
         DashboardFlow_2 as DashboardFlow,
         DashboardProps_2 as DashboardProps,
@@ -3005,6 +3001,7 @@ interface DocumentListProps extends BaseComponentInterface<'Employee.DocumentSig
 // @public
 interface DocumentListProps_2 extends BaseComponentInterface<'Company.DocumentList'> {
     companyId: string;
+    showContinueButton?: boolean;
     signatoryId?: string;
 }
 
@@ -6100,9 +6097,6 @@ function StateTaxes_2(input: StateTaxesProps_2): JSX;
 // @public
 function StateTaxes_3(input: StateTaxesProps_3): JSX;
 
-// @alpha
-function StateTaxes_4(input: StateTaxesProps_4): JSX;
-
 // @public
 function StateTaxesCard(input: StateTaxesCardProps): JSX;
 
@@ -6123,20 +6117,20 @@ interface StateTaxesCardProps_2 {
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
-type StateTaxesDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.StateTaxes'?: DeepPartial<Resources['Company.Management.StateTaxes']>;
-        'Company.StateTaxes'?: DeepPartial<Resources['Company.StateTaxes']>;
-    };
-};
-
 // @public
 function StateTaxesEditForm(input: StateTaxesEditFormProps): JSX;
 
 // @public
 interface StateTaxesEditFormProps extends BaseComponentInterface<'Employee.Management.StateTaxes'> {
     employeeId: string;
+}
+
+// @alpha
+const StateTaxesFlow: (input: StateTaxesFlowProps) => JSX;
+
+// @alpha
+interface StateTaxesFlowProps extends Pick<BaseComponentInterface<'Company.StateTaxes'>, 'onEvent' | 'dictionary'> {
+    companyId: string;
 }
 
 // @public
@@ -6155,6 +6149,7 @@ function StateTaxesList(props: StateTaxesListProps): JSX;
 interface StateTaxesListProps extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
     showContinueButton?: boolean;
+    showSelfOnboardingWarning?: boolean;
 }
 
 // @public
@@ -6172,12 +6167,6 @@ interface StateTaxesProps_2 extends BaseComponentInterface<'Employee.Management.
 interface StateTaxesProps_3 extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
     showContinueButton?: boolean;
-}
-
-// @alpha
-interface StateTaxesProps_4 extends Omit<BaseComponentInterface<'Company.Management.StateTaxes'>, 'dictionary'> {
-    companyId: string;
-    dictionary?: StateTaxesDictionary;
 }
 
 // @public

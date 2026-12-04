@@ -683,7 +683,7 @@ describe('Company DashboardFlow', () => {
 
   it('surfaces the Documents alert when the viewer signs a form and then leaves', async () => {
     // Guards the event retarget: the spoke now records its alert on
-    // `company/management/companyForms/updated`, which CompanyFormsEditScreen translates from
+    // `company/management/companyForms/updated`, which CompanyFormsFlow translates from
     // the signature form's own `company/forms/sign/signForm`. Without that translation no
     // alert would ever surface, and the route-and-back cases above would still pass.
     const user = userEvent.setup()
