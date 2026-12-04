@@ -7,7 +7,7 @@ import { ensureRequired } from '@/helpers/ensureRequired'
 /**
  * Props for {@link ViewPaymentFlow}.
  *
- * @alpha
+ * @public
  */
 export interface ViewPaymentFlowProps extends BaseComponentInterface<never> {
   /** Identifier of the payment group to inspect. */

@@ -41,10 +41,12 @@ Individual form and UI components with SDK logic built in — use these for cust
 | [ContractorManagement.CompensationCard](contractor/management/blocks#compensationcard) | Read-only card showing a contractor's compensation type and rate with an Edit action. |
 | [ContractorManagement.CompensationEditForm](contractor/management/blocks#compensationeditform) | Standalone edit form for a contractor's compensation type and rate. |
 | [ContractorManagement.ContractorList](contractor/management/blocks#contractorlist) | Renders a tabbed list of a company's contractors split across Active, Onboarding, and Dismissed tabs, with per-row actions tailored to each tab (edit, delete, view details, dismiss, rehire, cancel a scheduled dismissal or rehire). |
+| [ContractorManagement.CreateHistoricalPayment](contractor/management/blocks#createhistoricalpayment) | Records a historical contractor payment — one that already happened outside Gusto and does not move money — by picking a paid date and the contractors being paid, entering hours, wages, bonuses, and reimbursements for them, then reviewing and submitting. |
 | [ContractorManagement.CreatePayment](contractor/management/blocks#createpayment) | Form for creating a contractor payment group, including date selection, per-contractor edits, preview, and submission blockers. |
 | [ContractorManagement.Dashboard](contractor/management/blocks#dashboard) | Contractor management dashboard summarizing a single contractor's basic details, pay, and documents. |
 | [ContractorManagement.Dismissal](contractor/management/blocks#dismissal) | Standalone form for scheduling a contractor's dismissal. |
 | [ContractorManagement.DocumentsCard](contractor/management/blocks#documentscard) | Standalone read-only "Documents" card. |
+| [ContractorManagement.HistoricalPaymentSummary](contractor/management/blocks#historicalpaymentsummary) | Displays the summary of a successfully recorded historical contractor payment. |
 | [ContractorManagement.PaymentHistory](contractor/management/blocks#paymenthistory) | Displays a contractor payment group, including each individual contractor payment, with actions to view details or cancel. |
 | [ContractorManagement.PaymentMethod](contractor/management/blocks#paymentmethod) | Management surface for viewing and editing a contractor's payment method after onboarding. |
 | [ContractorManagement.PaymentMethodCard](contractor/management/blocks#paymentmethodcard) | Standalone "Payment" card showing a contractor's payment method. |
@@ -266,8 +268,13 @@ shape mixed into every public SDK feature component.
 - [`CompensationProps`](contractor/management/blocks.md#compensationprops)
 - [`CompensationEditFormProps`](contractor/management/blocks.md#compensationeditformprops)
 - [`PaymentFlowProps`](contractor/management/payment-flow.md#paymentflowprops)
+- [`CreatePaymentFlowProps`](contractor/management/create-payment-flow.md#createpaymentflowprops)
+- [`HistoricalPaymentFlowProps`](contractor/management/historical-payment-flow.md#historicalpaymentflowprops)
+- [`ViewPaymentFlowProps`](contractor/management/view-payment-flow.md#viewpaymentflowprops)
 - [`PaymentsListProps`](contractor/management/blocks.md#paymentslistprops)
 - [`CreatePaymentProps`](contractor/management/blocks.md#createpaymentprops)
+- [`CreateHistoricalPaymentProps`](contractor/management/blocks.md#createhistoricalpaymentprops)
+- [`HistoricalPaymentSummaryProps`](contractor/management/blocks.md#historicalpaymentsummaryprops)
 - [`PaymentHistoryProps`](contractor/management/blocks.md#paymenthistoryprops)
 - [`PaymentStatementProps`](contractor/management/blocks.md#paymentstatementprops)
 

@@ -67,6 +67,7 @@ const findWireInRequestUuid = (
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
  * | `contractor/payments/exit` | User completes the payment flow. | — |
+ * | `payroll/wire/form/done` | Wire transfer details were submitted. | `{ wireInRequest: WireInRequest, confirmationAlert: { title: string, content?: string } }` |
  *
  * @param props - Component props.
  * @returns The rendered payment summary, or `null` when the payment group cannot be loaded.

@@ -2600,10 +2600,10 @@ export type CourtesyWithholdingFieldProps = HookFieldProps<CheckboxHookFieldProp
 // @public
 type CreatableTimeOffPolicyType = Extract<PolicyType, 'sick' | 'vacation'>;
 
-// @alpha
+// @public
 function CreateHistoricalPayment(props: CreateHistoricalPaymentProps): JSX;
 
-// @alpha
+// @public
 interface CreateHistoricalPaymentProps extends BaseComponentInterface<'Contractor.Payments.CreateHistoricalPayment'> {
     companyId: string;
 }
@@ -2611,10 +2611,10 @@ interface CreateHistoricalPaymentProps extends BaseComponentInterface<'Contracto
 // @public
 function CreatePayment(props: CreatePaymentProps): JSX;
 
-// @alpha
+// @public
 function CreatePaymentFlow(props: CreatePaymentFlowProps): JSX;
 
-// @alpha
+// @public
 interface CreatePaymentFlowProps extends BaseComponentInterface<never> {
     companyId: string;
 }
@@ -3655,18 +3655,18 @@ export interface HeadingProps extends Pick<HTMLAttributes<HTMLHeadingElement>, '
 // @public
 export type HireDateFieldProps = HookFieldProps<DatePickerHookFieldProps<JobRequiredValidation>>;
 
-// @alpha
+// @public
 function HistoricalPaymentFlow(props: HistoricalPaymentFlowProps): JSX;
 
-// @alpha
+// @public
 interface HistoricalPaymentFlowProps extends BaseComponentInterface<never> {
     companyId: string;
 }
 
-// @alpha
+// @public
 function HistoricalPaymentSummary(props: HistoricalPaymentSummaryProps): JSX;
 
-// @alpha
+// @public
 interface HistoricalPaymentSummaryProps extends BaseComponentInterface<'Contractor.Payments.HistoricalPaymentSummary'> {
     companyId: string;
     paymentGroupId: string;
@@ -6535,7 +6535,6 @@ export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
     compensationHistory?: boolean;
     contractorPaymentHistory?: boolean;
-    historicalPayments?: boolean;
     managePaySchedules?: boolean;
     taxPayments?: boolean;
 }
@@ -7573,10 +7572,10 @@ interface ViewHolidayScheduleProps extends BaseComponentInterface<'Company.TimeO
     companyId: string;
 }
 
-// @alpha
+// @public
 function ViewPaymentFlow(props: ViewPaymentFlowProps): JSX;
 
-// @alpha
+// @public
 interface ViewPaymentFlowProps extends BaseComponentInterface<never> {
     paymentId: string;
 }

@@ -106,9 +106,6 @@ const renderScreen = (
   )
   const { container } = renderWithProviders(
     <CreateHistoricalPayment companyId={COMPANY_ID} onEvent={onEvent} className={className} />,
-    {
-      unstableFeatures: { historicalPayments: true },
-    },
   )
   return { onEvent, container }
 }

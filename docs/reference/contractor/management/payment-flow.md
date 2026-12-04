@@ -17,18 +17,17 @@ Hub for creating and managing contractor payments for a company.
 <!-- guide-source: src/components/Contractor/Payments/PaymentFlow/GUIDE.md (slot: overview) -->
 ## Payment Workflow
 
-The typical step sequence when composing the blocks manually:
+The typical step sequence when composing the flow manually:
 
 1. [`PaymentsList`](./blocks.md#paymentslist) — browse existing payment groups and start a new one.
-2. [`CreatePayment`](./blocks.md#createpayment) — select a date, edit per-contractor amounts, preview, and submit. Handles Fast ACH blockers and wire transfer requirements inline.
-3. [`PaymentSummary`](./blocks.md#paymentsummary) — review the created group, debit details, and wire instructions when required.
-4. [`PaymentHistory`](./blocks.md#paymenthistory) — inspect a payment group's details and cancel individual payments.
-5. [`PaymentStatement`](./blocks.md#paymentstatement) — see the full breakdown for one contractor's payment.
+2. [`CreatePaymentFlow`](./create-payment-flow.md) — select a date, edit per-contractor amounts, preview, and submit, then review the created group, debit details, and wire instructions when required.
+3. [`ViewPaymentFlow`](./view-payment-flow.md) — inspect a payment group's details, cancel individual payments, and see the full breakdown for one contractor's payment.
+4. [`HistoricalPaymentFlow`](./historical-payment-flow.md) — record a payment that was made outside of Gusto and review its summary.
 <!-- /guide-source (slot: overview) -->
 
 ## Remarks
 
-Composes the contractor payment blocks into a complete experience with breadcrumb navigation between the payments list, the create-payment form, the post-creation summary, the payment-history detail view, and individual contractor payment statements. Also routes into the information-requests flow when a payment-related request needs a response, and surfaces wire-transfer confirmation alerts after a wire details submission.
+Composes the contractor payment blocks into a complete experience with breadcrumb navigation between the payments list and three sub-flows: `CreatePaymentFlow` to create a payment and review its summary, `ViewPaymentFlow` to inspect a payment group's history and individual contractor statements, and `HistoricalPaymentFlow` to record a payment that was made outside of Gusto. Also routes into the information-requests flow when a payment-related request needs a response, and surfaces wire-transfer confirmation alerts after a wire details submission.
 
 Events emitted by the blocks bubble up through the single `onEvent` handler.
 
@@ -65,11 +64,22 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | Event | Description | Data |
 | ----- | ----------- | ---- |
 | `contractor/payments/create` | Fired when the user chooses to create a new payment | — |
+| `contractor/historicalPayments/create` | Fired when the user chooses to record a historical payment | — |
+| `contractor/payments/edit` | Fired when the edit modal is opened for a contractor | — |
+| `contractor/payments/update` | Fired when a contractor's payment values are updated locally | The updated form values (hours, wage, bonus, reimbursement, payment method, etc.) |
+| `contractor/payments/preview` | Fired when the preview API call succeeds | The contractor payment group preview response |
+| `contractor/payments/backToEdit` | Fired when the user returns from preview to continue editing | — |
 | `contractor/payments/created` | Fired when a payment group is successfully created | The created `ContractorPaymentGroup` |
 | `contractor/payments/view` | Fired when the user selects a payment group to view | `{ paymentId: string }` |
 | `contractor/payments/view/details` | Fired when the user views a specific contractor payment | `{ contractor: Contractor, paymentGroupId: string }` |
-| `contractor/payments/cancel` | Fired when a payment is cancelled | `{ paymentId: string }` |
-| `contractor/payments/exit` | Fired when the user completes the payment flow | `{ uuid?: string | null }` |
+| `contractor/payments/cancel` | Fired when an individual contractor payment is cancelled | `{ paymentId: string }` |
+| `contractor/payments/exit` | Fired when the user completes the payment flow | — |
+| `contractor/historicalPayments/edit` | Fired when the edit modal is opened for a contractor | — |
+| `contractor/historicalPayments/update` | Fired when a contractor's payment values are updated locally | The updated form values (hours, wage, bonus, reimbursement, payment method, etc.) |
+| `contractor/historicalPayments/preview` | Fired when the preview API call succeeds | The contractor payment group preview response |
+| `contractor/historicalPayments/backToEdit` | Fired when the user returns from preview to continue editing | — |
+| `contractor/historicalPayments/created` | Fired when a historical payment group is successfully created | The created `ContractorPaymentGroup` |
+| `contractor/historicalPayments/exit` | Fired when the user is done reviewing a recorded historical payment; the flow returns to the payments list | — |
 | `contractor/payments/rfi/respond` | Fired when the user clicks to respond to a pending information request | — |
 | `payroll/wire/form/done` | Fired when wire transfer details are submitted | `{ wireInRequest: WireInRequest, confirmationAlert: { title: string, content?: string } }` |
 | `informationRequest/form/done` | Fired when the information-requests flow completes | — |
@@ -81,10 +91,9 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | Component | Description |
 | ------ | ------ |
 | [PaymentsList](blocks.md#paymentslist) | Displays a list of contractor payment groups for a company. |
-| [CreatePayment](blocks.md#createpayment) | Form for creating a contractor payment group, including date selection, per-contractor edits, preview, and submission blockers. |
-| [PaymentSummary](blocks.md#paymentsummary) | Displays a summary of a created contractor payment group, including payment totals, debit information, contractor details, and wire transfer instructions when required. |
-| [PaymentHistory](blocks.md#paymenthistory) | Displays a contractor payment group, including each individual contractor payment, with actions to view details or cancel. |
-| [PaymentStatement](blocks.md#paymentstatement) | Displays a single contractor's payment statement within a payment group, including wage breakdown, bonuses, reimbursements, and a receipt card for funded direct-deposit payments. |
+| [CreatePaymentFlow](create-payment-flow.md) | Guided flow to create a contractor payment and review the resulting summary. |
+| [ViewPaymentFlow](view-payment-flow.md) | Guided flow to inspect a contractor payment group's history and drill into an individual contractor's payment statement. |
+| [HistoricalPaymentFlow](historical-payment-flow.md) | Guided flow to record a historical contractor payment and review the resulting summary. |
 | [InformationRequests.InformationRequestsFlow](../../company/information-requests/information-requests-flow.md) | Hub for viewing and responding to outstanding information requests from Gusto. |
 
 <!-- guide-source: src/components/Contractor/Payments/PaymentFlow/GUIDE.md (slot: appendix) -->
@@ -92,8 +101,9 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 
 The flow is a hub-and-spoke loop with no terminal state — the payments list is the landing screen, and every path returns to it:
 
-- **Create a payment** — `PaymentsList` → `CreatePayment` → `PaymentSummary`, then back to the list.
-- **View history** — `PaymentsList` → `PaymentHistory` → `PaymentStatement`; the history view can also cancel a payment and return to the list.
+- **Create a payment** — `PaymentsList` → `CreatePaymentFlow` (`CreatePayment` → `PaymentSummary`), then back to the list.
+- **View history** — `PaymentsList` → `ViewPaymentFlow` (`PaymentHistory` → `PaymentStatement`); the history view can also cancel a payment and return to the list.
+- **Record a historical payment** — `PaymentsList` → `HistoricalPaymentFlow`, then back to the list when `contractor/historicalPayments/exit` fires.
 - **Respond to a request** — `PaymentsList` opens the embedded `InformationRequestsFlow`, returning to the list once the request is submitted or cancelled.
 
 Breadcrumbs navigate back to any prior step, and submitting wire-transfer details surfaces a success alert on the list and summary screens. The diagram below shows the topology; the event behind each transition is listed in the events table above.
@@ -102,14 +112,13 @@ Breadcrumbs navigate back to any prior step, and submitting wire-transfer detail
 flowchart LR
   start@{ shape: sm-circ } --> PaymentsList
 
-  PaymentsList --> CreatePayment --> PaymentSummary --> PaymentsList
+  PaymentsList <--> CreatePaymentFlow
+  PaymentsList <--> ViewPaymentFlow
+  PaymentsList <--> HistoricalPaymentFlow
+  PaymentsList <--> InformationRequests["InformationRequests.<br/>InformationRequestsFlow"]
 
-  PaymentsList --> PaymentHistory --> PaymentStatement
-  PaymentHistory --> PaymentsList
-
-  PaymentsList --> InformationRequests["InformationRequests.<br/>InformationRequestsFlow"] --> PaymentsList
-
-  class InformationRequests flow
+  class CreatePaymentFlow,ViewPaymentFlow,HistoricalPaymentFlow,InformationRequests flow
+  linkStyle 1,2,3,4 stroke-width:2.5px
 ```
 
 ## Important Notes

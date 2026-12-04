@@ -7,7 +7,7 @@ import { ensureRequired } from '@/helpers/ensureRequired'
 /**
  * Props for {@link HistoricalPaymentFlow}.
  *
- * @alpha
+ * @public
  */
 export interface HistoricalPaymentFlowProps extends BaseComponentInterface<never> {
   /** The associated company identifier. */

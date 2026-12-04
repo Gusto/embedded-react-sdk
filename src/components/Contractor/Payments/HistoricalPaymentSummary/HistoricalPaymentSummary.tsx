@@ -9,12 +9,11 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 import { useComponentDictionary, useI18n } from '@/i18n'
 import { useDateFormatter } from '@/hooks/useDateFormatter'
 import { componentEvents, ContractorOnboardingStatus } from '@/shared/constants'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 
 /**
  * Props for {@link HistoricalPaymentSummary}.
  *
- * @alpha
+ * @public
  */
 export interface HistoricalPaymentSummaryProps extends BaseComponentInterface<'Contractor.Payments.HistoricalPaymentSummary'> {
   /** UUID of the historical contractor payment group to summarize. */
@@ -38,7 +37,7 @@ export interface HistoricalPaymentSummaryProps extends BaseComponentInterface<'C
  *
  * @param props - See {@link HistoricalPaymentSummaryProps}.
  * @returns The rendered payment summary, or `null` when the payment group cannot be loaded.
- * @alpha
+ * @public
  */
 export function HistoricalPaymentSummary(props: HistoricalPaymentSummaryProps) {
   return (
@@ -55,7 +54,6 @@ function Root({
   onEvent,
   className,
 }: HistoricalPaymentSummaryProps) {
-  useUnstableFeature('historicalPayments', { throwIfDisabled: true })
   useI18n('Contractor.Payments.HistoricalPaymentSummary')
   useComponentDictionary('Contractor.Payments.HistoricalPaymentSummary', dictionary)
   const { t } = useTranslation('Contractor.Payments.HistoricalPaymentSummary')
