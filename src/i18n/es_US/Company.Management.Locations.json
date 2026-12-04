@@ -1,0 +1,16 @@
+{
+  "card": {
+    "addressColumn": "Dirección",
+    "designationsColumn": "Designaciones",
+    "emptyState": {
+      "description": "Agrega una dirección de trabajo para que esta empresa pueda procesar la nómina y declarar impuestos en las jurisdicciones correctas.",
+      "title": "Aún no hay ubicaciones"
+    },
+    "filingAddress": "Declaración",
+    "listLabel": "Ubicaciones de la empresa",
+    "mailingAddress": "Correspondencia",
+    "manageAriaLabel": "Administrar ubicaciones",
+    "manageCta": "Administrar",
+    "title": "Ubicaciones"
+  }
+}

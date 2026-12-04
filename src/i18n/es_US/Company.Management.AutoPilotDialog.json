@@ -1,0 +1,49 @@
+{
+  "blockers": {
+    "company_suspended": {
+      "description": "Resuelve la suspensión de tu empresa antes de activar AutoPilot.",
+      "title": "La empresa está suspendida"
+    },
+    "earned_fast_ach_not_met": {
+      "description": "Esta empresa aún no ha cumplido con el historial de financiamiento necesario para calificar para pagos ACH rápidos.",
+      "title": "No se alcanzó el umbral para ACH rápido"
+    },
+    "employees_not_on_direct_deposit": {
+      "description": "Todos los empleados de este calendario deben estar configurados con depósito directo antes de que AutoPilot pueda procesar su nómina automáticamente.",
+      "title": "Algunos empleados no reciben depósito directo"
+    },
+    "employees_not_salaried": {
+      "description": "AutoPilot requiere que todos los empleados de este calendario tengan salario fijo.",
+      "title": "Algunos empleados no tienen salario fijo"
+    },
+    "generic": {
+      "description": "Algo impide que AutoPilot se active para este calendario. Comunícate con soporte técnico si el problema continúa.",
+      "title": "AutoPilot no se puede activar en este momento"
+    },
+    "heading": "AutoPilot aún no está disponible",
+    "hourly_employees_missing_default_hours": {
+      "description": "Establece las horas predeterminadas para cada empleado por hora de este calendario antes de activar AutoPilot.",
+      "title": "A algunos empleados por hora les faltan horas predeterminadas"
+    },
+    "missing_funding_method": {
+      "description": "Agrega una cuenta bancaria verificada para usarla como método de financiamiento predeterminado antes de activar AutoPilot.",
+      "title": "No hay un método de financiamiento registrado"
+    },
+    "missing_state_tax_requirements": {
+      "description": "Completa la configuración de impuestos estatales para cada estado en el que trabajan los empleados de este calendario antes de activar AutoPilot.",
+      "title": "La configuración de impuestos estatales está incompleta"
+    },
+    "one_day_ach_speed_not_supported": {
+      "description": "AutoPilot no está disponible para calendarios que usan ACH al día siguiente.",
+      "title": "La velocidad de pago no es elegible"
+    }
+  },
+  "checkingEligibility": "Verificando la elegibilidad para AutoPilot…",
+  "description": "AutoPilot se encarga de la nómina por ti. Las nóminas se pueden editar hasta 1 día antes de la fecha límite de pago y los fondos se debitan en la fecha límite de pago.",
+  "saveError": {
+    "description": "Se produjo un error al guardar los cambios de AutoPilot. Comunícate con soporte técnico si el problema continúa.",
+    "title": "No se pudo guardar la configuración de AutoPilot"
+  },
+  "title": "AutoPilot — {{scheduleName}}",
+  "toggleLabel": "Activar AutoPilot"
+}
