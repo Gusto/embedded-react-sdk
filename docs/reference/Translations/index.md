@@ -1116,11 +1116,44 @@ Translation keys for the `Company.Management.TaxPaymentDetail` i18n namespace.
 | `liabilities.payrollColumn` | `"Payroll"` |
 | `liabilities.tableLabel` | `"Tax liabilities"` |
 | `liabilities.taxCodes` | |
+| `liabilities.taxCodes.CCC` | `"Child care contribution (employee)"` |
+| `liabilities.taxCodes.CNTY` | `"County tax"` |
+| `liabilities.taxCodes.ER_CCC` | `"Child care contribution (employer)"` |
+| `liabilities.taxCodes.ER_CRED` | `"Employer credit"` |
+| `liabilities.taxCodes.ER_EHT` | `"Head tax (employer)"` |
+| `liabilities.taxCodes.ER_EMAC` | `"Massachusetts medical assistance contributions (employer)"` |
+| `liabilities.taxCodes.ER_EMACS` | `"Massachusetts medical assistance contributions, supplemental (employer)"` |
+| `liabilities.taxCodes.ER_FICA` | `"Social Security tax (employer)"` |
+| `liabilities.taxCodes.ER_FLI` | `"Family leave insurance (employer)"` |
+| `liabilities.taxCodes.ER_FUTA` | `"Federal unemployment tax (FUTA)"` |
+| `liabilities.taxCodes.ER_MEDI` | `"Medicare tax (employer)"` |
+| `liabilities.taxCodes.ER_MLI` | `"Medical leave insurance (employer)"` |
+| `liabilities.taxCodes.ER_POP` | `"Percentage of payroll tax (employer)"` |
+| `liabilities.taxCodes.ER_SDI` | `"State disability insurance (employer)"` |
+| `liabilities.taxCodes.ER_SUTA` | `"State unemployment tax (SUTA)"` |
+| `liabilities.taxCodes.ER_SUTA_SC` | `"State employment taxes and assessments"` |
+| `liabilities.taxCodes.ER_TRANS` | `"Transit tax (employer)"` |
+| `liabilities.taxCodes.ER_WC` | `"Workers' compensation (employer)"` |
+| `liabilities.taxCodes.FICA` | `"Social Security tax (employee)"` |
 | `liabilities.taxCodes.FIT` | `"Federal income tax"` |
-| `liabilities.taxCodes.FUTA` | `"Federal unemployment tax"` |
-| `liabilities.taxCodes.SDI` | `"State disability insurance"` |
+| `liabilities.taxCodes.FLI` | `"Family leave insurance (employee)"` |
+| `liabilities.taxCodes.JEDD` | `"Joint economic development district tax"` |
+| `liabilities.taxCodes.LTI` | `"Long term insurance tax"` |
+| `liabilities.taxCodes.MEDI` | `"Medicare tax (employee)"` |
+| `liabilities.taxCodes.MEDI2` | `"Additional Medicare tax (employee)"` |
+| `liabilities.taxCodes.MHT` | `"Mental health tax"` |
+| `liabilities.taxCodes.MLI` | `"Medical leave insurance (employee)"` |
+| `liabilities.taxCodes.OLF` | `"Occupational license fee"` |
+| `liabilities.taxCodes.OLTS` | `"Occupational license tax for schools"` |
+| `liabilities.taxCodes.SCHL` | `"School district tax"` |
+| `liabilities.taxCodes.SCT` | `"Senior citizen tax"` |
+| `liabilities.taxCodes.SDI` | `"State disability insurance (employee)"` |
 | `liabilities.taxCodes.SIT` | `"State income tax"` |
-| `liabilities.taxCodes.SUI` | `"State unemployment insurance"` |
+| `liabilities.taxCodes.SITCD` | `"State income tax compensation deduction"` |
+| `liabilities.taxCodes.SST` | `"Supportive services tax"` |
+| `liabilities.taxCodes.SUI` | `"State unemployment insurance (employee)"` |
+| `liabilities.taxCodes.TRANS` | `"Transit tax (employee)"` |
+| `liabilities.taxCodes.WC` | `"Workers' compensation (employee)"` |
 | `liabilities.taxIdColumn` | `"Tax"` |
 | `liabilities.title` | `"Tax liabilities"` |
 | <a id="property-companymanagementtaxpaymentdetailnotavailable"></a> `notAvailable` | `"—"` |
