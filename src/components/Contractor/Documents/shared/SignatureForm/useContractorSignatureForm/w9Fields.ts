@@ -121,7 +121,7 @@ const SENSITIVE_FIELD_KEYS = new Set(['ssn', 'ein'])
 
 /** Whether a value is a server-side mask (e.g. `XXX-XX-1111`) rather than real input. */
 function isMaskedValue(value: string | null | undefined): boolean {
-  return typeof value === 'string' && /[X•*]/.test(value)
+  return typeof value === 'string' && /[X•*]/i.test(value)
 }
 
 /** Whether a document field carries a redacted (masked) sensitive value. */
@@ -131,7 +131,17 @@ function hasRedactedValue(field: DocumentField | undefined): boolean {
     SENSITIVE_FIELD_KEYS.has(field.key ?? '') ||
     field.dataType === 'ssn' ||
     field.dataType === 'ein'
-  return isSensitive && isMaskedValue(field.value)
+  return (
+    isSensitive &&
+    field.value !== NOT_APPLICABLE_VALUE &&
+    field.maskedValue !== NOT_APPLICABLE_VALUE &&
+    (field.hasValue === true || isMaskedValue(field.maskedValue) || isMaskedValue(field.value))
+  )
+}
+
+function maskedPlaceholder(field: DocumentField | undefined): string | undefined {
+  const value = field?.maskedValue || field?.value
+  return isMaskedValue(value) ? (value ?? undefined) : undefined
 }
 
 function indexFields(document: Document): Map<string, DocumentField> {
@@ -162,9 +172,9 @@ export function isW9Document(document: Document): boolean {
  * @internal
  */
 export interface W9RedactionState {
-  /** Whether the API returned a masked SSN value. */
+  /** Whether a sensitive SSN is already on file. */
   ssnRedacted: boolean
-  /** Whether the API returned a masked EIN value. */
+  /** Whether a sensitive EIN is already on file. */
   einRedacted: boolean
   /** The masked SSN to surface as a placeholder, when redacted. */
   ssnPlaceholder?: string
@@ -188,8 +198,8 @@ export function getRedactionState(document: Document): W9RedactionState {
   return {
     ssnRedacted,
     einRedacted,
-    ssnPlaceholder: ssnRedacted ? (ssnField?.value ?? undefined) : undefined,
-    einPlaceholder: einRedacted ? (einField?.value ?? undefined) : undefined,
+    ssnPlaceholder: ssnRedacted ? maskedPlaceholder(ssnField) : undefined,
+    einPlaceholder: einRedacted ? maskedPlaceholder(einField) : undefined,
   }
 }
 
@@ -242,7 +252,10 @@ export function getPresentFieldNames(document: Document): Set<string> {
 export function buildW9Defaults(document: Document): ContractorSignatureFormData {
   const byKey = indexFields(document)
   const redaction = getRedactionState(document)
-  const textValue = (apiKey: string): string => byKey.get(apiKey)?.value ?? ''
+  const textValue = (apiKey: string): string => {
+    const field = byKey.get(apiKey)
+    return field?.value ?? (field?.maskedValue === NOT_APPLICABLE_VALUE ? NOT_APPLICABLE_VALUE : '')
+  }
   const selectedClassification =
     TAX_CLASSIFICATION_OPTION_KEYS.find(key => toBoolean(byKey.get(key)?.value)) ?? ''
 
