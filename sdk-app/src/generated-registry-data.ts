@@ -10,10 +10,11 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.BankAccountFlow': ['companyId'],
   'CompanyManagement.BankAccountForm': ['companyId'],
   'CompanyManagement.BankAccountVerifyForm': ['companyId'],
-  'CompanyManagement.CompanyForms': ['companyId'],
   'CompanyManagement.CompanyFormsCard': ['companyId'],
+  'CompanyManagement.CompanyFormsFlow': ['companyId'],
   'CompanyManagement.Dashboard': ['companyId'],
   'CompanyManagement.DashboardFlow': ['companyId'],
+  'CompanyManagement.DocumentList': ['companyId'],
   'CompanyManagement.FederalTaxesCard': ['companyId'],
   'CompanyManagement.FederalTaxesEditForm': ['companyId'],
   'CompanyManagement.IndustryCard': ['companyId'],
@@ -27,6 +28,7 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.PaySchedulesCard': ['companyId'],
   'CompanyManagement.SignatoryCard': ['companyId'],
   'CompanyManagement.SignatoryEditForm': ['companyId'],
+  'CompanyManagement.SignatureForm': ['companyId'],
   'CompanyManagement.StateTaxesCard': ['companyId'],
   'CompanyManagement.StateTaxesFlow': ['companyId'],
   'CompanyManagement.StateTaxesForm': ['companyId'],
@@ -199,6 +201,7 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
 
 export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
   'CompanyManagement.BankAccountVerifyForm': ['bankAccountId'],
+  'CompanyManagement.SignatureForm': ['formId'],
   'CompanyManagement.StateTaxesForm': ['state'],
   'CompanyManagement.TaxPaymentDetail': ['taxPaymentId'],
   'CompanyManagement.TaxRateManagement': ['state'],

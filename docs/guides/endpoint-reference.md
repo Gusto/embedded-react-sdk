@@ -114,7 +114,10 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 |  | PUT | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-tax_requirements-state) |
 | **CompanyManagement.TaxRateManagement** | GET | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements-state) |
 |  | PUT | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-tax_requirements-state) |
-| **CompanyManagement.CompanyForms** | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories) |
+| **CompanyManagement.CompanyFormsFlow** | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories) |
+| **CompanyManagement.DocumentList** | GET | [`/v1/companies/:companyId/forms`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-forms) |
+|  | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories) |
+|  | GET | [`/v1/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-form-pdf) |
 | **CompanyManagement.Dashboard** | GET | [`/v1/companies/:companyId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies) |
 
 ### Flows
@@ -122,6 +125,7 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 | Flow | Blocks included |
 | --- | --- |
 | **CompanyManagement.BankAccountFlow** | CompanyManagement.BankAccountDetail, CompanyOnboarding.BankAccount |
+| **CompanyManagement.CompanyFormsFlow** | CompanyManagement.DocumentList, CompanyOnboarding.DocumentSigner |
 | **CompanyManagement.LocationsFlow** | CompanyManagement.LocationsList, CompanyOnboarding.Locations |
 | **CompanyManagement.StateTaxesFlow** | CompanyManagement.StateTaxesList, CompanyOnboarding.StateTaxes |
 | **CompanyManagement.TaxPaymentsFlow** |  |

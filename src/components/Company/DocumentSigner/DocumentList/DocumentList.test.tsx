@@ -401,4 +401,54 @@ describe('DocumentList', () => {
       expect(screen.getByText('Not signed')).toBeInTheDocument()
     })
   })
+
+  describe('showContinueButton', () => {
+    beforeEach(() => {
+      server.use(
+        handleGetAllSignatories(() =>
+          HttpResponse.json([
+            {
+              uuid: 'signatory-123',
+              first_name: 'John',
+              last_name: 'Doe',
+              email: 'john.doe@example.com',
+              title: 'CEO',
+            },
+          ]),
+        ),
+        handleGetAllCompanyForms(() =>
+          HttpResponse.json([
+            {
+              uuid: 'form-123',
+              title: 'Test Form',
+              name: 'test name',
+              description: 'test description',
+              requires_signing: false,
+            },
+          ]),
+        ),
+      )
+    })
+
+    it('shows the Continue button by default', async () => {
+      render(
+        <GustoTestProvider>
+          <DocumentList companyId="company-123" onEvent={() => {}} />
+        </GustoTestProvider>,
+      )
+
+      expect(await screen.findByRole('button', { name: 'Continue' })).toBeInTheDocument()
+    })
+
+    it('drops the Continue button when showContinueButton is false', async () => {
+      render(
+        <GustoTestProvider>
+          <DocumentList companyId="company-123" onEvent={() => {}} showContinueButton={false} />
+        </GustoTestProvider>,
+      )
+
+      expect(await screen.findByText('Test Form')).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
+    })
+  })
 })
