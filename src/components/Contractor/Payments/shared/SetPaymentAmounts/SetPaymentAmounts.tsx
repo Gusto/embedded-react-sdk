@@ -16,8 +16,6 @@ import { HamburgerMenu } from '@/components/Common/HamburgerMenu'
 import { formatHoursDisplay } from '@/components/Payroll/helpers'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
 
-const ZERO_HOURS_DISPLAY = '0.000'
-
 /**
  * Every string `SetPaymentAmounts` and its edit modal render. There is no default copy or
  * namespace of its own — `SetPaymentAmounts` is `@internal`, so each caller (`CreatePayment`,
@@ -118,7 +116,7 @@ export const SetPaymentAmounts = ({
             render: paymentData => {
               if (paymentData.contractorDetails?.wageType === 'Fixed') return dictionary.na
               const hours = Number(paymentData.hours || '0')
-              return hours ? formatHoursDisplay(hours) : ZERO_HOURS_DISPLAY
+              return formatHoursDisplay(hours)
             },
           },
           {

@@ -11,8 +11,6 @@ import { DataView, Flex } from '@/components/Common'
 import { formatHoursDisplay } from '@/components/Payroll/helpers'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
 
-const ZERO_HOURS_DISPLAY = '0.000'
-
 /**
  * The subset of a contractor payment record `PaymentSummaryBlock` renders. Both
  * `ContractorPaymentForGroup` (post-creation) and `ContractorPaymentForGroupPreview` (pre-creation)
@@ -192,9 +190,9 @@ export const PaymentSummaryBlock = ({
               title: dictionary.hours,
               justify: 'end',
               render: contractorPayment =>
-                contractorPayment.wageType === 'Hourly' && contractorPayment.hours
-                  ? formatHoursDisplay(parseFloat(contractorPayment.hours))
-                  : ZERO_HOURS_DISPLAY,
+                contractorPayment.wageType === 'Fixed'
+                  ? dictionary.notAvailable
+                  : formatHoursDisplay(Number(contractorPayment.hours || '0')),
             },
             {
               title: dictionary.wage,

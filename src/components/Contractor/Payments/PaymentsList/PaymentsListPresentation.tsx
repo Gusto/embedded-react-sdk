@@ -45,7 +45,7 @@ export const PaymentsListPresentation = ({
   onEvent,
   paginationProps,
 }: ContractorPaymentPaymentsListPresentationProps) => {
-  const { Box, Button, Heading, Text, Select, ButtonIcon, Alert } = useComponentContext()
+  const { Box, BoxHeader, Button, Heading, Select, ButtonIcon, Alert } = useComponentContext()
   useI18n('Contractor.Payments.PaymentsList')
   const { t } = useTranslation('Contractor.Payments.PaymentsList')
   const currencyFormatter = useNumberFormatter('currency')
@@ -186,10 +186,10 @@ export const PaymentsListPresentation = ({
         <div className={styles.historicalPaymentCta}>
           <Box
             header={
-              <Flex flexDirection="column" gap={4}>
-                <Text weight="semibold">{t('historicalPaymentCta.title')}</Text>
-                <Text variant="supporting">{t('historicalPaymentCta.description')}</Text>
-              </Flex>
+              <BoxHeader
+                title={t('historicalPaymentCta.title')}
+                description={t('historicalPaymentCta.description')}
+              />
             }
             footer={
               <Button variant="secondary" onClick={onCreateHistoricalPayment}>
