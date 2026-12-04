@@ -126,4 +126,21 @@ describe('PaymentSummaryBlock', () => {
       '$260.00',
     )
   })
+
+  it('formats the contractor pay date', async () => {
+    renderWithProviders(
+      <PaymentSummaryBlock
+        contractorPaymentGroup={contractorPaymentGroup}
+        contractors={contractors}
+        dictionary={dictionary}
+      />,
+    )
+
+    const summaryTable = await screen.findByRole('grid', { name: dictionary.paymentSummaryTitle })
+    const summaryRow = (await within(summaryTable).findAllByRole('row'))[1]
+    assertDefined(summaryRow)
+    expect(
+      getCellByColumnHeader(summaryTable, summaryRow, dictionary.contractorPayDate),
+    ).toHaveTextContent('July 15, 2026')
+  })
 })
