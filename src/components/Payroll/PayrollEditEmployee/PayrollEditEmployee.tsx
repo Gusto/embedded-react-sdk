@@ -9,12 +9,12 @@ import { useQueryClient } from '@tanstack/react-query'
 import { usePayrollsGetSuspense } from '@gusto/embedded-api/react-query/payrollsGet'
 import { usePreparedPayrollData } from '../usePreparedPayrollData'
 import { PREPARE_QUERY_KEY } from '../PayrollConfiguration/usePayrollConfigurationData'
-import { derivePayrollCategory, isOffCyclePayroll, PayrollCategory } from '../payrollTypes'
+import { derivePayrollCategory, PayrollCategory } from '../payrollTypes'
 import { cleanupReimbursements } from '../helpers'
 import { RropPayrollEditEmployee } from '../RropPayrollEditEmployee/RropPayrollEditEmployee'
 import { PayrollEditEmployeePresentation } from './PayrollEditEmployeePresentation'
 import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
-import { componentEvents } from '@/shared/constants'
+import { componentEvents, COMPENSATION_NAME_REIMBURSEMENT } from '@/shared/constants'
 import type { BaseComponentInterface } from '@/components/Base/Base'
 import { BaseComponent } from '@/components/Base/Base'
 import { useComponentDictionary, useI18n } from '@/i18n'
@@ -126,7 +126,6 @@ const Root = ({
   const bankAccounts = bankAccountsList.employeeBankAccounts || []
   const hasDirectDepositSetup = bankAccounts.length > 0
   const payrollCategory = derivePayrollCategory(preparedPayroll ?? {})
-  const usesItemizedReimbursements = !isOffCyclePayroll(payrollCategory)
 
   const transformEmployeeCompensation = ({
     paymentMethod,
@@ -142,19 +141,17 @@ const Root = ({
         const { breakdowns, ...hourlyCompensationWithoutBreakdowns } = hourlyCompensation
         return hourlyCompensationWithoutBreakdowns
       }),
-      fixedCompensations: compensation.fixedCompensations?.map(fixedCompensation => {
-        const { breakdowns, ...fixedCompensationWithoutBreakdowns } = fixedCompensation
-        return fixedCompensationWithoutBreakdowns
-      }),
+      fixedCompensations: compensation.fixedCompensations
+        ?.filter(
+          entry => entry.name?.toLowerCase() !== COMPENSATION_NAME_REIMBURSEMENT.toLowerCase(),
+        )
+        .map(fixedCompensation => {
+          const { breakdowns, ...fixedCompensationWithoutBreakdowns } = fixedCompensation
+          return fixedCompensationWithoutBreakdowns
+        }),
       ...(paymentMethod && paymentMethod !== 'Historical' ? { paymentMethod } : {}),
       memo: compensation.memo || undefined,
-      // Off-cycle payrolls write reimbursements via the legacy fixed_compensations field; the
-      // itemized array gets rejected by the `emb_off_cycle_disable_named_reimbursements` backend
-      // flag (default-on globally, expected removal 2026-09-01).
-      // TODO(post-2026-09-01): drop the branch once the flag is gone.
-      ...(usesItemizedReimbursements && reimbursements
-        ? { reimbursements: cleanupReimbursements(reimbursements) }
-        : {}),
+      ...(reimbursements ? { reimbursements: cleanupReimbursements(reimbursements) } : {}),
     }
   }
 
