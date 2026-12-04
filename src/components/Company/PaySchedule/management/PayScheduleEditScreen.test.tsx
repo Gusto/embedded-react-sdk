@@ -73,6 +73,62 @@ describe('PayScheduleEditScreen', () => {
     )
   })
 
+  it('renders a rejected preview and recovers when the new anchor is corrected', async () => {
+    const user = userEvent.setup()
+    const message = 'Choose a later first pay date to allow time for processing.'
+    const previewResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      if (new URL(request.url).searchParams.get('anchor_pay_date') === '2026-05-01') {
+        return HttpResponse.json(
+          {
+            errors: [
+              {
+                error_key: 'anchor_pay_date',
+                category: 'invalid_attribute_value',
+                message,
+              },
+            ],
+          },
+          { status: 422 },
+        )
+      }
+      return HttpResponse.json(
+        await getFixture('get-v1-companies-company_id-pay_schedules-preview'),
+      )
+    })
+    server.use(
+      http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules`, () =>
+        HttpResponse.json([]),
+      ),
+      http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules/preview`, previewResolver),
+    )
+    renderPaySchedule()
+
+    expect(await screen.findByRole('heading', { name: /add pay schedule/i })).toBeInTheDocument()
+    expect(
+      screen.getByText('Complete all the required fields to see a preview of your pay schedule.'),
+    ).toBeInTheDocument()
+    expect(previewResolver).not.toHaveBeenCalled()
+
+    const payDateInput = screen.getByRole('group', { name: 'First pay date' })
+    await user.type(within(payDateInput).getByRole('spinbutton', { name: /month/i }), '05')
+    await user.type(within(payDateInput).getByRole('spinbutton', { name: /day/i }), '01')
+    await user.type(within(payDateInput).getByRole('spinbutton', { name: /year/i }), '2026')
+    const endDateInput = screen.getByRole('group', { name: 'First pay period end date' })
+    await user.type(within(endDateInput).getByRole('spinbutton', { name: /month/i }), '04')
+    await user.type(within(endDateInput).getByRole('spinbutton', { name: /day/i }), '24')
+    await user.type(within(endDateInput).getByRole('spinbutton', { name: /year/i }), '2026')
+
+    expect(await screen.findByText(message, { selector: 'p' })).toBeInTheDocument()
+    await user.click(within(payDateInput).getByRole('spinbutton', { name: /day/i }))
+    await user.keyboard('{ArrowUp}{Tab}')
+
+    expect(await screen.findByText('Payday')).toBeInTheDocument()
+    expect(screen.queryByText(message, { selector: 'p' })).toBeNull()
+    const lastCall = previewResolver.mock.lastCall
+    if (!lastCall) throw new Error('Expected a corrected preview request')
+    expect(new URL(lastCall[0].request.url).searchParams.get('anchor_pay_date')).toBe('2026-05-02')
+  })
+
   it('renders the pay schedule overview', async () => {
     renderPaySchedule({ enableAutoPilot: true, enableMultipleSchedules: true })
 

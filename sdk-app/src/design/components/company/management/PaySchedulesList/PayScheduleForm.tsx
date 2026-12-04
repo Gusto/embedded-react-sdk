@@ -193,6 +193,7 @@ export function PayScheduleForm({
   const previewQuery = usePaySchedulesGetPreview(
     {
       companyId,
+      payScheduleUuid: existing?.uuid,
       frequency: frequency as PayScheduleFrequency,
       ...(rfcAnchorPay && { anchorPayDate: rfcAnchorPay }),
       ...(rfcAnchorEnd && { anchorEndOfPayPeriod: rfcAnchorEnd }),
