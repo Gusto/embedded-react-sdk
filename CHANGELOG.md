@@ -1,5 +1,54 @@
 # Changelog
 
+## [0.61.0](https://github.com/Gusto/embedded-react-sdk/compare/v0.60.1...v0.61.0) (2026-12-04)
+
+### ⚠ BREAKING CHANGES
+
+- Remove the single-card `EmployeeManagement` wrappers `Profile`, `HomeAddress`, `WorkAddress`, `FederalTaxes`, `StateTaxes`, `Documents`, `Deductions`, `PaymentMethod`, and `Compensation` ([#3257](https://github.com/Gusto/embedded-react-sdk/issues/3257)). Each wrapper swapped its own card for its form with no awareness of the cards around it, so two of them could not share a page.
+
+  **Migration:** render `EmployeeManagement.DashboardFlow` for the full employee experience, or render the exported card (for example `HomeAddressCard`) and show its edit form (for example `HomeAddressEditForm`) when the card emits its `*Requested` event, returning to the card on the form's submit or cancel event.
+
+  ```tsx
+  // Before
+  <EmployeeManagement.HomeAddress employeeId={employeeId} onEvent={onEvent} />
+
+  // After
+  <EmployeeManagement.DashboardFlow employeeId={employeeId} onEvent={onEvent} />
+  ```
+
+  - Rendering a success alert after a save is now up to you. `DashboardFlow` still shows its own.
+  - The `employee/management/{profile,stateTaxes,paymentMethod,deductions,federalTaxes,compensation}/alertDismissed` events are removed.
+  - The `alerts.*` translation keys in the `Employee.Management.Profile`, `StateTaxes`, `PaymentMethod`, `Deductions`, `FederalTaxes`, and `Compensation` namespaces are removed, so dictionary overrides that set them no longer have any effect. `DashboardFlow`'s alerts use the `Employee.Dashboard` namespace and are unchanged.
+  - `PaymentMethod`'s `initialState` and `isAdmin` props have no direct replacement. For `initialState`, render the matching block directly: `PaymentMethodCard` for `'list'`, `PaymentMethodBankForm` for `'add'`, and `PaymentMethodSplitForm` for `'split'`. `isAdmin` was never read, so dropping it changes nothing.
+  - For `Compensation`, render `CompensationCard` and show `CompensationEditForm`, `CompensationAddJobForm`, `CompensationAddAnotherJobForm`, or `CompensationHistory` for the card's matching `*Requested` event.
+
+- `PayrollList` is now backed by the public `usePayrollList` hook, and the `payrollListHooks` unstable feature flag and `UNSTABLE_PayrollList` component are removed ([#2893](https://github.com/Gusto/embedded-react-sdk/issues/2893)). Use `PayrollList` directly.
+
+### Features & Enhancements
+
+- Add the public `usePayrollList` hook, which exposes the payroll list's data, status, and `onSkip` / `onDelete` actions so you can build your own payroll list UI ([#2893](https://github.com/Gusto/embedded-react-sdk/issues/2893)). Every query error now reaches `errorHandling`, so `retryQueries` refetches as expected, and the `payroll/skipped` and `payroll/deleted` events now include the affected payroll in their payload.
+- Reshape the alpha `CompanyManagement` blocks to follow the dashboard component architecture ([#3250](https://github.com/Gusto/embedded-react-sdk/issues/3250), [#3256](https://github.com/Gusto/embedded-react-sdk/issues/3256), [#3258](https://github.com/Gusto/embedded-react-sdk/issues/3258)):
+  - Add `PayScheduleFlow`, `PayScheduleOverview`, `PayScheduleEditForm`, `PayScheduleCreateForm`, `PayScheduleAssignmentTypeSelect`, and `PayScheduleAssignmentForm`.
+  - Add `LocationsFlow`, `LocationsList`, and `LocationForm`. `LocationsList` takes an opt-in `showContinueButton` prop.
+  - Add `IndustryEditForm`, `FederalTaxesEditForm`, and `SignatoryEditForm`.
+  - Remove the orchestrated `CompanyManagement.PaySchedule`, `Industry`, `FederalTaxes`, `Signatory`, and `Locations` blocks and the standalone `PayScheduleAssignment` wizard they replace.
+
+### Fixes
+
+- Fix several issues found in test fest for the Company Settings dashboard ([#3247](https://github.com/Gusto/embedded-react-sdk/issues/3247)):
+  - Show a 9-digit message for invalid bank routing and account numbers.
+  - Preselect the signatory title when the API returns it in a different casing.
+  - Format tax rate and percent columns as percentages in rate history.
+  - Show the company addresses list with the standard street formatting.
+  - Add a back arrow to "Back to tax payments".
+  - Add an empty state to "Manage tax rates" when a state has no rate groups.
+- Show a readable name for every backend tax code in the tax liabilities table instead of the raw code ([#3247](https://github.com/Gusto/embedded-react-sdk/issues/3247), [#3280](https://github.com/Gusto/embedded-react-sdk/issues/3280))
+
+### Chores & Maintenance
+
+- Bump `@hookform/resolvers` and dev dependencies (`react-router-dom`, `@commitlint/cli`, `@commitlint/config-conventional`, `@storybook/addon-docs`, `@storybook/addon-onboarding`, `cspell`, `markdownlint-cli2`, `typescript-eslint`, `vite-plugin-checker`)
+- Sync translations from Lokalise ([#3282](https://github.com/Gusto/embedded-react-sdk/issues/3282))
+
 ## [0.60.1](https://github.com/Gusto/embedded-react-sdk/compare/v0.60.0...v0.60.1) (2026-12-02)
 
 ### Fixes
