@@ -361,15 +361,6 @@ Props for [PolicySettingsPresentation](#policysettingspresentation).
 | `isPending?` | `boolean` | Whether a submit is in flight. Disables the back button and shows a loading state on the continue button. |
 | `mode?` | `"edit"` \| `"create"` | Whether the form is being used to create a new policy or edit an existing one. Defaults to create. |
 
-<br />
-
-### Endpoints
-
-| Method | Path |
-| --- | --- |
-| GET | [`/v1/time_off_policies/:timeOffPolicyUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-time_off_policies-time_off_policy_uuid) |
-| PUT | [`/v1/time_off_policies/:timeOffPolicyUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid) |
-
 ***
 
 <a id="policytypeselector"></a>
@@ -492,17 +483,6 @@ up the callbacks. The corresponding container component is [TimeOffPolicyDetail]
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `input` | [`TimeOffPolicyDetailPresentationProps`](#timeoffpolicydetailpresentationprops) | See [TimeOffPolicyDetailPresentationProps](#timeoffpolicydetailpresentationprops). |
-
-<br />
-
-### Endpoints
-
-| Method | Path |
-| --- | --- |
-| GET | [`/v1/companies/:companyId/employees`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-employees) |
-| GET | [`/v1/time_off_policies/:timeOffPolicyUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-time_off_policies-time_off_policy_uuid) |
-| PUT | [`/v1/time_off_policies/:timeOffPolicyUuid/balance`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid-balance) |
-| PUT | [`/v1/time_off_policies/:timeOffPolicyUuid/remove_employees`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid-remove_employees) |
 
 ***
 

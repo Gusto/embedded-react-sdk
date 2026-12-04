@@ -12,6 +12,11 @@ import { fileURLToPath } from 'url'
 import { spawnSync } from 'child_process'
 import { Project, SourceFile, SyntaxKind } from 'ts-morph'
 import { DOMAINS } from '../typedoc/typedoc-custom/router.config'
+import {
+  isInSiblingBlock,
+  parseBarrelExports,
+  resolveExportEntryFile,
+} from './endpointInventoryDiscovery'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -59,6 +64,8 @@ interface FlowEntry {
 interface BlockMapping {
   blockName: string
   componentDir: string
+  /** File that declares the exported component; its imports define the block's endpoints. */
+  entryFile: string | undefined
   /** true if the namespace itself is annotated as deprecated in index.ts */
   namespaceDeprecated: boolean
   /** true if the specific export within the barrel file is annotated as deprecated */
@@ -254,6 +261,10 @@ function walkDir(dir: string): string[] {
   return results
 }
 
+function resolvesInside(sourceFile: SourceFile | undefined, dir: string): boolean {
+  return !!sourceFile && sourceFile.getFilePath().startsWith(dir + '/')
+}
+
 function collectTransitiveApiImports(
   project: Project,
   entryFilePaths: string[],
@@ -269,19 +280,21 @@ function collectTransitiveApiImports(
       if (!name.startsWith('_')) funcNames.add(name)
     } else if (spec.startsWith('@gusto/embedded-api/funcs/')) {
       funcNames.add(spec.slice('@gusto/embedded-api/funcs/'.length))
-    } else if (spec.startsWith('.') || spec.startsWith('@/hooks/')) {
+    } else if (
+      spec.startsWith('.') ||
+      spec.startsWith('@/hooks/') ||
+      (spec.startsWith('@/components/') && resolvesInside(getResolved(), componentDir))
+    ) {
       // Follow relative imports (catches ../shared/ hooks) and cross-cutting utility hooks.
-      // Deliberately skip @/components/, @/contexts/, @/helpers/ etc. to avoid
-      // cascading through UI primitives and cross-domain components.
-      // Also stop at other blocks' directories so flow orchestrators don't absorb
-      // their sub-blocks' endpoints (those are already inventoried separately).
+      // Deliberately skip @/components/ outside this block's own folder, plus @/contexts/,
+      // @/helpers/ etc., to avoid cascading through UI primitives and cross-domain components.
+      // Also stop at sibling blocks' directories so a flow doesn't absorb the endpoints of
+      // blocks it links to (those are inventoried separately). See isInSiblingBlock.
       const resolved = getResolved()
       if (!resolved) return
       const targetPath = resolved.getFilePath()
       if (!targetPath.startsWith(SRC_DIR + '/')) return
-      const isOtherBlock = [...otherBlockDirs].some(
-        dir => dir !== componentDir && targetPath.startsWith(dir + '/'),
-      )
+      const isOtherBlock = isInSiblingBlock(targetPath, componentDir, otherBlockDirs)
       if (!isOtherBlock) visitFile(targetPath)
     }
   }
@@ -364,6 +377,7 @@ function parseNamespaceExports(): Map<string, NamespaceInfo> {
 interface ComponentExport {
   importPath: string
   deprecated: boolean
+  barrelPath: string
 }
 
 function parseComponentExports(domainDir: string): Map<string, ComponentExport> {
@@ -378,17 +392,8 @@ function parseComponentExports(domainDir: string): Map<string, ComponentExport> 
   for (const barrelPath of possibleBarrelFiles) {
     try {
       const content = readFileSync(barrelPath, 'utf-8')
-      // Optionally captures a /** @deprecated */ JSDoc comment that may precede the export.
-      // export { EmployeeDocuments as Documents } from './Documents'  →
-      //   nameToken = "EmployeeDocuments as Documents"
-      //   importPath = "./Documents"
-      // Uses the alias when present so the map key matches the public export name.
-      const exportPattern =
-        /(\/\*\*[\s\S]*?@deprecated[\s\S]*?\*\/\s*)?export\s+\{\s*(\w+(?:\s+as\s+\w+)?)[^}]*?\}\s+from\s+['"](\.[^'"]+)['"]/g
-      for (const [_fullMatch, jsdoc, nameToken, importPath] of content.matchAll(exportPattern)) {
-        const asIndex = nameToken.indexOf(' as ')
-        const componentName = asIndex >= 0 ? nameToken.slice(asIndex + 4).trim() : nameToken.trim()
-        exports.set(componentName, { importPath, deprecated: !!jsdoc })
+      for (const { componentName, importPath, deprecated } of parseBarrelExports(content)) {
+        exports.set(componentName, { importPath, deprecated, barrelPath })
       }
       break
     } catch {
@@ -422,6 +427,7 @@ function discoverBlocks(): {
 } {
   const blocks: BlockMapping[] = []
   const namespaces = parseNamespaceExports()
+  const project = createApiProject()
   const deprecatedNamespaces = new Map<string, string>()
 
   for (const [namespaceName, namespaceInfo] of namespaces.entries()) {
@@ -433,12 +439,13 @@ function discoverBlocks(): {
 
     for (const [
       componentName,
-      { importPath, deprecated: exportDeprecated },
+      { importPath, deprecated: exportDeprecated, barrelPath },
     ] of componentExports.entries()) {
       const componentDir = resolveComponentDirectory(domainDir, importPath)
       blocks.push({
         blockName: `${namespaceName}.${componentName}`,
         componentDir,
+        entryFile: resolveExportEntryFile(project, barrelPath, componentName),
         namespaceDeprecated: nsDeprecated,
         exportDeprecated,
       })
@@ -741,11 +748,26 @@ function deriveInventory(): DerivationResult {
   const funcLookup = buildFuncLookup(project)
   const { blocks: blockMappings } = discoverBlocks()
   const allBlockDirs = new Set(blockMappings.map(m => m.componentDir))
+  const blocksPerDir = new Map<string, number>()
+  for (const { componentDir } of blockMappings) {
+    blocksPerDir.set(componentDir, (blocksPerDir.get(componentDir) ?? 0) + 1)
+  }
 
   const blocks: Record<string, BlockEntry> = {}
 
-  for (const { blockName, componentDir } of blockMappings) {
-    const files = walkDir(componentDir)
+  for (const { blockName, componentDir, entryFile } of blockMappings) {
+    // When several exports share one directory (a card and its edit form behind one barrel),
+    // walking the whole directory would credit every block with every sibling's endpoints.
+    // Start from the file that declares the export instead.
+    const sharesDirectory = (blocksPerDir.get(componentDir) ?? 0) > 1
+    if (sharesDirectory && !entryFile) {
+      throw new Error(
+        `Could not resolve the declaring file for ${blockName}. It shares ${relative(ROOT, componentDir)} ` +
+          'with other exports, so walking the whole folder would credit it with their endpoints. ' +
+          'Export it as a function or const declaration.',
+      )
+    }
+    const files = sharesDirectory && entryFile ? [entryFile] : walkDir(componentDir)
     const funcNames = collectTransitiveApiImports(project, files, componentDir, allBlockDirs)
 
     const endpoints: Endpoint[] = []

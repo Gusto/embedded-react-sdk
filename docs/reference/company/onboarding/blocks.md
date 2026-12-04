@@ -716,6 +716,16 @@ _Inherits `children`, `className`, `FallbackComponent`, `LoaderComponent` from [
 | `company/forms/sign/back` | Fired when the user navigates back from the signature form | — |
 | `company/forms/sign/done` | Fired when the form signing process is complete | — |
 
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/forms/:formId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-form) |
+| GET | [`/v1/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-form-pdf) |
+| PUT | [`/v1/forms/:formId/sign`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-company-form-sign) |
+
 ***
 
 <a id="statetaxes"></a>
