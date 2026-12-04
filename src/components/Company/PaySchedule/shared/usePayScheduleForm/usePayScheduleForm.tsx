@@ -370,11 +370,23 @@ export function usePayScheduleForm({
   const formattedAnchorPayDate = formatWatchedDate(watchedAnchorPayDate)
   const formattedAnchorEndOfPayPeriod = formatWatchedDate(watchedAnchorEndOfPayPeriod)
 
-  const previewEnabled = Boolean(formattedAnchorPayDate && formattedAnchorEndOfPayPeriod)
+  const showCustomTwicePerMonth = watchedFrequency === 'Twice per month'
+  const showDay1 =
+    watchedFrequency === 'Monthly' ||
+    (watchedFrequency === 'Twice per month' && watchedCustomTwicePerMonth === 'custom')
+  const showDay2 = watchedFrequency === 'Twice per month' && watchedCustomTwicePerMonth === 'custom'
+
+  const previewEnabled = Boolean(
+    formattedAnchorPayDate &&
+    formattedAnchorEndOfPayPeriod &&
+    (!showDay1 || watchedDay1) &&
+    (!showDay2 || watchedDay2),
+  )
 
   const previewQuery = usePaySchedulesGetPreview(
     {
       companyId,
+      payScheduleUuid: currentPaySchedule?.uuid,
       frequency: watchedFrequency,
       ...(formattedAnchorPayDate && { anchorPayDate: new RFCDate(formattedAnchorPayDate) }),
       ...(formattedAnchorEndOfPayPeriod && {
@@ -401,14 +413,10 @@ export function usePayScheduleForm({
     setError: setSubmitError,
   } = useBaseSubmit('PayScheduleForm')
 
-  const queries = payScheduleId ? [payScheduleQuery, paymentConfigsQuery] : [paymentConfigsQuery]
+  const queries = payScheduleId
+    ? [payScheduleQuery, paymentConfigsQuery, previewQuery]
+    : [paymentConfigsQuery, previewQuery]
   const errorHandling = composeErrorHandler(queries, { submitError, setSubmitError })
-
-  const showCustomTwicePerMonth = watchedFrequency === 'Twice per month'
-  const showDay1 =
-    watchedFrequency === 'Monthly' ||
-    (watchedFrequency === 'Twice per month' && watchedCustomTwicePerMonth === 'custom')
-  const showDay2 = watchedFrequency === 'Twice per month' && watchedCustomTwicePerMonth === 'custom'
 
   const baseMetadata = useDeriveFieldsMetadata(metadataConfig, formMethods.control)
   const fieldsMetadata = buildPayScheduleFieldsMetadata(baseMetadata)
