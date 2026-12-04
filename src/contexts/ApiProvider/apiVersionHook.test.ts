@@ -9,7 +9,7 @@ describe('apiVersionHook', () => {
 
     const modifiedRequest = apiVersionHook.beforeRequest(mockContext, mockRequest) as Request
 
-    expect(modifiedRequest.headers.get('X-Gusto-API-Version')).toBe('2026-06-15')
+    expect(modifiedRequest.headers.get('X-Gusto-API-Version')).toBe('2026-12-01')
   })
 
   test('sets X-Gusto-SDK-Version header to the package name and version', () => {
@@ -31,7 +31,7 @@ describe('apiVersionHook', () => {
 
     const modifiedRequest = apiVersionHook.beforeRequest(mockContext, mockRequest) as Request
 
-    expect(modifiedRequest.headers.get('X-Gusto-API-Version')).toBe('2026-06-15')
+    expect(modifiedRequest.headers.get('X-Gusto-API-Version')).toBe('2026-12-01')
   })
 
   test('preserves other headers', () => {
@@ -47,7 +47,7 @@ describe('apiVersionHook', () => {
 
     expect(modifiedRequest.headers.get('Authorization')).toBe('Bearer test-token')
     expect(modifiedRequest.headers.get('Content-Type')).toBe('application/json')
-    expect(modifiedRequest.headers.get('X-Gusto-API-Version')).toBe('2026-06-15')
+    expect(modifiedRequest.headers.get('X-Gusto-API-Version')).toBe('2026-12-01')
   })
 
   test('returns the same request object', () => {
