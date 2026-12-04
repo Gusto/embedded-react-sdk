@@ -848,8 +848,6 @@ Translation keys for the `Company.Management.Locations` i18n namespace.
 
 | Property |
 | ------ |
-| <a id="property-companymanagementlocationsalerts"></a> `alerts` |
-| `alerts.locationsUpdated` |
 | <a id="property-companymanagementlocationscard"></a> `card` |
 | `card.addressColumn` |
 | `card.designationsColumn` |
@@ -862,8 +860,6 @@ Translation keys for the `Company.Management.Locations` i18n namespace.
 | `card.manageAriaLabel` |
 | `card.manageCta` |
 | `card.title` |
-| <a id="property-companymanagementlocationsheader"></a> `header` |
-| `header.backCta` |
 
 ***
 
@@ -970,9 +966,6 @@ Translation keys for the `Company.Management.PayScheduleAssignment` i18n namespa
 | `reviewStep.noTransitionNeeded` | `"No transition needed"` |
 | `reviewStep.payFrequencyLabel` | `"New pay frequency"` |
 | `reviewStep.transitionPayPeriodLabel` | `"Transition pay period"` |
-| <a id="property-companymanagementpayscheduleassignmentscheduleform"></a> `scheduleForm` | |
-| `scheduleForm.anchorEndOfPayPeriodDescription` | `"The last date of the first pay period; can be the same as the first pay date."` |
-| `scheduleForm.payrollDeadline` | `"Run payroll by"` |
 | <a id="property-companymanagementpayscheduleassignmentschedulestep"></a> `scheduleStep` | |
 | `scheduleStep.addPayScheduleCta` | `"Add pay schedule"` |
 | `scheduleStep.heading` | `"Assign employees"` |
@@ -1123,11 +1116,44 @@ Translation keys for the `Company.Management.TaxPaymentDetail` i18n namespace.
 | `liabilities.payrollColumn` | `"Payroll"` |
 | `liabilities.tableLabel` | `"Tax liabilities"` |
 | `liabilities.taxCodes` | |
+| `liabilities.taxCodes.CCC` | `"Child care contribution (employee)"` |
+| `liabilities.taxCodes.CNTY` | `"County tax"` |
+| `liabilities.taxCodes.ER_CCC` | `"Child care contribution (employer)"` |
+| `liabilities.taxCodes.ER_CRED` | `"Employer credit"` |
+| `liabilities.taxCodes.ER_EHT` | `"Head tax (employer)"` |
+| `liabilities.taxCodes.ER_EMAC` | `"Massachusetts medical assistance contributions (employer)"` |
+| `liabilities.taxCodes.ER_EMACS` | `"Massachusetts medical assistance contributions, supplemental (employer)"` |
+| `liabilities.taxCodes.ER_FICA` | `"Social Security tax (employer)"` |
+| `liabilities.taxCodes.ER_FLI` | `"Family leave insurance (employer)"` |
+| `liabilities.taxCodes.ER_FUTA` | `"Federal unemployment tax (FUTA)"` |
+| `liabilities.taxCodes.ER_MEDI` | `"Medicare tax (employer)"` |
+| `liabilities.taxCodes.ER_MLI` | `"Medical leave insurance (employer)"` |
+| `liabilities.taxCodes.ER_POP` | `"Percentage of payroll tax (employer)"` |
+| `liabilities.taxCodes.ER_SDI` | `"State disability insurance (employer)"` |
+| `liabilities.taxCodes.ER_SUTA` | `"State unemployment tax (SUTA)"` |
+| `liabilities.taxCodes.ER_SUTA_SC` | `"State employment taxes and assessments"` |
+| `liabilities.taxCodes.ER_TRANS` | `"Transit tax (employer)"` |
+| `liabilities.taxCodes.ER_WC` | `"Workers' compensation (employer)"` |
+| `liabilities.taxCodes.FICA` | `"Social Security tax (employee)"` |
 | `liabilities.taxCodes.FIT` | `"Federal income tax"` |
-| `liabilities.taxCodes.FUTA` | `"Federal unemployment tax"` |
-| `liabilities.taxCodes.SDI` | `"State disability insurance"` |
+| `liabilities.taxCodes.FLI` | `"Family leave insurance (employee)"` |
+| `liabilities.taxCodes.JEDD` | `"Joint economic development district tax"` |
+| `liabilities.taxCodes.LTI` | `"Long term insurance tax"` |
+| `liabilities.taxCodes.MEDI` | `"Medicare tax (employee)"` |
+| `liabilities.taxCodes.MEDI2` | `"Additional Medicare tax (employee)"` |
+| `liabilities.taxCodes.MHT` | `"Mental health tax"` |
+| `liabilities.taxCodes.MLI` | `"Medical leave insurance (employee)"` |
+| `liabilities.taxCodes.OLF` | `"Occupational license fee"` |
+| `liabilities.taxCodes.OLTS` | `"Occupational license tax for schools"` |
+| `liabilities.taxCodes.SCHL` | `"School district tax"` |
+| `liabilities.taxCodes.SCT` | `"Senior citizen tax"` |
+| `liabilities.taxCodes.SDI` | `"State disability insurance (employee)"` |
 | `liabilities.taxCodes.SIT` | `"State income tax"` |
-| `liabilities.taxCodes.SUI` | `"State unemployment insurance"` |
+| `liabilities.taxCodes.SITCD` | `"State income tax compensation deduction"` |
+| `liabilities.taxCodes.SST` | `"Supportive services tax"` |
+| `liabilities.taxCodes.SUI` | `"State unemployment insurance (employee)"` |
+| `liabilities.taxCodes.TRANS` | `"Transit tax (employee)"` |
+| `liabilities.taxCodes.WC` | `"Workers' compensation (employee)"` |
 | `liabilities.taxIdColumn` | `"Tax"` |
 | `liabilities.title` | `"Tax liabilities"` |
 | <a id="property-companymanagementtaxpaymentdetailnotavailable"></a> `notAvailable` | `"—"` |
@@ -4044,8 +4070,6 @@ Translation keys for the `Employee.Management.Compensation` i18n namespace.
 | <a id="property-employeemanagementcompensationaddjobtitle"></a> `addJobTitle` | `"Add a job"` |
 | <a id="property-employeemanagementcompensationadjustforminimumwage"></a> `adjustForMinimumWage` | `"Adjust for minimum wage"` |
 | <a id="property-employeemanagementcompensationadjustforminimumwagedescription"></a> `adjustForMinimumWageDescription` | `"Determines whether the compensation should be adjusted for minimum wage. Only applies to Nonexempt employees."` |
-| <a id="property-employeemanagementcompensationalerts"></a> `alerts` | |
-| `alerts.jobAdded` | `"Job successfully added."` |
 | <a id="property-employeemanagementcompensationcancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementcompensationcancelnewjobcta"></a> `cancelNewJobCta` | `"Cancel"` |
 | <a id="property-employeemanagementcompensationcard"></a> `card` | |
@@ -4200,10 +4224,6 @@ Translation keys for the `Employee.Management.Deductions` i18n namespace.
 | Property | Default value |
 | ------ | ------ |
 | <a id="property-employeemanagementdeductionsadddeductioncta"></a> `addDeductionCta` | `"Add deduction"` |
-| <a id="property-employeemanagementdeductionsalerts"></a> `alerts` | |
-| `alerts.deductionAdded` | `"Deduction successfully added."` |
-| `alerts.deductionDeleted` | `"Deduction successfully deleted."` |
-| `alerts.deductionUpdated` | `"Deduction successfully updated."` |
 | <a id="property-employeemanagementdeductionsamountperpaycheck"></a> `amountPerPaycheck` | `"{{value}} per paycheck"` |
 | <a id="property-employeemanagementdeductionscolumns"></a> `columns` | |
 | `columns.deduction` | `"Deduction"` |
@@ -4396,8 +4416,6 @@ Translation keys for the `Employee.Management.FederalTaxes` i18n namespace.
 
 | Property | Default value |
 | ------ | ------ |
-| <a id="property-employeemanagementfederaltaxesalerts"></a> `alerts` | |
-| `alerts.federalTaxesUpdated` | `"Federal tax settings successfully updated."` |
 | <a id="property-employeemanagementfederaltaxescancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementfederaltaxescard"></a> `card` | |
 | `card.deductions` | `"Deductions"` |
@@ -4520,10 +4538,6 @@ Translation keys for the `Employee.Management.PaymentMethod` i18n namespace.
 | <a id="property-employeemanagementpaymentmethodaccounttypecolumn"></a> `accountTypeColumn` | `"Account type"` |
 | <a id="property-employeemanagementpaymentmethodaddanothercta"></a> `addAnotherCta` | `"Add another bank account"` |
 | <a id="property-employeemanagementpaymentmethodaddbankaccountcta"></a> `addBankAccountCta` | `"Add bank account"` |
-| <a id="property-employeemanagementpaymentmethodalerts"></a> `alerts` | |
-| `alerts.bankAccountAdded` | `"Bank account successfully added."` |
-| `alerts.bankAccountDeleted` | `"Bank account successfully deleted."` |
-| `alerts.splitUpdated` | `"Split payment successfully updated."` |
 | <a id="property-employeemanagementpaymentmethodbankaccountslistlabel"></a> `bankAccountsListLabel` | `"List of employee bank accounts"` |
 | <a id="property-employeemanagementpaymentmethodchecklabel"></a> `checkLabel` | `"Check"` |
 | <a id="property-employeemanagementpaymentmethoddeletebankaccountcta"></a> `deleteBankAccountCta` | `"Delete"` |
@@ -4634,8 +4648,6 @@ Translation keys for the `Employee.Management.Profile` i18n namespace.
 
 | Property | Default value |
 | ------ | ------ |
-| <a id="property-employeemanagementprofilealerts"></a> `alerts` | |
-| `alerts.profileUpdated` | `"Profile updated"` |
 | <a id="property-employeemanagementprofiledateofbirth"></a> `dateOfBirth` | `"Date of birth"` |
 | <a id="property-employeemanagementprofileeditcta"></a> `editCta` | `"Edit"` |
 | <a id="property-employeemanagementprofileeditctalabel"></a> `editCtaLabel` | `"Edit basic details"` |
@@ -4674,8 +4686,6 @@ Translation keys for the `Employee.Management.StateTaxes` i18n namespace.
 
 | Property | Default value |
 | ------ | ------ |
-| <a id="property-employeemanagementstatetaxesalerts"></a> `alerts` | |
-| `alerts.stateTaxesUpdated` | `"Successfully updated state tax settings."` |
 | <a id="property-employeemanagementstatetaxescancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-employeemanagementstatetaxescard"></a> `card` | |
 | `card.editCta` | `"Edit"` |

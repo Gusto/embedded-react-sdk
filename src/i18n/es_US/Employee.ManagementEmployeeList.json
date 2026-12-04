@@ -1,10 +1,14 @@
 {
   "backToListCta": "Volver a empleados",
-  "cancelCta": "Cancelar incorporación",
+  "cancelSelfOnboardingDialog": {
+    "cancelCta": "Volver",
+    "description": "{{name}} no podrá completar la incorporación por su cuenta. Deberá completar la incorporación por esta persona o enviar una nueva invitación.",
+    "title": "¿Cancelar la incorporación por cuenta propia?"
+  },
+  "continueOnboardingCta": "Continuar con la incorporación",
   "deleteDialog": {
     "confirmCta": "Eliminar empleado",
-    "description": "Esto eliminará permanentemente a este empleado de tu cuenta. Esta acción no se puede deshacer.",
-    "title": "¿Cancelar la incorporación del empleado?"
+    "description": "Esto eliminará permanentemente a este empleado de tu cuenta. Esta acción no se puede deshacer."
   },
   "dismissCta": "Despedir empleado",
   "employeeListLabel": "Lista de empleados",
@@ -22,8 +26,10 @@
       "title": "No hay empleados en incorporación"
     }
   },
-  "hamburgerTitle": "Menú de acciones del empleado",
   "lastDayLabel": "Último día",
+  "pendingDismissalBadge": "Último día {{date}}",
+  "pendingDismissalLabel": "Despido pendiente",
+  "reviewCta": "Revisar empleado",
   "tabs": {
     "active": "Activo",
     "dismissed": "Descartado",

@@ -95,7 +95,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `COMPANY_MANAGEMENT_LOCATIONS_EDIT_CANCELLED` | `"company/management/locations/editCancelled"` |
 | `COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED` | `"company/management/locations/editRequested"` |
 | `COMPANY_MANAGEMENT_LOCATIONS_UPDATED` | `"company/management/locations/updated"` |
-| `COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_CANCELLED` | `"company/management/paySchedule/editCancelled"` |
 | `COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED` | `"company/management/paySchedule/editRequested"` |
 | `COMPANY_MANAGEMENT_SIGNATORY_ALERT_DISMISSED` | `"company/management/signatory/alertDismissed"` |
 | `COMPANY_MANAGEMENT_SIGNATORY_EDIT_CANCELLED` | `"company/management/signatory/editCancelled"` |
@@ -238,7 +237,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_ADD_ANOTHER_JOB_FORM_SUBMITTED` | `"employee/management/compensation/addAnotherJobForm/submitted"` |
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_ADD_JOB_FORM_CANCELLED` | `"employee/management/compensation/addJobForm/cancelled"` |
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_ADD_JOB_FORM_SUBMITTED` | `"employee/management/compensation/addJobForm/submitted"` |
-| `EMPLOYEE_MANAGEMENT_COMPENSATION_ALERT_DISMISSED` | `"employee/management/compensation/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_ADD_ANOTHER_REQUESTED` | `"employee/management/compensation/card/addAnotherRequested"` |
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_ADD_REQUESTED` | `"employee/management/compensation/card/addRequested"` |
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_CHANGE_CANCELLED` | `"employee/management/compensation/card/changeCancelled"` |
@@ -249,7 +247,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_EDIT_FORM_SUBMITTED` | `"employee/management/compensation/editForm/submitted"` |
 | `EMPLOYEE_MANAGEMENT_COMPENSATION_HISTORY_CLOSED` | `"employee/management/compensation/history/closed"` |
 | `EMPLOYEE_MANAGEMENT_CONTINUE_ONBOARDING` | `"employee/management/continueOnboarding"` |
-| `EMPLOYEE_MANAGEMENT_DEDUCTIONS_ALERT_DISMISSED` | `"employee/management/deductions/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_CARD_ADD_REQUESTED` | `"employee/management/deductions/card/addRequested"` |
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_CARD_DELETED` | `"employee/management/deductions/card/deleted"` |
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_CARD_EDIT_REQUESTED` | `"employee/management/deductions/card/editRequested"` |
@@ -257,7 +254,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_CREATED` | `"employee/management/deductions/editForm/created"` |
 | `EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_UPDATED` | `"employee/management/deductions/editForm/updated"` |
 | `EMPLOYEE_MANAGEMENT_DOCUMENTS_CARD_VIEW_REQUESTED` | `"employee/management/documents/card/viewRequested"` |
-| `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_ALERT_DISMISSED` | `"employee/management/federalTaxes/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_CARD_EDIT_REQUESTED` | `"employee/management/federalTaxes/card/editRequested"` |
 | `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_CANCELLED` | `"employee/management/federalTaxes/editForm/cancelled"` |
 | `EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_SUBMITTED` | `"employee/management/federalTaxes/editForm/submitted"` |
@@ -266,7 +262,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_HOME_ADDRESS_EDIT_CANCELLED` | `"employee/management/homeAddress/editCancelled"` |
 | `EMPLOYEE_MANAGEMENT_HOME_ADDRESS_EDIT_REQUESTED` | `"employee/management/homeAddress/editRequested"` |
 | `EMPLOYEE_MANAGEMENT_HOME_ADDRESS_UPDATED` | `"employee/management/homeAddress/updated"` |
-| `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_ALERT_DISMISSED` | `"employee/management/paymentMethod/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_BANK_FORM_CANCELLED` | `"employee/management/paymentMethod/bankForm/cancelled"` |
 | `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_BANK_FORM_SUBMITTED` | `"employee/management/paymentMethod/bankForm/submitted"` |
 | `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_CARD_ADD_REQUESTED` | `"employee/management/paymentMethod/card/addRequested"` |
@@ -276,11 +271,9 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_SPLIT_FORM_SUBMITTED` | `"employee/management/paymentMethod/splitForm/submitted"` |
 | `EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOAD_REQUESTED` | `"employee/management/paystubs/card/downloadRequested"` |
 | `EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOADED` | `"employee/management/paystubs/card/downloaded"` |
-| `EMPLOYEE_MANAGEMENT_PROFILE_ALERT_DISMISSED` | `"employee/management/profile/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_PROFILE_EDIT_CANCELLED` | `"employee/management/profile/editCancelled"` |
 | `EMPLOYEE_MANAGEMENT_PROFILE_EDIT_REQUESTED` | `"employee/management/profile/editRequested"` |
 | `EMPLOYEE_MANAGEMENT_PROFILE_UPDATED` | `"employee/management/profile/updated"` |
-| `EMPLOYEE_MANAGEMENT_STATE_TAXES_ALERT_DISMISSED` | `"employee/management/stateTaxes/alertDismissed"` |
 | `EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_CANCELLED` | `"employee/management/stateTaxes/editCancelled"` |
 | `EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED` | `"employee/management/stateTaxes/editRequested"` |
 | `EMPLOYEE_MANAGEMENT_STATE_TAXES_UPDATED` | `"employee/management/stateTaxes/updated"` |
@@ -336,7 +329,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `PAY_SCHEDULE_ASSIGNED` | `"paySchedule/management/assignment/assigned"` |
 | `PAY_SCHEDULE_ASSIGNMENT_BACK` | `"paySchedule/management/assignment/back"` |
 | `PAY_SCHEDULE_ASSIGNMENT_CANCEL` | `"paySchedule/management/assignment/cancel"` |
-| `PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED` | `"paySchedule/management/assignment/scheduleSelected"` |
 | `PAY_SCHEDULE_ASSIGNMENT_TYPE_SELECTED` | `"paySchedule/management/assignment/typeSelected"` |
 | `PAY_SCHEDULE_AUTO_PILOT_DISABLED` | `"paySchedule/management/autoPilotDisabled"` |
 | `PAY_SCHEDULE_AUTO_PILOT_DISMISSED` | `"paySchedule/management/autoPilotDismissed"` |

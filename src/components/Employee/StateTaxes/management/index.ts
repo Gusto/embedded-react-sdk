@@ -1,5 +1,3 @@
-export { StateTaxes } from './StateTaxes'
-export type { StateTaxesProps } from './StateTaxes'
 export { StateTaxesCard } from './StateTaxesCard'
 export type { StateTaxesCardProps } from './StateTaxesCard'
 export { StateTaxesEditForm } from './StateTaxesEditForm'

@@ -23,11 +23,6 @@
     "confirmCta": "Delete",
     "cancelCta": "Cancel"
   },
-  "alerts": {
-    "deductionAdded": "Deduction successfully added.",
-    "deductionUpdated": "Deduction successfully updated.",
-    "deductionDeleted": "Deduction successfully deleted."
-  },
   "form": {
     "addTitle": "Add Deduction",
     "editTitle": "Edit Deduction",

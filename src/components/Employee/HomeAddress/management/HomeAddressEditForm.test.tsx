@@ -7,6 +7,7 @@ import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { server } from '@/test/mocks/server'
 import { API_BASE_URL } from '@/test/constants'
+import { assertDefined } from '@/test-utils/assertions'
 
 describe('HomeAddressEditForm', () => {
   const onEvent = vi.fn()
@@ -156,6 +157,119 @@ describe('HomeAddressEditForm', () => {
 
     const reopenedDialog = await screen.findByRole('dialog')
     expect(within(reopenedDialog).getByLabelText(/Street 1/i)).toHaveValue('')
+  })
+
+  it('keeps the Edit modal open and renders the submit error inside the modal when the API returns 422 (SDK-930)', async () => {
+    const user = userEvent.setup()
+    const updateResolver = vi.fn<HttpResponseResolver>(() =>
+      HttpResponse.json(
+        {
+          errors: [
+            {
+              error_key: 'street1',
+              category: 'invalid_attribute_value',
+              message: 'Could not be verified by USPS',
+            },
+          ],
+        },
+        { status: 422 },
+      ),
+    )
+    server.use(http.put(`${API_BASE_URL}/v1/home_addresses/:uuid`, updateResolver))
+
+    renderWithProviders(<HomeAddressEditForm employeeId="employee-123" onEvent={onEvent} />)
+
+    const editButton = await screen.findByRole('button', { name: /^Edit$/ }, { timeout: 5000 })
+    await user.click(editButton)
+
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('heading', { name: 'Edit home address' })).toBeInTheDocument()
+
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }))
+
+    expect(updateResolver).toHaveBeenCalledTimes(1)
+    expect(await within(dialog).findByText("We couldn't save this address")).toBeInTheDocument()
+    expect(within(dialog).getAllByText('Could not be verified by USPS').length).toBeGreaterThan(0)
+    expect(within(dialog).getByRole('heading', { name: 'Edit home address' })).toBeInTheDocument()
+
+    // BaseLayout renders page-level errors as role="alert"; the submit error must
+    // stay scoped to the modal instead.
+    const pageAlerts = screen.queryAllByRole('alert').filter(alert => !dialog.contains(alert))
+    expect(pageAlerts).toHaveLength(0)
+  })
+
+  it('clears the submit error from the modal when it is closed and reopened (SDK-930)', async () => {
+    const user = userEvent.setup()
+    const updateResolver = vi.fn<HttpResponseResolver>(() =>
+      HttpResponse.json(
+        {
+          errors: [
+            {
+              error_key: 'street1',
+              category: 'invalid_attribute_value',
+              message: 'Could not be verified by USPS',
+            },
+          ],
+        },
+        { status: 422 },
+      ),
+    )
+    server.use(http.put(`${API_BASE_URL}/v1/home_addresses/:uuid`, updateResolver))
+
+    renderWithProviders(<HomeAddressEditForm employeeId="employee-123" onEvent={onEvent} />)
+
+    const editButton = await screen.findByRole('button', { name: /^Edit$/ }, { timeout: 5000 })
+    await user.click(editButton)
+    const firstOpenDialog = await screen.findByRole('dialog')
+    await user.click(within(firstOpenDialog).getByRole('button', { name: 'Save' }))
+    await within(firstOpenDialog).findByText("We couldn't save this address")
+
+    await user.click(within(firstOpenDialog).getByRole('button', { name: 'Cancel' }))
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull()
+    })
+
+    await user.click(await screen.findByRole('button', { name: /^Edit$/ }))
+
+    const reopenedDialog = await screen.findByRole('dialog')
+    expect(
+      within(reopenedDialog).getByRole('heading', { name: 'Edit home address' }),
+    ).toBeInTheDocument()
+    expect(within(reopenedDialog).queryByText("We couldn't save this address")).toBeNull()
+  })
+
+  it('keeps the Current home address card pinned to the active row when editing a history row', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<HomeAddressEditForm employeeId="employee-123" onEvent={onEvent} />)
+
+    // Fixture: 100 5th Ave is active, 644 Fay Vista is in history.
+    await waitFor(
+      () => {
+        expect(screen.getByText(/100 5th Ave/)).toBeInTheDocument()
+      },
+      { timeout: 5000 },
+    )
+
+    const currentSection = screen
+      .getByRole('heading', { name: 'Current home address' })
+      .closest<HTMLElement>('[data-testid="data-box"]')
+    assertDefined(currentSection)
+    expect(within(currentSection).getByText(/100 5th Ave/)).toBeInTheDocument()
+
+    const [historyRowMenuButton] = screen.getAllByRole('button', {
+      name: 'Open address row actions',
+    })
+    assertDefined(historyRowMenuButton)
+    await user.click(historyRowMenuButton)
+    await user.click(await screen.findByRole('menuitem', { name: 'Edit' }))
+
+    expect(await screen.findByRole('dialog')).toBeInTheDocument()
+
+    // The Current card must keep showing the active address rather than mirroring
+    // whichever row the edit modal is pointing at.
+    expect(within(currentSection).getByText(/100 5th Ave/)).toBeInTheDocument()
+    expect(within(currentSection).queryByText(/644 Fay Vista/)).toBeNull()
   })
 
   it('opens the edit modal for a history row without re-fetching that row individually', async () => {

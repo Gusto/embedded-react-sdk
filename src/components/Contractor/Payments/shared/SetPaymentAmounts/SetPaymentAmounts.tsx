@@ -5,6 +5,7 @@ import type {
   PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod as ContractorPaymentMethod,
 } from '@gusto/embedded-api/models/operations/postv1companiescompanyidcontractorpaymentgroups'
 import type { UsePaymentAmountsEditorReturn } from '../usePaymentAmountsEditor'
+import { getPendingContractorPaymentTotalAmount } from '../paymentAmounts'
 import { getContractorDisplayName } from '../../../shared/helpers'
 import {
   EditContractorPaymentPresentation,
@@ -142,16 +143,8 @@ export const SetPaymentAmounts = ({
           {
             title: dictionary.contractorTableHeaders.total,
             justify: 'end',
-            render: ({ bonus, reimbursement, wage, hours, contractorDetails }) => {
-              const totalAmount =
-                Number(bonus || '0') +
-                Number(reimbursement || '0') +
-                Number(wage || '0') +
-                (contractorDetails?.wageType === 'Hourly' && hours
-                  ? Number(hours || '0') * Number(contractorDetails.hourlyRate || '0')
-                  : 0)
-              return currencyFormatter(totalAmount)
-            },
+            render: ({ contractorDetails, ...payment }) =>
+              currencyFormatter(getPendingContractorPaymentTotalAmount(payment, contractorDetails)),
           },
         ]}
         data={tableData}
