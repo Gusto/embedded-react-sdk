@@ -1068,6 +1068,20 @@ describe('PayrollOverview cancel action', () => {
     )
   })
 
+  it('requests exactly the includes the payroll show operation supports', async () => {
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+
+    await screen.findByRole('button', { name: 'View payroll receipt' })
+
+    expect(mockPayrollsGetRequest).toHaveBeenCalledWith(
+      expect.objectContaining({
+        include: ['taxes', 'benefits', 'deductions', 'payroll_taxes', 'payroll_status_meta'],
+      }),
+    )
+  })
+
   it('shows Cancel payroll for a processed regular payroll the API flags cancellable', async () => {
     renderWithProviders(
       <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
