@@ -6221,10 +6221,6 @@ export namespace Translations {
         }
       }
     }
-    alerts: {
-      /** @defaultValue `"Job successfully added."` */
-      jobAdded: string
-    }
     /** @defaultValue `"Job Title"` */
     jobTitle: string
     /** @defaultValue `"Start date"` */
@@ -6425,14 +6421,6 @@ export namespace Translations {
       confirmCta: string
       /** @defaultValue `"Cancel"` */
       cancelCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Deduction successfully added."` */
-      deductionAdded: string
-      /** @defaultValue `"Deduction successfully updated."` */
-      deductionUpdated: string
-      /** @defaultValue `"Deduction successfully deleted."` */
-      deductionDeleted: string
     }
     form: {
       /** @defaultValue `"Add Deduction"` */
@@ -6692,10 +6680,6 @@ export namespace Translations {
     saveCta: string
     /** @defaultValue `"Cancel"` */
     cancelCta: string
-    alerts: {
-      /** @defaultValue `"Federal tax settings successfully updated."` */
-      federalTaxesUpdated: string
-    }
   }
   /** Translation keys for the `Employee.Management.HomeAddress` i18n namespace. */
   export interface EmployeeManagementHomeAddress {
@@ -6852,14 +6836,6 @@ export namespace Translations {
     directDepositLabel: string
     /** @defaultValue `"Check"` */
     checkLabel: string
-    alerts: {
-      /** @defaultValue `"Bank account successfully added."` */
-      bankAccountAdded: string
-      /** @defaultValue `"Bank account successfully deleted."` */
-      bankAccountDeleted: string
-      /** @defaultValue `"Split payment successfully updated."` */
-      splitUpdated: string
-    }
   }
   /** Translation keys for the `Employee.Management.PaymentMethodBankForm` i18n namespace. */
   export interface EmployeeManagementPaymentMethodBankForm {
@@ -6976,10 +6952,6 @@ export namespace Translations {
     personalEmail: string
     /** @defaultValue `"No value"` */
     listEmptyPlaceholder: string
-    alerts: {
-      /** @defaultValue `"Profile updated"` */
-      profileUpdated: string
-    }
     form: {
       /** @defaultValue `"Basics"` */
       title: string
@@ -7039,10 +7011,6 @@ export namespace Translations {
     saveCta: string
     /** @defaultValue `"Cancel"` */
     cancelCta: string
-    alerts: {
-      /** @defaultValue `"Successfully updated state tax settings."` */
-      stateTaxesUpdated: string
-    }
     validations: {
       /** @defaultValue `"This field is a required field. Please enter a value."` */
       required: string
