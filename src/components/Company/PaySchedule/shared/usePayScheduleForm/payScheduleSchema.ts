@@ -53,8 +53,10 @@ const fieldValidators = {
   customTwicePerMonth: z.string(),
   anchorPayDate: z.preprocess(coerceToISODate, z.iso.date().nullable()),
   anchorEndOfPayPeriod: z.preprocess(coerceToISODate, z.iso.date().nullable()),
-  day1: z.preprocess(coerceNaN(0), z.number()),
-  day2: z.preprocess(coerceNaN(0), z.number()),
+  firstPayPeriodPayDay: z.preprocess(coerceNaN(0), z.number()),
+  secondPayPeriodPayDay: z.preprocess(coerceNaN(0), z.number()),
+  firstPayPeriodEndDay: z.preprocess(coerceNaN(0), z.number()),
+  secondPayPeriodEndDay: z.preprocess(coerceNaN(0), z.number()),
   workweekStartDay: z.enum(WorkweekStartDay).nullable(),
 }
 
@@ -83,13 +85,13 @@ function needsCustomTwicePerMonth(data: PayScheduleFormData): boolean {
   return data.frequency === 'Twice per month'
 }
 
-function needsDay1(data: PayScheduleFormData): boolean {
+function needsFirstPayPeriodPayDay(data: PayScheduleFormData): boolean {
   const freq = data.frequency
   const custom = data.customTwicePerMonth
   return freq === 'Monthly' || (freq === 'Twice per month' && custom === 'custom')
 }
 
-function needsDay2(data: PayScheduleFormData): boolean {
+function needsSecondPayPeriodPayDay(data: PayScheduleFormData): boolean {
   const freq = data.frequency
   const custom = data.customTwicePerMonth
   return freq === 'Twice per month' && custom === 'custom'
@@ -97,9 +99,11 @@ function needsDay2(data: PayScheduleFormData): boolean {
 
 const requiredFieldsConfig = {
   customTwicePerMonth: needsCustomTwicePerMonth,
-  day1: needsDay1,
-  day2: needsDay2,
+  firstPayPeriodPayDay: needsFirstPayPeriodPayDay,
+  secondPayPeriodPayDay: needsSecondPayPeriodPayDay,
   // Optional by default: legacy pay schedules have no value to force.
+  firstPayPeriodEndDay: 'never',
+  secondPayPeriodEndDay: 'never',
   workweekStartDay: 'never',
 } satisfies RequiredFieldConfig<typeof fieldValidators>
 
@@ -110,18 +114,35 @@ const requiredFieldsConfig = {
  * rejects the 0 sentinel from empty inputs.
  */
 function validateDayRanges(data: PayScheduleFormData, ctx: z.RefinementCtx) {
-  if (needsDay1(data) && (data.day1 < 1 || data.day1 > 31)) {
+  for (const field of ['firstPayPeriodEndDay', 'secondPayPeriodEndDay'] as const) {
+    if (data[field] < 0 || data[field] > 31) {
+      ctx.addIssue({ code: 'custom', path: [field], message: PayScheduleErrorCodes.DAY_RANGE })
+    }
+  }
+  if (
+    needsFirstPayPeriodPayDay(data) &&
+    (data.firstPayPeriodPayDay < 1 || data.firstPayPeriodPayDay > 31)
+  ) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
-      path: ['day1'],
-      message: data.day1 < 1 ? PayScheduleErrorCodes.REQUIRED : PayScheduleErrorCodes.DAY_RANGE,
+      path: ['firstPayPeriodPayDay'],
+      message:
+        data.firstPayPeriodPayDay < 1
+          ? PayScheduleErrorCodes.REQUIRED
+          : PayScheduleErrorCodes.DAY_RANGE,
     })
   }
-  if (needsDay2(data) && (data.day2 < 1 || data.day2 > 31)) {
+  if (
+    needsSecondPayPeriodPayDay(data) &&
+    (data.secondPayPeriodPayDay < 1 || data.secondPayPeriodPayDay > 31)
+  ) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
-      path: ['day2'],
-      message: data.day2 < 1 ? PayScheduleErrorCodes.REQUIRED : PayScheduleErrorCodes.DAY_RANGE,
+      path: ['secondPayPeriodPayDay'],
+      message:
+        data.secondPayPeriodPayDay < 1
+          ? PayScheduleErrorCodes.REQUIRED
+          : PayScheduleErrorCodes.DAY_RANGE,
     })
   }
 }
@@ -133,7 +154,7 @@ function validateDayRanges(data: PayScheduleFormData, ctx: z.RefinementCtx) {
  *
  * @remarks
  * Only fields that are optional by default can be promoted:
- * `customTwicePerMonth`, `day1`, `day2`, and `workweekStartDay`.
+ * `customTwicePerMonth`, the pay-day and period-end-day fields, and `workweekStartDay`.
  *
  * @public
  */
