@@ -1165,9 +1165,6 @@ export interface CommonComponentInterface<TResourceKey extends keyof Resources =
 }
 
 // @alpha
-function CompanyForms(input: CompanyFormsProps): JSX;
-
-// @alpha
 function CompanyFormsCard(props: CompanyFormsCardProps): JSX;
 
 // @alpha
@@ -1178,18 +1175,11 @@ interface CompanyFormsCardProps {
 }
 
 // @alpha
-type CompanyFormsDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.CompanyForms'?: DeepPartial<Resources['Company.Management.CompanyForms']>;
-        'Company.DocumentList'?: DeepPartial<Resources['Company.DocumentList']>;
-        'Company.SignatureForm'?: DeepPartial<Resources['Company.SignatureForm']>;
-    };
-};
+const CompanyFormsFlow: (props: CompanyFormsFlowProps) => JSX;
 
 // @alpha
-interface CompanyFormsProps extends Omit<BaseComponentInterface<'Company.Management.CompanyForms'>, 'dictionary'> {
+interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
-    dictionary?: CompanyFormsDictionary;
     viewerSignatoryId?: string;
 }
 
@@ -1257,11 +1247,14 @@ declare namespace CompanyManagement {
         SignatoryCardProps,
         SignatoryEditForm,
         SignatoryEditFormProps,
-        CompanyForms,
-        CompanyFormsProps,
-        CompanyFormsDictionary,
         CompanyFormsCard,
         CompanyFormsCardProps,
+        CompanyFormsFlow,
+        CompanyFormsFlowProps,
+        DocumentList_2 as DocumentList,
+        DocumentListProps_2 as DocumentListProps,
+        SignatureForm_2 as SignatureForm,
+        SignatureFormProps_2 as SignatureFormProps,
         Dashboard_2 as Dashboard,
         DashboardFlow_2 as DashboardFlow,
         DashboardProps_2 as DashboardProps,
@@ -2991,6 +2984,7 @@ interface DocumentListProps extends BaseComponentInterface<'Employee.DocumentSig
 // @public
 interface DocumentListProps_2 extends BaseComponentInterface<'Company.DocumentList'> {
     companyId: string;
+    showContinueButton?: boolean;
     signatoryId?: string;
 }
 

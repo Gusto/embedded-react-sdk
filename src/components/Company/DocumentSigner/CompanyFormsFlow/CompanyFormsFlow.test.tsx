@@ -2,12 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse } from 'msw'
-import { CompanyForms } from './CompanyForms'
+import { CompanyFormsFlow } from './CompanyFormsFlow'
 import { server } from '@/test/mocks/server'
 import { handleGetAllCompanyForms } from '@/test/mocks/apis/company_forms'
 import { handleGetAllSignatories } from '@/test/mocks/apis/company_signatories'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
-import { componentEvents } from '@/shared/constants'
+import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 const COMPANY_ID = 'company-123'
@@ -31,14 +31,7 @@ const fixtureSignatory = {
   version: 'signatory-version',
 }
 
-async function openSurface(user: ReturnType<typeof userEvent.setup>) {
-  await waitFor(() => {
-    expect(screen.getByRole('button', { name: 'Manage company documents' })).toBeEnabled()
-  })
-  await user.click(screen.getByRole('button', { name: 'Manage company documents' }))
-}
-
-describe('CompanyManagement.CompanyForms', () => {
+describe('CompanyManagement.CompanyFormsFlow', () => {
   const onEvent = vi.fn()
 
   beforeEach(() => {
@@ -51,48 +44,54 @@ describe('CompanyManagement.CompanyForms', () => {
     )
   })
 
-  it('renders the SDK error card instead of the block without the companySettingsDashboard flag', async () => {
+  it('renders the SDK error card instead of the flow without the companySettingsDashboard flag', async () => {
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
-    renderWithProviders(<CompanyForms companyId={COMPANY_ID} onEvent={onEvent} />)
+    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Manage company documents' })).toBeNull()
+    expect(screen.queryByText(unsignedForm.title)).toBeNull()
 
     consoleErrorSpy.mockRestore()
   })
 
-  it('opens the document surface without an onboarding Continue', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<CompanyForms companyId={COMPANY_ID} onEvent={onEvent} />, {
+  it('opens on the document list without an onboarding Continue', async () => {
+    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
       unstableFeatures,
     })
 
-    await openSurface(user)
-
     expect(await screen.findByText(unsignedForm.title)).toBeInTheDocument()
-    // The management list is a resting screen; the block's back header is the way out.
+    // The list is a resting screen, so the onboarding Continue that advances the setup flow
+    // must not render here.
     expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
   })
 
-  it('is review-only when no viewer is declared', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<CompanyForms companyId={COMPANY_ID} onEvent={onEvent} />, {
+  it('opens on the assign-signatory screen when the company has no signatory', async () => {
+    server.use(handleGetAllSignatories(() => HttpResponse.json([])))
+    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
       unstableFeatures,
     })
 
-    await openSurface(user)
+    expect(await screen.findByText('Signatory person details')).toBeInTheDocument()
+    expect(screen.queryByText(unsignedForm.title)).toBeNull()
+  })
+
+  it('is review-only when no viewer is declared', async () => {
+    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
     await screen.findByText(unsignedForm.title)
 
     // Signing stays bound to viewerSignatoryId; inferring it would let anyone who opens the
-    // block sign the company's federal tax forms.
+    // flow sign the company's federal tax forms.
     expect(screen.queryByRole('button', { name: 'Sign document' })).toBeNull()
   })
 
-  it('offers signing to the declared viewer and surfaces the alert once they leave', async () => {
+  it('offers signing to the declared viewer and raises the onboarding and management events', async () => {
     const user = userEvent.setup()
     renderWithProviders(
-      <CompanyForms
+      <CompanyFormsFlow
         companyId={COMPANY_ID}
         viewerSignatoryId={VIEWER_SIGNATORY_ID}
         onEvent={onEvent}
@@ -100,9 +99,7 @@ describe('CompanyManagement.CompanyForms', () => {
       { unstableFeatures },
     )
 
-    await openSurface(user)
     await user.click(await screen.findByRole('button', { name: 'Sign document' }))
-
     await user.type(await screen.findByLabelText('Signature'), 'Ada Lovelace')
     await user.click(
       screen.getByRole('checkbox', {
@@ -117,12 +114,8 @@ describe('CompanyManagement.CompanyForms', () => {
         expect.anything(),
       )
     })
-    // Signing keeps the surface open, so no alert yet.
-    expect(screen.queryByText('Documents signed.')).toBeNull()
-
-    await user.click(screen.getByRole('button', { name: 'Back to company documents' }))
-
-    expect(await screen.findByText('Documents signed.')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Manage company documents' })).toBeInTheDocument()
+    // The wrapper adds a signal rather than replacing one, so a partner listening for the
+    // onboarding event keeps hearing it.
+    expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_SIGN_FORM, expect.anything())
   })
 })
