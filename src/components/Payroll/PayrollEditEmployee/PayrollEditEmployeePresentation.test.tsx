@@ -84,7 +84,6 @@ const mockEmployeeCompensation: PayrollEmployeeCompensationsType = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-1',
       amount: '1000.0',
-      compensationMultiplier: 1.0,
     },
     {
       name: 'Overtime',
@@ -92,7 +91,6 @@ const mockEmployeeCompensation: PayrollEmployeeCompensationsType = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-1',
       amount: '187.5',
-      compensationMultiplier: 1.5,
     },
     {
       name: 'Regular Hours',
@@ -100,7 +98,6 @@ const mockEmployeeCompensation: PayrollEmployeeCompensationsType = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-2',
       amount: '600.0',
-      compensationMultiplier: 1.0,
     },
   ],
   fixedCompensations: [
@@ -150,7 +147,6 @@ const expectedUpdatedCompensation = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-1',
       amount: '1000.0',
-      compensationMultiplier: 1.0,
     },
     {
       name: 'Overtime',
@@ -158,7 +154,6 @@ const expectedUpdatedCompensation = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-1',
       amount: '187.5',
-      compensationMultiplier: 1.5,
     },
     {
       name: 'Regular Hours',
@@ -166,7 +161,6 @@ const expectedUpdatedCompensation = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-2',
       amount: '600.0',
-      compensationMultiplier: 1.0,
     },
   ],
   fixedCompensations: [
@@ -484,7 +478,6 @@ describe('PayrollEditEmployeePresentation', () => {
             hours: '42',
             jobUuid: 'job-1',
             amount: '1000.0',
-            compensationMultiplier: 1.0,
           }),
         ]),
       }),
