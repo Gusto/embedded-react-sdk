@@ -11,7 +11,7 @@ npm run storybook # Start Storybook on port 6006
 npm run e2e:serve # Start E2E test app
 npm run test:e2e # Run E2E tests (requires gws-flows + ZenPayroll running)
 npm run dev:setup # Link SDK into gws-flows for local development
-npm run i18n:generate # Generate translation types
+npm run derive:i18n # Generate translation types
 ```
 
 ## SDK Dev App
@@ -108,7 +108,7 @@ GustoProvider → ComponentsProvider → ThemeProvider → LocaleProvider / I18n
 
 ### i18n
 
-All user-facing text uses i18next. Run `npm run i18n:generate` after changing translations. Use the `useTranslation` hook.
+All user-facing text uses i18next. Run `npm run derive:i18n` after changing translations. Use the `useTranslation` hook.
 
 ### Partner hooks (`composeErrorHandler` / `composeSubmitHandler`)
 
@@ -118,7 +118,7 @@ Exported headless hooks build `errorHandling` with **`composeErrorHandler`** (no
 
 Durable conventions that apply SDK-wide to any component or feature:
 
-- **One i18n namespace per self-contained component.** A self-contained component owns a single translation namespace and reads only from it — never reach across namespaces. Run `npm run i18n:generate` after changing translations.
+- **One i18n namespace per self-contained component.** A self-contained component owns a single translation namespace and reads only from it — never reach across namespaces. Run `npm run derive:i18n` after changing translations.
 - **Scoped, unique events.** Prefer unique event names scoped to the component/surface that fires them over sharing or borrowing names across flows (e.g. don't reuse an onboarding event from a different surface).
 - **Standalone components take IDs, not entities.** Public/standalone components accept entity IDs (e.g. `employeeId`, `jobId`) and fetch their own data rather than receiving full entity objects across the public API. Passing data structures is fine for internal-only components.
 - **Non-form data hooks return the standard union.** Data-fetching hooks return the `HookLoadingResult | BaseHookReady<…>` discriminated union (see `src/partner-hook-utils/types.ts`) for consistent loading/error/action ergonomics.

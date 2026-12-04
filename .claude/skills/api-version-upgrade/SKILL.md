@@ -74,7 +74,7 @@ Create branch `upgrade/api-<NEW>-base`. Since SDK-1086 this is a handful of edit
 1. **Source of truth** — edit `src/contexts/ApiProvider/apiVersion.ts`: set `API_VERSION = '<NEW>'`. This one line drives the `X-Gusto-API-Version` header **and** `API_QUERY_NAMESPACE`, so the request header and every hand-written `queryKey` move together.
 2. **`package.json` alias** — update the single `@gusto/embedded-api` dependency's alias target to `npm:@gusto/embedded-api-v-<NEW>@^<ver>` (look up the real lowest published version with `npm view`). There is no separate direct dated dep entry — the alias is the only line. Use `Edit`, not sed (JSON comma rules).
 3. **`npm install`** — installs the new package under the alias and regenerates `package-lock.json`.
-4. **Regenerate derived models** — `npm run models:derive` rewrites `src/models/external.ts` against the new package. Never hand-edit that file.
+4. **Regenerate derived models** — `npm run derive:models` rewrites `src/models/external.ts` against the new package. Never hand-edit that file.
 5. **Test assertions + doc dates** — a few tests hardcode the version as a **bare date** (`apiVersionHook.test.ts`, `ApiProvider.test.tsx` assert the `X-Gusto-API-Version` value), and `CLAUDE.md` / `AGENTS.md` name the pinned version in prose. Update those explicitly.
 
 **No import-path sweep, no cache-key sweep.** Imports use the `@gusto/embedded-api` alias (the `sdk-conventions/use-embedded-api-alias` lint rule keeps them there); hand-written cache keys read `API_QUERY_NAMESPACE` (the `sdk-conventions/no-literal-api-query-namespace` lint rule bans stray dated literals). If `tsc` or lint surfaces a dated import specifier or namespace literal, that's a stray to fix at the source — not a sweep to run.

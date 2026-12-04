@@ -114,7 +114,7 @@ SCSS modules for component styles. The `@/styles/Helpers` module is globally ava
 
 ## i18n
 
-All user-facing text uses i18next. Translation types are generated via `npm run i18n:generate`. Use the `useTranslation` hook to access translations.
+All user-facing text uses i18next. Translation types are generated via `npm run derive:i18n`. Use the `useTranslation` hook to access translations.
 
 ## Provider Stack
 
