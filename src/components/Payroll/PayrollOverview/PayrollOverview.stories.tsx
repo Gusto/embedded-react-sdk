@@ -1336,6 +1336,12 @@ export const PayrollOverviewWith4DayDirectDeposit = () => {
       }}
       bankAccount={{
         uuid: 'bank-uuid',
+        companyUuid: 'company-uuid',
+        verificationStatus: 'verified',
+        verificationType: 'bank_deposits',
+        reverseWireEnabled: false,
+        fundingMethodUuid: 'funding-method-uuid',
+        default: true,
         name: 'Business Checking',
         hiddenAccountNumber: 'XXXX7235',
         routingNumber: '121000248',
@@ -1422,6 +1428,12 @@ export const PayrollOverviewWithSingleFundingOption = () => {
       }}
       bankAccount={{
         uuid: 'bank-uuid',
+        companyUuid: 'company-uuid',
+        verificationStatus: 'verified',
+        verificationType: 'bank_deposits',
+        reverseWireEnabled: false,
+        fundingMethodUuid: 'funding-method-uuid',
+        default: true,
         name: 'Business Checking',
         hiddenAccountNumber: 'XXXX7235',
         routingNumber: '121000248',

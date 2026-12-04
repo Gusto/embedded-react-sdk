@@ -676,6 +676,10 @@ totals and submits again. A rejection that also reports a
 passed deadline (`debit_date`) is not recalculated automatically, because recalculating moves
 the debit and pay dates; it renders as an error instead.
 
+The debit account matches the payroll's selected funding method when present.
+With no selection it uses the company default, then the first available account.
+An explicit selection with no matching account leaves the debit-account cell blank.
+
 <br />
 
 ### PayrollOverviewProps
