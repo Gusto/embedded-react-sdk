@@ -39,8 +39,8 @@ export interface ViewPaymentInternalFlowProps extends ViewPaymentFlowProps {
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
- * | `contractor/payments/view/details` | Fired when the user views a specific contractor payment | `{ contractor: Contractor, paymentGroupId: string }` |
- * | `contractor/payments/cancel` | Fired when a payment is cancelled | `{ paymentId: string }` |
+ * | `contractor/payments/view/details` | Fired when the user views a specific contractor payment | `{ contractor: Contractor \| undefined, paymentGroupId: string }` — `contractor` is `undefined` if the contractor is not found in the loaded list |
+ * | `contractor/payments/cancel` | Fired when an individual contractor payment is cancelled | `{ paymentId: string }` — the individual contractor payment UUID, not the payment group UUID |
  * | `breadcrumb/navigate` | Fired when the user clicks a breadcrumb to navigate back | `{ key: string, onNavigate: (ctx) => ctx }` |
  *
  * @components
@@ -56,10 +56,16 @@ export interface ViewPaymentInternalFlowProps extends ViewPaymentFlowProps {
  * import { ContractorManagement } from '@gusto/embedded-react-sdk'
  *
  * function MyApp() {
+ *   const navigate = useNavigate()
+ *
  *   return (
  *     <ContractorManagement.ViewPaymentFlow
  *       paymentId="0987fcea-7b59-4907-a301-f232b5aff508"
- *       onEvent={() => {}}
+ *       onEvent={eventType => {
+ *         if (eventType === 'contractor/payments/cancel') {
+ *           navigate('/contractor-payments')
+ *         }
+ *       }}
  *     />
  *   )
  * }

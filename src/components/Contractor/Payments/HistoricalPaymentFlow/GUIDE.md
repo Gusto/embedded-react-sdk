@@ -9,7 +9,7 @@ The flow opens on `CreateHistoricalPayment`, where the user picks the paid date 
 The flow exits when `contractor/historicalPayments/exit` fires. The flow's machine has no transition for it, so the event bubbles to your `onEvent` handler and you decide where to navigate next. The summary stays interactive until you unmount the flow.
 
 ```mermaid
-flowchart
+flowchart TD
   start@{ shape: sm-circ } --> CreateHistoricalPayment
   CreateHistoricalPayment -->|"contractor/historicalPayments/created"| HistoricalPaymentSummary
   HistoricalPaymentSummary -->|"contractor/historicalPayments/exit"| done@{ shape: fr-circ, label: " " }

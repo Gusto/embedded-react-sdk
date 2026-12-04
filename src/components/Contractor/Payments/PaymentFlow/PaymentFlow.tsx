@@ -22,11 +22,20 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * | ----- | ----------- | ---- |
  * | `contractor/payments/create` | Fired when the user chooses to create a new payment | — |
  * | `contractor/historicalPayments/create` | Fired when the user chooses to record a historical payment | — |
+ * | `contractor/payments/edit` | Fired when the edit modal is opened for a contractor | — |
+ * | `contractor/payments/update` | Fired when a contractor's payment values are updated locally | The updated form values (hours, wage, bonus, reimbursement, payment method, etc.) |
+ * | `contractor/payments/preview` | Fired when the preview API call succeeds | The contractor payment group preview response |
+ * | `contractor/payments/backToEdit` | Fired when the user returns from preview to continue editing | — |
  * | `contractor/payments/created` | Fired when a payment group is successfully created | The created `ContractorPaymentGroup` |
  * | `contractor/payments/view` | Fired when the user selects a payment group to view | `{ paymentId: string }` |
  * | `contractor/payments/view/details` | Fired when the user views a specific contractor payment | `{ contractor: Contractor, paymentGroupId: string }` |
- * | `contractor/payments/cancel` | Fired when a payment is cancelled | `{ paymentId: string }` |
- * | `contractor/payments/exit` | Fired when the user completes the payment flow | `{ uuid?: string | null }` |
+ * | `contractor/payments/cancel` | Fired when an individual contractor payment is cancelled | `{ paymentId: string }` |
+ * | `contractor/payments/exit` | Fired when the user completes the payment flow | — |
+ * | `contractor/historicalPayments/edit` | Fired when the edit modal is opened for a contractor | — |
+ * | `contractor/historicalPayments/update` | Fired when a contractor's payment values are updated locally | The updated form values (hours, wage, bonus, reimbursement, payment method, etc.) |
+ * | `contractor/historicalPayments/preview` | Fired when the preview API call succeeds | The contractor payment group preview response |
+ * | `contractor/historicalPayments/backToEdit` | Fired when the user returns from preview to continue editing | — |
+ * | `contractor/historicalPayments/created` | Fired when a historical payment group is successfully created | The created `ContractorPaymentGroup` |
  * | `contractor/historicalPayments/exit` | Fired when the user is done reviewing a recorded historical payment; the flow returns to the payments list | — |
  * | `contractor/payments/rfi/respond` | Fired when the user clicks to respond to a pending information request | — |
  * | `payroll/wire/form/done` | Fired when wire transfer details are submitted | `{ wireInRequest: WireInRequest, confirmationAlert: { title: string, content?: string } }` |

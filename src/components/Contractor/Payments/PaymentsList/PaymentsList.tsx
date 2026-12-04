@@ -35,13 +35,14 @@ export interface PaymentsListInternalProps extends PaymentsListProps {
 /**
  * Displays a list of contractor payment groups for a company.
  *
- * Supports viewing payment history, creating new payments, and filtering by date range.
+ * Supports viewing payment history, creating new payments, recording historical payments, and filtering by date range.
  * Surfaces alerts for pending information requests and wire transfer requirements.
  *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
  * | `contractor/payments/create` | User chooses to create a new payment | — |
+ * | `contractor/historicalPayments/create` | User chooses to record a historical payment | — |
  * | `contractor/payments/view` | User selects a payment group to view | `{ paymentId: string }` |
  * | `contractor/payments/rfi/respond` | User clicks to respond to an information request alert | — |
  *
