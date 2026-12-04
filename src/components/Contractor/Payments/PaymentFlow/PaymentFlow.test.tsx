@@ -251,9 +251,7 @@ describe('PaymentFlow', () => {
       ),
     )
 
-    renderWithProviders(<PaymentFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures: { historicalPayments: true },
-    })
+    renderWithProviders(<PaymentFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: 'Record a historical payment' }))
     await screen.findByRole('heading', { name: 'Record a historical payment' })
@@ -304,15 +302,6 @@ describe('PaymentFlow', () => {
     )
 
     vi.useRealTimers()
-  })
-
-  it('does not show the historical-payment CTA when the historicalPayments unstable feature is disabled', async () => {
-    renderWithProviders(<PaymentFlow companyId={COMPANY_ID} onEvent={vi.fn()} />)
-
-    await screen.findByRole('heading', { name: 'Contractor payments' })
-    expect(
-      screen.queryByRole('button', { name: 'Record a historical payment' }),
-    ).not.toBeInTheDocument()
   })
 
   it('enters the information-requests flow and cancels back to the payments list', async () => {
@@ -395,9 +384,7 @@ describe('PaymentFlow', () => {
       ),
     )
 
-    renderWithProviders(<PaymentFlowHost onEvent={onEvent} />, {
-      unstableFeatures: { historicalPayments: true },
-    })
+    renderWithProviders(<PaymentFlowHost onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: 'Record a historical payment' }))
     await screen.findByRole('heading', { name: 'Record a historical payment' })

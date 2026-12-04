@@ -48,6 +48,7 @@ describe('viewPaymentMachine', () => {
 
       send(service, componentEvents.CONTRACTOR_PAYMENT_VIEW_DETAILS, {
         contractor,
+        contractorUuid: 'contractor-789',
         paymentGroupId: 'group-456',
       })
 
@@ -55,6 +56,20 @@ describe('viewPaymentMachine', () => {
       expect(service.context.currentContractorUuid).toBe('contractor-789')
       expect(service.context.currentPaymentId).toBe('group-456')
       expect(currentBreadcrumbId(service)).toBe('statement')
+    })
+
+    it('transitions to statement using contractorUuid when the contractor is not in the list', () => {
+      const service = createService()
+
+      send(service, componentEvents.CONTRACTOR_PAYMENT_VIEW_DETAILS, {
+        contractor: undefined,
+        contractorUuid: 'contractor-789',
+        paymentGroupId: 'group-456',
+      })
+
+      expect(service.machine.current).toBe('statement')
+      expect(service.context.currentContractorUuid).toBe('contractor-789')
+      expect(service.context.currentPaymentId).toBe('group-456')
     })
   })
 

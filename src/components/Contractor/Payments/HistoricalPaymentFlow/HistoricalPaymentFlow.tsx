@@ -9,7 +9,6 @@ import {
 import { Flow } from '@/components/Flow/Flow'
 import type { FlowBreadcrumb } from '@/components/Common/FlowBreadcrumbs/FlowBreadcrumbsTypes'
 import { updateBreadcrumbs } from '@/helpers/breadcrumbHelpers'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 
 const EMPTY_BREADCRUMBS: FlowBreadcrumb[] = []
 
@@ -48,7 +47,7 @@ export interface HistoricalPaymentInternalFlowProps extends HistoricalPaymentFlo
  * | `contractor/historicalPayments/backToEdit` | The user returned from preview to continue editing | — |
  * | `contractor/historicalPayments/created` | The payment group was successfully created | The created `ContractorPaymentGroup` |
  * | `contractor/historicalPayments/exit` | User is done reviewing the summary | — |
- * | `breadcrumb/navigate` | Fired when the user clicks a breadcrumb injected via `prefixBreadcrumbs` | `{ key: string, onNavigate: (ctx) => ctx }` |
+ * | `breadcrumb/navigate` | Fired when the user clicks a breadcrumb to navigate back. Only applies when rendered under a parent flow | `{ key: string, onNavigate: (ctx) => ctx }` |
  *
  * @components
  * - {@link CreateHistoricalPayment}
@@ -56,17 +55,23 @@ export interface HistoricalPaymentInternalFlowProps extends HistoricalPaymentFlo
  *
  * @param props - See {@link HistoricalPaymentFlowProps}.
  * @returns The composed historical-payment flow.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
  * import { ContractorManagement } from '@gusto/embedded-react-sdk'
  *
  * function MyApp() {
+ *   const navigate = useNavigate()
+ *
  *   return (
  *     <ContractorManagement.HistoricalPaymentFlow
  *       companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
- *       onEvent={() => {}}
+ *       onEvent={eventType => {
+ *         if (eventType === 'contractor/historicalPayments/exit') {
+ *           navigate('/contractor-payments')
+ *         }
+ *       }}
  *     />
  *   )
  * }
@@ -84,8 +89,6 @@ export function HistoricalPaymentFlow(props: HistoricalPaymentFlowProps) {
  * @internal
  */
 export function HistoricalPaymentInternalFlow(props: HistoricalPaymentInternalFlowProps) {
-  useUnstableFeature('historicalPayments', { throwIfDisabled: true })
-
   // Remount and reset all state if companyId ever changes
   return <HistoricalPaymentFlowMachine key={props.companyId} {...props} />
 }
