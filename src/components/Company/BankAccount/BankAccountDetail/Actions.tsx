@@ -5,7 +5,7 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 
 /** @internal */
 export function Actions() {
-  const { handleContinue, handleChange } = useBankAccount()
+  const { handleContinue, handleChange, showContinueButton } = useBankAccount()
   const { t } = useTranslation('Company.BankAccount')
   const Components = useComponentContext()
 
@@ -14,7 +14,9 @@ export function Actions() {
       <Components.Button variant="secondary" onClick={handleChange}>
         {t('changeBankAccountCta')}
       </Components.Button>
-      <Components.Button onClick={handleContinue}>{t('continueCta')}</Components.Button>
+      {showContinueButton && (
+        <Components.Button onClick={handleContinue}>{t('continueCta')}</Components.Button>
+      )}
     </ActionsLayout>
   )
 }

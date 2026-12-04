@@ -14,20 +14,39 @@ import { useI18n } from '@/i18n/I18n'
 import { Flex } from '@/components/Common/Flex/Flex'
 import { componentEvents } from '@/shared/constants'
 
-interface BankAccountVerifyProps extends BaseComponentInterface<'Company.BankAccount'> {
+/**
+ * Props for {@link BankAccountVerifyForm}.
+ *
+ * @alpha
+ */
+export interface BankAccountVerifyFormProps extends BaseComponentInterface<'Company.BankAccount'> {
+  /** The associated company identifier. */
   companyId: string
+  /** Identifier of the bank account whose micro-deposits are being verified. */
   bankAccountId: string
 }
 
-/** @internal */
-export function BankAccountVerify(props: BankAccountVerifyProps) {
+/**
+ * Verifies a company bank account by confirming its two micro-deposit amounts.
+ *
+ * @events
+ * | Event | Description | Data |
+ * | ----- | ----------- | ---- |
+ * | `company/bankAccount/verified` | The micro-deposits were confirmed | The verified {@link APIModels.CompanyBankAccount} |
+ * | `cancel` | The user left the form without verifying | — |
+ *
+ * @param props - See {@link BankAccountVerifyFormProps}.
+ * @returns The rendered micro-deposit verification form.
+ * @alpha
+ */
+export function BankAccountVerifyForm(props: BankAccountVerifyFormProps) {
   return (
     <BaseComponent {...props}>
       <Root {...props}>{props.children}</Root>
     </BaseComponent>
   )
 }
-function Root({ companyId, bankAccountId, className, children }: BankAccountVerifyProps) {
+function Root({ companyId, bankAccountId, className, children }: BankAccountVerifyFormProps) {
   useI18n('Company.BankAccount')
   const { onEvent, baseSubmitHandler } = useBase()
   const { mutateAsync: verifyBankAccount, isPending } = useBankAccountsVerifyMutation()

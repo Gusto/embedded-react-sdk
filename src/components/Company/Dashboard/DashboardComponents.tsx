@@ -4,7 +4,7 @@ import { useViewerSignatoryId } from './ViewerSignatoryContext'
 import { IndustryEditForm } from '@/components/Company/Industry/management/IndustryEditForm'
 import { LocationsFlow } from '@/components/Company/Locations/LocationsFlow'
 import { FederalTaxesEditForm } from '@/components/Company/FederalTaxes/management/FederalTaxesEditForm'
-import { BankAccountEditScreen } from '@/components/Company/BankAccount/management/BankAccountEditScreen'
+import { BankAccountFlow } from '@/components/Company/BankAccount/BankAccountFlow'
 import { PayScheduleEditScreen } from '@/components/Company/PaySchedule/management/PayScheduleEditScreen'
 import { StateTaxesEditScreen } from '@/components/Company/StateTaxes/management/StateTaxesEditScreen'
 import { TaxPaymentsFlow } from '@/components/Company/TaxPayments'
@@ -116,7 +116,7 @@ export function FederalTaxesContextual() {
 /** @internal */
 export function BankAccountContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
-  return <BankAccountEditScreen companyId={ensureRequired(companyId)} onEvent={onEvent} />
+  return <BankAccountFlow companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { BankAccountVerify } from './BankAccountVerify'
+import { BankAccountVerifyForm } from './BankAccountVerifyForm'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { companyEvents, componentEvents } from '@/shared/constants'
 import { server } from '@/test/mocks/server'
@@ -15,7 +15,7 @@ describe('Company BankAccounts Verify', () => {
     setupApiTestMocks()
     server.use(putCompanyBankAccountVerify)
     renderWithProviders(
-      <BankAccountVerify companyId="company-123" bankAccountId="bank-123" onEvent={onEvent} />,
+      <BankAccountVerifyForm companyId="company-123" bankAccountId="bank-123" onEvent={onEvent} />,
     )
   })
 
