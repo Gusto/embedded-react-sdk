@@ -138,8 +138,8 @@ const paySchedule = {
   frequency: 'Every other week',
   anchorPayDate: '2025-01-03',
   anchorEndOfPayPeriod: '2025-01-02',
-  day1: null,
-  day2: null,
+  firstPayPeriodPayDay: null,
+  secondPayPeriodPayDay: null,
   name: 'Bi-weekly',
 } as unknown as PayScheduleShow
 

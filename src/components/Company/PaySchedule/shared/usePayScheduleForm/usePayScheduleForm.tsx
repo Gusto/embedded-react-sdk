@@ -26,8 +26,8 @@ import {
   CustomTwicePerMonthField,
   AnchorPayDateField,
   AnchorEndOfPayPeriodField,
-  Day1Field,
-  Day2Field,
+  FirstPayPeriodPayDayField,
+  SecondPayPeriodPayDayField,
   WorkweekStartDayField,
 } from './fields'
 import type {
@@ -36,8 +36,8 @@ import type {
   CustomTwicePerMonthFieldProps,
   AnchorPayDateFieldProps,
   AnchorEndOfPayPeriodFieldProps,
-  Day1FieldProps,
-  Day2FieldProps,
+  FirstPayPeriodPayDayFieldProps,
+  SecondPayPeriodPayDayFieldProps,
   WorkweekStartDayFieldProps,
 } from './fields'
 import { useDeriveFieldsMetadata } from '@/partner-hook-utils/form/useDeriveFieldsMetadata'
@@ -89,7 +89,7 @@ export interface UsePayScheduleFormProps {
  * Pre-bound field components exposed on `usePayScheduleForm().form.Fields`.
  *
  * @remarks
- * `CustomTwicePerMonth`, `Day1`, and `Day2` are conditionally `undefined` based
+ * `CustomTwicePerMonth`, `FirstPayPeriodPayDay`, and `SecondPayPeriodPayDay` are conditionally `undefined` based
  * on the selected frequency and twice-per-month strategy — always null-check them
  * before rendering.
  *
@@ -106,10 +106,10 @@ export interface PayScheduleFormFields {
   AnchorPayDate: ComponentType<AnchorPayDateFieldProps>
   /** Bound to `anchorEndOfPayPeriod`. First pay period end date picker. Always available. */
   AnchorEndOfPayPeriod: ComponentType<AnchorEndOfPayPeriodFieldProps>
-  /** Bound to `day1`. First-pay-day-of-month number input. Available when frequency is `'Monthly'`, or `'Twice per month'` with `'custom'` strategy. */
-  Day1: ComponentType<Day1FieldProps> | undefined
-  /** Bound to `day2`. Last-pay-day-of-month number input. Available when frequency is `'Twice per month'` with `'custom'` strategy. */
-  Day2: ComponentType<Day2FieldProps> | undefined
+  /** Bound to `firstPayPeriodPayDay`. First-pay-day-of-month number input. Available when frequency is `'Monthly'`, or `'Twice per month'` with `'custom'` strategy. */
+  FirstPayPeriodPayDay: ComponentType<FirstPayPeriodPayDayFieldProps> | undefined
+  /** Bound to `secondPayPeriodPayDay`. Last-pay-day-of-month number input. Available when frequency is `'Twice per month'` with `'custom'` strategy. */
+  SecondPayPeriodPayDay: ComponentType<SecondPayPeriodPayDayFieldProps> | undefined
   /**
    * Bound to `workweekStartDay`. Workweek start day selector, used for overtime calculations. */
   WorkweekStartDay: ComponentType<WorkweekStartDayFieldProps> | undefined
@@ -183,16 +183,16 @@ function formatWatchedDate(value: unknown): string {
 
 function deriveCustomTwicePerMonth(
   frequency: string | undefined,
-  day1: number | undefined,
-  day2: number | undefined,
+  firstPayPeriodPayDay: number | undefined,
+  secondPayPeriodPayDay: number | undefined,
 ): string {
   if (frequency !== 'Twice per month') return ''
-  if (day1 === 15 && day2 === 31) return '1st15th'
+  if (firstPayPeriodPayDay === 15 && secondPayPeriodPayDay === 31) return '1st15th'
   // Only pre-select 'custom' when there are real day values to represent (e.g.
   // editing an existing custom schedule). With no day basis, leave the radio
   // unselected so its required validation prompts an explicit choice rather
-  // than silently forcing empty day1/day2 fields into a required state.
-  if (day1 != null && day2 != null) return 'custom'
+  // than silently forcing empty firstPayPeriodPayDay/secondPayPeriodPayDay fields into a required state.
+  if (firstPayPeriodPayDay != null && secondPayPeriodPayDay != null) return 'custom'
   return ''
 }
 
@@ -212,8 +212,10 @@ function buildPayScheduleFieldsMetadata(base: Record<keyof PayScheduleFormData, 
     ),
     anchorPayDate: base.anchorPayDate,
     anchorEndOfPayPeriod: base.anchorEndOfPayPeriod,
-    day1: base.day1,
-    day2: base.day2,
+    firstPayPeriodPayDay: base.firstPayPeriodPayDay,
+    secondPayPeriodPayDay: base.secondPayPeriodPayDay,
+    firstPayPeriodEndDay: base.firstPayPeriodEndDay,
+    secondPayPeriodEndDay: base.secondPayPeriodEndDay,
     workweekStartDay: withOptions<PayScheduleWorkweekStartDay>(
       base.workweekStartDay,
       WORKWEEK_START_DAY_OPTIONS,
@@ -232,6 +234,11 @@ function buildPayScheduleFieldsMetadata(base: Record<keyof PayScheduleFormData, 
  * preview exposed on `data.payPeriodPreview`. `data.paymentSpeedDays` reflects
  * the company's payment configuration and is useful for surfacing UI hints
  * about how far ahead the first pay date must be.
+ *
+ * Use `firstPayPeriodPayDay` and `secondPayPeriodPayDay` for monthly pay days.
+ * The former `day1`/`day2` defaults and `Fields.Day1`/`Fields.Day2` are removed.
+ * Separate `firstPayPeriodEndDay` and `secondPayPeriodEndDay` values preserve
+ * existing flexible semimonthly period boundaries through preview and save.
  *
  * @param props - See {@link UsePayScheduleFormProps}.
  * @returns A {@link HookLoadingResult} while loading, or a {@link UsePayScheduleFormReady} once ready.
@@ -269,14 +276,14 @@ function buildPayScheduleFieldsMetadata(base: Record<keyof PayScheduleFormData, 
  *         {Fields.CustomTwicePerMonth && <Fields.CustomTwicePerMonth label="Frequency Options" />}
  *         <Fields.AnchorPayDate label="First pay date" validationMessages={{ REQUIRED: 'Required' }} />
  *         <Fields.AnchorEndOfPayPeriod label="First pay period end" validationMessages={{ REQUIRED: 'Required' }} />
- *         {Fields.Day1 && (
- *           <Fields.Day1
+ *         {Fields.FirstPayPeriodPayDay && (
+ *           <Fields.FirstPayPeriodPayDay
  *             label="First pay day of the month"
  *             validationMessages={{ REQUIRED: 'Required', DAY_RANGE: 'Must be 1–31' }}
  *           />
  *         )}
- *         {Fields.Day2 && (
- *           <Fields.Day2
+ *         {Fields.SecondPayPeriodPayDay && (
+ *           <Fields.SecondPayPeriodPayDay
  *             label="Last pay day of the month"
  *             validationMessages={{ REQUIRED: 'Required', DAY_RANGE: 'Must be 1–31' }}
  *           />
@@ -323,8 +330,12 @@ export function usePayScheduleForm({
       'Every week') as PayScheduleFrequency,
     customTwicePerMonth: deriveCustomTwicePerMonth(
       currentPaySchedule?.frequency ?? partnerDefaults?.frequency,
-      currentPaySchedule?.day1 ?? partnerDefaults?.day1 ?? undefined,
-      currentPaySchedule?.day2 ?? partnerDefaults?.day2 ?? undefined,
+      currentPaySchedule?.firstPayPeriodPayDay ??
+        partnerDefaults?.firstPayPeriodPayDay ??
+        undefined,
+      currentPaySchedule?.secondPayPeriodPayDay ??
+        partnerDefaults?.secondPayPeriodPayDay ??
+        undefined,
     ),
     anchorPayDate:
       currentPaySchedule?.anchorPayDate?.toString() ?? partnerDefaults?.anchorPayDate ?? null,
@@ -332,8 +343,14 @@ export function usePayScheduleForm({
       currentPaySchedule?.anchorEndOfPayPeriod?.toString() ??
       partnerDefaults?.anchorEndOfPayPeriod ??
       null,
-    day1: currentPaySchedule?.day1 ?? partnerDefaults?.day1 ?? NaN,
-    day2: currentPaySchedule?.day2 ?? partnerDefaults?.day2 ?? NaN,
+    firstPayPeriodPayDay:
+      currentPaySchedule?.firstPayPeriodPayDay ?? partnerDefaults?.firstPayPeriodPayDay ?? NaN,
+    secondPayPeriodPayDay:
+      currentPaySchedule?.secondPayPeriodPayDay ?? partnerDefaults?.secondPayPeriodPayDay ?? NaN,
+    firstPayPeriodEndDay:
+      currentPaySchedule?.firstPayPeriodEndDay ?? partnerDefaults?.firstPayPeriodEndDay ?? NaN,
+    secondPayPeriodEndDay:
+      currentPaySchedule?.secondPayPeriodEndDay ?? partnerDefaults?.secondPayPeriodEndDay ?? NaN,
     workweekStartDay:
       currentPaySchedule?.workweekStartDay ?? partnerDefaults?.workweekStartDay ?? null,
   }
@@ -357,13 +374,28 @@ export function usePayScheduleForm({
     control: formMethods.control,
     name: 'anchorEndOfPayPeriod',
   })
-  const watchedDay1 = useWatch({ control: formMethods.control, name: 'day1' })
-  const watchedDay2 = useWatch({ control: formMethods.control, name: 'day2' })
+  const watchedFirstPayPeriodPayDay = useWatch({
+    control: formMethods.control,
+    name: 'firstPayPeriodPayDay',
+  })
+  const watchedSecondPayPeriodPayDay = useWatch({
+    control: formMethods.control,
+    name: 'secondPayPeriodPayDay',
+  })
+
+  const firstPayPeriodEndDay = useWatch({
+    control: formMethods.control,
+    name: 'firstPayPeriodEndDay',
+  })
+  const secondPayPeriodEndDay = useWatch({
+    control: formMethods.control,
+    name: 'secondPayPeriodEndDay',
+  })
 
   useEffect(() => {
     if (watchedFrequency === 'Twice per month' && watchedCustomTwicePerMonth === '1st15th') {
-      formMethods.setValue('day1', 15)
-      formMethods.setValue('day2', 31)
+      formMethods.setValue('firstPayPeriodPayDay', 15)
+      formMethods.setValue('secondPayPeriodPayDay', 31)
     }
   }, [watchedFrequency, watchedCustomTwicePerMonth, formMethods.setValue])
 
@@ -371,16 +403,17 @@ export function usePayScheduleForm({
   const formattedAnchorEndOfPayPeriod = formatWatchedDate(watchedAnchorEndOfPayPeriod)
 
   const showCustomTwicePerMonth = watchedFrequency === 'Twice per month'
-  const showDay1 =
+  const showFirstPayPeriodPayDay =
     watchedFrequency === 'Monthly' ||
     (watchedFrequency === 'Twice per month' && watchedCustomTwicePerMonth === 'custom')
-  const showDay2 = watchedFrequency === 'Twice per month' && watchedCustomTwicePerMonth === 'custom'
+  const showSecondPayPeriodPayDay =
+    watchedFrequency === 'Twice per month' && watchedCustomTwicePerMonth === 'custom'
 
   const previewEnabled = Boolean(
     formattedAnchorPayDate &&
     formattedAnchorEndOfPayPeriod &&
-    (!showDay1 || watchedDay1) &&
-    (!showDay2 || watchedDay2),
+    (!(watchedFrequency === 'Monthly' || showCustomTwicePerMonth) || watchedFirstPayPeriodPayDay) &&
+    (!showCustomTwicePerMonth || (watchedCustomTwicePerMonth && watchedSecondPayPeriodPayDay)),
   )
 
   const previewQuery = usePaySchedulesGetPreview(
@@ -388,13 +421,15 @@ export function usePayScheduleForm({
       companyId,
       payScheduleUuid: currentPaySchedule?.uuid,
       frequency: watchedFrequency,
-      ...(formattedAnchorPayDate && { anchorPayDate: new RFCDate(formattedAnchorPayDate) }),
-      ...(formattedAnchorEndOfPayPeriod && {
-        anchorEndOfPayPeriod: new RFCDate(formattedAnchorEndOfPayPeriod),
-      }),
-      day1: watchedDay1 || undefined,
-      day2: watchedDay2 || undefined,
-    } as Parameters<typeof usePaySchedulesGetPreview>[0],
+      anchorPayDate: formattedAnchorPayDate ? new RFCDate(formattedAnchorPayDate) : RFCDate.today(),
+      anchorEndOfPayPeriod: formattedAnchorEndOfPayPeriod
+        ? new RFCDate(formattedAnchorEndOfPayPeriod)
+        : RFCDate.today(),
+      firstPayPeriodPayDay: watchedFirstPayPeriodPayDay || undefined,
+      secondPayPeriodPayDay: watchedSecondPayPeriodPayDay || undefined,
+      firstPayPeriodEndDay: firstPayPeriodEndDay || undefined,
+      secondPayPeriodEndDay: secondPayPeriodEndDay || undefined,
+    },
     { enabled: previewEnabled },
   )
 
@@ -440,8 +475,10 @@ export function usePayScheduleForm({
                     anchorPayDate: new RFCDate(anchorPayDate),
                     anchorEndOfPayPeriod: new RFCDate(anchorEndOfPayPeriod),
                     customName: payload.customName,
-                    day1: payload.day1 || undefined,
-                    day2: payload.day2 || undefined,
+                    firstPayPeriodPayDay: payload.firstPayPeriodPayDay || undefined,
+                    secondPayPeriodPayDay: payload.secondPayPeriodPayDay || undefined,
+                    firstPayPeriodEndDay: payload.firstPayPeriodEndDay || undefined,
+                    secondPayPeriodEndDay: payload.secondPayPeriodEndDay || undefined,
                     workweekStartDay: isWorkweekStartDayEnabled
                       ? (payload.workweekStartDay ?? undefined)
                       : undefined,
@@ -457,11 +494,15 @@ export function usePayScheduleForm({
                   companyId,
                   payScheduleUpdateRequest: {
                     frequency: payload.frequency,
-                    anchorPayDate: new RFCDate(anchorPayDate),
-                    anchorEndOfPayPeriod: new RFCDate(anchorEndOfPayPeriod),
+                    ...(anchorPayDate && { anchorPayDate: new RFCDate(anchorPayDate) }),
+                    ...(anchorEndOfPayPeriod && {
+                      anchorEndOfPayPeriod: new RFCDate(anchorEndOfPayPeriod),
+                    }),
                     customName: payload.customName,
-                    day1: payload.day1 || undefined,
-                    day2: payload.day2 || undefined,
+                    firstPayPeriodPayDay: payload.firstPayPeriodPayDay || undefined,
+                    secondPayPeriodPayDay: payload.secondPayPeriodPayDay || undefined,
+                    firstPayPeriodEndDay: payload.firstPayPeriodEndDay || undefined,
+                    secondPayPeriodEndDay: payload.secondPayPeriodEndDay || undefined,
                     workweekStartDay: isWorkweekStartDayEnabled
                       ? (payload.workweekStartDay ?? undefined)
                       : undefined,
@@ -514,8 +555,8 @@ export function usePayScheduleForm({
         CustomTwicePerMonth: showCustomTwicePerMonth ? CustomTwicePerMonthField : undefined,
         AnchorPayDate: AnchorPayDateField,
         AnchorEndOfPayPeriod: AnchorEndOfPayPeriodField,
-        Day1: showDay1 ? Day1Field : undefined,
-        Day2: showDay2 ? Day2Field : undefined,
+        FirstPayPeriodPayDay: showFirstPayPeriodPayDay ? FirstPayPeriodPayDayField : undefined,
+        SecondPayPeriodPayDay: showSecondPayPeriodPayDay ? SecondPayPeriodPayDayField : undefined,
         WorkweekStartDay: isWorkweekStartDayEnabled ? WorkweekStartDayField : undefined,
       },
       fieldsMetadata,
