@@ -38,7 +38,7 @@ const normalizeDeductions = (
  * Normalizes string deduction amounts for payroll responses whose generated schema expects numbers.
  *
  * @remarks
- * API version 2026-06-15 returns decimal strings, including percentage deductions. The generated
+ * API version 2026-12-01 returns decimal strings, including percentage deductions. The generated
  * prepare, update, and off-cycle response schemas still require numbers. Remove this compatibility
  * hook once those schemas match the API. Invalid amounts remain unchanged so validation rejects them.
  *

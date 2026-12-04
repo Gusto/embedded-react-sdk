@@ -79,7 +79,7 @@ Props for [useContractorBankAccountForm](#usecontractorbankaccountform).
 | `defaultValues?` | `Partial`\<[`ContractorBankAccountFormData`](#contractorbankaccountformdata)\> | Pre-fill form values. The contractor's existing bank account is used when no override is supplied. |
 | `optionalFieldsToRequire?` | [`ContractorBankAccountOptionalFieldsToRequire`](#contractorbankaccountoptionalfieldstorequire) | Override optional fields to be required. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler`. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -367,7 +367,7 @@ Shape of the values managed by the contractor bank account form.
 
 ### ContractorBankAccountFormField
 
-> **ContractorBankAccountFormField** = `"routingNumber"` \| `"accountNumber"` \| `"accountType"` \| `"name"`
+> **ContractorBankAccountFormField** = `"name"` \| `"routingNumber"` \| `"accountNumber"` \| `"accountType"`
 
 Field names accepted by the contractor bank account form.
 
@@ -396,6 +396,6 @@ Supported bank account type values: checking and savings.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/contractors/:contractorUuid/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-bank_accounts) |
-| POST | [`/v1/contractors/:contractorUuid/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-contractors-contractor_uuid-bank_accounts) |
-| GET | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-payment_method) |
+| GET | [`/v1/contractors/:contractorUuid/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractors-contractor_uuid-bank_accounts) |
+| POST | [`/v1/contractors/:contractorUuid/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-contractors-contractor_uuid-bank_accounts) |
+| GET | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractors-contractor_uuid-payment_method) |

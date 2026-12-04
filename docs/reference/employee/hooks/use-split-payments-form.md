@@ -89,7 +89,7 @@ Props for [useSplitPaymentsForm](#usesplitpaymentsform).
 | `employeeId` | `string` | Employee whose payment splits are being edited. |
 | `optionalFieldsToRequire?` | [`SplitPaymentsFormOptionalFieldsToRequire`](#splitpaymentsformoptionalfieldstorequire) | Override optional fields to be required. Currently a no-op — `splitBy` and `priority` are always required, and per-split `splitAmount` required-ness is automatic. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler`. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -338,7 +338,7 @@ codes to localized copy in `validationMessages` when composing the hook.
 
 ### SplitPaymentsFormField
 
-> **SplitPaymentsFormField** = `"priority"` \| `"splitBy"` \| `"splitAmount"`
+> **SplitPaymentsFormField** = `"splitBy"` \| `"splitAmount"` \| `"priority"`
 
 Field names accepted by the split payments form.
 
@@ -409,6 +409,6 @@ domain data — use it for label construction or lookups by uuid.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/employees/:employeeId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-bank_accounts) |
-| GET | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-payment_method) |
-| PUT | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-employees-employee_id-payment_method) |
+| GET | [`/v1/employees/:employeeId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-bank_accounts) |
+| GET | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-payment_method) |
+| PUT | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-employees-employee_id-payment_method) |

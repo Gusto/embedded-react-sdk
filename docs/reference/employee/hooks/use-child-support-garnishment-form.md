@@ -92,7 +92,7 @@ Presence or absence of `garnishmentId` selects the API verb — see the
 | `defaultValues?` | `Partial`\<[`ChildSupportGarnishmentFormData`](#childsupportgarnishmentformdata)\> | Pre-fill form values. Server data takes precedence on update. |
 | `garnishmentId?` | `string` | When set, loads that garnishment and updates it (PUT). When omitted, the form is in create mode (POST). |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler` so submit-time focus is coordinated across multiple forms. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -528,7 +528,7 @@ Shape of the values managed by the child support garnishment form.
 
 ### ChildSupportGarnishmentFormErrorCode
 
-> **ChildSupportGarnishmentFormErrorCode** = `"NEGATIVE_AMOUNT"` \| `"REQUIRED"` \| `"PERCENT_OUT_OF_RANGE"`
+> **ChildSupportGarnishmentFormErrorCode** = `"REQUIRED"` \| `"NEGATIVE_AMOUNT"` \| `"PERCENT_OUT_OF_RANGE"`
 
 Union of validation error code strings emitted by the child support
 garnishment form schema.
@@ -652,7 +652,7 @@ Union of child support attribute key strings recognized by the form.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-garnishments) |
-| POST | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-employees-employee_id-garnishments) |
-| PUT | [`/v1/garnishments/:garnishmentId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-garnishments-garnishment_id) |
-| GET | [`/v1/garnishments/child_support`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-garnishments-child_support) |
+| GET | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-garnishments) |
+| POST | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-employees-employee_id-garnishments) |
+| PUT | [`/v1/garnishments/:garnishmentId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-garnishments-garnishment_id) |
+| GET | [`/v1/garnishments/child_support`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-garnishments-child_support) |

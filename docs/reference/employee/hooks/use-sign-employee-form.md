@@ -578,7 +578,7 @@ hook.
 
 ### SignEmployeeFormField
 
-> **SignEmployeeFormField** = `"preparerCity"` \| `"preparerZip"` \| `"preparer2City"` \| `"preparer2Zip"` \| `"preparer3City"` \| `"preparer3Zip"` \| `"preparer4City"` \| `"preparer4Zip"` \| `"signature"` \| `"preparerFirstName"` \| `"preparerLastName"` \| `"preparerStreet1"` \| `"preparerStreet2"` \| `"preparerState"` \| `"preparerSignature"` \| `"preparerAgree"` \| `"preparer2FirstName"` \| `"preparer2LastName"` \| `"preparer2Street1"` \| `"preparer2Street2"` \| `"preparer2State"` \| `"preparer2Signature"` \| `"preparer2Agree"` \| `"preparer3FirstName"` \| `"preparer3LastName"` \| `"preparer3Street1"` \| `"preparer3Street2"` \| `"preparer3State"` \| `"preparer3Signature"` \| `"preparer3Agree"` \| `"preparer4FirstName"` \| `"preparer4LastName"` \| `"preparer4Street1"` \| `"preparer4Street2"` \| `"preparer4State"` \| `"preparer4Signature"` \| `"preparer4Agree"` \| `"confirmSignature"` \| `"usedPreparer"`
+> **SignEmployeeFormField** = `"preparerFirstName"` \| `"preparerLastName"` \| `"preparerStreet1"` \| `"preparerStreet2"` \| `"preparerCity"` \| `"preparerState"` \| `"preparerZip"` \| `"preparerSignature"` \| `"preparerAgree"` \| `"preparer2FirstName"` \| `"preparer2LastName"` \| `"preparer2Street1"` \| `"preparer2Street2"` \| `"preparer2City"` \| `"preparer2State"` \| `"preparer2Zip"` \| `"preparer2Signature"` \| `"preparer2Agree"` \| `"preparer3FirstName"` \| `"preparer3LastName"` \| `"preparer3Street1"` \| `"preparer3Street2"` \| `"preparer3City"` \| `"preparer3State"` \| `"preparer3Zip"` \| `"preparer3Signature"` \| `"preparer3Agree"` \| `"preparer4FirstName"` \| `"preparer4LastName"` \| `"preparer4Street1"` \| `"preparer4Street2"` \| `"preparer4City"` \| `"preparer4State"` \| `"preparer4Zip"` \| `"preparer4Signature"` \| `"preparer4Agree"` \| `"signature"` \| `"confirmSignature"` \| `"usedPreparer"`
 
 Field names accepted by the I-9 sign-employee form.
 
@@ -672,6 +672,6 @@ still typed here but only populated once that preparer section is added.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/employees/:employeeId/forms/:formId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employee-form) |
-| GET | [`/v1/employees/:employeeId/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employee-form-pdf) |
-| PUT | [`/v1/employees/:employeeId/forms/:formId/sign`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-employee-form-sign) |
+| GET | [`/v1/employees/:employeeId/forms/:formId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-form) |
+| GET | [`/v1/employees/:employeeId/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-form-pdf) |
+| PUT | [`/v1/employees/:employeeId/forms/:formId/sign`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-employee-form-sign) |

@@ -69,7 +69,7 @@ Props for [useContractorPaymentMethodForm](#usecontractorpaymentmethodform).
 | `contractorId` | `string` | Contractor whose payment method is being edited. |
 | `defaultValues?` | `Partial`\<[`ContractorPaymentMethodFormData`](#contractorpaymentmethodformdata)\> | Pre-fill form values. Server data (the current payment method) is used when no override is supplied. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler`. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -232,5 +232,5 @@ Union of payment method type values that the form accepts.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-payment_method) |
-| PUT | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractors-contractor_id-payment_method) |
+| GET | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractors-contractor_uuid-payment_method) |
+| PUT | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-contractors-contractor_id-payment_method) |

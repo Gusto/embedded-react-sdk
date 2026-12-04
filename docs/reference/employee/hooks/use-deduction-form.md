@@ -94,7 +94,7 @@ post-tax custom variant and the court-ordered garnishment variant.
 | `garnishmentId?` | `string` | When set, loads that garnishment and updates it (PUT). When omitted, the form is in create mode (POST). |
 | `optionalFieldsToRequire?` | [`DeductionFormOptionalFieldsToRequire`](#deductionformoptionalfieldstorequire) | Override fields that are optional on a given mode to be required. See [DeductionFormOptionalFieldsToRequire](#deductionformoptionalfieldstorequire). |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler` so submit-time focus is coordinated across multiple forms. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -476,7 +476,7 @@ Shape of the values managed by the deduction form.
 
 ### DeductionFormErrorCode
 
-> **DeductionFormErrorCode** = `"NEGATIVE_AMOUNT"` \| `"REQUIRED"`
+> **DeductionFormErrorCode** = `"REQUIRED"` \| `"NEGATIVE_AMOUNT"`
 
 Union of validation error code strings emitted by the deduction form schema.
 
@@ -540,6 +540,6 @@ hook's `optionalFieldsToRequire` option.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-garnishments) |
-| POST | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-employees-employee_id-garnishments) |
-| PUT | [`/v1/garnishments/:garnishmentId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-garnishments-garnishment_id) |
+| GET | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-garnishments) |
+| POST | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-employees-employee_id-garnishments) |
+| PUT | [`/v1/garnishments/:garnishmentId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-garnishments-garnishment_id) |

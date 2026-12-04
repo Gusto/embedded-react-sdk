@@ -69,7 +69,7 @@ Configuration options for [useIndustryForm](#useindustryform).
 | `companyId` | `string` | UUID of the company whose industry classification is being set. |
 | `defaultValues?` | `Partial`\<[`IndustryFormData`](#industryformdata)\> | Pre-fill form values. Server data takes precedence when a classification is already on file. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler` so submit-time focus is coordinated across multiple forms. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -257,5 +257,5 @@ Optional overrides passed to [onSubmit](#useindustryformready).
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/companies/:companyId/industry_selection`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-industry) |
-| PUT | [`/v1/companies/:companyId/industry_selection`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-company-industry) |
+| GET | [`/v1/companies/:companyId/industry_selection`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-industry) |
+| PUT | [`/v1/companies/:companyId/industry_selection`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-company-industry) |

@@ -732,7 +732,7 @@ hook.
 | `selfOnboarding` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `ssn` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `startDate` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
-| `type` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"Business"` \| `"Individual"`\> |
+| `type` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"Individual"` \| `"Business"`\> |
 | `wageType` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"Fixed"` \| `"Hourly"`\> |
 | `workState` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"AL"` \| `"AK"` \| `"AZ"` \| `"AR"` \| `"CA"` \| `"CO"` \| `"CT"` \| `"DE"` \| `"DC"` \| `"FL"` \| `"GA"` \| `"HI"` \| `"ID"` \| `"IL"` \| `"IN"` \| `"IA"` \| `"KS"` \| `"KY"` \| `"LA"` \| `"ME"` \| `"MD"` \| `"MA"` \| `"MI"` \| `"MN"` \| `"MS"` \| `"MO"` \| `"MT"` \| `"NE"` \| `"NV"` \| `"NH"` \| `"NJ"` \| `"NM"` \| `"NY"` \| `"NC"` \| `"ND"` \| `"OH"` \| `"OK"` \| `"OR"` \| `"PA"` \| `"RI"` \| `"SC"` \| `"SD"` \| `"TN"` \| `"TX"` \| `"UT"` \| `"VT"` \| `"VA"` \| `"WA"` \| `"WV"` \| `"WI"` \| `"WY"`\> |
 
@@ -761,7 +761,7 @@ Shape of the values managed by the contractor details form.
 | `selfOnboarding` | `boolean` |
 | `ssn` | `string` |
 | `startDate` | `string` |
-| `type` | `"Business"` \| `"Individual"` |
+| `type` | `"Individual"` \| `"Business"` |
 | `wageType` | `"Fixed"` \| `"Hourly"` |
 | `workState` | `string` |
 
@@ -838,6 +838,6 @@ Contractor wage type enum (`Fixed` / `Hourly`) re-exported from the API model.
 
 | Method | Path |
 | --- | --- |
-| POST | [`/v1/companies/:companyUuid/contractors`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_uuid-contractors) |
-| GET | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid) |
-| PUT | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractors-contractor_uuid) |
+| POST | [`/v1/companies/:companyUuid/contractors`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-companies-company_uuid-contractors) |
+| GET | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractors-contractor_uuid) |
+| PUT | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-contractors-contractor_uuid) |

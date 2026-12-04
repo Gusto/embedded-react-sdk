@@ -66,7 +66,7 @@ Props for [useContractorPayForm](#usecontractorpayform).
 | ------ | ------ | ------ |
 | `contractorId` | `string` | Contractor whose compensation is being edited. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler`. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -239,7 +239,7 @@ Shape of the values managed by the contractor pay form.
 
 ### ContractorPayFormField
 
-> **ContractorPayFormField** = `"hourlyRate"` \| `"wageType"`
+> **ContractorPayFormField** = `"wageType"` \| `"hourlyRate"`
 
 Field names accepted by the contractor pay form.
 
@@ -286,5 +286,5 @@ Contractor wage type enum (`Fixed` / `Hourly`) re-exported from the API model.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid) |
-| PUT | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractors-contractor_uuid) |
+| GET | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractors-contractor_uuid) |
+| PUT | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-contractors-contractor_uuid) |

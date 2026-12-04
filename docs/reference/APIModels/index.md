@@ -18,7 +18,7 @@ Entity types returned by the Gusto Embedded Payroll API.
 
 > `const` **AccountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L15)
 
 Bank account type
 
@@ -37,7 +37,7 @@ Bank account type
 
 > **AccountType** = `ClosedEnum`\<*typeof* [`AccountType`](#accounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L15)
 
 Bank account type
 
@@ -49,7 +49,7 @@ Bank account type
 
 > `const` **AccrualMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicyrequest.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicyrequest.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicyrequest.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicyrequest.ts#L27)
 
 Accrual method of the time off policy
 
@@ -74,7 +74,7 @@ Accrual method of the time off policy
 
 > **AccrualMethod** = `ClosedEnum`\<*typeof* [`AccrualMethod`](#accrualmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicyrequest.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicyrequest.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicyrequest.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicyrequest.ts#L27)
 
 Accrual method of the time off policy
 
@@ -86,7 +86,7 @@ Accrual method of the time off policy
 
 > **Agencies** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupportdata.ts:47](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/childsupportdata.ts#L47)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/childsupportdata.ts:47](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/childsupportdata.ts#L47)
 
 `Agencies` entity from the Gusto Embedded API.
 
@@ -95,7 +95,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupport
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | <a id="property-agenciesfipscodes"></a> `fipsCodes?` | [`FipsCodes`](#fipscodes)[] | FIPS codes for state or county child support orders |
-| <a id="property-agenciesmanualpaymentrequired"></a> `manualPaymentRequired?` | `boolean` | Specifies if remitting payment to the agency is required outside of Gusto. If true, Gusto includes garnishment amounts for this agency in payroll calculation, but does not debit for or remit payment to the agency automatically. As of September 2024, only garnishments for South Carolina Integrated Child Support Services require manual payment. |
+| <a id="property-agenciesmanualpaymentrequired"></a> `manualPaymentRequired?` | `boolean` | Specifies if remitting payment to the agency is required outside of Gusto. If true, Gusto includes garnishment amounts for this agency in payroll calculation, but does not debit for or remit payment to the agency automatically. Gusto remits South Carolina Integrated Child Support Services garnishments on payrolls with a check date on or after December 1, 2026. South Carolina garnishments on earlier check dates require manual payment. |
 | <a id="property-agenciesname"></a> `name?` | `string` | Name of state child support agency |
 | <a id="property-agenciesrequiredattributes"></a> `requiredAttributes?` | [`RequiredAttributes`](#requiredattributes)[] | Describes which child support case identifying attributes are required for this agency. While most agencies only require a single identifier, some (e.g. OH) require multiple identifiers. |
 | <a id="property-agenciesstate"></a> `state?` | `string` | Two letter state abbreviation |
@@ -108,7 +108,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupport
 
 > `const` **AmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:265](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L265)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:265](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L265)
 
 The amount type of the deduction for the pay period. Only present for unprocessed payrolls.
 
@@ -127,7 +127,7 @@ The amount type of the deduction for the pay period. Only present for unprocesse
 
 > **AmountType** = `ClosedEnum`\<*typeof* [`AmountType`](#amounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:265](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L265)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:265](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L265)
 
 The amount type of the deduction for the pay period. Only present for unprocessed payrolls.
 
@@ -139,7 +139,7 @@ The amount type of the deduction for the pay period. Only present for unprocesse
 
 > **Answers** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxesrequest.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxesrequest.ts#L10)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxesrequest.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxesrequest.ts#L11)
 
 `Answers` entity from the Gusto Embedded API.
 
@@ -159,7 +159,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > **ApplicableIf** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirement.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirement.ts#L24)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirement.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirement.ts#L24)
 
 `ApplicableIf` entity from the Gusto Embedded API.
 
@@ -178,7 +178,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > `const` **AuthorizationStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/i9authorization.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/i9authorization.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/i9authorization.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/i9authorization.ts#L15)
 
 The employee's authorization status
 
@@ -199,7 +199,7 @@ The employee's authorization status
 
 > **AuthorizationStatus** = `ClosedEnum`\<*typeof* [`AuthorizationStatus`](#authorizationstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/i9authorization.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/i9authorization.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/i9authorization.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/i9authorization.ts#L15)
 
 The employee's authorization status
 
@@ -211,7 +211,7 @@ The employee's authorization status
 
 > **Blockers** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonboardingstatus.ts:59](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeonboardingstatus.ts#L59)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeonboardingstatus.ts:59](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeonboardingstatus.ts#L59)
 
 `Blockers` entity from the Gusto Embedded API.
 
@@ -231,7 +231,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonbo
 
 > **Breakdowns** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L22)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L22)
 
 `Breakdowns` entity from the Gusto Embedded API.
 
@@ -251,7 +251,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > `const` **ChildSupportDataKey**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupportdata.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/childsupportdata.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/childsupportdata.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/childsupportdata.ts#L26)
 
 A required attribute when creating a garnishment for this state agency. The current values are listed as an enum; though unlikely, values could be added if state agency requirements change in the future.
 
@@ -271,7 +271,7 @@ A required attribute when creating a garnishment for this state agency. The curr
 
 > **ChildSupportDataKey** = `ClosedEnum`\<*typeof* [`ChildSupportDataKey`](#childsupportdatakey)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupportdata.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/childsupportdata.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/childsupportdata.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/childsupportdata.ts#L26)
 
 A required attribute when creating a garnishment for this state agency. The current values are listed as an enum; though unlikely, values could be added if state agency requirements change in the future.
 
@@ -283,7 +283,7 @@ A required attribute when creating a garnishment for this state agency. The curr
 
 > **ChristmasDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:71](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L71)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:71](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L71)
 
 `ChristmasDay` entity from the Gusto Embedded API.
 
@@ -303,7 +303,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **ColumbusDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:53](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L53)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:53](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L53)
 
 `ColumbusDay` entity from the Gusto Embedded API.
 
@@ -323,7 +323,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **CompanyBankAccount** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:81](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L81)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:81](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L81)
 
 The company bank account
 
@@ -331,18 +331,20 @@ The company bank account
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
+| <a id="property-companybankaccountaccounttype"></a> `accountType` | [`AccountType`](#accounttype-1) | Bank account type |
+| <a id="property-companybankaccountcompanyuuid"></a> `companyUuid` | `string` | UUID of the company |
+| <a id="property-companybankaccountdefault"></a> `default` | `boolean` | Whether this is the company's default bank account. |
+| <a id="property-companybankaccountfundingmethoduuid"></a> `fundingMethodUuid` | `string` | Stable UUID of the funding method backing this bank account. |
+| <a id="property-companybankaccounthiddenaccountnumber"></a> `hiddenAccountNumber` | `string` | Masked bank account number |
+| <a id="property-companybankaccountname"></a> `name` | `string` | Name of bank account |
+| <a id="property-companybankaccountreversewireenabled"></a> `reverseWireEnabled` | `boolean` \| `null` | Whether this bank account has an associated reverse-wire funding method, **Remarks** matched to this account by account number. Returns `true` whenever a matching reverse-wire funding method exists — including when it is not yet verified or is still being set up. Returns `false` if no match is found. |
+| <a id="property-companybankaccountroutingnumber"></a> `routingNumber` | `string` | The bank account's routing number |
 | <a id="property-companybankaccountuuid"></a> `uuid` | `string` | UUID of the bank account |
-| <a id="property-companybankaccountaccounttype"></a> `accountType?` | [`AccountType`](#accounttype-1) | Bank account type |
+| <a id="property-companybankaccountverificationstatus"></a> `verificationStatus` | [`VerificationStatus`](#verificationstatus-1) | The verification status of the bank account. **Remarks** 'awaiting_deposits' means the bank account is just created and money is being transferred. 'ready_for_verification' means the micro-deposits are completed and the verification process can begin by using the verify endpoint. 'verified' means the bank account is verified. |
+| <a id="property-companybankaccountverificationtype"></a> `verificationType` | [`VerificationType`](#verificationtype-1) | The verification type of the bank account. **Remarks** 'bank_deposits' means the bank account is connected by entering routing and accounting numbers and verifying through micro-deposits. 'plaid' means the bank account is connected through Plaid. |
 | <a id="property-companybankaccountbalancefetcheddate"></a> `balanceFetchedDate?` | `string` \| `null` | The balance fetch date associated with the last_cached_balance. Only applies when verification type is Plaid. |
-| <a id="property-companybankaccountcompanyuuid"></a> `companyUuid?` | `string` | UUID of the company |
-| <a id="property-companybankaccounthiddenaccountnumber"></a> `hiddenAccountNumber?` | `string` | Masked bank account number |
 | <a id="property-companybankaccountlastcachedbalance"></a> `lastCachedBalance?` | `string` \| `null` | The last fetch balance for the bank account. Please be aware that this amount does not reflect the most up-to-date balance and only applies when the verification type is Plaid. |
-| <a id="property-companybankaccountname"></a> `name?` | `string` | Name of bank account |
 | <a id="property-companybankaccountplaidstatus"></a> `plaidStatus?` | [`PlaidStatus`](#plaidstatus-1) \| `null` | The Plaid connection status of the bank account. Only applies when verification type is Plaid. |
-| <a id="property-companybankaccountreversewireenabled"></a> `reverseWireEnabled?` | `boolean` \| `null` | Whether the company has at least one bank account with active reverse-wire **Remarks** funding. The same value is returned on every bank-account row in this response. |
-| <a id="property-companybankaccountroutingnumber"></a> `routingNumber?` | `string` | The bank account's routing number |
-| <a id="property-companybankaccountverificationstatus"></a> `verificationStatus?` | [`VerificationStatus`](#verificationstatus-1) | The verification status of the bank account. **Remarks** 'awaiting_deposits' means the bank account is just created and money is being transferred. 'ready_for_verification' means the micro-deposits are completed and the verification process can begin by using the verify endpoint. 'verified' means the bank account is verified. |
-| <a id="property-companybankaccountverificationtype"></a> `verificationType?` | [`VerificationType`](#verificationtype-1) | The verification type of the bank account. **Remarks** 'bank_deposits' means the bank account is connected by entering routing and accounting numbers and verifying through micro-deposits. 'plaid' means the bank account is connected through Plaid. |
 
 ***
 
@@ -352,7 +354,7 @@ The company bank account
 
 > `const` **CompanyOnboardingStatusRequirements**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companyonboardingstatus.ts:32](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companyonboardingstatus.ts#L32)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companyonboardingstatus.ts:32](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companyonboardingstatus.ts#L32)
 
 `CompanyOnboardingStatusRequirements` entity from the Gusto Embedded API.
 
@@ -379,7 +381,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companyonboa
 
 > **CompanyOnboardingStatusRequirements** = `ClosedEnum`\<*typeof* [`CompanyOnboardingStatusRequirements`](#companyonboardingstatusrequirements)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companyonboardingstatus.ts:32](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companyonboardingstatus.ts#L32)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companyonboardingstatus.ts:32](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companyonboardingstatus.ts#L32)
 
 `CompanyOnboardingStatusRequirements` entity from the Gusto Embedded API.
 
@@ -391,7 +393,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companyonboa
 
 > **Compensation** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/compensation.ts:49](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/compensation.ts#L49)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/compensation.ts:49](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/compensation.ts#L49)
 
 The representation of compensation in Gusto.
 
@@ -419,7 +421,7 @@ The representation of compensation in Gusto.
 
 > **Contractor** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:129](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L129)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:129](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L129)
 
 The representation of a contractor (individual or business) in Gusto.
 
@@ -441,14 +443,14 @@ The representation of a contractor (individual or business) in Gusto.
 | <a id="property-contractordepartmentuuid"></a> `departmentUuid?` | `string` \| `null` | The UUID of the department the contractor is under |
 | <a id="property-contractordismissalcancellationeligible"></a> `dismissalCancellationEligible?` | `boolean` | Whether the contractor's pending dismissal can be cancelled. |
 | <a id="property-contractordismissaldate"></a> `dismissalDate?` | `string` \| `null` | The contractor's dismissal date. |
-| <a id="property-contractorein"></a> `ein?` | `string` \| `null` | The Federal Employer Identification Number of the contractor business. This attribute is optional for “Business” contractors and will be ignored for “Individual” contractors. |
 | <a id="property-contractoremail"></a> `email?` | `string` \| `null` | The contractor’s email address. This attribute is optional for “Individual” contractors and will be ignored for “Business” contractors. |
 | <a id="property-contractorfilenewhirereport"></a> `fileNewHireReport?` | `boolean` \| `null` | The boolean flag indicating whether Gusto will file a new hire report for the contractor |
 | <a id="property-contractorfirstname"></a> `firstName?` | `string` \| `null` | The contractor’s first name. This attribute is required for “Individual” contractors and will be ignored for “Business” contractors. |
-| <a id="property-contractorhasein"></a> `hasEin?` | `boolean` \| `null` | Whether company's Employer Identification Number (EIN) is present |
+| <a id="property-contractorhasein"></a> `hasEin?` | `boolean` \| `null` | Whether the contractor's Employer Identification Number (EIN) is present |
 | <a id="property-contractorhasssn"></a> `hasSsn?` | `boolean` | Indicates whether the contractor has an SSN in Gusto. |
 | <a id="property-contractorhourlyrate"></a> `hourlyRate?` | `string` | The contractor’s hourly rate. This attribute is required if the wage_type is “Hourly”. |
 | <a id="property-contractorlastname"></a> `lastName?` | `string` \| `null` | The contractor’s last name. This attribute is required for “Individual” contractors and will be ignored for “Business” contractors. |
+| <a id="property-contractormaskedein"></a> `maskedEin?` | `string` \| `null` | The stored Federal Employer Identification Number of the contractor business in masked form, e.g. "XX-XXX1234". Null for “Individual” contractors and for “Business” contractors with no EIN on file. |
 | <a id="property-contractormemberportalinvitationstatus"></a> `memberPortalInvitationStatus?` | [`ContractorMemberPortalInvitationStatus`](#contractormemberportalinvitationstatus) \| `null` | Member portal invitation status information. Only included when the include param has the portal_invitations value set. |
 | <a id="property-contractormiddleinitial"></a> `middleInitial?` | `string` \| `null` | The contractor’s middle initial. This attribute is optional for “Individual” contractors and will be ignored for “Business” contractors. |
 | <a id="property-contractoronboarded"></a> `onboarded?` | `boolean` | The updated onboarding status for the contractor |
@@ -472,7 +474,7 @@ The representation of a contractor (individual or business) in Gusto.
 
 > **ContractorAddress** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractoraddress.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractoraddress.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractoraddress.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractoraddress.ts#L12)
 
 `ContractorAddress` entity from the Gusto Embedded API.
 
@@ -499,7 +501,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorad
 
 > **ContractorAddress1** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:39](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L39)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:39](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L39)
 
 The contractor’s home address.
 
@@ -522,7 +524,7 @@ The contractor’s home address.
 
 > **ContractorBankAccount** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorbankaccount.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorbankaccount.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorbankaccount.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorbankaccount.ts#L26)
 
 `ContractorBankAccount` entity from the Gusto Embedded API.
 
@@ -545,7 +547,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorba
 
 > `const` **ContractorBankAccountAccountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorbankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorbankaccount.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorbankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorbankaccount.ts#L15)
 
 Bank account type
 
@@ -564,7 +566,7 @@ Bank account type
 
 > **ContractorBankAccountAccountType** = `ClosedEnum`\<*typeof* [`ContractorBankAccountAccountType`](#contractorbankaccountaccounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorbankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorbankaccount.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorbankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorbankaccount.ts#L15)
 
 Bank account type
 
@@ -576,7 +578,7 @@ Bank account type
 
 > **ContractorCreateRequestBody** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorcreaterequestbody.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorcreaterequestbody.ts#L44)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorcreaterequestbody.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorcreaterequestbody.ts#L45)
 
 Request body for creating a contractor.
 
@@ -609,7 +611,7 @@ Request body for creating a contractor.
 
 > `const` **ContractorCreateRequestBodyType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorcreaterequestbody.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorcreaterequestbody.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorcreaterequestbody.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorcreaterequestbody.ts#L13)
 
 The contractor type.
 
@@ -628,7 +630,7 @@ The contractor type.
 
 > **ContractorCreateRequestBodyType** = `ClosedEnum`\<*typeof* [`ContractorCreateRequestBodyType`](#contractorcreaterequestbodytype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorcreaterequestbody.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorcreaterequestbody.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorcreaterequestbody.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorcreaterequestbody.ts#L13)
 
 The contractor type.
 
@@ -640,7 +642,7 @@ The contractor type.
 
 > `const` **ContractorCreateRequestBodyWageType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorcreaterequestbody.ts:28](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorcreaterequestbody.ts#L28)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorcreaterequestbody.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorcreaterequestbody.ts#L29)
 
 The contractor’s wage type.
 
@@ -661,7 +663,7 @@ The contractor’s wage type.
 
 > **ContractorCreateRequestBodyWageType** = `ClosedEnum`\<*typeof* [`ContractorCreateRequestBodyWageType`](#contractorcreaterequestbodywagetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorcreaterequestbody.ts:28](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorcreaterequestbody.ts#L28)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorcreaterequestbody.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorcreaterequestbody.ts#L29)
 
 The contractor’s wage type.
 
@@ -675,7 +677,7 @@ The contractor’s wage type.
 
 > **ContractorMemberPortalInvitationStatus** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:107](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L107)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:107](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L107)
 
 Member portal invitation status information. Only included when the include param has the portal_invitations value set.
 
@@ -696,7 +698,7 @@ Member portal invitation status information. Only included when the include para
 
 > **ContractorOnboardingStatus** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractoronboardingstatus.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractoronboardingstatus.ts#L57)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractoronboardingstatus.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractoronboardingstatus.ts#L57)
 
 The representation of an contractor's onboarding status.
 
@@ -716,7 +718,7 @@ The representation of an contractor's onboarding status.
 
 > `const` **ContractorOnboardingStatus1**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:51](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L51)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:51](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L51)
 
 One of the "onboarding_status" enum values.
 
@@ -740,7 +742,7 @@ One of the "onboarding_status" enum values.
 
 > **ContractorOnboardingStatus1** = `ClosedEnum`\<*typeof* [`ContractorOnboardingStatus1`](#contractoronboardingstatus1)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:51](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L51)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:51](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L51)
 
 One of the "onboarding_status" enum values.
 
@@ -752,7 +754,7 @@ One of the "onboarding_status" enum values.
 
 > `const` **ContractorOnboardingStatusOnboardingStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractoronboardingstatus.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractoronboardingstatus.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractoronboardingstatus.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractoronboardingstatus.ts#L15)
 
 One of the "onboarding_status" enum values.
 
@@ -776,7 +778,7 @@ One of the "onboarding_status" enum values.
 
 > **ContractorOnboardingStatusOnboardingStatus** = `ClosedEnum`\<*typeof* [`ContractorOnboardingStatusOnboardingStatus`](#contractoronboardingstatusonboardingstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractoronboardingstatus.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractoronboardingstatus.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractoronboardingstatus.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractoronboardingstatus.ts#L15)
 
 One of the "onboarding_status" enum values.
 
@@ -788,7 +790,7 @@ One of the "onboarding_status" enum values.
 
 > **ContractorOnboardingStatusOnboardingStep** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractoronboardingstatus.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractoronboardingstatus.ts#L31)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractoronboardingstatus.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractoronboardingstatus.ts#L31)
 
 `ContractorOnboardingStatusOnboardingStep` entity from the Gusto Embedded API.
 
@@ -810,7 +812,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractoron
 
 > **ContractorPaymentForGroup** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgroup.ts:59](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgroup.ts#L59)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgroup.ts:59](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgroup.ts#L59)
 
 The representation of a single contractor payment.
 
@@ -841,7 +843,7 @@ The representation of a single contractor payment.
 
 > `const` **ContractorPaymentForGroupPaymentMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgroup.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgroup.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgroup.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgroup.ts#L15)
 
 The payment method.
 
@@ -862,7 +864,7 @@ The payment method.
 
 > **ContractorPaymentForGroupPaymentMethod** = `ClosedEnum`\<*typeof* [`ContractorPaymentForGroupPaymentMethod`](#contractorpaymentforgrouppaymentmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgroup.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgroup.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgroup.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgroup.ts#L15)
 
 The payment method.
 
@@ -874,7 +876,7 @@ The payment method.
 
 > **ContractorPaymentForGroupPreview** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgrouppreview.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgrouppreview.ts#L57)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgrouppreview.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgrouppreview.ts#L57)
 
 Preview representation of a single contractor payment with nullable uuid.
 
@@ -905,7 +907,7 @@ Preview representation of a single contractor payment with nullable uuid.
 
 > `const` **ContractorPaymentForGroupPreviewPaymentMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgrouppreview.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgrouppreview.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgrouppreview.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgrouppreview.ts#L15)
 
 The payment method.
 
@@ -926,7 +928,7 @@ The payment method.
 
 > **ContractorPaymentForGroupPreviewPaymentMethod** = `ClosedEnum`\<*typeof* [`ContractorPaymentForGroupPreviewPaymentMethod`](#contractorpaymentforgrouppreviewpaymentmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgrouppreview.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgrouppreview.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgrouppreview.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgrouppreview.ts#L15)
 
 The payment method.
 
@@ -938,7 +940,7 @@ The payment method.
 
 > `const` **ContractorPaymentForGroupPreviewStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgrouppreview.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgrouppreview.ts#L31)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgrouppreview.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgrouppreview.ts#L31)
 
 The status of the contractor payment.  Will transition to `Funded` during payments processing if the payment should be funded, i.e. has `Direct Deposit` for payment method. Contractors payments with `Check` payment method will remain `Unfunded`.
 
@@ -957,7 +959,7 @@ The status of the contractor payment.  Will transition to `Funded` during paymen
 
 > **ContractorPaymentForGroupPreviewStatus** = `ClosedEnum`\<*typeof* [`ContractorPaymentForGroupPreviewStatus`](#contractorpaymentforgrouppreviewstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgrouppreview.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgrouppreview.ts#L31)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgrouppreview.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgrouppreview.ts#L31)
 
 The status of the contractor payment.  Will transition to `Funded` during payments processing if the payment should be funded, i.e. has `Direct Deposit` for payment method. Contractors payments with `Check` payment method will remain `Unfunded`.
 
@@ -969,7 +971,7 @@ The status of the contractor payment.  Will transition to `Funded` during paymen
 
 > `const` **ContractorPaymentForGroupStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgroup.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgroup.ts#L31)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgroup.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgroup.ts#L31)
 
 The status of the contractor payment.  Will transition to `Funded` during payments processing if the payment should be funded, i.e. has `Direct Deposit` for payment method. Contractors payments with `Check` payment method will remain `Unfunded`.
 
@@ -988,7 +990,7 @@ The status of the contractor payment.  Will transition to `Funded` during paymen
 
 > **ContractorPaymentForGroupStatus** = `ClosedEnum`\<*typeof* [`ContractorPaymentForGroupStatus`](#contractorpaymentforgroupstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgroup.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgroup.ts#L31)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgroup.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgroup.ts#L31)
 
 The status of the contractor payment.  Will transition to `Funded` during payments processing if the payment should be funded, i.e. has `Direct Deposit` for payment method. Contractors payments with `Check` payment method will remain `Unfunded`.
 
@@ -1000,7 +1002,7 @@ The status of the contractor payment.  Will transition to `Funded` during paymen
 
 > `const` **ContractorPaymentForGroupWageType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgroup.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgroup.ts#L45)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgroup.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgroup.ts#L45)
 
 The wage type for the payment.
 
@@ -1019,7 +1021,7 @@ The wage type for the payment.
 
 > **ContractorPaymentForGroupWageType** = `ClosedEnum`\<*typeof* [`ContractorPaymentForGroupWageType`](#contractorpaymentforgroupwagetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgroup.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgroup.ts#L45)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgroup.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgroup.ts#L45)
 
 The wage type for the payment.
 
@@ -1031,7 +1033,7 @@ The wage type for the payment.
 
 > **ContractorPaymentGroup** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgroup.ts:64](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgroup.ts#L64)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgroup.ts:64](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgroup.ts#L64)
 
 The full contractor payment group, including associated contractor payments.
 
@@ -1059,7 +1061,7 @@ The full contractor payment group, including associated contractor payments.
 
 > **ContractorPaymentGroupPreview** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgrouppreview.ts:64](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgrouppreview.ts#L64)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgrouppreview.ts:64](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgrouppreview.ts#L64)
 
 Preview of a contractor payment group
 
@@ -1087,7 +1089,7 @@ Preview of a contractor payment group
 
 > `const` **ContractorPaymentGroupPreviewStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgrouppreview.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgrouppreview.ts#L27)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgrouppreview.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgrouppreview.ts#L27)
 
 The status of the contractor payment group.  Will be `Funded` if all payments that should be funded (i.e. have `Direct Deposit` for payment method) are funded.  A group can have status `Funded` while having associated payments that have status `Unfunded`, i.e. payment with `Check` payment method.
 
@@ -1106,7 +1108,7 @@ The status of the contractor payment group.  Will be `Funded` if all payments th
 
 > **ContractorPaymentGroupPreviewStatus** = `ClosedEnum`\<*typeof* [`ContractorPaymentGroupPreviewStatus`](#contractorpaymentgrouppreviewstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgrouppreview.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgrouppreview.ts#L27)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgrouppreview.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgrouppreview.ts#L27)
 
 The status of the contractor payment group.  Will be `Funded` if all payments that should be funded (i.e. have `Direct Deposit` for payment method) are funded.  A group can have status `Funded` while having associated payments that have status `Unfunded`, i.e. payment with `Check` payment method.
 
@@ -1118,7 +1120,7 @@ The status of the contractor payment group.  Will be `Funded` if all payments th
 
 > `const` **ContractorPaymentGroupStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgroup.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgroup.ts#L27)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgroup.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgroup.ts#L27)
 
 The status of the contractor payment group.  Will be `Funded` if all payments that should be funded (i.e. have `Direct Deposit` for payment method) are funded.  A group can have status `Funded` while having associated payments that have status `Unfunded`, i.e. payment with `Check` payment method.
 
@@ -1137,7 +1139,7 @@ The status of the contractor payment group.  Will be `Funded` if all payments th
 
 > **ContractorPaymentGroupStatus** = `ClosedEnum`\<*typeof* [`ContractorPaymentGroupStatus`](#contractorpaymentgroupstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgroup.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgroup.ts#L27)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgroup.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgroup.ts#L27)
 
 The status of the contractor payment group.  Will be `Funded` if all payments that should be funded (i.e. have `Direct Deposit` for payment method) are funded.  A group can have status `Funded` while having associated payments that have status `Unfunded`, i.e. payment with `Check` payment method.
 
@@ -1149,7 +1151,7 @@ The status of the contractor payment group.  Will be `Funded` if all payments th
 
 > **ContractorPaymentGroupTotals** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgroup.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgroup.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgroup.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgroup.ts#L38)
 
 `ContractorPaymentGroupTotals` entity from the Gusto Embedded API.
 
@@ -1171,7 +1173,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > **ContractorPaymentGroupWithBlockers** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgroupwithblockers.ts:60](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgroupwithblockers.ts#L60)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgroupwithblockers.ts:60](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgroupwithblockers.ts#L60)
 
 Contractor payment group with submission and credit blockers, but without individual contractor payments.
 
@@ -1198,7 +1200,7 @@ Contractor payment group with submission and credit blockers, but without indivi
 
 > `const` **ContractorPaymentGroupWithBlockersStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgroupwithblockers.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgroupwithblockers.ts#L23)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgroupwithblockers.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgroupwithblockers.ts#L23)
 
 The status of the contractor payment group.  Will be `Funded` if all payments that should be funded (i.e. have `Direct Deposit` for payment method) are funded.  A group can have status `Funded` while having associated payments that have status `Unfunded`, i.e. payment with `Check` payment method.
 
@@ -1217,7 +1219,7 @@ The status of the contractor payment group.  Will be `Funded` if all payments th
 
 > **ContractorPaymentGroupWithBlockersStatus** = `ClosedEnum`\<*typeof* [`ContractorPaymentGroupWithBlockersStatus`](#contractorpaymentgroupwithblockersstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgroupwithblockers.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgroupwithblockers.ts#L23)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgroupwithblockers.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgroupwithblockers.ts#L23)
 
 The status of the contractor payment group.  Will be `Funded` if all payments that should be funded (i.e. have `Direct Deposit` for payment method) are funded.  A group can have status `Funded` while having associated payments that have status `Unfunded`, i.e. payment with `Check` payment method.
 
@@ -1229,7 +1231,7 @@ The status of the contractor payment group.  Will be `Funded` if all payments th
 
 > **ContractorPaymentGroupWithBlockersTotals** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgroupwithblockers.ts:34](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgroupwithblockers.ts#L34)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgroupwithblockers.ts:34](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgroupwithblockers.ts#L34)
 
 `ContractorPaymentGroupWithBlockersTotals` entity from the Gusto Embedded API.
 
@@ -1251,7 +1253,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > **ContractorPaymentMethod** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentmethod.ts:32](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentmethod.ts#L32)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentmethod.ts:32](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentmethod.ts#L32)
 
 `ContractorPaymentMethod` entity from the Gusto Embedded API.
 
@@ -1259,7 +1261,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
-| <a id="property-contractorpaymentmethodsplitby"></a> `splitBy?` | [`ContractorPaymentMethodSplitBy`](#contractorpaymentmethodsplitby-1) \| `null` | Describes how the payment will be split. If `split_by` is Percentage, then the `split` amounts must add up to exactly 100. If `split_by` is Amount, then values are in cents and the last split amount must be `null` to capture the remainder. |
+| <a id="property-contractorpaymentmethodsplitby"></a> `splitBy?` | [`ContractorPaymentMethodSplitBy`](#contractorpaymentmethodsplitby-1) \| `null` | Describes how the payment will be split. If `split_by` is Percentage, then the `split` amounts must add up to exactly 100. If `split_by` is Amount, `split_amount` is a decimal currency string (e.g. '5.00' for $5.00) and the last split amount must be `null` to capture the remainder. |
 | <a id="property-contractorpaymentmethodsplits"></a> `splits?` | [`PaymentMethodBankAccount`](#paymentmethodbankaccount)[] \| `null` | - |
 | <a id="property-contractorpaymentmethodtype"></a> `type?` | [`ContractorPaymentMethodType`](#contractorpaymentmethodtype-1) \| `null` | The payment method type. If type is Check, then `split_by` and `splits` do not need to be populated. If type is Direct Deposit, `split_by` and `splits` are required. |
 | <a id="property-contractorpaymentmethodversion"></a> `version?` | `string` | The current version of the object. See the [versioning guide](https://docs.gusto.com/embedded-payroll/docs/idempotency) for information on how to use this field. |
@@ -1272,7 +1274,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > `const` **ContractorPaymentMethod1**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:67](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L67)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:67](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L67)
 
 `ContractorPaymentMethod1` entity from the Gusto Embedded API.
 
@@ -1291,7 +1293,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.t
 
 > **ContractorPaymentMethod1** = `ClosedEnum`\<*typeof* [`ContractorPaymentMethod1`](#contractorpaymentmethod1)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:67](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L67)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:67](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L67)
 
 `ContractorPaymentMethod1` entity from the Gusto Embedded API.
 
@@ -1303,7 +1305,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.t
 
 > `const` **ContractorPaymentMethodSplitBy**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentmethod.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentmethod.ts#L24)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentmethod.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentmethod.ts#L24)
 
 `ContractorPaymentMethodSplitBy` entity from the Gusto Embedded API.
 
@@ -1322,7 +1324,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > **ContractorPaymentMethodSplitBy** = `ClosedEnum`\<*typeof* [`ContractorPaymentMethodSplitBy`](#contractorpaymentmethodsplitby)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentmethod.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentmethod.ts#L24)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentmethod.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentmethod.ts#L24)
 
 `ContractorPaymentMethodSplitBy` entity from the Gusto Embedded API.
 
@@ -1334,7 +1336,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > `const` **ContractorPaymentMethodType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentmethod.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentmethod.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentmethod.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentmethod.ts#L16)
 
 `ContractorPaymentMethodType` entity from the Gusto Embedded API.
 
@@ -1353,7 +1355,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > **ContractorPaymentMethodType** = `ClosedEnum`\<*typeof* [`ContractorPaymentMethodType`](#contractorpaymentmethodtype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentmethod.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentmethod.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentmethod.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentmethod.ts#L16)
 
 `ContractorPaymentMethodType` entity from the Gusto Embedded API.
 
@@ -1365,7 +1367,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > **ContractorPaymentReceipt** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentreceipt.ts:112](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentreceipt.ts#L112)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentreceipt.ts:112](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentreceipt.ts#L112)
 
 `ContractorPaymentReceipt` entity from the Gusto Embedded API.
 
@@ -1394,7 +1396,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > **ContractorPaymentReceiptContractorPayments** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentreceipt.ts:39](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentreceipt.ts#L39)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentreceipt.ts:39](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentreceipt.ts#L39)
 
 `ContractorPaymentReceiptContractorPayments` entity from the Gusto Embedded API.
 
@@ -1420,7 +1422,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 > `const` **ContractorPaymentReceiptPaymentMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentreceipt.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentreceipt.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentreceipt.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentreceipt.ts#L26)
 
 The payment method.
 
@@ -1441,7 +1443,7 @@ The payment method.
 
 > **ContractorPaymentReceiptPaymentMethod** = `ClosedEnum`\<*typeof* [`ContractorPaymentReceiptPaymentMethod`](#contractorpaymentreceiptpaymentmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentreceipt.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentreceipt.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentreceipt.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentreceipt.ts#L26)
 
 The payment method.
 
@@ -1453,7 +1455,7 @@ The payment method.
 
 > **ContractorPaymentReceiptTotals** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentreceipt.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentreceipt.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentreceipt.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentreceipt.ts#L16)
 
 The subtotals for the contractor payment.
 
@@ -1471,7 +1473,7 @@ The subtotals for the contractor payment.
 
 > **Contractors** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/department.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/department.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/department.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/department.ts#L15)
 
 `Contractors` entity from the Gusto Embedded API.
 
@@ -1489,7 +1491,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/department.t
 
 > `const` **ContractorStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:92](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L92)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:92](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L92)
 
 The current status of the member portal invitation.
 
@@ -1511,7 +1513,7 @@ The current status of the member portal invitation.
 
 > **ContractorStatus** = `ClosedEnum`\<*typeof* [`ContractorStatus`](#contractorstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:92](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L92)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:92](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L92)
 
 The current status of the member portal invitation.
 
@@ -1523,7 +1525,7 @@ The current status of the member portal invitation.
 
 > `const` **ContractorType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L27)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L27)
 
 The contractor's type, either "Individual" or "Business".
 
@@ -1542,7 +1544,7 @@ The contractor's type, either "Individual" or "Business".
 
 > **ContractorType** = `ClosedEnum`\<*typeof* [`ContractorType`](#contractortype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L27)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L27)
 
 The contractor's type, either "Individual" or "Business".
 
@@ -1554,7 +1556,7 @@ The contractor's type, either "Individual" or "Business".
 
 > **ContractorUpcomingEmployment** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:78](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L78)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:78](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L78)
 
 The contractor's upcoming employment details, if a rehire is scheduled.
 
@@ -1573,7 +1575,7 @@ The contractor's upcoming employment details, if a rehire is scheduled.
 
 > **ContractorUpdateRequestBody** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorupdaterequestbody.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorupdaterequestbody.ts#L44)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorupdaterequestbody.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorupdaterequestbody.ts#L45)
 
 Request body for updating a contractor.
 
@@ -1607,7 +1609,7 @@ Request body for updating a contractor.
 
 > `const` **ContractorUpdateRequestBodyType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorupdaterequestbody.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorupdaterequestbody.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorupdaterequestbody.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorupdaterequestbody.ts#L13)
 
 The contractor type.
 
@@ -1626,7 +1628,7 @@ The contractor type.
 
 > **ContractorUpdateRequestBodyType** = `ClosedEnum`\<*typeof* [`ContractorUpdateRequestBodyType`](#contractorupdaterequestbodytype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorupdaterequestbody.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorupdaterequestbody.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorupdaterequestbody.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorupdaterequestbody.ts#L13)
 
 The contractor type.
 
@@ -1638,7 +1640,7 @@ The contractor type.
 
 > `const` **ContractorUpdateRequestBodyWageType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorupdaterequestbody.ts:28](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorupdaterequestbody.ts#L28)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorupdaterequestbody.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorupdaterequestbody.ts#L29)
 
 The contractor’s wage type.
 
@@ -1659,7 +1661,7 @@ The contractor’s wage type.
 
 > **ContractorUpdateRequestBodyWageType** = `ClosedEnum`\<*typeof* [`ContractorUpdateRequestBodyWageType`](#contractorupdaterequestbodywagetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorupdaterequestbody.ts:28](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorupdaterequestbody.ts#L28)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorupdaterequestbody.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorupdaterequestbody.ts#L29)
 
 The contractor’s wage type.
 
@@ -1673,7 +1675,7 @@ The contractor’s wage type.
 
 > `const` **ContractorWageType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L15)
 
 The contractor's wage type, either "Fixed" or "Hourly".
 
@@ -1692,7 +1694,7 @@ The contractor's wage type, either "Fixed" or "Hourly".
 
 > **ContractorWageType** = `ClosedEnum`\<*typeof* [`ContractorWageType`](#contractorwagetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractor.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractor.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractor.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractor.ts#L15)
 
 The contractor's wage type, either "Fixed" or "Hourly".
 
@@ -1704,7 +1706,7 @@ The contractor's wage type, either "Fixed" or "Hourly".
 
 > `const` **CustomFieldType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/customfieldtype.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/customfieldtype.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/customfieldtype.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/customfieldtype.ts#L12)
 
 Input type for the custom field.
 
@@ -1726,7 +1728,7 @@ Input type for the custom field.
 
 > **CustomFieldType** = `ClosedEnum`\<*typeof* [`CustomFieldType`](#customfieldtype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/customfieldtype.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/customfieldtype.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/customfieldtype.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/customfieldtype.ts#L12)
 
 Input type for the custom field.
 
@@ -1738,7 +1740,7 @@ Input type for the custom field.
 
 > **CustomWithholdings** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:251](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L251)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:251](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L251)
 
 The one-time custom withholding overrides applied to this payroll for this employee.
 
@@ -1762,7 +1764,7 @@ array when no state one-time overrides are set.
 
 > **Deductions** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:274](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L274)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:274](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L274)
 
 `Deductions` entity from the Gusto Embedded API.
 
@@ -1784,7 +1786,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > **Department** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/department.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/department.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/department.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/department.ts#L19)
 
 `Department` entity from the Gusto Embedded API.
 
@@ -1807,7 +1809,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/department.t
 
 > **DepartmentEmployees** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/department.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/department.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/department.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/department.ts#L11)
 
 `DepartmentEmployees` entity from the Gusto Embedded API.
 
@@ -1825,7 +1827,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/department.t
 
 > **Document** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:75](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/document.ts#L75)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/document.ts:83](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/document.ts#L83)
 
 `Document` entity from the Gusto Embedded API.
 
@@ -1855,7 +1857,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:
 
 > `const` **DocumentRecipientType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/document.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/document.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/document.ts#L15)
 
 The type of recipient associated with the document (will be `Contractor` for Contractor Documents)
 
@@ -1875,7 +1877,7 @@ The type of recipient associated with the document (will be `Contractor` for Con
 
 > **DocumentRecipientType** = `ClosedEnum`\<*typeof* [`DocumentRecipientType`](#documentrecipienttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/document.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/document.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/document.ts#L15)
 
 The type of recipient associated with the document (will be `Contractor` for Contractor Documents)
 
@@ -1887,7 +1889,7 @@ The type of recipient associated with the document (will be `Contractor` for Con
 
 > **DocumentSigned** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsigned.ts:77](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/documentsigned.ts#L77)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/documentsigned.ts:85](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/documentsigned.ts#L85)
 
 `DocumentSigned` entity from the Gusto Embedded API.
 
@@ -1917,7 +1919,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsign
 
 > **DocumentSignedFields** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsigned.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/documentsigned.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/documentsigned.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/documentsigned.ts#L38)
 
 `DocumentSignedFields` entity from the Gusto Embedded API.
 
@@ -1926,8 +1928,10 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsign
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | <a id="property-documentsignedfieldsdatatype"></a> `dataType?` | `string` | The field's data type |
+| <a id="property-documentsignedfieldshasvalue"></a> `hasValue?` | `boolean` | Whether a value is on file for this field. Present only for fields whose value is masked. |
 | <a id="property-documentsignedfieldsheight"></a> `height?` | `number` \| `null` | Height of the field. May be null when the field has no positioning information. |
 | <a id="property-documentsignedfieldskey"></a> `key?` | `string` \| `null` | Unique identifier of the field. May be null for custom fields that do not correspond to a known Gusto-managed key mapping. |
+| <a id="property-documentsignedfieldsmaskedvalue"></a> `maskedValue?` | `string` \| `null` | The field's value in masked form, e.g. "XXX-XX-1234" for an SSN or "XX-XXX1234" for an EIN. Present only for fields whose value is masked, in which case `value` is null. Null when no value is on file or the field does not apply to this recipient. |
 | <a id="property-documentsignedfieldspagenumber"></a> `pageNumber?` | `number` \| `null` | Page number of the field. May be null when the field has no positioning information. |
 | <a id="property-documentsignedfieldsrequired"></a> `required?` | `boolean` | Whether the field is required |
 | <a id="property-documentsignedfieldsvalue"></a> `value?` | `string` \| `null` | Value of the field |
@@ -1943,7 +1947,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsign
 
 > **DocumentSignedPages** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsigned.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/documentsigned.ts#L27)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/documentsigned.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/documentsigned.ts#L27)
 
 `DocumentSignedPages` entity from the Gusto Embedded API.
 
@@ -1962,7 +1966,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsign
 
 > `const` **DocumentSignedRecipientType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsigned.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/documentsigned.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/documentsigned.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/documentsigned.ts#L15)
 
 The type of recipient associated with the document (will be `Contractor` for Contractor Documents)
 
@@ -1982,7 +1986,7 @@ The type of recipient associated with the document (will be `Contractor` for Con
 
 > **DocumentSignedRecipientType** = `ClosedEnum`\<*typeof* [`DocumentSignedRecipientType`](#documentsignedrecipienttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/documentsigned.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/documentsigned.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/documentsigned.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/documentsigned.ts#L15)
 
 The type of recipient associated with the document (will be `Contractor` for Contractor Documents)
 
@@ -1994,7 +1998,7 @@ The type of recipient associated with the document (will be `Contractor` for Con
 
 > `const` **DocumentType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/i9authorization.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/i9authorization.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/i9authorization.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/i9authorization.ts#L26)
 
 `DocumentType` entity from the Gusto Embedded API.
 
@@ -2014,7 +2018,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/i9authorizat
 
 > **DocumentType** = `ClosedEnum`\<*typeof* [`DocumentType`](#documenttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/i9authorization.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/i9authorization.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/i9authorization.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/i9authorization.ts#L26)
 
 `DocumentType` entity from the Gusto Embedded API.
 
@@ -2026,7 +2030,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/i9authorizat
 
 > **EarningType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/earningtype.ts:48](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/earningtype.ts#L48)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/earningtype.ts:48](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/earningtype.ts#L48)
 
 The representation of an earning type in Gusto.
 
@@ -2048,7 +2052,7 @@ The representation of an earning type in Gusto.
 
 > `const` **EarningTypeCategory**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/earningtype.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/earningtype.ts#L18)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/earningtype.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/earningtype.ts#L18)
 
 The earning type category. Only present when the company has access to
 
@@ -2086,7 +2090,7 @@ categorized custom bonus earning types.
 
 > **EarningTypeCategory** = `ClosedEnum`\<*typeof* [`EarningTypeCategory`](#earningtypecategory)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/earningtype.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/earningtype.ts#L18)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/earningtype.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/earningtype.ts#L18)
 
 The earning type category. Only present when the company has access to
 
@@ -2102,7 +2106,7 @@ categorized custom bonus earning types.
 
 > **EarningTypeList** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/earningtypelist.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/earningtypelist.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/earningtypelist.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/earningtypelist.ts#L14)
 
 Lists of default and custom earning types for a company.
 
@@ -2121,7 +2125,7 @@ Lists of default and custom earning types for a company.
 
 > **EinVerification** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxdetails.ts:76](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/federaltaxdetails.ts#L76)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/federaltaxdetails.ts:76](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/federaltaxdetails.ts#L76)
 
 Information about the status of verifying the company's Employer Identification Number (EIN)
 
@@ -2139,7 +2143,7 @@ Information about the status of verifying the company's Employer Identification 
 
 > **Employee** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:116](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L116)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:116](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L116)
 
 The representation of an employee in Gusto.
 
@@ -2197,7 +2201,7 @@ The representation of an employee in Gusto.
 
 > **EmployeeAddress** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeaddress.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeaddress.ts#L13)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeaddress.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeaddress.ts#L13)
 
 `EmployeeAddress` entity from the Gusto Embedded API.
 
@@ -2227,7 +2231,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeaddr
 
 > **EmployeeBankAccount** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeebankaccount.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeebankaccount.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeebankaccount.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeebankaccount.ts#L26)
 
 `EmployeeBankAccount` entity from the Gusto Embedded API.
 
@@ -2250,7 +2254,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeebank
 
 > `const` **EmployeeBankAccountAccountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeebankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeebankaccount.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeebankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeebankaccount.ts#L15)
 
 Bank account type
 
@@ -2269,7 +2273,7 @@ Bank account type
 
 > **EmployeeBankAccountAccountType** = `ClosedEnum`\<*typeof* [`EmployeeBankAccountAccountType`](#employeebankaccountaccounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeebankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeebankaccount.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeebankaccount.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeebankaccount.ts#L15)
 
 Bank account type
 
@@ -2281,7 +2285,7 @@ Bank account type
 
 > **EmployeeCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollreceipt.ts:63](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollreceipt.ts#L63)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollreceipt.ts:63](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollreceipt.ts#L63)
 
 `EmployeeCompensations` entity from the Gusto Embedded API.
 
@@ -2307,7 +2311,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollrecei
 
 > `const` **EmployeeCurrentEmploymentStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:65](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L65)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:65](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L65)
 
 `EmployeeCurrentEmploymentStatus` entity from the Gusto Embedded API.
 
@@ -2329,7 +2333,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:
 
 > **EmployeeCurrentEmploymentStatus** = `ClosedEnum`\<*typeof* [`EmployeeCurrentEmploymentStatus`](#employeecurrentemploymentstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:65](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L65)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:65](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L65)
 
 `EmployeeCurrentEmploymentStatus` entity from the Gusto Embedded API.
 
@@ -2341,7 +2345,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:
 
 > **EmployeeCustomField** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeecustomfield.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeecustomfield.ts#L18)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeecustomfield.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeecustomfield.ts#L18)
 
 A custom field of an employee
 
@@ -2365,7 +2369,7 @@ A custom field of an employee
 
 > **EmployeeFederalTax** = [`EmployeeFederalTaxPre2020`](#employeefederaltaxpre2020) \| [`EmployeeFederalTaxRev2020`](#employeefederaltaxrev2020)
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeefederaltax.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeefederaltax.ts#L21)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeefederaltax.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeefederaltax.ts#L21)
 
 Federal tax information for an employee. The response structure varies based on the w4_data_type field.
 
@@ -2377,7 +2381,7 @@ Federal tax information for an employee. The response structure varies based on 
 
 > **EmployeeFederalTaxPre2020** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeefederaltaxpre2020.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeefederaltaxpre2020.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeefederaltaxpre2020.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeefederaltaxpre2020.ts#L14)
 
 Federal tax information for employees using the pre-2020 W4 form.
 
@@ -2402,7 +2406,7 @@ Federal tax information for employees using the pre-2020 W4 form.
 
 > **EmployeeFederalTaxRev2020** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeefederaltaxrev2020.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeefederaltaxrev2020.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeefederaltaxrev2020.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeefederaltaxrev2020.ts#L14)
 
 Federal tax information for employees using the revised 2020 W4 form.
 
@@ -2430,7 +2434,7 @@ Federal tax information for employees using the revised 2020 W4 form.
 
 > **EmployeeHomeAddress** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeehomeaddress.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeehomeaddress.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeehomeaddress.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeehomeaddress.ts#L11)
 
 `EmployeeHomeAddress` entity from the Gusto Embedded API.
 
@@ -2455,7 +2459,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeehome
 
 > **EmployeeHomeAddressHistoryEntry** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeehomeaddresshistoryentry.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeehomeaddresshistoryentry.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeehomeaddresshistoryentry.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeehomeaddresshistoryentry.ts#L19)
 
 A single entry in an employee's home-address history. Returned in the
 
@@ -2486,7 +2490,7 @@ became active in addition to the shared `Employee-Home-Address` fields.
 
 > **EmployeeMemberPortalInvitationStatus** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:94](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L94)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:94](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L94)
 
 Member portal invitation status information. Only included when the include param has the portal_invitations value set.
 
@@ -2507,7 +2511,7 @@ Member portal invitation status information. Only included when the include para
 
 > **EmployeeOnboardingDocumentsConfig** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:42](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L42)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:42](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L42)
 
 Configuration for an employee onboarding documents during onboarding
 
@@ -2526,7 +2530,7 @@ Configuration for an employee onboarding documents during onboarding
 
 > **EmployeeOnboardingStatus** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonboardingstatus.ts:77](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeonboardingstatus.ts#L77)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeonboardingstatus.ts:77](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeonboardingstatus.ts#L77)
 
 The representation of an employee's onboarding status.
 
@@ -2547,7 +2551,7 @@ The representation of an employee's onboarding status.
 
 > `const` **EmployeeOnboardingStatus1**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L25)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L25)
 
 `EmployeeOnboardingStatus1` entity from the Gusto Embedded API.
 
@@ -2572,7 +2576,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:
 
 > **EmployeeOnboardingStatus1** = `ClosedEnum`\<*typeof* [`EmployeeOnboardingStatus1`](#employeeonboardingstatus1)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L25)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L25)
 
 `EmployeeOnboardingStatus1` entity from the Gusto Embedded API.
 
@@ -2584,7 +2588,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:
 
 > `const` **EmployeeOnboardingStatusCategory**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonboardingstatus.ts:49](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeonboardingstatus.ts#L49)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeonboardingstatus.ts:49](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeonboardingstatus.ts#L49)
 
 Category of the blocker. See the array-level description for resolution guidance.
 
@@ -2602,7 +2606,7 @@ Category of the blocker. See the array-level description for resolution guidance
 
 > **EmployeeOnboardingStatusCategory** = `ClosedEnum`\<*typeof* [`EmployeeOnboardingStatusCategory`](#employeeonboardingstatuscategory)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonboardingstatus.ts:49](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeonboardingstatus.ts#L49)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeonboardingstatus.ts:49](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeonboardingstatus.ts#L49)
 
 Category of the blocker. See the array-level description for resolution guidance.
 
@@ -2614,7 +2618,7 @@ Category of the blocker. See the array-level description for resolution guidance
 
 > **EmployeeOnboardingStatusOnboardingStep** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonboardingstatus.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeonboardingstatus.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeonboardingstatus.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeonboardingstatus.ts#L12)
 
 `EmployeeOnboardingStatusOnboardingStep` entity from the Gusto Embedded API.
 
@@ -2636,7 +2640,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonbo
 
 > **EmployeePaymentMethod** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeepaymentmethod.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeepaymentmethod.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeepaymentmethod.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeepaymentmethod.ts#L38)
 
 `EmployeePaymentMethod` entity from the Gusto Embedded API.
 
@@ -2657,7 +2661,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeepaym
 
 > `const` **EmployeePaymentMethod1**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:56](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L56)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:56](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L56)
 
 The employee's payment method
 
@@ -2676,7 +2680,7 @@ The employee's payment method
 
 > **EmployeePaymentMethod1** = `ClosedEnum`\<*typeof* [`EmployeePaymentMethod1`](#employeepaymentmethod1)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:56](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L56)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:56](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L56)
 
 The employee's payment method
 
@@ -2688,7 +2692,7 @@ The employee's payment method
 
 > `const` **EmployeePaymentMethodSplitBy**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeepaymentmethod.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeepaymentmethod.ts#L30)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeepaymentmethod.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeepaymentmethod.ts#L30)
 
 `EmployeePaymentMethodSplitBy` entity from the Gusto Embedded API.
 
@@ -2707,7 +2711,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeepaym
 
 > **EmployeePaymentMethodSplitBy** = `ClosedEnum`\<*typeof* [`EmployeePaymentMethodSplitBy`](#employeepaymentmethodsplitby)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeepaymentmethod.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeepaymentmethod.ts#L30)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeepaymentmethod.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeepaymentmethod.ts#L30)
 
 `EmployeePaymentMethodSplitBy` entity from the Gusto Embedded API.
 
@@ -2719,7 +2723,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeepaym
 
 > `const` **EmployeePaymentMethodType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeepaymentmethod.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeepaymentmethod.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeepaymentmethod.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeepaymentmethod.ts#L19)
 
 The payment method type. If type is Check, then `split_by` and `splits` do not need to be populated. If type is Direct Deposit, `split_by` and `splits` are required.
 
@@ -2738,7 +2742,7 @@ The payment method type. If type is Check, then `split_by` and `splits` do not n
 
 > **EmployeePaymentMethodType** = `ClosedEnum`\<*typeof* [`EmployeePaymentMethodType`](#employeepaymentmethodtype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeepaymentmethod.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeepaymentmethod.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeepaymentmethod.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeepaymentmethod.ts#L19)
 
 The payment method type. If type is Check, then `split_by` and `splits` do not need to be populated. If type is Direct Deposit, `split_by` and `splits` are required.
 
@@ -2750,7 +2754,7 @@ The payment method type. If type is Check, then `split_by` and `splits` do not n
 
 > **EmployeeStateTaxAnswer** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxanswer.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxanswer.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxanswer.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxanswer.ts#L16)
 
 `EmployeeStateTaxAnswer` entity from the Gusto Embedded API.
 
@@ -2770,7 +2774,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > **EmployeeStateTaxesList** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxeslist.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxeslist.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxeslist.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxeslist.ts#L15)
 
 `EmployeeStateTaxesList` entity from the Gusto Embedded API.
 
@@ -2793,7 +2797,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > **EmployeeStateTaxesRequest** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxesrequest.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxesrequest.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxesrequest.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxesrequest.ts#L27)
 
 `EmployeeStateTaxesRequest` entity from the Gusto Embedded API.
 
@@ -2811,7 +2815,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > **EmployeeStateTaxInputQuestionFormat** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxinputquestionformat.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxinputquestionformat.ts#L29)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxinputquestionformat.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxinputquestionformat.ts#L29)
 
 `EmployeeStateTaxInputQuestionFormat` entity from the Gusto Embedded API.
 
@@ -2830,7 +2834,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > **EmployeeStateTaxInputQuestionFormatOptions** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxinputquestionformat.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxinputquestionformat.ts#L18)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxinputquestionformat.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxinputquestionformat.ts#L18)
 
 `EmployeeStateTaxInputQuestionFormatOptions` entity from the Gusto Embedded API.
 
@@ -2849,7 +2853,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > **EmployeeStateTaxQuestion** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxquestion.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxquestion.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxquestion.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxquestion.ts#L19)
 
 `EmployeeStateTaxQuestion` entity from the Gusto Embedded API.
 
@@ -2872,7 +2876,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > `const` **EmployeeStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L79)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L79)
 
 The current status of the member portal invitation.
 
@@ -2894,7 +2898,7 @@ The current status of the member portal invitation.
 
 > **EmployeeStatus** = `ClosedEnum`\<*typeof* [`EmployeeStatus`](#employeestatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employee.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employee.ts#L79)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employee.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employee.ts#L79)
 
 The current status of the member portal invitation.
 
@@ -2906,7 +2910,7 @@ The current status of the member portal invitation.
 
 > **EmployeeWorkAddress** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeworkaddress.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeworkaddress.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeworkaddress.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeworkaddress.ts#L11)
 
 `EmployeeWorkAddress` entity from the Gusto Embedded API.
 
@@ -2935,7 +2939,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeework
 
 > **EntityErrorObject** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/entityerrorobject.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/entityerrorobject.ts#L24)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/entityerrorobject.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/entityerrorobject.ts#L24)
 
 `EntityErrorObject` entity from the Gusto Embedded API.
 
@@ -2957,7 +2961,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/entityerroro
 
 > **Federal** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:181](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L181)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:181](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L181)
 
 Federal one-time custom withholding override applied to this payroll.
 
@@ -2977,7 +2981,7 @@ Federal one-time custom withholding override applied to this payroll.
 
 > **FederalHolidays** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:80](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L80)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:80](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L80)
 
 List of the eleven supported federal holidays and their details
 
@@ -3005,7 +3009,7 @@ List of the eleven supported federal holidays and their details
 
 > **FederalTaxDetails** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxdetails.ts:88](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/federaltaxdetails.ts#L88)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/federaltaxdetails.ts:88](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/federaltaxdetails.ts#L88)
 
 `FederalTaxDetails` entity from the Gusto Embedded API.
 
@@ -3032,7 +3036,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxde
 
 > `const` **FederalTaxDetailsStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxdetails.ts:56](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/federaltaxdetails.ts#L56)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/federaltaxdetails.ts:56](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/federaltaxdetails.ts#L56)
 
 The status of EIN verification:
 
@@ -3058,7 +3062,7 @@ The status of EIN verification:
 
 > **FederalTaxDetailsStatus** = `ClosedEnum`\<*typeof* [`FederalTaxDetailsStatus`](#federaltaxdetailsstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxdetails.ts:56](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/federaltaxdetails.ts#L56)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/federaltaxdetails.ts:56](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/federaltaxdetails.ts#L56)
 
 The status of EIN verification:
 
@@ -3076,7 +3080,7 @@ The status of EIN verification:
 
 > `const` **Field**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonboardingstatus.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeonboardingstatus.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeonboardingstatus.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeonboardingstatus.ts#L38)
 
 The employee field affected.
 
@@ -3094,7 +3098,7 @@ The employee field affected.
 
 > **Field** = `ClosedEnum`\<*typeof* [`Field`](#field)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeeonboardingstatus.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeeonboardingstatus.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeeonboardingstatus.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeeonboardingstatus.ts#L38)
 
 The employee field affected.
 
@@ -3106,7 +3110,7 @@ The employee field affected.
 
 > **Fields** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:36](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/document.ts#L36)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/document.ts:36](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/document.ts#L36)
 
 `Fields` entity from the Gusto Embedded API.
 
@@ -3115,8 +3119,10 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | <a id="property-fieldsdatatype"></a> `dataType?` | `string` | The field's data type |
+| <a id="property-fieldshasvalue"></a> `hasValue?` | `boolean` | Whether a value is on file for this field. Present only for fields whose value is masked. |
 | <a id="property-fieldsheight"></a> `height?` | `number` \| `null` | Height of the field. May be null when the field has no positioning information. |
 | <a id="property-fieldskey"></a> `key?` | `string` \| `null` | Unique identifier of the field. May be null for custom fields that do not correspond to a known Gusto-managed key mapping. |
+| <a id="property-fieldsmaskedvalue"></a> `maskedValue?` | `string` \| `null` | The field's value in masked form, e.g. "XXX-XX-1234" for an SSN or "XX-XXX1234" for an EIN. Present only for fields whose value is masked, in which case `value` is null. Null when no value is on file or the field does not apply to this recipient. |
 | <a id="property-fieldspagenumber"></a> `pageNumber?` | `number` \| `null` | Page number of the field. May be null when the field has no positioning information. |
 | <a id="property-fieldsrequired"></a> `required?` | `boolean` | Whether the field is required |
 | <a id="property-fieldsvalue"></a> `value?` | `string` \| `null` | Auto-filled value of the field |
@@ -3132,7 +3138,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:
 
 > `const` **FilingForm**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxdetails.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/federaltaxdetails.ts#L35)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/federaltaxdetails.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/federaltaxdetails.ts#L35)
 
 The form used by the company for federal tax filing. One of:
 
@@ -3156,7 +3162,7 @@ The form used by the company for federal tax filing. One of:
 
 > **FilingForm** = `ClosedEnum`\<*typeof* [`FilingForm`](#filingform)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxdetails.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/federaltaxdetails.ts#L35)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/federaltaxdetails.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/federaltaxdetails.ts#L35)
 
 The form used by the company for federal tax filing. One of:
 
@@ -3173,7 +3179,7 @@ The form used by the company for federal tax filing. One of:
 
 > **FipsCodes** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupportdata.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/childsupportdata.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/childsupportdata.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/childsupportdata.ts#L12)
 
 `FipsCodes` entity from the Gusto Embedded API.
 
@@ -3192,7 +3198,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupport
 
 > **FixedCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:37](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L37)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:37](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L37)
 
 `FixedCompensations` entity from the Gusto Embedded API.
 
@@ -3201,7 +3207,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | <a id="property-fixedcompensationsamount"></a> `amount?` | `string` | The amount of the compensation for the pay period. |
-| <a id="property-fixedcompensationsbreakdowns"></a> `breakdowns?` | [`Breakdowns`](#breakdowns)[] | Per-workweek amounts for this compensation, one entry per workweek **Remarks** overlapping the pay period. |
+| <a id="property-fixedcompensationsbreakdowns"></a> `breakdowns?` | [`Breakdowns`](#breakdowns)[] | Per-workweek amounts for this compensation, one entry per workweek **Remarks** overlapping the pay period. Empty when the compensation isn't split across workweeks, including when only a single breakdown spanning the whole pay period was submitted. |
 | <a id="property-fixedcompensationsjobuuid"></a> `jobUuid?` | `string` | The UUID of the job for the compensation. |
 | <a id="property-fixedcompensationsname"></a> `name?` | `string` | The name of the compensation. This also serves as the unique, immutable identifier for this compensation. |
 
@@ -3213,7 +3219,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > `const` **FlsaStatusType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/flsastatustype.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/flsastatustype.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/flsastatustype.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/flsastatustype.ts#L12)
 
 The FLSA status for this compensation. Salaried ('Exempt') employees are paid a fixed salary every pay period. Salaried with overtime ('Salaried Nonexempt') employees are paid a fixed salary every pay period, and receive overtime pay when applicable. Hourly ('Nonexempt') employees are paid for the hours they work, and receive overtime pay when applicable. Commissioned employees ('Commission Only Exempt') earn wages based only on commission. Commissioned with overtime ('Commission Only Nonexempt') earn wages based on commission, and receive overtime pay when applicable. Owners ('Owner') are employees that own at least twenty percent of the company.
 
@@ -3236,7 +3242,7 @@ The FLSA status for this compensation. Salaried ('Exempt') employees are paid a 
 
 > **FlsaStatusType** = `ClosedEnum`\<*typeof* [`FlsaStatusType`](#flsastatustype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/flsastatustype.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/flsastatustype.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/flsastatustype.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/flsastatustype.ts#L12)
 
 The FLSA status for this compensation. Salaried ('Exempt') employees are paid a fixed salary every pay period. Salaried with overtime ('Salaried Nonexempt') employees are paid a fixed salary every pay period, and receive overtime pay when applicable. Hourly ('Nonexempt') employees are paid for the hours they work, and receive overtime pay when applicable. Commissioned employees ('Commission Only Exempt') earn wages based only on commission. Commissioned with overtime ('Commission Only Nonexempt') earn wages based on commission, and receive overtime pay when applicable. Owners ('Owner') are employees that own at least twenty percent of the company.
 
@@ -3248,7 +3254,7 @@ The FLSA status for this compensation. Salaried ('Exempt') employees are paid a 
 
 > **Form** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/form.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/form.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/form.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/form.ts#L11)
 
 `Form` entity from the Gusto Embedded API.
 
@@ -3275,7 +3281,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/form.ts:11](
 
 > **Form1099** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/form1099.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/form1099.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/form1099.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/form1099.ts#L11)
 
 `Form1099` entity from the Gusto Embedded API.
 
@@ -3302,7 +3308,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/form1099.ts:
 
 > **Garnishment** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/garnishment.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/garnishment.ts#L30)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/garnishment.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/garnishment.ts#L30)
 
 Garnishments, or employee deductions, are fixed amounts or percentages deducted from an employee’s pay. They can be deducted a specific number of times or on a recurring basis. Garnishments can also have maximum deductions on a yearly or per-pay-period bases. Common uses for garnishments are court-ordered payments for child support or back taxes. Some companies provide loans to their employees that are repaid via garnishments.
 
@@ -3315,12 +3321,12 @@ Garnishments, or employee deductions, are fixed amounts or percentages deducted 
 | <a id="property-garnishmentdeductaspercentage"></a> `deductAsPercentage` | `boolean` | Whether the amount should be treated as a percentage to be deducted per pay period. |
 | <a id="property-garnishmentpayperiodmaximum"></a> `payPeriodMaximum` | `string` \| `null` | The maximum deduction per pay period. A null value indicates no maximum. Represented as a float, e.g. "16.00". |
 | <a id="property-garnishmentrecurring"></a> `recurring` | `boolean` | Whether the garnishment should recur indefinitely. |
-| <a id="property-garnishmenttimes"></a> `times` | `number` \| `null` | The number of times to apply the garnishment. Ignored if recurring is true. |
+| <a id="property-garnishmenttimes"></a> `times` | `number` \| `null` | The number of times to apply the garnishment. Must be a positive integer when creating or changing a non-recurring count. Updates may echo an unchanged legacy zero. Ignored if recurring is true; use recurring rather than a negative count for indefinite deductions. |
 | <a id="property-garnishmenttotalamount"></a> `totalAmount` | `string` \| `null` | A maximum total deduction for the lifetime of this garnishment. A null value indicates no maximum. |
 | <a id="property-garnishmentuuid"></a> `uuid` | `string` | The UUID of the garnishment in Gusto. |
-| <a id="property-garnishmentamount"></a> `amount?` | `string` | The amount of the garnishment. Either a percentage or a fixed dollar amount. Represented as a float, e.g. "8.00". |
+| <a id="property-garnishmentamount"></a> `amount?` | `string` | The amount of the garnishment. Either a percentage or a fixed dollar amount. Represented as a float, e.g. "8.00". Child-support percentages cannot exceed 65; applicable federal or state rules may require a lower limit. |
 | <a id="property-garnishmentchildsupport"></a> `childSupport?` | [`GarnishmentChildSupport`](#garnishmentchildsupport) \| `null` | Additional child support order details |
-| <a id="property-garnishmentcourtordered"></a> `courtOrdered?` | `boolean` | Whether the garnishment is court ordered. |
+| <a id="property-garnishmentcourtordered"></a> `courtOrdered?` | `boolean` | Whether the garnishment is court ordered. Must remain true for specific garnishment types other than other_garnishment. |
 | <a id="property-garnishmentdescription"></a> `description?` | `string` | The description of the garnishment. |
 | <a id="property-garnishmentemployeeuuid"></a> `employeeUuid?` | `string` | The UUID of the employee to which this garnishment belongs. |
 | <a id="property-garnishmentgarnishmenttype"></a> `garnishmentType?` | [`GarnishmentType`](#garnishmenttype-1) \| `null` | The specific type of garnishment for court ordered garnishments. |
@@ -3334,7 +3340,7 @@ Garnishments, or employee deductions, are fixed amounts or percentages deducted 
 
 > **GarnishmentChildSupport** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/garnishmentchildsupport.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/garnishmentchildsupport.ts#L29)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/garnishmentchildsupport.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/garnishmentchildsupport.ts#L29)
 
 Additional child support order details
 
@@ -3357,7 +3363,7 @@ Additional child support order details
 
 > `const` **GarnishmentType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/garnishment.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/garnishment.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/garnishment.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/garnishment.ts#L16)
 
 `GarnishmentType` entity from the Gusto Embedded API.
 
@@ -3381,7 +3387,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/garnishment.
 
 > **GarnishmentType** = `ClosedEnum`\<*typeof* [`GarnishmentType`](#garnishmenttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/garnishment.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/garnishment.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/garnishment.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/garnishment.ts#L16)
 
 `GarnishmentType` entity from the Gusto Embedded API.
 
@@ -3393,7 +3399,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/garnishment.
 
 > `const` **GeneratedDocumentStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/generateddocument.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/generateddocument.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/generateddocument.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/generateddocument.ts#L15)
 
 Current status of the Generated Document
 
@@ -3414,7 +3420,7 @@ Current status of the Generated Document
 
 > **GeneratedDocumentStatus** = `ClosedEnum`\<*typeof* [`GeneratedDocumentStatus`](#generateddocumentstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/generateddocument.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/generateddocument.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/generateddocument.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/generateddocument.ts#L15)
 
 Current status of the Generated Document
 
@@ -3426,7 +3432,7 @@ Current status of the Generated Document
 
 > **HolidayPayPolicy** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:101](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L101)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:101](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L101)
 
 Representation of a Holiday Pay Policy
 
@@ -3447,7 +3453,7 @@ Representation of a Holiday Pay Policy
 
 > **HolidayPayPolicyEmployees** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:94](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L94)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:94](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L94)
 
 `HolidayPayPolicyEmployees` entity from the Gusto Embedded API.
 
@@ -3465,7 +3471,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **HourlyCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:74](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L74)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:76](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L76)
 
 `HourlyCompensations` entity from the Gusto Embedded API.
 
@@ -3474,8 +3480,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | <a id="property-hourlycompensationsamount"></a> `amount?` | `string` | The amount of the compensation. This field is only available after the payroll is calculated and cannot be used for updating hourly compensations. |
-| <a id="property-hourlycompensationsbreakdowns"></a> `breakdowns?` | [`PayrollEmployeeCompensationsTypeBreakdowns`](#payrollemployeecompensationstypebreakdowns)[] | Per-workweek hours for this compensation, one entry per workweek **Remarks** overlapping the pay period. |
-| <a id="property-hourlycompensationscompensationmultiplier"></a> `compensationMultiplier?` | `number` | The amount multiplied by the base rate to calculate total compensation per hour worked. |
+| <a id="property-hourlycompensationsbreakdowns"></a> `breakdowns?` | [`PayrollEmployeeCompensationsTypeBreakdowns`](#payrollemployeecompensationstypebreakdowns)[] | Per-workweek hours for this compensation, one entry per workweek **Remarks** overlapping the pay period. Empty when the compensation isn't split across workweeks, including when only a single breakdown spanning the whole pay period was submitted. |
 | <a id="property-hourlycompensationsflsastatus"></a> `flsaStatus?` | `string` | The FLSA Status of the employee's primary job compensation |
 | <a id="property-hourlycompensationshours"></a> `hours?` | `string` | The number of hours to be compensated for this pay period. |
 | <a id="property-hourlycompensationsjobuuid"></a> `jobUuid?` | `string` | The UUID of the job for the compensation. |
@@ -3489,7 +3494,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > `const` **Id**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companyonboardingstatus.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companyonboardingstatus.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companyonboardingstatus.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companyonboardingstatus.ts#L15)
 
 The string identifier for each onboarding step
 
@@ -3516,7 +3521,7 @@ The string identifier for each onboarding step
 
 > **Id** = `ClosedEnum`\<*typeof* [`Id`](#id)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companyonboardingstatus.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companyonboardingstatus.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companyonboardingstatus.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companyonboardingstatus.ts#L15)
 
 The string identifier for each onboarding step
 
@@ -3528,7 +3533,7 @@ The string identifier for each onboarding step
 
 > `const` **IdentityVerificationStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/signatory.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/signatory.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/signatory.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/signatory.ts#L12)
 
 `IdentityVerificationStatus` entity from the Gusto Embedded API.
 
@@ -3548,7 +3553,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/signatory.ts
 
 > **IdentityVerificationStatus** = `ClosedEnum`\<*typeof* [`IdentityVerificationStatus`](#identityverificationstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/signatory.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/signatory.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/signatory.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/signatory.ts#L12)
 
 `IdentityVerificationStatus` entity from the Gusto Embedded API.
 
@@ -3560,7 +3565,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/signatory.ts
 
 > **IndependenceDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:41](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L41)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:41](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L41)
 
 `IndependenceDay` entity from the Gusto Embedded API.
 
@@ -3580,7 +3585,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **Industry** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/industry.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/industry.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/industry.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/industry.ts#L11)
 
 `Industry` entity from the Gusto Embedded API.
 
@@ -3601,7 +3606,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/industry.ts:
 
 > **InformationRequest** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationrequest.ts:67](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/informationrequest.ts#L67)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/informationrequest.ts:67](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/informationrequest.ts#L67)
 
 Representation of an information request
 
@@ -3624,7 +3629,7 @@ Representation of an information request
 
 > `const` **InformationRequestStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationrequest.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/informationrequest.ts#L23)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/informationrequest.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/informationrequest.ts#L23)
 
 The status of the information request
 
@@ -3644,7 +3649,7 @@ The status of the information request
 
 > **InformationRequestStatus** = `ClosedEnum`\<*typeof* [`InformationRequestStatus`](#informationrequeststatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationrequest.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/informationrequest.ts#L23)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/informationrequest.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/informationrequest.ts#L23)
 
 The status of the information request
 
@@ -3656,7 +3661,7 @@ The status of the information request
 
 > `const` **InformationRequestType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationrequest.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/informationrequest.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/informationrequest.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/informationrequest.ts#L12)
 
 `InformationRequestType` entity from the Gusto Embedded API.
 
@@ -3677,7 +3682,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationr
 
 > **InformationRequestType** = `ClosedEnum`\<*typeof* [`InformationRequestType`](#informationrequesttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationrequest.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/informationrequest.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/informationrequest.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/informationrequest.ts#L12)
 
 `InformationRequestType` entity from the Gusto Embedded API.
 
@@ -3689,7 +3694,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationr
 
 > **Job** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/job.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/job.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/job.ts:28](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/job.ts#L28)
 
 The representation of a job in Gusto.
 
@@ -3707,9 +3712,10 @@ The representation of a job in Gusto.
 | <a id="property-joblocationuuid"></a> `locationUuid?` | `string` | The uuid of the employee's work location. |
 | <a id="property-jobpaymentunit"></a> `paymentUnit?` | `string` \| `null` | How the employee is paid for this job (e.g., Hour, Week, Month, Year, Paycheck). This is sensitive compensation data and requires the `compensations:read` scope. |
 | <a id="property-jobprimary"></a> `primary?` | `boolean` | Whether this is the employee's primary job. The value will be set to true unless an existing job exists for the employee. |
-| <a id="property-jobrate"></a> `rate?` | `string` | The employee's pay rate for this job (e.g., hourly wage or annual salary). This is sensitive compensation data and requires the `compensations:read` scope. |
+| <a id="property-jobrate"></a> `rate?` | `string` \| `null` | The employee's pay rate for this job (e.g., hourly wage or annual salary). Null when the job has no current compensation. This is sensitive compensation data and requires the `compensations:read` scope. |
 | <a id="property-jobstatewcclasscode"></a> `stateWcClassCode?` | `string` \| `null` | The risk class code for workers' compensation in Washington state. Please visit [Washington state's Risk Class page](https://www.lni.wa.gov/insurance/rates-risk-classes/risk-classes-for-workers-compensation/risk-class-lookup#/) to learn more. |
 | <a id="property-jobstatewccovered"></a> `stateWcCovered?` | `boolean` \| `null` | Whether this job is eligible for workers' compensation coverage in the state of Washington (WA). |
+| <a id="property-jobtreasurytippedoccupationcodes"></a> `treasuryTippedOccupationCodes?` | [`TreasuryTippedOccupationCodes`](#treasurytippedoccupationcodes)[] | The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an effective_date. The first entry is in effect today only if its effective_date is today or earlier. Every other entry is scheduled to take effect on its future effective_date. The list is empty when the job has no current or scheduled code. **Remarks** |
 | <a id="property-jobtwopercentshareholder"></a> `twoPercentShareholder?` | `boolean` | Whether the employee owns at least 2% of the company. |
 | <a id="property-jobversion"></a> `version?` | `string` | The current version of the object. See the [versioning guide](https://docs.gusto.com/embedded-payroll/docs/idempotency) for information on how to use this field. |
 
@@ -3721,7 +3727,7 @@ The representation of a job in Gusto.
 
 > **Juneteenth** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L35)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L35)
 
 `Juneteenth` entity from the Gusto Embedded API.
 
@@ -3741,7 +3747,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **LaborDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:47](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L47)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:47](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L47)
 
 `LaborDay` entity from the Gusto Embedded API.
 
@@ -3761,7 +3767,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **Licensee** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentreceipt.ts:85](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentreceipt.ts#L85)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentreceipt.ts:85](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentreceipt.ts#L85)
 
 The licensed payroll processor
 
@@ -3784,7 +3790,7 @@ The licensed payroll processor
 
 > **Location** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/location.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/location.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/location.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/location.ts#L15)
 
 The representation of an address in Gusto.
 
@@ -3818,7 +3824,7 @@ The representation of an address in Gusto.
 
 > **MemorialDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L29)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L29)
 
 `MemorialDay` entity from the Gusto Embedded API.
 
@@ -3838,7 +3844,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **MetadataWithMultipleEntities** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/metadatawithmultipleentities.ts:17](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/metadatawithmultipleentities.ts#L17)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/metadatawithmultipleentities.ts:17](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/metadatawithmultipleentities.ts#L17)
 
 multiple entities
 
@@ -3856,7 +3862,7 @@ multiple entities
 
 > **MetadataWithOneEntity** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/metadatawithoneentity.ts:17](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/metadatawithoneentity.ts#L17)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/metadatawithoneentity.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/metadatawithoneentity.ts#L18)
 
 single entity
 
@@ -3880,7 +3886,7 @@ single entity
 
 > **MinimumWage** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/minimumwage.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/minimumwage.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/minimumwage.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/minimumwage.ts#L15)
 
 Representation of a Minimum Wage
 
@@ -3891,7 +3897,7 @@ Representation of a Minimum Wage
 | <a id="property-minimumwageauthority"></a> `authority` | `string` | The governing authority that created the minimum wage, e.g. "City", "State", or "Federal". |
 | <a id="property-minimumwageeffectivedate"></a> `effectiveDate` | `RFCDate` | The date the minimum wage rule is effective on. |
 | <a id="property-minimumwageuuid"></a> `uuid` | `string` | unique identifier of a minimum wage |
-| <a id="property-minimumwagewage"></a> `wage` | `string` | The wage rate for a minimum wage record. Represented as a float, e.g. "15.0". |
+| <a id="property-minimumwagewage"></a> `wage` | `string` | The wage rate for a minimum wage record. Represented as a decimal string with two decimal places, e.g. "15.00". |
 | <a id="property-minimumwagewagetype"></a> `wageType` | `string` | The type of wage the minimum wage applies to, e.g. "Regular", "Regular-Industry-Specific". |
 | <a id="property-minimumwagenotes"></a> `notes?` | `string` | Description of parties the minimum wage applies to. |
 
@@ -3903,7 +3909,7 @@ Representation of a Minimum Wage
 
 > **MinimumWages** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/compensation.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/compensation.ts#L31)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/compensation.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/compensation.ts#L31)
 
 `MinimumWages` entity from the Gusto Embedded API.
 
@@ -3923,7 +3929,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/compensation
 
 > **MlkDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:17](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L17)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:17](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L17)
 
 `MlkDay` entity from the Gusto Embedded API.
 
@@ -3943,7 +3949,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > `const` **Name**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/paidtimeoff.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/paidtimeoff.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/paidtimeoff.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/paidtimeoff.ts#L12)
 
 `Name` entity from the Gusto Embedded API.
 
@@ -3963,7 +3969,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/paidtimeoff.
 
 > **Name** = `ClosedEnum`\<*typeof* [`Name`](#name)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/paidtimeoff.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/paidtimeoff.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/paidtimeoff.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/paidtimeoff.ts#L12)
 
 `Name` entity from the Gusto Embedded API.
 
@@ -3975,7 +3981,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/paidtimeoff.
 
 > **NewYearsDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L11)
 
 `NewYearsDay` entity from the Gusto Embedded API.
 
@@ -3995,7 +4001,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > `const` **OffCycleReasonType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:64](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L64)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:69](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L69)
 
 `OffCycleReasonType` entity from the Gusto Embedded API.
 
@@ -4023,7 +4029,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **OffCycleReasonType** = `ClosedEnum`\<*typeof* [`OffCycleReasonType`](#offcyclereasontype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:64](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L64)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:69](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L69)
 
 `OffCycleReasonType` entity from the Gusto Embedded API.
 
@@ -4035,7 +4041,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **OnboardingStep** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companyonboardingstatus.ts:48](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companyonboardingstatus.ts#L48)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companyonboardingstatus.ts:48](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companyonboardingstatus.ts#L48)
 
 `OnboardingStep` entity from the Gusto Embedded API.
 
@@ -4059,7 +4065,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companyonboa
 
 > **Options** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L57)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L57)
 
 `Options` entity from the Gusto Embedded API.
 
@@ -4079,7 +4085,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > `const` **OverrideType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:155](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L155)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:155](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L155)
 
 Override mode. Only `one_time` is currently exposed.
 
@@ -4097,7 +4103,7 @@ Override mode. Only `one_time` is currently exposed.
 
 > **OverrideType** = `ClosedEnum`\<*typeof* [`OverrideType`](#overridetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:155](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L155)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:155](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L155)
 
 Override mode. Only `one_time` is currently exposed.
 
@@ -4109,7 +4115,7 @@ Override mode. Only `one_time` is currently exposed.
 
 > **Pages** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/document.ts#L25)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/document.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/document.ts#L25)
 
 `Pages` entity from the Gusto Embedded API.
 
@@ -4128,7 +4134,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/document.ts:
 
 > **PaidTimeOff** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/paidtimeoff.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/paidtimeoff.ts#L22)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/paidtimeoff.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/paidtimeoff.ts#L22)
 
 The representation of paid time off in Gusto.
 
@@ -4155,7 +4161,7 @@ The representation of paid time off in Gusto.
 
 > **PayAdjustments** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:563](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L563)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:581](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L581)
 
 `PayAdjustments` entity from the Gusto Embedded API.
 
@@ -4174,7 +4180,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PaymentMethodBankAccount** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/paymentmethodbankaccount.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/paymentmethodbankaccount.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/paymentmethodbankaccount.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/paymentmethodbankaccount.ts#L19)
 
 Representation of a bank account item
 
@@ -4186,7 +4192,7 @@ Representation of a bank account item
 | <a id="property-paymentmethodbankaccounthiddenaccountnumber"></a> `hiddenAccountNumber?` | `string` | Masked bank account number |
 | <a id="property-paymentmethodbankaccountname"></a> `name?` | `string` | The bank account name |
 | <a id="property-paymentmethodbankaccountpriority"></a> `priority?` | `number` | The order of priority for each payment split, with priority 1 being the first bank account paid. Priority must be unique and sequential. |
-| <a id="property-paymentmethodbankaccountsplitamount"></a> `splitAmount?` | `number` \| `null` | If `split_by` is 'Amount', this is in cents (e.g., 500 for $5.00) and exactly one account must have a `split_amount` of `null` to capture the remainder. If `split_by` is 'Percentage', this is the percentage value (e.g., 60 for 60%). |
+| <a id="property-paymentmethodbankaccountsplitamount"></a> `splitAmount?` | `string` \| `number` \| `null` | If `split_by` is 'Amount', this is a decimal amount of currency (e.g., '5.00' for $5.00) and exactly one account must have a `split_amount` of `null` to capture the remainder. Amounts more precise than cents are rejected. If `split_by` is 'Percentage', this is the percentage value as an integer (e.g., 60 for 60%). |
 
 ***
 
@@ -4196,7 +4202,7 @@ Representation of a bank account item
 
 > `const` **PaymentPeriod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/garnishmentchildsupport.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/garnishmentchildsupport.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/garnishmentchildsupport.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/garnishmentchildsupport.ts#L15)
 
 How often the agency collects the withholding amount. e.g. $500 monthly -> `Monthly`.
 
@@ -4217,7 +4223,7 @@ How often the agency collects the withholding amount. e.g. $500 monthly -> `Mont
 
 > **PaymentPeriod** = `ClosedEnum`\<*typeof* [`PaymentPeriod`](#paymentperiod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/garnishmentchildsupport.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/garnishmentchildsupport.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/garnishmentchildsupport.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/garnishmentchildsupport.ts#L15)
 
 How often the agency collects the withholding amount. e.g. $500 monthly -> `Monthly`.
 
@@ -4229,7 +4235,7 @@ How often the agency collects the withholding amount. e.g. $500 monthly -> `Mont
 
 > `const` **PaymentSpeed**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/paymentconfigs.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/paymentconfigs.ts#L20)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/paymentconfigs.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/paymentconfigs.ts#L20)
 
 Payment speed. READ-ONLY.
 
@@ -4255,7 +4261,7 @@ Payment speed. READ-ONLY.
 
 > **PaymentSpeed** = `ClosedEnum`\<*typeof* [`PaymentSpeed`](#paymentspeed)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/paymentconfigs.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/paymentconfigs.ts#L20)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/paymentconfigs.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/paymentconfigs.ts#L20)
 
 Payment speed. READ-ONLY.
 
@@ -4273,7 +4279,7 @@ Payment speed. READ-ONLY.
 
 > `const` **PaymentType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/wireinrequest.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/wireinrequest.ts#L29)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/wireinrequest.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/wireinrequest.ts#L29)
 
 Type of payment for the wire in
 
@@ -4292,7 +4298,7 @@ Type of payment for the wire in
 
 > **PaymentType** = `ClosedEnum`\<*typeof* [`PaymentType`](#paymenttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/wireinrequest.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/wireinrequest.ts#L29)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/wireinrequest.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/wireinrequest.ts#L29)
 
 Type of payment for the wire in
 
@@ -4304,7 +4310,7 @@ Type of payment for the wire in
 
 > `const` **PaymentUnit**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/compensation.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/compensation.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/compensation.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/compensation.ts#L19)
 
 The unit accompanying the compensation rate. If the employee is an owner, rate should be 'Paycheck'.
 
@@ -4326,7 +4332,7 @@ The unit accompanying the compensation rate. If the employee is an owner, rate s
 
 > **PaymentUnit** = `ClosedEnum`\<*typeof* [`PaymentUnit`](#paymentunit)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/compensation.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/compensation.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/compensation.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/compensation.ts#L19)
 
 The unit accompanying the compensation rate. If the employee is an owner, rate should be 'Paycheck'.
 
@@ -4338,7 +4344,7 @@ The unit accompanying the compensation rate. If the employee is an owner, rate s
 
 > **PayPeriod** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payperiod.ts:53](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payperiod.ts#L53)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payperiod.ts:53](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payperiod.ts#L53)
 
 The representation of a pay period.
 
@@ -4359,7 +4365,7 @@ The representation of a pay period.
 
 > **PayPeriodPayroll** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payperiod.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payperiod.ts#L27)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payperiod.ts:27](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payperiod.ts#L27)
 
 Information about the payroll for the pay period.
 
@@ -4381,7 +4387,7 @@ Information about the payroll for the pay period.
 
 > **Payroll** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:776](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L776)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:803](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L803)
 
 `Payroll` entity from the Gusto Embedded API.
 
@@ -4425,7 +4431,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollCompanyTaxesType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcompanytaxestype.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcompanytaxestype.ts#L10)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcompanytaxestype.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcompanytaxestype.ts#L10)
 
 `PayrollCompanyTaxesType` entity from the Gusto Embedded API.
 
@@ -4445,7 +4451,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcompa
 
 > **PayrollCreditBlockerType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockertype.ts:53](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockertype.ts#L53)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockertype.ts:53](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockertype.ts#L53)
 
 A blocker that prevents payment crediting.
 
@@ -4467,7 +4473,7 @@ A blocker that prevents payment crediting.
 
 > `const` **PayrollCreditBlockerTypeStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockertype.ts:37](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockertype.ts#L37)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockertype.ts:37](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockertype.ts#L37)
 
 The status of the credit blocker
 
@@ -4488,7 +4494,7 @@ The status of the credit blocker
 
 > **PayrollCreditBlockerTypeStatus** = `ClosedEnum`\<*typeof* [`PayrollCreditBlockerTypeStatus`](#payrollcreditblockertypestatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockertype.ts:37](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockertype.ts#L37)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockertype.ts:37](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockertype.ts#L37)
 
 The status of the credit blocker
 
@@ -4500,7 +4506,7 @@ The status of the credit blocker
 
 > **PayrollCreditBlockerTypeUnblockOptions** = [`PayrollCreditBlockerUnblockOptionSubmitWire`](#payrollcreditblockerunblockoptionsubmitwire) \| [`PayrollCreditBlockerUnblockOptionSubmitBankScreenshot`](#payrollcreditblockerunblockoptionsubmitbankscreenshot) \| [`PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfi`](#payrollcreditblockerunblockoptionrespondtohighriskfraudrfi) \| [`PayrollCreditBlockerUnblockOptionWaitForReverseWire`](#payrollcreditblockerunblockoptionwaitforreversewire)
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockertype.ts:28](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockertype.ts#L28)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockertype.ts:28](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockertype.ts#L28)
 
 `PayrollCreditBlockerTypeUnblockOptions` entity from the Gusto Embedded API.
 
@@ -4512,7 +4518,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcredi
 
 > **PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfi** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockerunblockoptionrespondtohighriskfraudrfi.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockerunblockoptionrespondtohighriskfraudrfi.ts#L22)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockerunblockoptionrespondtohighriskfraudrfi.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockerunblockoptionrespondtohighriskfraudrfi.ts#L22)
 
 Unblock option to resolve a credit blocker by responding to high risk fraud RFI
 
@@ -4532,7 +4538,7 @@ Unblock option to resolve a credit blocker by responding to high risk fraud RFI
 
 > **PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfiMetadata** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockerunblockoptionrespondtohighriskfraudrfi.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockerunblockoptionrespondtohighriskfraudrfi.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockerunblockoptionrespondtohighriskfraudrfi.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockerunblockoptionrespondtohighriskfraudrfi.ts#L11)
 
 `PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfiMetadata` entity from the Gusto Embedded API.
 
@@ -4550,7 +4556,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcredi
 
 > **PayrollCreditBlockerUnblockOptionSubmitBankScreenshot** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockerunblockoptionsubmitbankscreenshot.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockerunblockoptionsubmitbankscreenshot.ts#L25)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockerunblockoptionsubmitbankscreenshot.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockerunblockoptionsubmitbankscreenshot.ts#L25)
 
 Unblock option to resolve a credit blocker by submitting a bank screenshot
 
@@ -4570,7 +4576,7 @@ Unblock option to resolve a credit blocker by submitting a bank screenshot
 
 > **PayrollCreditBlockerUnblockOptionSubmitBankScreenshotMetadata** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockerunblockoptionsubmitbankscreenshot.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockerunblockoptionsubmitbankscreenshot.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockerunblockoptionsubmitbankscreenshot.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockerunblockoptionsubmitbankscreenshot.ts#L11)
 
 `PayrollCreditBlockerUnblockOptionSubmitBankScreenshotMetadata` entity from the Gusto Embedded API.
 
@@ -4589,7 +4595,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcredi
 
 > **PayrollCreditBlockerUnblockOptionSubmitWire** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockerunblockoptionsubmitwire.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockerunblockoptionsubmitwire.ts#L29)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockerunblockoptionsubmitwire.ts:29](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockerunblockoptionsubmitwire.ts#L29)
 
 Unblock option to resolve a credit blocker by submitting a wire transfer
 
@@ -4609,7 +4615,7 @@ Unblock option to resolve a credit blocker by submitting a wire transfer
 
 > **PayrollCreditBlockerUnblockOptionSubmitWireMetadata** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockerunblockoptionsubmitwire.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockerunblockoptionsubmitwire.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockerunblockoptionsubmitwire.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockerunblockoptionsubmitwire.ts#L11)
 
 `PayrollCreditBlockerUnblockOptionSubmitWireMetadata` entity from the Gusto Embedded API.
 
@@ -4629,7 +4635,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcredi
 
 > **PayrollCreditBlockerUnblockOptionWaitForReverseWire** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockerunblockoptionwaitforreversewire.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockerunblockoptionwaitforreversewire.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockerunblockoptionwaitforreversewire.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockerunblockoptionwaitforreversewire.ts#L16)
 
 Unblock option to resolve a credit blocker by waiting for reverse wire
 
@@ -4649,9 +4655,69 @@ Unblock option to resolve a credit blocker by waiting for reverse wire
 
 > **PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcreditblockerunblockoptionwaitforreversewire.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollcreditblockerunblockoptionwaitforreversewire.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollcreditblockerunblockoptionwaitforreversewire.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollcreditblockerunblockoptionwaitforreversewire.ts#L11)
 
 `PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata` entity from the Gusto Embedded API.
+
+***
+
+<a id="payrolleligiblefundingmethodtype"></a>
+
+## PayrollEligibleFundingMethodType
+
+> **PayrollEligibleFundingMethodType** = `object`
+
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrolleligiblefundingmethodtype.ts:31](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrolleligiblefundingmethodtype.ts#L31)
+
+`PayrollEligibleFundingMethodType` entity from the Gusto Embedded API.
+
+### Properties
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| <a id="property-payrolleligiblefundingmethodtypebankaccountuuid"></a> `bankAccountUuid` | `string` \| `null` | UUID of the bank account backing this funding method. Always present; null when the funding method is not backed by a bank account. |
+| <a id="property-payrolleligiblefundingmethodtypeisdefault"></a> `isDefault` | `boolean` | Whether this is the default funding method for the company. |
+| <a id="property-payrolleligiblefundingmethodtypeisselected"></a> `isSelected` | `boolean` | Whether this funding method is currently selected for this payroll. |
+| <a id="property-payrolleligiblefundingmethodtypetype"></a> `type` | [`PayrollEligibleFundingMethodTypeType`](#payrolleligiblefundingmethodtypetype-1) | The type of funding method. **Remarks** - `ach`: ACH bank transfer. |
+| <a id="property-payrolleligiblefundingmethodtypeuuid"></a> `uuid` | `string` | Unique identifier of the funding method. |
+
+***
+
+<a id="payrolleligiblefundingmethodtypetype"></a>
+
+## PayrollEligibleFundingMethodTypeType
+
+> `const` **PayrollEligibleFundingMethodTypeType**: `object`
+
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrolleligiblefundingmethodtype.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrolleligiblefundingmethodtype.ts#L18)
+
+The type of funding method.
+
+### Remarks
+
+- `ach`: ACH bank transfer.
+
+### Type Declaration
+
+| Name | Type |
+| ------ | ------ |
+| <a id="property-payrolleligiblefundingmethodtypetypeach"></a> `Ach` | `"ach"` |
+
+***
+
+<a id="payrolleligiblefundingmethodtypetype-1"></a>
+
+## PayrollEligibleFundingMethodTypeType
+
+> **PayrollEligibleFundingMethodTypeType** = `ClosedEnum`\<*typeof* [`PayrollEligibleFundingMethodTypeType`](#payrolleligiblefundingmethodtypetype)\>
+
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrolleligiblefundingmethodtype.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrolleligiblefundingmethodtype.ts#L18)
+
+The type of funding method.
+
+### Remarks
+
+- `ach`: ACH bank transfer.
 
 ***
 
@@ -4661,7 +4727,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollcredi
 
 > **PayrollEmployeeCompensationsType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:297](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L297)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:297](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L297)
 
 `PayrollEmployeeCompensationsType` entity from the Gusto Embedded API.
 
@@ -4675,7 +4741,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 | <a id="property-payrollemployeecompensationstypeemployeeuuid"></a> `employeeUuid?` | `string` | The UUID of the employee. |
 | <a id="property-payrollemployeecompensationstypeexcluded"></a> `excluded?` | `boolean` | This employee will be excluded (skipped) from payroll calculation and will not be paid for the payroll. Cancelling a payroll would reset all employees' excluded back to false. |
 | <a id="property-payrollemployeecompensationstypefirstname"></a> `firstName?` | `string` \| `null` | The first name of the employee. Requires `employees:read` scope. |
-| <a id="property-payrollemployeecompensationstypefixedcompensations"></a> `fixedCompensations?` | [`FixedCompensations`](#fixedcompensations)[] | An array of fixed compensations for the employee. Fixed compensations include tips and bonuses. On regular payrolls, reimbursements are sent via the dedicated `reimbursements` array instead. Off-cycle payrolls continue to include reimbursements in `fixed_compensations`. If this payroll has been processed, only fixed compensations with a value greater than 0.00 are returned. For an unprocessed payroll, all active fixed compensations are returned. |
+| <a id="property-payrollemployeecompensationstypefixedcompensations"></a> `fixedCompensations?` | [`FixedCompensations`](#fixedcompensations)[] | An array of fixed compensations for the employee. Fixed compensations include tips and bonuses. Reimbursements are sent via the dedicated `reimbursements` array. If this payroll has been processed, only fixed compensations with a value greater than 0.00 are returned. For an unprocessed payroll, all active fixed compensations are returned. |
 | <a id="property-payrollemployeecompensationstypegrosspay"></a> `grossPay?` | `string` \| `null` | The employee's gross pay (as a string-formatted decimal, e.g. "1234.56"), equal to regular wages + cash tips + payroll tips + any other additional earnings + `pay_adjustments`, excluding imputed income. |
 | <a id="property-payrollemployeecompensationstypehourlycompensations"></a> `hourlyCompensations?` | [`HourlyCompensations`](#hourlycompensations)[] | An array of hourly compensations for the employee. Hourly compensations include regular, overtime, and double overtime hours. If this payroll has been processed, only hourly compensations with a value greater than 0.00 are returned. For an unprocessed payroll, all active hourly compensations are returned. |
 | <a id="property-payrollemployeecompensationstypelastname"></a> `lastName?` | `string` \| `null` | The last name of the employee. Requires `employees:read` scope. |
@@ -4695,7 +4761,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > `const` **PayrollEmployeeCompensationsTypeAmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:214](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L214)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:214](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L214)
 
 How to interpret the amount.
 
@@ -4714,7 +4780,7 @@ How to interpret the amount.
 
 > **PayrollEmployeeCompensationsTypeAmountType** = `ClosedEnum`\<*typeof* [`PayrollEmployeeCompensationsTypeAmountType`](#payrollemployeecompensationstypeamounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:214](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L214)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:214](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L214)
 
 How to interpret the amount.
 
@@ -4726,7 +4792,7 @@ How to interpret the amount.
 
 > **PayrollEmployeeCompensationsTypeBreakdowns** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:59](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L59)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:61](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L61)
 
 `PayrollEmployeeCompensationsTypeBreakdowns` entity from the Gusto Embedded API.
 
@@ -4746,7 +4812,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > `const` **PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:166](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L166)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:166](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L166)
 
 How to interpret the amount.
 
@@ -4765,7 +4831,7 @@ How to interpret the amount.
 
 > **PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType** = `ClosedEnum`\<*typeof* [`PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType`](#payrollemployeecompensationstypecustomwithholdingsamounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:166](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L166)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:166](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L166)
 
 How to interpret the amount.
 
@@ -4777,7 +4843,7 @@ How to interpret the amount.
 
 > `const` **PayrollEmployeeCompensationsTypeOverrideType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:201](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L201)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:201](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L201)
 
 Override mode. Only `one_time` is currently exposed.
 
@@ -4795,7 +4861,7 @@ Override mode. Only `one_time` is currently exposed.
 
 > **PayrollEmployeeCompensationsTypeOverrideType** = `ClosedEnum`\<*typeof* [`PayrollEmployeeCompensationsTypeOverrideType`](#payrollemployeecompensationstypeoverridetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:201](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L201)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:201](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L201)
 
 Override mode. Only `one_time` is currently exposed.
 
@@ -4807,7 +4873,7 @@ Override mode. Only `one_time` is currently exposed.
 
 > **PayrollEmployeeCompensationsTypePaidTimeOff** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:108](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L108)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:108](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L108)
 
 `PayrollEmployeeCompensationsTypePaidTimeOff` entity from the Gusto Embedded API.
 
@@ -4829,7 +4895,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > `const` **PayrollEmployeeCompensationsTypePaymentMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L13)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L13)
 
 `PayrollEmployeeCompensationsTypePaymentMethod` entity from the Gusto Embedded API.
 
@@ -4849,7 +4915,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > **PayrollEmployeeCompensationsTypePaymentMethod** = `ClosedEnum`\<*typeof* [`PayrollEmployeeCompensationsTypePaymentMethod`](#payrollemployeecompensationstypepaymentmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L13)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L13)
 
 `PayrollEmployeeCompensationsTypePaymentMethod` entity from the Gusto Embedded API.
 
@@ -4861,7 +4927,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > **PayrollFixedCompensationTypesType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollfixedcompensationtypestype.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollfixedcompensationtypestype.ts#L10)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollfixedcompensationtypestype.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollfixedcompensationtypestype.ts#L10)
 
 `PayrollFixedCompensationTypesType` entity from the Gusto Embedded API.
 
@@ -4879,7 +4945,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollfixed
 
 > **PayrollPaymentSpeedChangedType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollpaymentspeedchangedtype.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollpaymentspeedchangedtype.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollpaymentspeedchangedtype.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollpaymentspeedchangedtype.ts#L14)
 
 Only applicable when a payroll is moved to four day processing instead of fast ach.
 
@@ -4901,7 +4967,7 @@ Only applicable when a payroll is moved to four day processing instead of fast a
 
 > **PayrollPayPeriodType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollpayperiodtype.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollpayperiodtype.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollpayperiodtype.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollpayperiodtype.ts#L11)
 
 `PayrollPayPeriodType` entity from the Gusto Embedded API.
 
@@ -4921,7 +4987,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollpaype
 
 > **PayrollPayrollStatusMetaType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollpayrollstatusmetatype.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollpayrollstatusmetatype.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollpayrollstatusmetatype.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollpayrollstatusmetatype.ts#L14)
 
 Information about the payroll's status and expected dates
 
@@ -4944,7 +5010,7 @@ Information about the payroll's status and expected dates
 
 > **PayrollPrepared** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:169](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L169)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:174](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L174)
 
 The response from preparing a payroll for update. Contains refreshed employee compensations, updated payroll dates, and version information needed for subsequent payroll updates.
 
@@ -4957,6 +5023,7 @@ The response from preparing a payroll for update. Contains refreshed employee co
 | <a id="property-payrollpreparedcheckdate"></a> `checkDate?` | `string` | The date on which employees will be paid for the payroll. |
 | <a id="property-payrollpreparedcompanyuuid"></a> `companyUuid?` | `string` | The UUID of the company for the payroll. |
 | <a id="property-payrollpreparedcreatedat"></a> `createdAt?` | `Date` | Datetime for when the resource was created. |
+| <a id="property-payrollpreparedeligiblefundingmethods"></a> `eligibleFundingMethods?` | [`PayrollEligibleFundingMethodType`](#payrolleligiblefundingmethodtype)[] | The list of funding methods eligible to fund this payroll. |
 | <a id="property-payrollpreparedemployeecompensations"></a> `employeeCompensations?` | [`PayrollEmployeeCompensationsType`](#payrollemployeecompensationstype)[] | - |
 | <a id="property-payrollpreparedexternal"></a> `external?` | `boolean` | Indicates whether the payroll is an external payroll |
 | <a id="property-payrollpreparedfinalterminationpayroll"></a> `finalTerminationPayroll?` | `boolean` | Indicates whether the payroll is the final payroll for a terminated employee. Only included for off-cycle payrolls. |
@@ -4973,6 +5040,7 @@ The response from preparing a payroll for update. Contains refreshed employee co
 | <a id="property-payrollpreparedprocessed"></a> `processed?` | `boolean` | Whether or not the payroll has been successfully processed. Note that processed payrolls cannot be updated. Additionally, a payroll is not guaranteed to be processed just because the payroll deadline has passed. Late payrolls are not uncommon. Conversely, users may choose to run payroll before the payroll deadline. |
 | <a id="property-payrollpreparedprocesseddate"></a> `processedDate?` | `string` \| `null` | The date at which the payroll was processed. Null if the payroll isn't processed yet. |
 | <a id="property-payrollpreparedprocessingrequest"></a> `processingRequest?` | [`PayrollProcessingRequest`](#payrollprocessingrequest) \| `null` | - |
+| <a id="property-payrollpreparedselectedfundingmethoduuid"></a> `selectedFundingMethodUuid?` | `string` | UUID of the funding method that will fund this payroll. Corresponds to the **Remarks** `funding_method_uuid` returned by `GET /v1/companies/{company_id}/bank_accounts`. Omitted entirely when the payroll has no selection to report. Never returned as `null`. |
 | <a id="property-payrollpreparedskipregulardeductions"></a> `skipRegularDeductions?` | `boolean` \| `null` | Block regular deductions and contributions for this payroll. Only included for off-cycle payrolls. |
 | <a id="property-payrollprepareduuid"></a> `uuid?` | `string` | The UUID of the payroll. |
 | <a id="property-payrollpreparedwithholdingpayperiod"></a> `withholdingPayPeriod?` | [`PayrollWithholdingPayPeriodType`](#payrollwithholdingpayperiodtype-1) \| `null` | The payment schedule tax rate the payroll is based on. Only included for off-cycle payrolls. |
@@ -4986,7 +5054,7 @@ The response from preparing a payroll for update. Contains refreshed employee co
 
 > **PayrollProcessingRequest** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollprocessingrequest.ts:32](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollprocessingrequest.ts#L32)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollprocessingrequest.ts:32](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollprocessingrequest.ts#L32)
 
 `PayrollProcessingRequest` entity from the Gusto Embedded API.
 
@@ -5005,7 +5073,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollproce
 
 > `const` **PayrollProcessingRequestStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollprocessingrequest.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollprocessingrequest.ts#L18)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollprocessingrequest.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollprocessingrequest.ts#L18)
 
 The status of the payroll processing request
 
@@ -5027,7 +5095,7 @@ The status of the payroll processing request
 
 > **PayrollProcessingRequestStatus** = `ClosedEnum`\<*typeof* [`PayrollProcessingRequestStatus`](#payrollprocessingrequeststatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollprocessingrequest.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollprocessingrequest.ts#L18)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollprocessingrequest.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollprocessingrequest.ts#L18)
 
 The status of the payroll processing request
 
@@ -5039,7 +5107,7 @@ The status of the payroll processing request
 
 > **PayrollReceipt** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollreceipt.ts:132](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollreceipt.ts#L132)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollreceipt.ts:132](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollreceipt.ts#L132)
 
 `PayrollReceipt` entity from the Gusto Embedded API.
 
@@ -5070,7 +5138,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollrecei
 
 > **PayrollReceiptLicensee** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollreceipt.ts:105](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollreceipt.ts#L105)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollreceipt.ts:105](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollreceipt.ts#L105)
 
 The licensed payroll processor
 
@@ -5093,7 +5161,7 @@ The licensed payroll processor
 
 > `const` **PayrollReceiptPaymentMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollreceipt.ts:52](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollreceipt.ts#L52)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollreceipt.ts:52](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollreceipt.ts#L52)
 
 The employee's compensation payment method.
 
@@ -5112,7 +5180,7 @@ The employee's compensation payment method.
 
 > **PayrollReceiptPaymentMethod** = `ClosedEnum`\<*typeof* [`PayrollReceiptPaymentMethod`](#payrollreceiptpaymentmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollreceipt.ts:52](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollreceipt.ts#L52)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollreceipt.ts:52](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollreceipt.ts#L52)
 
 The employee's compensation payment method.
 
@@ -5124,7 +5192,7 @@ The employee's compensation payment method.
 
 > **PayrollReceiptTotals** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollreceipt.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollreceipt.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollreceipt.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollreceipt.ts#L15)
 
 The subtotals for the payroll.
 
@@ -5146,7 +5214,7 @@ The subtotals for the payroll.
 
 > **PayrollShow** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:670](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L670)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:688](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L688)
 
 `PayrollShow` entity from the Gusto Embedded API.
 
@@ -5177,6 +5245,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 | <a id="property-payrollshowprocessed"></a> `processed?` | `boolean` | Whether or not the payroll has been successfully processed. Note that processed payrolls cannot be updated. Additionally, a payroll is not guaranteed to be processed just because the payroll deadline has passed. Late payrolls are not uncommon. Conversely, users may choose to run payroll before the payroll deadline. |
 | <a id="property-payrollshowprocesseddate"></a> `processedDate?` | `string` \| `null` | The date at which the payroll was processed. Null if the payroll isn't processed yet. |
 | <a id="property-payrollshowprocessingrequest"></a> `processingRequest?` | [`PayrollProcessingRequest`](#payrollprocessingrequest) \| `null` | - |
+| <a id="property-payrollshowselectedfundingmethoduuid"></a> `selectedFundingMethodUuid?` | `string` | UUID of the funding method that will fund this payroll. Corresponds to the **Remarks** `funding_method_uuid` returned by `GET /v1/companies/{company_id}/bank_accounts`. Omitted entirely when the payroll has no selection to report. Never returned as `null`. |
 | <a id="property-payrollshowskipregulardeductions"></a> `skipRegularDeductions?` | `boolean` \| `null` | Block regular deductions and contributions for this payroll. Only included for off-cycle payrolls. |
 | <a id="property-payrollshowsubmissionblockers"></a> `submissionBlockers?` | [`PayrollSubmissionBlockerType`](#payrollsubmissionblockertype)[] | Only included for processed or calculated payrolls |
 | <a id="property-payrollshowtotals"></a> `totals?` | [`PayrollTotalsType`](#payrolltotalstype) | The subtotals for the payroll. |
@@ -5191,7 +5260,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > `const` **PayrollShowAmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:518](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L518)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:536](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L536)
 
 The amount type of the deduction for the pay period. Only present for unprocessed payrolls.
 
@@ -5210,7 +5279,7 @@ The amount type of the deduction for the pay period. Only present for unprocesse
 
 > **PayrollShowAmountType** = `ClosedEnum`\<*typeof* [`PayrollShowAmountType`](#payrollshowamounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:518](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L518)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:536](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L536)
 
 The amount type of the deduction for the pay period. Only present for unprocessed payrolls.
 
@@ -5222,7 +5291,7 @@ The amount type of the deduction for the pay period. Only present for unprocesse
 
 > **PayrollShowBenefits** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:556](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L556)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:574](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L574)
 
 `PayrollShowBenefits` entity from the Gusto Embedded API.
 
@@ -5243,7 +5312,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollShowBreakdowns** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:273](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L273)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:291](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L291)
 
 `PayrollShowBreakdowns` entity from the Gusto Embedded API.
 
@@ -5263,7 +5332,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollShowCustomWithholdings** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:504](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L504)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:522](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L522)
 
 The one-time custom withholding overrides applied to this payroll for this employee.
 
@@ -5287,7 +5356,7 @@ array when no state one-time overrides are set.
 
 > **PayrollShowDeductions** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:527](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L527)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:545](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L545)
 
 `PayrollShowDeductions` entity from the Gusto Embedded API.
 
@@ -5309,7 +5378,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollShowEmployeeCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:574](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L574)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:592](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L592)
 
 `PayrollShowEmployeeCompensations` entity from the Gusto Embedded API.
 
@@ -5325,7 +5394,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 | <a id="property-payrollshowemployeecompensationsemployeeuuid"></a> `employeeUuid?` | `string` | The UUID of the employee. |
 | <a id="property-payrollshowemployeecompensationsexcluded"></a> `excluded?` | `boolean` | This employee will be excluded (skipped) from payroll calculation and will not be paid for the payroll. Cancelling a payroll would reset all employees' excluded back to false. |
 | <a id="property-payrollshowemployeecompensationsfirstname"></a> `firstName?` | `string` \| `null` | The first name of the employee. Requires `employees:read` scope. |
-| <a id="property-payrollshowemployeecompensationsfixedcompensations"></a> `fixedCompensations?` | [`PayrollShowFixedCompensations`](#payrollshowfixedcompensations)[] | An array of fixed compensations for the employee. Fixed compensations include tips and bonuses. On regular payrolls, reimbursements are sent via the dedicated `reimbursements` array instead. Off-cycle payrolls continue to include reimbursements in `fixed_compensations`. If this payroll has been processed, only fixed compensations with a value greater than 0.00 are returned. For an unprocessed payroll, all active fixed compensations are returned. |
+| <a id="property-payrollshowemployeecompensationsfixedcompensations"></a> `fixedCompensations?` | [`PayrollShowFixedCompensations`](#payrollshowfixedcompensations)[] | An array of fixed compensations for the employee. Fixed compensations include tips and bonuses. Reimbursements are sent via the dedicated `reimbursements` array. If this payroll has been processed, only fixed compensations with a value greater than 0.00 are returned. For an unprocessed payroll, all active fixed compensations are returned. |
 | <a id="property-payrollshowemployeecompensationsgrosspay"></a> `grossPay?` | `string` \| `null` | The employee's gross pay (as a string-formatted decimal, e.g. "1234.56"), equal to regular wages + cash tips + payroll tips + any other additional earnings + `pay_adjustments`, excluding imputed income. |
 | <a id="property-payrollshowemployeecompensationshourlycompensations"></a> `hourlyCompensations?` | [`PayrollShowHourlyCompensations`](#payrollshowhourlycompensations)[] | An array of hourly compensations for the employee. Hourly compensations include regular, overtime, and double overtime hours. If this payroll has been processed, only hourly compensations with a value greater than 0.00 are returned. For an unprocessed payroll, all active hourly compensations are returned. |
 | <a id="property-payrollshowemployeecompensationslastname"></a> `lastName?` | `string` \| `null` | The last name of the employee. Requires `employees:read` scope. |
@@ -5347,7 +5416,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > `const` **PayrollShowEmployeeCompensationsAmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:467](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L467)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:485](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L485)
 
 How to interpret the amount.
 
@@ -5366,7 +5435,7 @@ How to interpret the amount.
 
 > **PayrollShowEmployeeCompensationsAmountType** = `ClosedEnum`\<*typeof* [`PayrollShowEmployeeCompensationsAmountType`](#payrollshowemployeecompensationsamounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:467](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L467)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:485](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L485)
 
 How to interpret the amount.
 
@@ -5378,7 +5447,7 @@ How to interpret the amount.
 
 > **PayrollShowEmployeeCompensationsBreakdowns** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:310](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L310)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:330](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L330)
 
 `PayrollShowEmployeeCompensationsBreakdowns` entity from the Gusto Embedded API.
 
@@ -5398,7 +5467,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > `const` **PayrollShowEmployeeCompensationsCustomWithholdingsAmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:419](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L419)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:437](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L437)
 
 How to interpret the amount.
 
@@ -5417,7 +5486,7 @@ How to interpret the amount.
 
 > **PayrollShowEmployeeCompensationsCustomWithholdingsAmountType** = `ClosedEnum`\<*typeof* [`PayrollShowEmployeeCompensationsCustomWithholdingsAmountType`](#payrollshowemployeecompensationscustomwithholdingsamounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:419](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L419)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:437](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L437)
 
 How to interpret the amount.
 
@@ -5429,7 +5498,7 @@ How to interpret the amount.
 
 > `const` **PayrollShowEmployeeCompensationsOverrideType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:454](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L454)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:472](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L472)
 
 Override mode. Only `one_time` is currently exposed.
 
@@ -5447,7 +5516,7 @@ Override mode. Only `one_time` is currently exposed.
 
 > **PayrollShowEmployeeCompensationsOverrideType** = `ClosedEnum`\<*typeof* [`PayrollShowEmployeeCompensationsOverrideType`](#payrollshowemployeecompensationsoverridetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:454](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L454)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:472](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L472)
 
 Override mode. Only `one_time` is currently exposed.
 
@@ -5459,7 +5528,7 @@ Override mode. Only `one_time` is currently exposed.
 
 > **PayrollShowFederal** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:434](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L434)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:452](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L452)
 
 Federal one-time custom withholding override applied to this payroll.
 
@@ -5479,7 +5548,7 @@ Federal one-time custom withholding override applied to this payroll.
 
 > **PayrollShowFixedCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:288](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L288)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:306](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L306)
 
 `PayrollShowFixedCompensations` entity from the Gusto Embedded API.
 
@@ -5488,7 +5557,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | <a id="property-payrollshowfixedcompensationsamount"></a> `amount?` | `string` | The amount of the compensation for the pay period. |
-| <a id="property-payrollshowfixedcompensationsbreakdowns"></a> `breakdowns?` | [`PayrollShowBreakdowns`](#payrollshowbreakdowns)[] | Per-workweek amounts for this compensation, one entry per workweek **Remarks** overlapping the pay period. |
+| <a id="property-payrollshowfixedcompensationsbreakdowns"></a> `breakdowns?` | [`PayrollShowBreakdowns`](#payrollshowbreakdowns)[] | Per-workweek amounts for this compensation, one entry per workweek **Remarks** overlapping the pay period. Empty when the compensation isn't split across workweeks, including when only a single breakdown spanning the whole pay period was submitted. |
 | <a id="property-payrollshowfixedcompensationsjobuuid"></a> `jobUuid?` | `string` | The UUID of the job for the compensation. |
 | <a id="property-payrollshowfixedcompensationsname"></a> `name?` | `string` | The name of the compensation. This also serves as the unique, immutable identifier for this compensation. |
 
@@ -5500,7 +5569,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollShowHourlyCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:325](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L325)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:345](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L345)
 
 `PayrollShowHourlyCompensations` entity from the Gusto Embedded API.
 
@@ -5509,8 +5578,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | <a id="property-payrollshowhourlycompensationsamount"></a> `amount?` | `string` | The amount of the compensation. This field is only available after the payroll is calculated and cannot be used for updating hourly compensations. |
-| <a id="property-payrollshowhourlycompensationsbreakdowns"></a> `breakdowns?` | [`PayrollShowEmployeeCompensationsBreakdowns`](#payrollshowemployeecompensationsbreakdowns)[] | Per-workweek hours for this compensation, one entry per workweek **Remarks** overlapping the pay period. |
-| <a id="property-payrollshowhourlycompensationscompensationmultiplier"></a> `compensationMultiplier?` | `number` | The amount multiplied by the base rate to calculate total compensation per hour worked. |
+| <a id="property-payrollshowhourlycompensationsbreakdowns"></a> `breakdowns?` | [`PayrollShowEmployeeCompensationsBreakdowns`](#payrollshowemployeecompensationsbreakdowns)[] | Per-workweek hours for this compensation, one entry per workweek **Remarks** overlapping the pay period. Empty when the compensation isn't split across workweeks, including when only a single breakdown spanning the whole pay period was submitted. |
 | <a id="property-payrollshowhourlycompensationsflsastatus"></a> `flsaStatus?` | `string` | The FLSA Status of the employee's primary job compensation |
 | <a id="property-payrollshowhourlycompensationshours"></a> `hours?` | `string` | The number of hours to be compensated for this pay period. |
 | <a id="property-payrollshowhourlycompensationsjobuuid"></a> `jobUuid?` | `string` | The UUID of the job for the compensation. |
@@ -5524,7 +5592,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > `const` **PayrollShowOverrideType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:406](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L406)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:424](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L424)
 
 Override mode. Only `one_time` is currently exposed.
 
@@ -5542,7 +5610,7 @@ Override mode. Only `one_time` is currently exposed.
 
 > **PayrollShowOverrideType** = `ClosedEnum`\<*typeof* [`PayrollShowOverrideType`](#payrollshowoverridetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:406](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L406)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:424](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L424)
 
 Override mode. Only `one_time` is currently exposed.
 
@@ -5554,7 +5622,7 @@ Override mode. Only `one_time` is currently exposed.
 
 > **PayrollShowPaidTimeOff** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:359](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L359)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:377](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L377)
 
 `PayrollShowPaidTimeOff` entity from the Gusto Embedded API.
 
@@ -5576,7 +5644,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > `const` **PayrollShowPaymentMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:264](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L264)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:282](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L282)
 
 `PayrollShowPaymentMethod` entity from the Gusto Embedded API.
 
@@ -5596,7 +5664,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollShowPaymentMethod** = `ClosedEnum`\<*typeof* [`PayrollShowPaymentMethod`](#payrollshowpaymentmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:264](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L264)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:282](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L282)
 
 `PayrollShowPaymentMethod` entity from the Gusto Embedded API.
 
@@ -5608,7 +5676,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollShowReimbursements** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:384](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L384)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:402](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L402)
 
 `PayrollShowReimbursements` entity from the Gusto Embedded API.
 
@@ -5629,7 +5697,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollShowState** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:478](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L478)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:496](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L496)
 
 `PayrollShowState` entity from the Gusto Embedded API.
 
@@ -5650,7 +5718,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollShowTaxes** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:550](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L550)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:568](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L568)
 
 `PayrollShowTaxes` entity from the Gusto Embedded API.
 
@@ -5670,7 +5738,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollSubmissionBlockerType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollsubmissionblockertype.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollsubmissionblockertype.ts#L44)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollsubmissionblockertype.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollsubmissionblockertype.ts#L44)
 
 A blocker that prevents payment submission.
 
@@ -5692,7 +5760,7 @@ A blocker that prevents payment submission.
 
 > `const` **PayrollSubmissionBlockerTypeStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollsubmissionblockertype.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollsubmissionblockertype.ts#L30)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollsubmissionblockertype.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollsubmissionblockertype.ts#L30)
 
 The status of the submission blocker.
 
@@ -5711,7 +5779,7 @@ The status of the submission blocker.
 
 > **PayrollSubmissionBlockerTypeStatus** = `ClosedEnum`\<*typeof* [`PayrollSubmissionBlockerTypeStatus`](#payrollsubmissionblockertypestatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollsubmissionblockertype.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollsubmissionblockertype.ts#L30)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollsubmissionblockertype.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollsubmissionblockertype.ts#L30)
 
 The status of the submission blocker.
 
@@ -5723,7 +5791,7 @@ The status of the submission blocker.
 
 > **PayrollTaxesType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrolltaxestype.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrolltaxestype.ts#L10)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrolltaxestype.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrolltaxestype.ts#L10)
 
 `PayrollTaxesType` entity from the Gusto Embedded API.
 
@@ -5731,7 +5799,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrolltaxes
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
-| <a id="property-payrolltaxestypeamount"></a> `amount?` | `number` | The total tax for the payroll |
+| <a id="property-payrolltaxestypeamount"></a> `amount?` | `string` | The total tax for the payroll |
 | <a id="property-payrolltaxestypeemployer"></a> `employer?` | `boolean` | Whether this tax is an employer or employee tax |
 | <a id="property-payrolltaxestypename"></a> `name?` | `string` | The tax name |
 
@@ -5743,7 +5811,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrolltaxes
 
 > **PayrollTotalsType** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrolltotalstype.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrolltotalstype.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrolltotalstype.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrolltotalstype.ts#L14)
 
 The subtotals for the payroll.
 
@@ -5782,7 +5850,7 @@ The subtotals for the payroll.
 
 > `const` **PayrollType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payperiod.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payperiod.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payperiod.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payperiod.ts#L15)
 
 Whether it is regular pay period or transition pay period.
 
@@ -5801,7 +5869,7 @@ Whether it is regular pay period or transition pay period.
 
 > **PayrollType** = `ClosedEnum`\<*typeof* [`PayrollType`](#payrolltype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payperiod.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payperiod.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payperiod.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payperiod.ts#L15)
 
 Whether it is regular pay period or transition pay period.
 
@@ -5813,7 +5881,7 @@ Whether it is regular pay period or transition pay period.
 
 > `const` **PayrollUpdateAmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:112](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L112)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:116](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L116)
 
 The amount type of the deduction for the pay period.
 
@@ -5832,7 +5900,7 @@ The amount type of the deduction for the pay period.
 
 > **PayrollUpdateAmountType** = `ClosedEnum`\<*typeof* [`PayrollUpdateAmountType`](#payrollupdateamounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:112](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L112)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:116](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L116)
 
 The amount type of the deduction for the pay period.
 
@@ -5844,7 +5912,7 @@ The amount type of the deduction for the pay period.
 
 > **PayrollUpdateBreakdowns** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L24)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L25)
 
 `PayrollUpdateBreakdowns` entity from the Gusto Embedded API.
 
@@ -5864,7 +5932,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdat
 
 > **PayrollUpdateCustomWithholdings** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:246](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L246)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:250](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L250)
 
 Optional per-payroll one-time custom withholdings for federal and/or state income tax.
 
@@ -5888,7 +5956,7 @@ This field is in limited release; if your application does not have access, requ
 
 > **PayrollUpdateDeductions** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:126](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L126)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:130](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L130)
 
 An array of deductions for the employee.
 
@@ -5909,7 +5977,7 @@ An array of deductions for the employee.
 
 > **PayrollUpdateEmployeeCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:291](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L291)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:295](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L295)
 
 `PayrollUpdateEmployeeCompensations` entity from the Gusto Embedded API.
 
@@ -5937,7 +6005,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdat
 
 > `const` **PayrollUpdateEmployeeCompensationsAmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:161](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L161)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:165](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L165)
 
 How to interpret the amount.
 
@@ -5956,7 +6024,7 @@ How to interpret the amount.
 
 > **PayrollUpdateEmployeeCompensationsAmountType** = `ClosedEnum`\<*typeof* [`PayrollUpdateEmployeeCompensationsAmountType`](#payrollupdateemployeecompensationsamounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:161](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L161)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:165](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L165)
 
 How to interpret the amount.
 
@@ -5968,7 +6036,7 @@ How to interpret the amount.
 
 > **PayrollUpdateEmployeeCompensationsBreakdowns** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:66](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L66)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:69](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L69)
 
 `PayrollUpdateEmployeeCompensationsBreakdowns` entity from the Gusto Embedded API.
 
@@ -5988,7 +6056,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdat
 
 > `const` **PayrollUpdateEmployeeCompensationsCustomWithholdingsAmountType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:206](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L206)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:210](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L210)
 
 How to interpret the amount.
 
@@ -6007,7 +6075,7 @@ How to interpret the amount.
 
 > **PayrollUpdateEmployeeCompensationsCustomWithholdingsAmountType** = `ClosedEnum`\<*typeof* [`PayrollUpdateEmployeeCompensationsCustomWithholdingsAmountType`](#payrollupdateemployeecompensationscustomwithholdingsamounttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:206](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L206)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:210](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L210)
 
 How to interpret the amount.
 
@@ -6019,7 +6087,7 @@ How to interpret the amount.
 
 > `const` **PayrollUpdateEmployeeCompensationsOverrideType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:193](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L193)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:197](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L197)
 
 Override mode. Only `one_time` is currently supported.
 
@@ -6037,7 +6105,7 @@ Override mode. Only `one_time` is currently supported.
 
 > **PayrollUpdateEmployeeCompensationsOverrideType** = `ClosedEnum`\<*typeof* [`PayrollUpdateEmployeeCompensationsOverrideType`](#payrollupdateemployeecompensationsoverridetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:193](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L193)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:197](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L197)
 
 Override mode. Only `one_time` is currently supported.
 
@@ -6049,7 +6117,7 @@ Override mode. Only `one_time` is currently supported.
 
 > **PayrollUpdateFederal** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:175](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L175)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:179](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L179)
 
 Federal one-time custom withholding override.
 
@@ -6069,7 +6137,7 @@ Federal one-time custom withholding override.
 
 > **PayrollUpdateFixedCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:42](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L42)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:43](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L43)
 
 An array of fixed compensations for the employee. Fixed compensations include tips, bonuses, and one time reimbursements.
 
@@ -6078,7 +6146,7 @@ An array of fixed compensations for the employee. Fixed compensations include ti
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | <a id="property-payrollupdatefixedcompensationsamount"></a> `amount?` | `string` | The amount of the compensation for the pay period. |
-| <a id="property-payrollupdatefixedcompensationsbreakdowns"></a> `breakdowns?` | [`PayrollUpdateBreakdowns`](#payrollupdatebreakdowns)[] | Per-workweek amounts to record for this compensation. Not **Remarks** applicable to reimbursements. Submitted breakdowns must tile the pay period's workweeks exactly (no gaps or overlaps), and their amounts must sum to the compensation's total `amount`. |
+| <a id="property-payrollupdatefixedcompensationsbreakdowns"></a> `breakdowns?` | [`PayrollUpdateBreakdowns`](#payrollupdatebreakdowns)[] | Per-workweek amounts to record for this compensation. Not **Remarks** applicable to reimbursements. Submitted breakdowns must tile the pay period's workweeks exactly (no gaps or overlaps), and their amounts must sum to the compensation's total `amount`. A single breakdown spanning the whole pay period is treated as sending only the total. |
 | <a id="property-payrollupdatefixedcompensationsjobuuid"></a> `jobUuid?` | `string` | The UUID of the job for the compensation. |
 | <a id="property-payrollupdatefixedcompensationsname"></a> `name?` | `string` | The name of the compensation. This also serves as the unique, immutable identifier for this compensation. |
 
@@ -6090,7 +6158,7 @@ An array of fixed compensations for the employee. Fixed compensations include ti
 
 > **PayrollUpdateHourlyCompensations** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:84](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L84)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:87](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L87)
 
 An array of hourly compensations for the employee. Hourly compensations include regular, overtime, and double overtime hours.
 
@@ -6098,7 +6166,7 @@ An array of hourly compensations for the employee. Hourly compensations include 
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
-| <a id="property-payrollupdatehourlycompensationsbreakdowns"></a> `breakdowns?` | [`PayrollUpdateEmployeeCompensationsBreakdowns`](#payrollupdateemployeecompensationsbreakdowns)[] | Per-workweek hours to record for this compensation. Submitted **Remarks** breakdowns must tile the pay period's workweeks exactly (no gaps or overlaps). Either every hourly compensation for a job must include breakdowns, or none of them may. Hours must sum to the compensation's total `hours`. |
+| <a id="property-payrollupdatehourlycompensationsbreakdowns"></a> `breakdowns?` | [`PayrollUpdateEmployeeCompensationsBreakdowns`](#payrollupdateemployeecompensationsbreakdowns)[] | Per-workweek hours to record for this compensation. Submitted **Remarks** breakdowns must tile the pay period's workweeks exactly (no gaps or overlaps). Either every hourly compensation for a job must include breakdowns, or none of them may. Hours must sum to the compensation's total `hours`. A single breakdown spanning the whole pay period is treated as sending only the total. |
 | <a id="property-payrollupdatehourlycompensationshours"></a> `hours?` | `string` | The number of hours to be compensated for this pay period. |
 | <a id="property-payrollupdatehourlycompensationsjobuuid"></a> `jobUuid?` | `string` | The UUIDs of the job for the compensation. |
 | <a id="property-payrollupdatehourlycompensationsname"></a> `name?` | `string` | The name of the compensation. This also serves as the unique, immutable identifier for this compensation. |
@@ -6111,7 +6179,7 @@ An array of hourly compensations for the employee. Hourly compensations include 
 
 > `const` **PayrollUpdateOverrideType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:148](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L148)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:152](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L152)
 
 Override mode. Only `one_time` is currently supported.
 
@@ -6129,7 +6197,7 @@ Override mode. Only `one_time` is currently supported.
 
 > **PayrollUpdateOverrideType** = `ClosedEnum`\<*typeof* [`PayrollUpdateOverrideType`](#payrollupdateoverridetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:148](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L148)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:152](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L152)
 
 Override mode. Only `one_time` is currently supported.
 
@@ -6141,7 +6209,7 @@ Override mode. Only `one_time` is currently supported.
 
 > **PayrollUpdatePaidTimeOff** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:257](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L257)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:261](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L261)
 
 `PayrollUpdatePaidTimeOff` entity from the Gusto Embedded API.
 
@@ -6162,7 +6230,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdat
 
 > `const` **PayrollUpdatePaymentMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L13)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L14)
 
 The employee's compensation payment method. Invalid values will be ignored.
 
@@ -6181,7 +6249,7 @@ The employee's compensation payment method. Invalid values will be ignored.
 
 > **PayrollUpdatePaymentMethod** = `ClosedEnum`\<*typeof* [`PayrollUpdatePaymentMethod`](#payrollupdatepaymentmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L13)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L14)
 
 The employee's compensation payment method. Invalid values will be ignored.
 
@@ -6193,7 +6261,7 @@ The employee's compensation payment method. Invalid values will be ignored.
 
 > **PayrollUpdateReimbursements** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:276](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L276)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:280](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L280)
 
 `PayrollUpdateReimbursements` entity from the Gusto Embedded API.
 
@@ -6213,7 +6281,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdat
 
 > **PayrollUpdateState** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdate.ts:218](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollupdate.ts#L218)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollupdate.ts:222](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollupdate.ts#L222)
 
 `PayrollUpdateState` entity from the Gusto Embedded API.
 
@@ -6234,7 +6302,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollupdat
 
 > `const` **PayrollWithholdingPayPeriodType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:142](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L142)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:147](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L147)
 
 `PayrollWithholdingPayPeriodType` entity from the Gusto Embedded API.
 
@@ -6258,7 +6326,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayrollWithholdingPayPeriodType** = `ClosedEnum`\<*typeof* [`PayrollWithholdingPayPeriodType`](#payrollwithholdingpayperiodtype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:142](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L142)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:147](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L147)
 
 `PayrollWithholdingPayPeriodType` entity from the Gusto Embedded API.
 
@@ -6270,7 +6338,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > **PayScheduleAssignment** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignment.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignment.ts#L33)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignment.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignment.ts#L33)
 
 The representation of a pay schedule assignment.
 
@@ -6293,7 +6361,7 @@ The representation of a pay schedule assignment.
 
 > `const` **PayScheduleAssignmentBodyType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignmentbody.ts:9](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignmentbody.ts#L9)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignmentbody.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignmentbody.ts#L10)
 
 `PayScheduleAssignmentBodyType` entity from the Gusto Embedded API.
 
@@ -6314,7 +6382,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulea
 
 > **PayScheduleAssignmentBodyType** = `ClosedEnum`\<*typeof* [`PayScheduleAssignmentBodyType`](#payscheduleassignmentbodytype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignmentbody.ts:9](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignmentbody.ts#L9)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignmentbody.ts:10](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignmentbody.ts#L10)
 
 `PayScheduleAssignmentBodyType` entity from the Gusto Embedded API.
 
@@ -6326,7 +6394,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulea
 
 > **PayScheduleAssignmentDepartment** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignmentdepartment.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignmentdepartment.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignmentdepartment.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignmentdepartment.ts#L11)
 
 `PayScheduleAssignmentDepartment` entity from the Gusto Embedded API.
 
@@ -6345,7 +6413,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulea
 
 > **PayScheduleAssignmentEmployee** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignmentemployee.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignmentemployee.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignmentemployee.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignmentemployee.ts#L11)
 
 `PayScheduleAssignmentEmployee` entity from the Gusto Embedded API.
 
@@ -6364,7 +6432,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulea
 
 > **PayScheduleAssignmentEmployeeChange** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignmentemployeechange.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignmentemployeechange.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignmentemployeechange.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignmentemployeechange.ts#L19)
 
 `PayScheduleAssignmentEmployeeChange` entity from the Gusto Embedded API.
 
@@ -6387,7 +6455,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulea
 
 > **PayScheduleAssignmentPayPeriod** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignmentpayperiod.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignmentpayperiod.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignmentpayperiod.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignmentpayperiod.ts#L14)
 
 Pay schedule assignment first pay period information.
 
@@ -6408,7 +6476,7 @@ Pay schedule assignment first pay period information.
 
 > **PayScheduleAssignmentTransitionPayPeriod** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignmenttransitionpayperiod.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignmenttransitionpayperiod.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignmenttransitionpayperiod.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignmenttransitionpayperiod.ts#L14)
 
 Pay schedule assignment transition pay period information.
 
@@ -6427,7 +6495,7 @@ Pay schedule assignment transition pay period information.
 
 > `const` **PayScheduleAssignmentType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignment.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignment.ts#L20)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignment.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignment.ts#L20)
 
 `PayScheduleAssignmentType` entity from the Gusto Embedded API.
 
@@ -6448,7 +6516,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulea
 
 > **PayScheduleAssignmentType** = `ClosedEnum`\<*typeof* [`PayScheduleAssignmentType`](#payscheduleassignmenttype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleassignment.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleassignment.ts#L20)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleassignment.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleassignment.ts#L20)
 
 `PayScheduleAssignmentType` entity from the Gusto Embedded API.
 
@@ -6460,7 +6528,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulea
 
 > **PayScheduleAutoPayrollEnablementBlocker** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleautopayrollenablementblocker.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleautopayrollenablementblocker.ts#L18)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleautopayrollenablementblocker.ts:18](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleautopayrollenablementblocker.ts#L18)
 
 A single blocker preventing Autopayroll enablement.
 
@@ -6479,7 +6547,7 @@ A single blocker preventing Autopayroll enablement.
 
 > **PayScheduleAutoPayrollEnablementBlockerMetadata** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payscheduleautopayrollenablementblocker.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payscheduleautopayrollenablementblocker.ts#L13)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payscheduleautopayrollenablementblocker.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payscheduleautopayrollenablementblocker.ts#L13)
 
 Blocker-specific metadata (e.g. employee_uuids, states).
 
@@ -6491,7 +6559,7 @@ Blocker-specific metadata (e.g. employee_uuids, states).
 
 > `const` **PayScheduleFrequency**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulefrequency.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payschedulefrequency.ts#L22)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payschedulefrequency.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payschedulefrequency.ts#L23)
 
 The frequency that employees on this pay schedule are paid with Gusto.
 
@@ -6501,8 +6569,8 @@ READ-ONLY in responses. Possible values:
 
 - `Every week`: Employees are paid weekly.
 - `Every other week`: Employees are paid bi-weekly (every two weeks).
-- `Twice per month`: Employees are paid on two fixed days each month (e.g. 1st and 15th); use day_1 and day_2.
-- `Monthly`: Employees are paid once per month; use day_1 for the pay day.
+- `Twice per month`: Employees are paid twice per month. The explicit pay-day fields always represent pay days; explicit period-end fields are populated only for flexible schedules.
+- `Monthly`: Employees are paid once per month; use first_pay_period_pay_day for the pay day.
 - `Quarterly`: Employees are paid every three months.
 - `Annually`: Employees are paid once per year.
 
@@ -6525,7 +6593,7 @@ READ-ONLY in responses. Possible values:
 
 > **PayScheduleFrequency** = `ClosedEnum`\<*typeof* [`PayScheduleFrequency`](#payschedulefrequency)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulefrequency.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payschedulefrequency.ts#L22)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payschedulefrequency.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payschedulefrequency.ts#L23)
 
 The frequency that employees on this pay schedule are paid with Gusto.
 
@@ -6535,8 +6603,8 @@ READ-ONLY in responses. Possible values:
 
 - `Every week`: Employees are paid weekly.
 - `Every other week`: Employees are paid bi-weekly (every two weeks).
-- `Twice per month`: Employees are paid on two fixed days each month (e.g. 1st and 15th); use day_1 and day_2.
-- `Monthly`: Employees are paid once per month; use day_1 for the pay day.
+- `Twice per month`: Employees are paid twice per month. The explicit pay-day fields always represent pay days; explicit period-end fields are populated only for flexible schedules.
+- `Monthly`: Employees are paid once per month; use first_pay_period_pay_day for the pay day.
 - `Quarterly`: Employees are paid every three months.
 - `Annually`: Employees are paid once per year.
 
@@ -6548,7 +6616,7 @@ READ-ONLY in responses. Possible values:
 
 > **PaySchedulePreviewPayPeriod** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulepreviewpayperiod.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payschedulepreviewpayperiod.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payschedulepreviewpayperiod.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payschedulepreviewpayperiod.ts#L15)
 
 A single pay period in a pay schedule preview, with check date, period boundaries, and payroll deadline.
 
@@ -6569,7 +6637,7 @@ A single pay period in a pay schedule preview, with check date, period boundarie
 
 > **PayScheduleShow** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulelistitem.ts:121](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payschedulelistitem.ts#L121)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payschedulelistitem.ts:133](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payschedulelistitem.ts#L133)
 
 Pay schedule returned from pay schedule endpoints (GET by ID, POST create, PUT update). Same fields as Pay-Schedule with a required `version` for [optimistic concurrency](https://docs.gusto.com/embedded-payroll/docs/api-fundamentals#optimistic-version-control).
 
@@ -6589,10 +6657,12 @@ For API version 2025-11-15 and later, responses use `auto_payroll`; earlier vers
 | <a id="property-payscheduleshowautopayroll"></a> `autoPayroll?` | `boolean` | With automatic payroll enabled, payroll runs automatically one day before payroll deadlines. When false, payroll does not run automatically. **Remarks** Returned for API version 2025-11-15 and later; for earlier versions the response uses auto_pilot instead. |
 | <a id="property-payscheduleshowautopayrollenablementblockers"></a> `autoPayrollEnablementBlockers?` | [`PayScheduleAutoPayrollEnablementBlocker`](#payscheduleautopayrollenablementblocker)[] \| `null` | List of blockers preventing automatic payroll from being enabled. If automatic payroll is already enabled, this field is null. |
 | <a id="property-payscheduleshowcustomname"></a> `customName?` | `string` | A custom name for a pay schedule; defaults to the pay frequency description when none was set by the partner. **Remarks** When the partner never set a custom name (or cleared it), this field contains the auto-generated description derived from frequency and pay days (e.g. "every 1st and 15th of the month", "every Friday"). When the partner set a custom name on create or update, this field contains that value. |
-| <a id="property-payscheduleshowday1"></a> `day1?` | `number` \| `null` | An integer between 1 and 31 indicating the first day of the month that employees are paid. This field is only relevant for pay schedules with the "Twice per month" and "Monthly" frequencies. It will be null for pay schedules with other frequencies. **Remarks** |
-| <a id="property-payscheduleshowday2"></a> `day2?` | `number` \| `null` | An integer between 1 and 31 indicating the second day of the month that employees are paid. This field is the second pay date for pay schedules with the "Twice per month" frequency. For semi-monthly pay schedules, this field should be set to 31. For months shorter than 31 days, the second pay date is set to the last day of the month. It will be null for pay schedules with other frequencies. **Remarks** |
-| <a id="property-payscheduleshowfrequency"></a> `frequency?` | [`PayScheduleFrequency`](#payschedulefrequency-1) | The frequency that employees on this pay schedule are paid with Gusto. **Remarks** READ-ONLY in responses. Possible values: - `Every week`: Employees are paid weekly. - `Every other week`: Employees are paid bi-weekly (every two weeks). - `Twice per month`: Employees are paid on two fixed days each month (e.g. 1st and 15th); use day_1 and day_2. - `Monthly`: Employees are paid once per month; use day_1 for the pay day. - `Quarterly`: Employees are paid every three months. - `Annually`: Employees are paid once per year. |
+| <a id="property-payscheduleshowfirstpayperiodendday"></a> `firstPayPeriodEndDay?` | `number` \| `null` | The last day (1-31) of the first pay period for a flexible Twice per month schedule; null for regular schedules and other frequencies. **Remarks** |
+| <a id="property-payscheduleshowfirstpayperiodpayday"></a> `firstPayPeriodPayDay?` | `number` \| `null` | The first pay day of the month (1-31) for Monthly and Twice per month schedules; null for other frequencies. For flexible schedules, this is independent of first_pay_period_end_day. A pay day may fall in the following month. **Remarks** |
+| <a id="property-payscheduleshowfrequency"></a> `frequency?` | [`PayScheduleFrequency`](#payschedulefrequency-1) | The frequency that employees on this pay schedule are paid with Gusto. **Remarks** READ-ONLY in responses. Possible values: - `Every week`: Employees are paid weekly. - `Every other week`: Employees are paid bi-weekly (every two weeks). - `Twice per month`: Employees are paid twice per month. The explicit pay-day fields always represent pay days; explicit period-end fields are populated only for flexible schedules. - `Monthly`: Employees are paid once per month; use first_pay_period_pay_day for the pay day. - `Quarterly`: Employees are paid every three months. - `Annually`: Employees are paid once per year. |
 | <a id="property-payscheduleshowname"></a> `name?` | `string` \| `null` | This field will be hourly when the pay schedule is for hourly employees, salaried when the pay schedule is for salaried employees, the department name if pay schedule is by department, and null when the pay schedule is for all employees. |
+| <a id="property-payscheduleshowsecondpayperiodendday"></a> `secondPayPeriodEndDay?` | `number` \| `null` | The last day (1-31) of the second pay period for a flexible Twice per month schedule; null for regular schedules and other frequencies. A value of 31 means the last day of the month. **Remarks** |
+| <a id="property-payscheduleshowsecondpayperiodpayday"></a> `secondPayPeriodPayDay?` | `number` \| `null` | The second pay day of the month (1-31) for Twice per month schedules; null for other frequencies. For flexible schedules, this is independent of second_pay_period_end_day. A value of 31 means the last day of the month; a pay day may fall in the following month. **Remarks** |
 | <a id="property-payscheduleshowworkweekstartday"></a> `workweekStartDay?` | [`PayScheduleWorkweekStartDay`](#payscheduleworkweekstartday-1) \| `null` | The day of the week that this pay schedule's workweeks start on, used for regular rate of pay overtime calculations. Null when no workweek start day has been configured (e.g. legacy pay schedules). **Remarks** |
 
 ***
@@ -6603,7 +6673,7 @@ For API version 2025-11-15 and later, responses use `auto_payroll`; earlier vers
 
 > `const` **PayScheduleWorkweekStartDay**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulelistitem.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payschedulelistitem.ts#L21)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payschedulelistitem.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payschedulelistitem.ts#L21)
 
 `PayScheduleWorkweekStartDay` entity from the Gusto Embedded API.
 
@@ -6627,7 +6697,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulel
 
 > **PayScheduleWorkweekStartDay** = `ClosedEnum`\<*typeof* [`PayScheduleWorkweekStartDay`](#payscheduleworkweekstartday)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulelistitem.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payschedulelistitem.ts#L21)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payschedulelistitem.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payschedulelistitem.ts#L21)
 
 `PayScheduleWorkweekStartDay` entity from the Gusto Embedded API.
 
@@ -6639,7 +6709,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulel
 
 > `const` **PlaidStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:72](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L72)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:72](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L72)
 
 `PlaidStatus` entity from the Gusto Embedded API.
 
@@ -6658,7 +6728,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybanka
 
 > **PlaidStatus** = `ClosedEnum`\<*typeof* [`PlaidStatus`](#plaidstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:72](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L72)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:72](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L72)
 
 `PlaidStatus` entity from the Gusto Embedded API.
 
@@ -6670,7 +6740,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybanka
 
 > `const` **PolicyType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicy.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicy.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicy.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicy.ts#L15)
 
 Type of the time off policy. Only "vacation" and "sick" can be created through the API, but other types may be present if the company was previously a Gusto.com customer.
 
@@ -6698,7 +6768,7 @@ Type of the time off policy. Only "vacation" and "sick" can be created through t
 
 > **PolicyType** = `ClosedEnum`\<*typeof* [`PolicyType`](#policytype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicy.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicy.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicy.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicy.ts#L15)
 
 Type of the time off policy. Only "vacation" and "sick" can be created through the API, but other types may be present if the company was previously a Gusto.com customer.
 
@@ -6710,7 +6780,7 @@ Type of the time off policy. Only "vacation" and "sick" can be created through t
 
 > **PresidentsDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L23)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:23](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L23)
 
 `PresidentsDay` entity from the Gusto Embedded API.
 
@@ -6730,7 +6800,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **PrintablePayrollChecksBody** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/printablepayrollchecksbody.ts:24](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/printablepayrollchecksbody.ts#L24)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/printablepayrollchecksbody.ts:25](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/printablepayrollchecksbody.ts#L25)
 
 Request body for generating printable payroll checks.
 
@@ -6749,7 +6819,7 @@ Request body for generating printable payroll checks.
 
 > `const` **PrintingFormat**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/printablepayrollchecksbody.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/printablepayrollchecksbody.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/printablepayrollchecksbody.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/printablepayrollchecksbody.ts#L13)
 
 The type of check stock being printed. Check the "Types of check stock" section in this [link](https://support.gusto.com/article/999877761000000/Pay-your-team-by-check) for more info on check types
 
@@ -6768,7 +6838,7 @@ The type of check stock being printed. Check the "Types of check stock" section 
 
 > **PrintingFormat** = `ClosedEnum`\<*typeof* [`PrintingFormat`](#printingformat)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/printablepayrollchecksbody.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/printablepayrollchecksbody.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/printablepayrollchecksbody.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/printablepayrollchecksbody.ts#L13)
 
 The type of check stock being printed. Check the "Types of check stock" section in this [link](https://support.gusto.com/article/999877761000000/Pay-your-team-by-check) for more info on check types
 
@@ -6780,7 +6850,7 @@ The type of check stock being printed. Check the "Types of check stock" section 
 
 > **Questions** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxesrequest.ts:16](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxesrequest.ts#L16)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxesrequest.ts:17](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxesrequest.ts#L17)
 
 `Questions` entity from the Gusto Embedded API.
 
@@ -6799,7 +6869,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > `const` **RateType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L79)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L79)
 
 [for `workers_compensation_rate`] The type of rate being collected. Either:
 
@@ -6823,7 +6893,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > **RateType** = `ClosedEnum`\<*typeof* [`RateType`](#ratetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L79)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L79)
 
 [for `workers_compensation_rate`] The type of rate being collected. Either:
 
@@ -6840,7 +6910,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > **RecoveryCase** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/recoverycase.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/recoverycase.ts#L30)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/recoverycase.ts:30](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/recoverycase.ts#L30)
 
 Representation of a recovery case
 
@@ -6867,7 +6937,7 @@ Representation of a recovery case
 
 > `const` **RecoveryCaseStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/recoverycase.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/recoverycase.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/recoverycase.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/recoverycase.ts#L15)
 
 Status of the recovery case
 
@@ -6889,7 +6959,7 @@ Status of the recovery case
 
 > **RecoveryCaseStatus** = `ClosedEnum`\<*typeof* [`RecoveryCaseStatus`](#recoverycasestatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/recoverycase.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/recoverycase.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/recoverycase.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/recoverycase.ts#L15)
 
 Status of the recovery case
 
@@ -6901,7 +6971,7 @@ Status of the recovery case
 
 > **Reimbursements** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:133](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L133)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:133](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L133)
 
 `Reimbursements` entity from the Gusto Embedded API.
 
@@ -6922,7 +6992,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > **RequiredAttributes** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupportdata.ts:36](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/childsupportdata.ts#L36)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/childsupportdata.ts:36](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/childsupportdata.ts#L36)
 
 `RequiredAttributes` entity from the Gusto Embedded API.
 
@@ -6941,7 +7011,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/childsupport
 
 > **RequiredQuestions** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationrequest.ts:49](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/informationrequest.ts#L49)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/informationrequest.ts:49](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/informationrequest.ts#L49)
 
 `RequiredQuestions` entity from the Gusto Embedded API.
 
@@ -6961,7 +7031,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationr
 
 > `const` **ResponseType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationrequest.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/informationrequest.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/informationrequest.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/informationrequest.ts#L38)
 
 The type of response to the question
 
@@ -6982,7 +7052,7 @@ The type of response to the question
 
 > **ResponseType** = `ClosedEnum`\<*typeof* [`ResponseType`](#responsetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/informationrequest.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/informationrequest.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/informationrequest.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/informationrequest.ts#L38)
 
 The type of response to the question
 
@@ -6994,7 +7064,7 @@ The type of response to the question
 
 > `const` **SetupStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementstateslist.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementstateslist.ts#L20)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementstateslist.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementstateslist.ts#L20)
 
 The current status of the state tax setup.
 
@@ -7020,7 +7090,7 @@ The current status of the state tax setup.
 
 > **SetupStatus** = `ClosedEnum`\<*typeof* [`SetupStatus`](#setupstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementstateslist.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementstateslist.ts#L20)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementstateslist.ts:20](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementstateslist.ts#L20)
 
 The current status of the state tax setup.
 
@@ -7038,7 +7108,7 @@ The current status of the state tax setup.
 
 > **ShowEmployees** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:129](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L129)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:130](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L130)
 
 An employee, with additional fields that are only ever returned on GET requests gated behind the `include` query parameter.
 
@@ -7096,7 +7166,7 @@ An employee, with additional fields that are only ever returned on GET requests 
 
 > `const` **ShowEmployeesCurrentEmploymentStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:78](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L78)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L79)
 
 `ShowEmployeesCurrentEmploymentStatus` entity from the Gusto Embedded API.
 
@@ -7118,7 +7188,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployee
 
 > **ShowEmployeesCurrentEmploymentStatus** = `ClosedEnum`\<*typeof* [`ShowEmployeesCurrentEmploymentStatus`](#showemployeescurrentemploymentstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:78](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L78)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:79](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L79)
 
 `ShowEmployeesCurrentEmploymentStatus` entity from the Gusto Embedded API.
 
@@ -7130,7 +7200,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployee
 
 > **ShowEmployeesMemberPortalInvitationStatus** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:107](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L107)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:108](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L108)
 
 Member portal invitation status information. Only included when the include param has the portal_invitations value set.
 
@@ -7151,7 +7221,7 @@ Member portal invitation status information. Only included when the include para
 
 > **ShowEmployeesOnboardingDocumentsConfig** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:53](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L53)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:54](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L54)
 
 Configuration for an employee onboarding documents during onboarding
 
@@ -7170,7 +7240,7 @@ Configuration for an employee onboarding documents during onboarding
 
 > `const` **ShowEmployeesOnboardingStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:36](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L36)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:37](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L37)
 
 `ShowEmployeesOnboardingStatus` entity from the Gusto Embedded API.
 
@@ -7195,7 +7265,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployee
 
 > **ShowEmployeesOnboardingStatus** = `ClosedEnum`\<*typeof* [`ShowEmployeesOnboardingStatus`](#showemployeesonboardingstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:36](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L36)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:37](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L37)
 
 `ShowEmployeesOnboardingStatus` entity from the Gusto Embedded API.
 
@@ -7207,7 +7277,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployee
 
 > `const` **ShowEmployeesPaymentMethod**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:67](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L67)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:68](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L68)
 
 The employee's payment method
 
@@ -7226,7 +7296,7 @@ The employee's payment method
 
 > **ShowEmployeesPaymentMethod** = `ClosedEnum`\<*typeof* [`ShowEmployeesPaymentMethod`](#showemployeespaymentmethod)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:67](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L67)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:68](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L68)
 
 The employee's payment method
 
@@ -7238,7 +7308,7 @@ The employee's payment method
 
 > `const` **ShowEmployeesStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:92](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L92)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:93](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L93)
 
 The current status of the member portal invitation.
 
@@ -7260,7 +7330,7 @@ The current status of the member portal invitation.
 
 > **ShowEmployeesStatus** = `ClosedEnum`\<*typeof* [`ShowEmployeesStatus`](#showemployeesstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/showemployees.ts:92](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/showemployees.ts#L92)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/showemployees.ts:93](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/showemployees.ts#L93)
 
 The current status of the member portal invitation.
 
@@ -7272,7 +7342,7 @@ The current status of the member portal invitation.
 
 > **Signatory** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/signatory.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/signatory.ts#L33)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/signatory.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/signatory.ts#L33)
 
 The representation of a company's signatory
 
@@ -7301,7 +7371,7 @@ The representation of a company's signatory
 
 > **SignatoryHomeAddress** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/signatory.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/signatory.ts#L21)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/signatory.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/signatory.ts#L21)
 
 `SignatoryHomeAddress` entity from the Gusto Embedded API.
 
@@ -7324,7 +7394,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/signatory.ts
 
 > **State** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemployeecompensationstype.ts:225](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollemployeecompensationstype.ts#L225)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollemployeecompensationstype.ts:225](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollemployeecompensationstype.ts#L225)
 
 `State` entity from the Gusto Embedded API.
 
@@ -7345,7 +7415,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollemplo
 
 > **States** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestatetaxesrequest.ts:21](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/employeestatetaxesrequest.ts#L21)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/employeestatetaxesrequest.ts:22](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/employeestatetaxesrequest.ts#L22)
 
 `States` entity from the Gusto Embedded API.
 
@@ -7364,7 +7434,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/employeestat
 
 > **Taxes** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollreceipt.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollreceipt.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollreceipt.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollreceipt.ts#L38)
 
 `Taxes` entity from the Gusto Embedded API.
 
@@ -7383,7 +7453,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollrecei
 
 > `const` **TaxPayerType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxdetails.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/federaltaxdetails.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/federaltaxdetails.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/federaltaxdetails.ts#L12)
 
 `TaxPayerType` entity from the Gusto Embedded API.
 
@@ -7412,7 +7482,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxde
 
 > **TaxPayerType** = `ClosedEnum`\<*typeof* [`TaxPayerType`](#taxpayertype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxdetails.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/federaltaxdetails.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/federaltaxdetails.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/federaltaxdetails.ts#L12)
 
 `TaxPayerType` entity from the Gusto Embedded API.
 
@@ -7424,7 +7494,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/federaltaxde
 
 > **TaxPayment** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxpayment.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxpayment.ts#L19)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxpayment.ts:19](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxpayment.ts#L19)
 
 Representation of a tax payment made by Gusto to a tax agency on behalf of a company
 
@@ -7438,11 +7508,12 @@ Representation of a tax payment made by Gusto to a tax agency on behalf of a com
 | <a id="property-taxpaymentcompanyuuid"></a> `companyUuid` | `string` | Unique identifier of the company to which the tax payment belongs |
 | <a id="property-taxpaymentduedate"></a> `dueDate` | `RFCDate` \| `null` | The date this payment is due. Null for legacy tax payments where the due date was never recorded. |
 | <a id="property-taxpaymentjurisdiction"></a> `jurisdiction` | `string` \| `null` | The tax jurisdiction this payment is for. A two-letter state code, or US for federal. Null for legacy tax payments whose agent has no reference-data agency. |
+| <a id="property-taxpaymentpaymentsenton"></a> `paymentSentOn` | `RFCDate` \| `null` | The date Gusto submitted this payment to the tax agency. It is null until submitted, and also if the payment is returned or cancelled after being sent. It is not guaranteed to stay set once populated. |
 | <a id="property-taxpaymentperiodend"></a> `periodEnd` | `RFCDate` | The end date of the period this payment covers |
 | <a id="property-taxpaymentperiodstart"></a> `periodStart` | `RFCDate` \| `null` | The start date of the period this payment covers. Null for legacy tax payments where the period start was never recorded. |
+| <a id="property-taxpaymenttaxfilinguuid"></a> `taxFilingUuid` | `string` \| `null` | Unique identifier of the primary tax filing this payment is for. Null when the payment has no primary filing. |
 | <a id="property-taxpaymentuuid"></a> `uuid` | `string` | Unique identifier of the tax payment |
 | <a id="property-taxpaymentlineitems"></a> `lineItems?` | [`TaxPaymentLineItem`](#taxpaymentlineitem)[] | The payroll tax liabilities that make up this payment. Empty array when the payment has no associated payroll taxes. Only included in the response of GET /v1/companies/{company_uuid}/tax_payments/{uuid}. It is omitted from the list endpoint response. |
-| <a id="property-taxpaymentpaymentsenton"></a> `paymentSentOn?` | `RFCDate` \| `null` | The date Gusto submitted this payment to the tax agency. It is null until submitted, and also if the payment is returned or cancelled after being sent. It is not guaranteed to stay set once populated. |
 
 ***
 
@@ -7452,7 +7523,7 @@ Representation of a tax payment made by Gusto to a tax agency on behalf of a com
 
 > **TaxPaymentLineItem** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxpaymentlineitem.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxpaymentlineitem.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxpaymentlineitem.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxpaymentlineitem.ts#L14)
 
 A single payroll tax liability rolled up into a tax payment
 
@@ -7472,7 +7543,7 @@ A single payroll tax liability rolled up into a tax payment
 
 > **TaxRequirement** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirement.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirement.ts#L35)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirement.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirement.ts#L35)
 
 `TaxRequirement` entity from the Gusto Embedded API.
 
@@ -7498,7 +7569,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > **TaxRequirementMetadata** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:131](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L131)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:131](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L131)
 
 `TaxRequirementMetadata` entity from the Gusto Embedded API.
 
@@ -7523,7 +7594,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > `const` **TaxRequirementMetadataType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:95](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L95)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:95](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L95)
 
 Describes the type of tax_rate validation rule
 
@@ -7542,7 +7613,7 @@ Describes the type of tax_rate validation rule
 
 > **TaxRequirementMetadataType** = `ClosedEnum`\<*typeof* [`TaxRequirementMetadataType`](#taxrequirementmetadatatype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:95](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L95)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:95](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L95)
 
 Describes the type of tax_rate validation rule
 
@@ -7554,7 +7625,7 @@ Describes the type of tax_rate validation rule
 
 > **TaxRequirementSet** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementset.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementset.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementset.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementset.ts#L15)
 
 `TaxRequirementSet` entity from the Gusto Embedded API.
 
@@ -7576,7 +7647,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > **TaxRequirementsState** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementsstate.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementsstate.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementsstate.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementsstate.ts#L15)
 
 `TaxRequirementsState` entity from the Gusto Embedded API.
 
@@ -7596,7 +7667,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > **TaxRequirementStatesList** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementstateslist.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementstateslist.ts#L35)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementstateslist.ts:35](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementstateslist.ts#L35)
 
 `TaxRequirementStatesList` entity from the Gusto Embedded API.
 
@@ -7617,7 +7688,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > **TaxRequirementsValue** = `boolean` \| `string` \| `number`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementsvalue.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementsvalue.ts#L13)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementsvalue.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementsvalue.ts#L13)
 
 The value or "answer" for a tax requirement. Type depends on the requirement metadata type (e.g. string for text/account_number, boolean for radio/checkbox, number for percent/currency/tax_rate). Null when the requirement has not been answered.
 
@@ -7629,7 +7700,7 @@ The value or "answer" for a tax requirement. Type depends on the requirement met
 
 > **Termination** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/termination.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/termination.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/termination.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/termination.ts#L14)
 
 The representation of a termination in Gusto.
 
@@ -7653,7 +7724,7 @@ The representation of a termination in Gusto.
 
 > **Thanksgiving** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:65](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L65)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:65](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L65)
 
 `Thanksgiving` entity from the Gusto Embedded API.
 
@@ -7673,7 +7744,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > **TimeOffPolicy** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicy.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicy.ts#L44)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicy.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicy.ts#L44)
 
 Representation of a Time Off Policy
 
@@ -7707,7 +7778,7 @@ Representation of a Time Off Policy
 
 > **TimeOffPolicyEmployees** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicy.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicy.ts#L33)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicy.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicy.ts#L33)
 
 `TimeOffPolicyEmployees` entity from the Gusto Embedded API.
 
@@ -7726,7 +7797,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolic
 
 > **TimeOffPolicyRequest** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicyrequest.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicyrequest.ts#L44)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicyrequest.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicyrequest.ts#L45)
 
 Request body for creating a time off policy
 
@@ -7755,7 +7826,7 @@ Request body for creating a time off policy
 
 > `const` **TimeOffPolicyRequestPolicyType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicyrequest.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicyrequest.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicyrequest.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicyrequest.ts#L13)
 
 Type of the time off policy. Currently only "vacation" and "sick" are supported
 
@@ -7774,7 +7845,7 @@ Type of the time off policy. Currently only "vacation" and "sick" are supported
 
 > **TimeOffPolicyRequestPolicyType** = `ClosedEnum`\<*typeof* [`TimeOffPolicyRequestPolicyType`](#timeoffpolicyrequestpolicytype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/timeoffpolicyrequest.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/timeoffpolicyrequest.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/timeoffpolicyrequest.ts:13](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/timeoffpolicyrequest.ts#L13)
 
 Type of the time off policy. Currently only "vacation" and "sick" are supported
 
@@ -7786,7 +7857,7 @@ Type of the time off policy. Currently only "vacation" and "sick" are supported
 
 > **Totals** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentgrouppreview.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentgrouppreview.ts#L38)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentgrouppreview.ts:38](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentgrouppreview.ts#L38)
 
 `Totals` entity from the Gusto Embedded API.
 
@@ -7802,13 +7873,32 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpa
 
 ***
 
+<a id="treasurytippedoccupationcodes"></a>
+
+## TreasuryTippedOccupationCodes
+
+> **TreasuryTippedOccupationCodes** = `object`
+
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/job.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/job.ts#L14)
+
+`TreasuryTippedOccupationCodes` entity from the Gusto Embedded API.
+
+### Properties
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| <a id="property-treasurytippedoccupationcodescode"></a> `code?` | `string` \| `null` | One of the valid TTOC code strings (e.g., "101"). Null on a future entry means the code is scheduled to be cleared on that date. |
+| <a id="property-treasurytippedoccupationcodeseffectivedate"></a> `effectiveDate?` | `RFCDate` | The date this code takes effect, in ISO 8601 format (YYYY-MM-DD). |
+
+***
+
 <a id="type"></a>
 
 ## Type
 
 > `const` **Type**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L26)
 
 Describes the type of requirement - each type may have additional metadata properties to describe possible values, formats, etc.
 
@@ -7844,7 +7934,7 @@ Describes the type of requirement - each type may have additional metadata prope
 
 > **Type** = `ClosedEnum`\<*typeof* [`Type`](#type)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L26)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:26](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L26)
 
 Describes the type of requirement - each type may have additional metadata properties to describe possible values, formats, etc.
 
@@ -7867,7 +7957,7 @@ Describes the type of requirement - each type may have additional metadata prope
 
 > **UnblockOptions** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollsubmissionblockertype.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payrollsubmissionblockertype.ts#L12)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payrollsubmissionblockertype.ts:12](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payrollsubmissionblockertype.ts#L12)
 
 `UnblockOptions` entity from the Gusto Embedded API.
 
@@ -7887,7 +7977,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payrollsubmi
 
 > **UnprocessedTerminationPayPeriod** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedterminationpayperiod.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedterminationpayperiod.ts#L14)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedterminationpayperiod.ts:14](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedterminationpayperiod.ts#L14)
 
 The representation of an unprocessed termination pay period.
 
@@ -7911,7 +8001,7 @@ The representation of an unprocessed termination pay period.
 
 > **Validation** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequirementmetadata.ts:109](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/taxrequirementmetadata.ts#L109)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/taxrequirementmetadata.ts:109](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/taxrequirementmetadata.ts#L109)
 
 [for `tax_rate`] Describes the validation required for the tax rate
 
@@ -7932,7 +8022,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/taxrequireme
 
 > `const` **VerificationStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L33)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L33)
 
 The verification status of the bank account.
 
@@ -7958,7 +8048,7 @@ The verification status of the bank account.
 
 > **VerificationStatus** = `ClosedEnum`\<*typeof* [`VerificationStatus`](#verificationstatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L33)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:33](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L33)
 
 The verification status of the bank account.
 
@@ -7976,7 +8066,7 @@ The verification status of the bank account.
 
 > `const` **VerificationType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L57)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L57)
 
 The verification type of the bank account.
 
@@ -8001,7 +8091,7 @@ The verification type of the bank account.
 
 > **VerificationType** = `ClosedEnum`\<*typeof* [`VerificationType`](#verificationtype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/companybankaccount.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/companybankaccount.ts#L57)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/companybankaccount.ts:57](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/companybankaccount.ts#L57)
 
 The verification type of the bank account.
 
@@ -8018,7 +8108,7 @@ The verification type of the bank account.
 
 > **VeteransDay** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypolicy.ts:59](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/holidaypaypolicy.ts#L59)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/holidaypaypolicy.ts:59](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/holidaypaypolicy.ts#L59)
 
 `VeteransDay` entity from the Gusto Embedded API.
 
@@ -8038,7 +8128,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/holidaypaypo
 
 > `const` **WageType**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgrouppreview.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgrouppreview.ts#L45)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgrouppreview.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgrouppreview.ts#L45)
 
 The wage type for the payment.
 
@@ -8057,7 +8147,7 @@ The wage type for the payment.
 
 > **WageType** = `ClosedEnum`\<*typeof* [`WageType`](#wagetype)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/contractorpaymentforgrouppreview.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/contractorpaymentforgrouppreview.ts#L45)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/contractorpaymentforgrouppreview.ts:45](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/contractorpaymentforgrouppreview.ts#L45)
 
 The wage type for the payment.
 
@@ -8069,7 +8159,7 @@ The wage type for the payment.
 
 > **WarningObject** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/warningobject.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/warningobject.ts#L11)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/warningobject.ts:11](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/warningobject.ts#L11)
 
 `WarningObject` entity from the Gusto Embedded API.
 
@@ -8089,7 +8179,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/warningobjec
 
 > **WireInRequest** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/wireinrequest.ts:41](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/wireinrequest.ts#L41)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/wireinrequest.ts:41](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/wireinrequest.ts#L41)
 
 Representation of a wire in request
 
@@ -8123,7 +8213,7 @@ Representation of a wire in request
 
 > `const` **WireInRequestStatus**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/wireinrequest.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/wireinrequest.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/wireinrequest.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/wireinrequest.ts#L15)
 
 Status of the wire in
 
@@ -8144,7 +8234,7 @@ Status of the wire in
 
 > **WireInRequestStatus** = `ClosedEnum`\<*typeof* [`WireInRequestStatus`](#wireinrequeststatus)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/wireinrequest.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/wireinrequest.ts#L15)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/wireinrequest.ts:15](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/wireinrequest.ts#L15)
 
 Status of the wire in
 
@@ -8156,7 +8246,7 @@ Status of the wire in
 
 > **Workweeks** = `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedpayroll.ts:155](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/unprocessedpayroll.ts#L155)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/unprocessedpayroll.ts:160](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/unprocessedpayroll.ts#L160)
 
 `Workweeks` entity from the Gusto Embedded API.
 
@@ -8175,7 +8265,7 @@ Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/unprocessedp
 
 > `const` **WorkweekStartDay**: `object`
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulecreaterequest.ts:43](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payschedulecreaterequest.ts#L43)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payschedulecreaterequest.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payschedulecreaterequest.ts#L44)
 
 The day of the week that this pay schedule's workweeks start on, used for regular rate of pay overtime calculations.
 
@@ -8201,7 +8291,7 @@ The day of the week that this pay schedule's workweeks start on, used for regula
 
 > **WorkweekStartDay** = `ClosedEnum`\<*typeof* [`WorkweekStartDay`](#workweekstartday)\>
 
-Defined in: [gusto\_embedded\_v\_2026\_06\_15/src/models/components/payschedulecreaterequest.ts:43](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_06_15/v0.3.2/gusto_embedded_v_2026_06_15/src/models/components/payschedulecreaterequest.ts#L43)
+Defined in: [gusto\_embedded\_v\_2026\_12\_01/src/models/components/payschedulecreaterequest.ts:44](https://github.com/Gusto/gusto-typescript-client/blob/gusto_embedded_v_2026_12_01/v0.0.1/gusto_embedded_v_2026_12_01/src/models/components/payschedulecreaterequest.ts#L44)
 
 The day of the week that this pay schedule's workweeks start on, used for regular rate of pay overtime calculations.
 

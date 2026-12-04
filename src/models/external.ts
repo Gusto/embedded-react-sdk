@@ -246,6 +246,8 @@ export {
   InformationRequestStatus,
   ResponseType,
 } from '@gusto/embedded-api/models/components/informationrequest'
+/** `TreasuryTippedOccupationCodes` entity from the Gusto Embedded API. */
+export type { TreasuryTippedOccupationCodes } from '@gusto/embedded-api/models/components/job'
 export type { Job } from '@gusto/embedded-api/models/components/job'
 export type { Location } from '@gusto/embedded-api/models/components/location'
 export type { MetadataWithMultipleEntities } from '@gusto/embedded-api/models/components/metadatawithmultipleentities'
@@ -276,6 +278,9 @@ export type { PayrollCreditBlockerUnblockOptionSubmitWire } from '@gusto/embedde
 /** `PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata` entity from the Gusto Embedded API. */
 export type { PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata } from '@gusto/embedded-api/models/components/payrollcreditblockerunblockoptionwaitforreversewire'
 export type { PayrollCreditBlockerUnblockOptionWaitForReverseWire } from '@gusto/embedded-api/models/components/payrollcreditblockerunblockoptionwaitforreversewire'
+/** `PayrollEligibleFundingMethodType` entity from the Gusto Embedded API. */
+export type { PayrollEligibleFundingMethodType } from '@gusto/embedded-api/models/components/payrolleligiblefundingmethodtype'
+export { PayrollEligibleFundingMethodTypeType } from '@gusto/embedded-api/models/components/payrolleligiblefundingmethodtype'
 /** `Breakdowns` entity from the Gusto Embedded API. */
 export type { Breakdowns } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
 /** `Deductions` entity from the Gusto Embedded API. */

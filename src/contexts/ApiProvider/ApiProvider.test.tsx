@@ -160,7 +160,7 @@ describe('ApiProvider', () => {
     })
   })
 
-  test('always sets API version header to 2025-06-15', () => {
+  test('always sets API version header to 2026-12-01', () => {
     render(
       <ApiProvider url="https://api.example.com">
         <div>Test</div>

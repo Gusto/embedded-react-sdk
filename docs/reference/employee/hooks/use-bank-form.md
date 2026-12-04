@@ -69,7 +69,7 @@ Props for [useBankForm](#usebankform).
 | `employeeId?` | `string` | Employee for whom to create the bank account. May be supplied later via `BankFormSubmitOptions.employeeId`. |
 | `optionalFieldsToRequire?` | [`BankFormOptionalFieldsToRequire`](#bankformoptionalfieldstorequire) | Override optional fields to be required. Reserved for future schema expansion — every field is required by default. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler`. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -344,7 +344,7 @@ codes to localized copy in `validationMessages` when composing the hook.
 
 ### BankFormField
 
-> **BankFormField** = `"routingNumber"` \| `"accountNumber"` \| `"accountType"` \| `"name"`
+> **BankFormField** = `"name"` \| `"routingNumber"` \| `"accountNumber"` \| `"accountType"`
 
 Field names accepted by the bank account form.
 
@@ -394,4 +394,4 @@ Optional submit-time overrides for [useBankForm](#usebankform)'s `onSubmit`.
 
 | Method | Path |
 | --- | --- |
-| POST | [`/v1/employees/:employeeId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-employees-employee_id-bank_accounts) |
+| POST | [`/v1/employees/:employeeId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-employees-employee_id-bank_accounts) |

@@ -77,7 +77,7 @@ the location list; pass it when it is known.
 | `initialAddress?` | [`EmployeeWorkAddress`](../../APIModels/index.md#employeeworkaddress) | Pre-loaded address matching `workAddressUuid`. When supplied, the form uses it directly instead of issuing a GET — useful when the parent already has the row from a list query. |
 | `optionalFieldsToRequire?` | [`WorkAddressOptionalFieldsToRequire`](#workaddressoptionalfieldstorequire) | Override fields that are optional on a given mode to be required. See `WorkAddressOptionalFieldsToRequire`. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler` so submit-time focus is coordinated across multiple forms. Defaults to `true`. |
-| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 | `withEffectiveDateField?` | `boolean` | When `true`, renders `Fields.EffectiveDate`; otherwise it is `undefined`. Defaults to `true`. |
 | `workAddressUuid?` | `string` | When set, loads that work address via GET `/v1/work_addresses/{work_address_uuid}` and updates it (PUT). When omitted, the form is in create mode (POST). |
 
@@ -336,7 +336,7 @@ Optional overrides passed to [onSubmit](#useworkaddressformready).
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/companies/:companyId/locations`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-locations) |
-| POST | [`/v1/employees/:employeeId/work_addresses`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-employees-employee_id-work_addresses) |
-| GET | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-work_addresses-work_address_uuid) |
-| PUT | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-work_addresses-work_address_uuid) |
+| GET | [`/v1/companies/:companyId/locations`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-locations) |
+| POST | [`/v1/employees/:employeeId/work_addresses`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-employees-employee_id-work_addresses) |
+| GET | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-work_addresses-work_address_uuid) |
+| PUT | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-work_addresses-work_address_uuid) |
