@@ -18,8 +18,8 @@ Guided flow to create a contractor payment and review the resulting summary.
 
 This is the inner flow that powers the create-payment spoke of `ContractorManagement.PaymentFlow`.
 Render it directly when you have built your own payments landing page and want to hand the user
-off to the standard create-payment experience without re-implementing it. The flow ships with
-breadcrumb navigation and handles Fast ACH blockers and wire transfer requirements inline.
+off to the standard create-payment experience without re-implementing it. The flow renders a
+breadcrumb trail between its screens, and handles Fast ACH blockers and wire transfer requirements inline.
 
 ## Example
 
@@ -88,7 +88,7 @@ flowchart TD
   PaymentSummary -->|"contractor/payments/exit"| done@{ shape: fr-circ, label: " " }
 ```
 
-The flow exits when `contractor/payments/exit` fires. The flow's machine has no transition for it, so the event bubbles to your `onEvent` handler and you decide where to navigate next. Submitting wire-transfer details (`payroll/wire/form/done`) surfaces a success alert on `PaymentSummary` without leaving the step. `breadcrumb/navigate` is handled by a parent flow such as `PaymentFlow`; when you render `CreatePaymentFlow` on its own there are no breadcrumbs to navigate.
+The flow exits when `contractor/payments/exit` fires. The flow's machine has no transition for it, so the event bubbles to your `onEvent` handler and you decide where to navigate next. Submitting wire-transfer details (`payroll/wire/form/done`) surfaces a success alert on `PaymentSummary` without leaving the step. `breadcrumb/navigate` is handled by a parent flow such as `PaymentFlow`; when you render `CreatePaymentFlow` on its own it shows only its own breadcrumb trail, with no parent breadcrumbs to navigate back to.
 <!-- /guide-source (slot: appendix) -->
 
 ## Endpoints

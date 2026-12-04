@@ -66,7 +66,7 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | `contractor/historicalPayments/backToEdit` | The user returned from preview to continue editing | — |
 | `contractor/historicalPayments/created` | The payment group was successfully created | The created `ContractorPaymentGroup` |
 | `contractor/historicalPayments/exit` | User is done reviewing the summary | — |
-| `breadcrumb/navigate` | Fired when the user clicks a breadcrumb injected via `prefixBreadcrumbs` | `{ key: string, onNavigate: (ctx) => ctx }` |
+| `breadcrumb/navigate` | Fired when the user clicks a breadcrumb to navigate back. Only applies when rendered under a parent flow | `{ key: string, onNavigate: (ctx) => ctx }` |
 
 ## Sub-components
 

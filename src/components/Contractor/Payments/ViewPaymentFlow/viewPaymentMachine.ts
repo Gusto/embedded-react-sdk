@@ -14,7 +14,8 @@ import { createBreadcrumbNavigateTransition } from '@/components/Common/FlowBrea
 
 type EventPayloads = {
   [componentEvents.CONTRACTOR_PAYMENT_VIEW_DETAILS]: {
-    contractor: Contractor
+    contractor: Contractor | undefined
+    contractorUuid: string
     paymentGroupId: string
   }
 }
@@ -62,10 +63,12 @@ export const viewPaymentMachine = {
         ): ViewPaymentFlowContextInterface => {
           return {
             ...updateBreadcrumbs('statement', ctx, {
-              contractorName: getContractorDisplayName(ev.payload.contractor),
+              contractorName: ev.payload.contractor
+                ? getContractorDisplayName(ev.payload.contractor)
+                : ev.payload.paymentGroupId,
             }),
             component: PaymentStatementContextual,
-            currentContractorUuid: ev.payload.contractor.uuid,
+            currentContractorUuid: ev.payload.contractorUuid,
             currentPaymentId: ev.payload.paymentGroupId,
           }
         },

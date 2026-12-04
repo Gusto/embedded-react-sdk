@@ -13,4 +13,4 @@ flowchart TD
   PaymentSummary -->|"contractor/payments/exit"| done@{ shape: fr-circ, label: " " }
 ```
 
-The flow exits when `contractor/payments/exit` fires. The flow's machine has no transition for it, so the event bubbles to your `onEvent` handler and you decide where to navigate next. Submitting wire-transfer details (`payroll/wire/form/done`) surfaces a success alert on `PaymentSummary` without leaving the step. `breadcrumb/navigate` is handled by a parent flow such as `PaymentFlow`; when you render `CreatePaymentFlow` on its own there are no breadcrumbs to navigate.
+The flow exits when `contractor/payments/exit` fires. The flow's machine has no transition for it, so the event bubbles to your `onEvent` handler and you decide where to navigate next. Submitting wire-transfer details (`payroll/wire/form/done`) surfaces a success alert on `PaymentSummary` without leaving the step. `breadcrumb/navigate` is handled by a parent flow such as `PaymentFlow`; when you render `CreatePaymentFlow` on its own it shows only its own breadcrumb trail, with no parent breadcrumbs to navigate back to.

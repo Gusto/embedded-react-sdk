@@ -32,8 +32,8 @@ export interface CreatePaymentInternalFlowProps extends CreatePaymentFlowProps {
  * @remarks
  * This is the inner flow that powers the create-payment spoke of `ContractorManagement.PaymentFlow`.
  * Render it directly when you have built your own payments landing page and want to hand the user
- * off to the standard create-payment experience without re-implementing it. The flow ships with
- * breadcrumb navigation and handles Fast ACH blockers and wire transfer requirements inline.
+ * off to the standard create-payment experience without re-implementing it. The flow renders a
+ * breadcrumb trail between its screens, and handles Fast ACH blockers and wire transfer requirements inline.
  *
  * @events
  * | Event | Description | Data |
