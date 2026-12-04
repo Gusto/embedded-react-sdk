@@ -4,7 +4,7 @@ import {
   useDepartmentsGetAllSuspense,
 } from '@gusto/embedded-api/react-query/departmentsGetAll'
 import { useTranslation } from 'react-i18next'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePaySchedulesGetAllSuspense } from '@gusto/embedded-api/react-query/paySchedulesGetAll'
 import { usePaySchedulesPreviewAssignmentMutation } from '@gusto/embedded-api/react-query/paySchedulesPreviewAssignment'
 import { usePaySchedulesAssignMutation } from '@gusto/embedded-api/react-query/paySchedulesAssign'
@@ -25,58 +25,28 @@ import { AssignmentScheduleStepPresentation } from './AssignmentScheduleStepPres
 import { AssignmentCompensationStepPresentation } from './AssignmentCompensationStepPresentation'
 import { AssignmentReviewStepPresentation } from './AssignmentReviewStepPresentation'
 import { getCompanyDepartments, isAssignmentAccessDenied } from './departmentAccess'
+import type { AssignmentSelection } from './assignmentSelection'
 import type {
-  AssignmentDraft,
-  PayScheduleAssignmentContextInterface,
-  SupportedAssignmentType,
-} from './usePayScheduleAssignment'
+  PayScheduleAssignmentDefaultValues,
+  PayScheduleAssignmentMode,
+} from './assignmentTypes'
 import { getPrimaryCompensation } from './employeeJob'
-import { PayScheduleForm } from '@/components/Company/PaySchedule/PayScheduleForm'
-import { useFlow } from '@/components/Flow/useFlow'
+import type { OnEventType } from '@/components/Base/useBase'
 import { useBase, BaseLayout } from '@/components/Base'
 import { ensureRequired } from '@/helpers/ensureRequired'
-import { componentEvents, FlsaStatus } from '@/shared/constants'
+import { componentEvents, FlsaStatus, type EventType } from '@/shared/constants'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 
-/**
- * The assignment the user built, already collapsed to the type that actually gets submitted.
- * Doubles as the request body and as the `assigned` event payload.
- *
- * @internal
- */
-export type AssignmentSelection =
-  | {
-      type: typeof PayScheduleAssignmentBodyType.Single
-      defaultPayScheduleUuid: string
-    }
-  | {
-      type: typeof PayScheduleAssignmentBodyType.HourlySalaried
-      hourlyPayScheduleUuid: string
-      salariedPayScheduleUuid: string
-    }
-  | ({ type: typeof PayScheduleAssignmentBodyType.ByDepartment } & DepartmentSelection)
-  | ({ type: typeof PayScheduleAssignmentBodyType.ByEmployee } & EmployeeSelection)
-
 /** @internal */
-export type EventPayloads = {
-  [componentEvents.PAY_SCHEDULE_ASSIGNMENT_TYPE_SELECTED]: { type: SupportedAssignmentType }
-  [componentEvents.PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED]:
-    | { defaultPayScheduleUuid: string }
-    | { hourlyPayScheduleUuid: string; salariedPayScheduleUuid: string }
-    | DepartmentSelection
-    | EmployeeSelection
-  [componentEvents.PAY_SCHEDULE_CREATE]: AssignmentDraft | undefined
-  [componentEvents.PAY_SCHEDULE_ASSIGNMENT_BACK]: AssignmentDraft | undefined
-  [componentEvents.PAY_SCHEDULE_CREATED]: { paySchedule: PayScheduleShow }
-  [componentEvents.PAY_SCHEDULE_ASSIGNED]: AssignmentSelection & {
-    employeeChanges: PayScheduleAssignmentEmployeeChange[]
-  }
-}
-
-/** @internal */
-export function AssignmentTypeStep() {
-  const { companyId, assignmentType, onEvent } = useFlow<PayScheduleAssignmentContextInterface>()
-
+export function AssignmentTypeStep({
+  companyId,
+  defaultType,
+  onEvent,
+}: {
+  companyId: string
+  defaultType: PayScheduleAssignmentMode
+  onEvent: OnEventType<EventType, unknown>
+}) {
   const { data, error, isPending } = useDepartmentsGetAll(
     { companyUuid: companyId },
     {
@@ -92,7 +62,7 @@ export function AssignmentTypeStep() {
       employeeAccessDenied={employees.accessDenied}
       hasDepartments={getCompanyDepartments(data?.departmentList).length > 0}
       departmentAccessDenied={isAssignmentAccessDenied(error)}
-      defaultType={assignmentType}
+      defaultType={defaultType}
       onBack={() => {
         onEvent(componentEvents.PAY_SCHEDULE_ASSIGNMENT_CANCEL)
       }}
@@ -103,18 +73,25 @@ export function AssignmentTypeStep() {
   )
 }
 
+interface AssignmentScheduleStepProps {
+  companyId: string
+  assignmentType: PayScheduleAssignmentMode
+  defaultValues: PayScheduleAssignmentDefaultValues
+  onEvent: OnEventType<EventType, unknown>
+  onContinue: (picks: PayScheduleAssignmentDefaultValues) => void
+}
+
 /** @internal */
-export function AssignmentScheduleStep() {
-  const {
-    companyId,
-    assignmentType,
-    defaultPayScheduleUuid,
-    hourlyPayScheduleUuid,
-    salariedPayScheduleUuid,
-    onEvent,
-  } = useFlow<PayScheduleAssignmentContextInterface>()
+export function AssignmentScheduleStep({
+  companyId,
+  assignmentType,
+  defaultValues,
+  onEvent,
+  onContinue,
+}: AssignmentScheduleStepProps) {
+  const { defaultPayScheduleUuid, hourlyPayScheduleUuid, salariedPayScheduleUuid } = defaultValues
   const { data: paySchedules } = usePaySchedulesGetAllSuspense({
-    companyId: ensureRequired(companyId),
+    companyId,
   })
   const schedules = paySchedules.payScheduleShowResponse ?? []
   const activeSchedule = schedules.find(s => s.active)
@@ -126,11 +103,28 @@ export function AssignmentScheduleStep() {
     schedules.some(s => s.uuid === uuid) ? uuid : activeSchedule?.uuid
 
   if (assignmentType === PayScheduleAssignmentBodyType.ByEmployee) {
-    return <AssignmentEmployeeStep schedules={schedules} />
+    return (
+      <AssignmentEmployeeStep
+        companyId={companyId}
+        schedules={schedules}
+        selectedEmployees={defaultValues.employees}
+        onEvent={onEvent}
+        onContinue={onContinue}
+      />
+    )
   }
 
   if (assignmentType === PayScheduleAssignmentBodyType.ByDepartment) {
-    return <AssignmentDepartmentStep schedules={schedules} />
+    return (
+      <AssignmentDepartmentStep
+        companyId={companyId}
+        schedules={schedules}
+        selectedDepartments={defaultValues.departments}
+        defaultPayScheduleUuid={defaultPayScheduleUuid}
+        onEvent={onEvent}
+        onContinue={onContinue}
+      />
+    )
   }
 
   if (assignmentType === PayScheduleAssignmentBodyType.HourlySalaried) {
@@ -146,7 +140,7 @@ export function AssignmentScheduleStep() {
           onEvent(componentEvents.PAY_SCHEDULE_CREATE, selection)
         }}
         onContinue={selection => {
-          onEvent(componentEvents.PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED, selection)
+          onContinue(selection)
         }}
       />
     )
@@ -163,20 +157,25 @@ export function AssignmentScheduleStep() {
         onEvent(componentEvents.PAY_SCHEDULE_CREATE, selection)
       }}
       onContinue={uuid => {
-        onEvent(componentEvents.PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED, {
-          defaultPayScheduleUuid: uuid,
-        })
+        onContinue({ defaultPayScheduleUuid: uuid })
       }}
     />
   )
 }
 
-function AssignmentEmployeeStep({ schedules }: { schedules: PayScheduleShow[] }) {
-  const {
-    companyId,
-    employees: selectedEmployees,
-    onEvent,
-  } = useFlow<PayScheduleAssignmentContextInterface>()
+function AssignmentEmployeeStep({
+  companyId,
+  schedules,
+  selectedEmployees,
+  onEvent,
+  onContinue,
+}: {
+  companyId: string
+  schedules: PayScheduleShow[]
+  selectedEmployees: EmployeeSelection['employees'] | undefined
+  onEvent: OnEventType<EventType, unknown>
+  onContinue: (picks: PayScheduleAssignmentDefaultValues) => void
+}) {
   const roster = useAssignableEmployeesSuspense(companyId)
   const { data } = usePaySchedulesGetAssignmentsSuspense({ companyId })
   const assignment = data.payScheduleAssignment
@@ -245,7 +244,7 @@ function AssignmentEmployeeStep({ schedules }: { schedules: PayScheduleShow[] })
         onEvent(componentEvents.PAY_SCHEDULE_CREATE, draft)
       }}
       onContinue={draft => {
-        onEvent(componentEvents.PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED, draft)
+        onContinue(draft)
       }}
     />
   )
@@ -271,13 +270,21 @@ function EmployeeAccessWarning({
   )
 }
 
-function AssignmentDepartmentStep({ schedules }: { schedules: PayScheduleShow[] }) {
-  const {
-    companyId,
-    departments: selectedDepartments,
-    defaultPayScheduleUuid,
-    onEvent,
-  } = useFlow<PayScheduleAssignmentContextInterface>()
+function AssignmentDepartmentStep({
+  companyId,
+  schedules,
+  selectedDepartments,
+  defaultPayScheduleUuid,
+  onEvent,
+  onContinue,
+}: {
+  companyId: string
+  schedules: PayScheduleShow[]
+  selectedDepartments: DepartmentSelection['departments'] | undefined
+  defaultPayScheduleUuid: string | undefined
+  onEvent: OnEventType<EventType, unknown>
+  onContinue: (picks: PayScheduleAssignmentDefaultValues) => void
+}) {
   const { data } = useDepartmentsGetAllSuspense({ companyUuid: companyId })
   const departments = getCompanyDepartments(data.departmentList)
   const hasDepartments = departments.length > 0
@@ -319,43 +326,23 @@ function AssignmentDepartmentStep({ schedules }: { schedules: PayScheduleShow[] 
         onEvent(componentEvents.PAY_SCHEDULE_CREATE, selection)
       }}
       onContinue={selection => {
-        onEvent(componentEvents.PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED, selection)
+        onContinue(selection)
       }}
     />
   )
 }
 
 /** @internal */
-export function AssignmentCreateScheduleStep() {
-  const { t } = useTranslation('Company.Management.PayScheduleAssignment')
-  const { companyId, onEvent } = useFlow<PayScheduleAssignmentContextInterface>()
-
-  return (
-    <PayScheduleForm
-      variant="management"
-      companyId={ensureRequired(companyId)}
-      onEvent={onEvent}
-      copy={{
-        anchorEndOfPayPeriodDescription: t('scheduleForm.anchorEndOfPayPeriodDescription'),
-        payrollDeadline: t('scheduleForm.payrollDeadline'),
-      }}
-    />
-  )
-}
-
-/** @internal */
-export function AssignmentReviewStep() {
-  const {
-    companyId,
-    assignmentType,
-    defaultPayScheduleUuid,
-    hourlyPayScheduleUuid,
-    salariedPayScheduleUuid,
-    departments,
-    employees,
-    onEvent,
-  } = useFlow<PayScheduleAssignmentContextInterface>()
-  const { baseSubmitHandler, error } = useBase()
+export function AssignmentReviewStep({
+  companyId,
+  assignment,
+  onBack,
+}: {
+  companyId: string
+  assignment: AssignmentSelection
+  onBack: () => void
+}) {
+  const { onEvent, baseSubmitHandler, error } = useBase()
   const [employeeChanges, setEmployeeChanges] = useState<
     PayScheduleAssignmentEmployeeChange[] | null
   >(null)
@@ -363,70 +350,10 @@ export function AssignmentReviewStep() {
     usePaySchedulesPreviewAssignmentMutation()
   const { mutateAsync: assignSchedules, isPending: isAssigning } = usePaySchedulesAssignMutation()
 
-  const assignment: AssignmentSelection = useMemo(() => {
-    if (assignmentType === PayScheduleAssignmentBodyType.ByEmployee) {
-      const selections = ensureRequired(employees)
-      const firstSchedule = selections[0]?.payScheduleUuid
-      if (
-        firstSchedule &&
-        selections.every(selection => selection.payScheduleUuid === firstSchedule)
-      ) {
-        return { type: PayScheduleAssignmentBodyType.Single, defaultPayScheduleUuid: firstSchedule }
-      }
-      return { type: PayScheduleAssignmentBodyType.ByEmployee, employees: selections }
-    }
-    if (assignmentType === PayScheduleAssignmentBodyType.ByDepartment) {
-      const defaultUuid = ensureRequired(defaultPayScheduleUuid)
-      const selections = ensureRequired(departments)
-      if (
-        selections.length === 0 ||
-        selections.every(selection => selection.payScheduleUuid === defaultUuid)
-      ) {
-        return { type: PayScheduleAssignmentBodyType.Single, defaultPayScheduleUuid: defaultUuid }
-      }
-      return {
-        type: PayScheduleAssignmentBodyType.ByDepartment,
-        defaultPayScheduleUuid: defaultUuid,
-        departments: selections,
-      }
-    }
-    if (assignmentType === PayScheduleAssignmentBodyType.HourlySalaried) {
-      const hourly = ensureRequired(hourlyPayScheduleUuid)
-      const salaried = ensureRequired(salariedPayScheduleUuid)
-
-      // One schedule for both compensation types is a single-schedule assignment. Collapsing
-      // here rather than at submit keeps the previewed changes identical to what gets sent.
-      if (hourly === salaried) {
-        return {
-          type: PayScheduleAssignmentBodyType.Single,
-          defaultPayScheduleUuid: hourly,
-        }
-      }
-
-      return {
-        type: PayScheduleAssignmentBodyType.HourlySalaried,
-        hourlyPayScheduleUuid: hourly,
-        salariedPayScheduleUuid: salaried,
-      }
-    }
-
-    return {
-      type: PayScheduleAssignmentBodyType.Single,
-      defaultPayScheduleUuid: ensureRequired(defaultPayScheduleUuid),
-    }
-  }, [
-    assignmentType,
-    defaultPayScheduleUuid,
-    hourlyPayScheduleUuid,
-    salariedPayScheduleUuid,
-    departments,
-    employees,
-  ])
-
   useEffect(() => {
     void baseSubmitHandler(undefined, async () => {
       const response = await previewAssignment({
-        request: { companyId: ensureRequired(companyId), payScheduleAssignmentBody: assignment },
+        request: { companyId, payScheduleAssignmentBody: assignment },
       })
       setEmployeeChanges(response.payScheduleAssignmentPreview?.employeeChanges ?? [])
     })
@@ -445,14 +372,12 @@ export function AssignmentReviewStep() {
     <AssignmentReviewStepPresentation
       employeeChanges={employeeChanges}
       isSubmitting={isAssigning}
-      onBack={() => {
-        onEvent(componentEvents.PAY_SCHEDULE_ASSIGNMENT_BACK)
-      }}
+      onBack={onBack}
       onSubmit={() => {
         void baseSubmitHandler(undefined, async () => {
           await assignSchedules({
             request: {
-              companyId: ensureRequired(companyId),
+              companyId,
               payScheduleAssignmentBody: assignment,
             },
           })

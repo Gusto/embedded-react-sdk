@@ -5,7 +5,7 @@ import { IndustryEditForm } from '@/components/Company/Industry/management/Indus
 import { LocationsFlow } from '@/components/Company/Locations/LocationsFlow'
 import { FederalTaxesEditForm } from '@/components/Company/FederalTaxes/management/FederalTaxesEditForm'
 import { BankAccountEditScreen } from '@/components/Company/BankAccount/management/BankAccountEditScreen'
-import { PayScheduleEditScreen } from '@/components/Company/PaySchedule/management/PayScheduleEditScreen'
+import { PayScheduleFlow } from '@/components/Company/PaySchedule/management/PayScheduleFlow'
 import { StateTaxesEditScreen } from '@/components/Company/StateTaxes/management/StateTaxesEditScreen'
 import { TaxPaymentsFlow } from '@/components/Company/TaxPayments'
 import { SignatoryEditForm } from '@/components/Company/AssignSignatory/management/SignatoryEditForm'
@@ -124,7 +124,7 @@ export function PayScheduleContextual() {
   const { companyId, onEvent, enableAutoPilot, enableMultipleSchedules } =
     useFlow<DashboardContextInterface>()
   return (
-    <PayScheduleEditScreen
+    <PayScheduleFlow
       companyId={ensureRequired(companyId)}
       onEvent={onEvent}
       enableAutoPilot={enableAutoPilot}

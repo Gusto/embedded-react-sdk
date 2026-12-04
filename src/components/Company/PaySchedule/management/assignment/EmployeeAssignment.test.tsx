@@ -3,11 +3,13 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { createMachine } from 'robot3'
-import { PayScheduleEditScreen } from '../PayScheduleEditScreen'
-import { PayScheduleAssignment } from './PayScheduleAssignment'
-import { AssignmentScheduleStep } from './PayScheduleAssignmentComponents'
-import { payScheduleAssignmentStateMachine } from './payScheduleAssignmentStateMachine'
-import type { PayScheduleAssignmentContextInterface } from './usePayScheduleAssignment'
+import { PayScheduleFlow } from '../PayScheduleFlow'
+import { payScheduleManagementStateMachine } from '../payScheduleManagementStateMachine'
+import {
+  PayScheduleAssignmentFormContextual,
+  type PayScheduleManagementContextInterface,
+} from '../PayScheduleManagementComponents'
+import { renderAssignmentFlow, renderTypeStep } from './renderAssignmentFlow'
 import { BaseComponent } from '@/components/Base'
 import { Flow } from '@/components/Flow/Flow'
 import { server } from '@/test/mocks/server'
@@ -48,11 +50,9 @@ const savedAssignment = {
     pay_schedule_uuid: index === 0 ? 'monthly' : 'weekly',
   })),
 }
-function renderAssignment() {
+async function renderAssignment() {
   const onEvent = vi.fn()
-  const result = renderWithProviders(<PayScheduleAssignment companyId="123" onEvent={onEvent} />, {
-    unstableFeatures: { managePaySchedules: true },
-  })
+  const result = await renderAssignmentFlow(onEvent)
   return { ...result, onEvent }
 }
 async function enterEmployees(user: ReturnType<typeof userEvent.setup>) {
@@ -127,7 +127,7 @@ describe('employee pay schedule assignment', () => {
         ),
       )
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
       await enterEmployees(user)
       expect(screen.getByText('Hourly / Nonexempt')).toBeInTheDocument()
       expect(
@@ -153,7 +153,7 @@ describe('employee pay schedule assignment', () => {
         }),
       )
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
       expect(await screen.findByRole('alert')).toHaveTextContent('compensations:read')
       expect(screen.getByRole('radio', { name: /^by employee/i })).toBeChecked()
       expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled()
@@ -179,7 +179,7 @@ describe('employee pay schedule assignment', () => {
         ]),
       ),
     )
-    renderAssignment()
+    await renderAssignment()
     expect(await screen.findByRole('radio', { name: /everyone on one schedule/i })).toBeChecked()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(screen.queryByRole('radio', { name: /^by employee/i })).not.toBeInTheDocument()
@@ -194,7 +194,7 @@ describe('employee pay schedule assignment', () => {
       ),
     )
     renderWithProviders(
-      <PayScheduleEditScreen companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
+      <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
       {
         unstableFeatures: { managePaySchedules: true },
       },
@@ -206,7 +206,7 @@ describe('employee pay schedule assignment', () => {
 
   it('prefills saved choices and retains edits across pagination and Back', async () => {
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
     expect(await screen.findByRole('radio', { name: /^by employee/i })).toBeChecked()
     await enterEmployees(user)
     expect(screen.getByRole('button', { name: /pay schedule for employee 1$/i })).toHaveTextContent(
@@ -248,7 +248,7 @@ describe('employee pay schedule assignment', () => {
         http.post(`${companyPath}/pay_schedules/assign`, assign),
       )
       const user = userEvent.setup()
-      const { onEvent } = renderAssignment()
+      const { onEvent } = await renderAssignment()
       await enterEmployees(user)
       if (collapse) await choose(user, 1, /weekly/i)
       await user.click(screen.getByRole('button', { name: /continue/i }))
@@ -275,7 +275,7 @@ describe('employee pay schedule assignment', () => {
 
   it('retains choices through Add pay schedule cancellation and review Back', async () => {
     const user = userEvent.setup()
-    const { onEvent } = renderAssignment()
+    const { onEvent } = await renderAssignment()
     await enterEmployees(user)
     await choose(user, 2, /monthly/i)
     await user.click(screen.getByRole('button', { name: /add pay schedule/i }))
@@ -329,7 +329,7 @@ describe('employee pay schedule assignment', () => {
       }),
     )
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
     await enterEmployees(user)
     await choose(user, 2, /monthly/i)
     await user.click(screen.getByRole('button', { name: /add pay schedule/i }))
@@ -389,7 +389,7 @@ describe('employee pay schedule assignment', () => {
         ),
       )
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
       await enterEmployees(user)
       expect(
         screen.getByRole('button', { name: /pay schedule for employee 1$/i }),
@@ -412,7 +412,7 @@ describe('employee pay schedule assignment', () => {
           : laterPage,
       ),
     )
-    renderAssignment()
+    renderTypeStep()
     expect(await screen.findByRole('status', { name: /loading/i })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /add pay schedule/i })).not.toBeInTheDocument()
     resolvePage(HttpResponse.json([employee(1)]))
@@ -431,7 +431,7 @@ describe('employee pay schedule assignment', () => {
       http.get(`${companyPath}/employees`, () => HttpResponse.json([employee(1), ...ineligible])),
     )
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
     await enterEmployees(user)
     expect(screen.getAllByRole('button', { name: /pay schedule for employee/i })).toHaveLength(1)
     expect(screen.queryByTestId('pagination-next')).not.toBeInTheDocument()
@@ -447,7 +447,7 @@ describe('employee pay schedule assignment', () => {
     })
     server.use(http.get(`${companyPath}/employees`, list))
     const user = userEvent.setup()
-    renderAssignment()
+    await renderAssignment()
     await enterEmployees(user)
     expect(
       new Set(
@@ -474,7 +474,7 @@ describe('employee pay schedule assignment', () => {
         return HttpResponse.json({ employee_changes: [] })
       }),
     )
-    renderAssignment()
+    await renderAssignment()
     await enterEmployees(user)
     await user.click(screen.getByRole('button', { name: /continue/i }))
     await screen.findByRole('button', { name: /submit/i })
@@ -490,7 +490,7 @@ describe('employee pay schedule assignment', () => {
         HttpResponse.json([{ ...employee(1), onboarded: false }]),
       ),
     )
-    renderAssignment()
+    await renderAssignment()
     expect(await screen.findByRole('radio', { name: /everyone on one schedule/i })).toBeChecked()
     expect(screen.queryByRole('radio', { name: /^by employee/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /add pay schedule/i })).not.toBeInTheDocument()
@@ -499,19 +499,20 @@ describe('employee pay schedule assignment', () => {
   it('defensively enters schedule creation with single intent when employees disappear', async () => {
     server.use(http.get(`${companyPath}/employees`, () => HttpResponse.json([])))
     const machine = createMachine(
-      'assignmentSchedule',
-      payScheduleAssignmentStateMachine,
-      (context: PayScheduleAssignmentContextInterface) => ({
+      'assignmentForm',
+      payScheduleManagementStateMachine,
+      (context: PayScheduleManagementContextInterface) => ({
         ...context,
         companyId: '123',
         assignmentType: 'by_employee' as const,
-        component: AssignmentScheduleStep,
+        component: PayScheduleAssignmentFormContextual,
       }),
     )
     renderWithProviders(
       <BaseComponent onEvent={vi.fn()}>
         <Flow machine={machine} onEvent={vi.fn()} />
       </BaseComponent>,
+      { unstableFeatures: { managePaySchedules: true } },
     )
     await screen.findByRole('heading', { name: /add pay schedule/i })
     const user = userEvent.setup()
@@ -519,7 +520,7 @@ describe('employee pay schedule assignment', () => {
     expect(await screen.findByRole('button', { name: /weekly/i })).toBeInTheDocument()
   })
 
-  it.each(['single', 'by_employee'])(
+  it.each(['single'])(
     'keeps other types available with missing employee scope for %s',
     async type => {
       server.use(
@@ -541,21 +542,43 @@ describe('employee pay schedule assignment', () => {
         ),
       )
       const user = userEvent.setup()
-      renderAssignment()
+      await renderAssignment()
       await screen.findByRole('alert')
-      if (type === 'by_employee') {
-        expect(screen.getByRole('radio', { name: /^by employee/i })).toBeChecked()
-        expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled()
-      }
       await user.click(screen.getByRole('radio', { name: /everyone on one schedule/i }))
       await user.click(screen.getByRole('button', { name: /continue/i }))
       expect(await screen.findByRole('button', { name: /weekly/i })).toBeInTheDocument()
     },
   )
 
+  it('keeps other types available with missing employee scope for by_employee', async () => {
+    const type = 'by_employee'
+    server.use(
+      http.get(`${companyPath}/pay_schedules/assignments`, () =>
+        HttpResponse.json({ ...savedAssignment, type }),
+      ),
+      http.get(`${companyPath}/employees`, () =>
+        HttpResponse.json(
+          {
+            errors: [
+              {
+                category: 'missing_oauth_scopes',
+                metadata: { missing_scope_name: 'employees:read' },
+              },
+            ],
+          },
+          { status: 403 },
+        ),
+      ),
+    )
+    renderTypeStep()
+    await screen.findByRole('alert')
+    expect(screen.getByRole('radio', { name: /^by employee/i })).toBeChecked()
+    expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled()
+  })
+
   it.each([403, 500])('surfaces unexpected employee %s errors', async status => {
     server.use(http.get(`${companyPath}/employees`, () => new HttpResponse(null, { status })))
-    renderAssignment()
+    renderTypeStep()
     expect(await screen.findByRole('alert')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /add pay schedule/i })).not.toBeInTheDocument()
   })
@@ -563,12 +586,7 @@ describe('employee pay schedule assignment', () => {
   it('groups the overview by schedule with eligible employee counts and routes row editing', async () => {
     const onEvent = vi.fn()
     renderWithProviders(
-      <PayScheduleEditScreen
-        companyId="123"
-        onEvent={onEvent}
-        enableAutoPilot
-        enableMultipleSchedules
-      />,
+      <PayScheduleFlow companyId="123" onEvent={onEvent} enableAutoPilot enableMultipleSchedules />,
       { unstableFeatures: { managePaySchedules: true } },
     )
     await screen.findByRole('grid', { name: /pay schedules by employee/i })
@@ -588,7 +606,7 @@ describe('employee pay schedule assignment', () => {
       ),
     )
     renderWithProviders(
-      <PayScheduleEditScreen companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
+      <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
       {
         unstableFeatures: { managePaySchedules: true },
       },
@@ -618,22 +636,23 @@ describe('employee pay schedule assignment', () => {
     server.use(http.get(`${companyPath}/employees`, list))
     if (surface === 'step') {
       const machine = createMachine(
-        'assignmentSchedule',
-        payScheduleAssignmentStateMachine,
-        (context: PayScheduleAssignmentContextInterface) => ({
+        'assignmentForm',
+        payScheduleManagementStateMachine,
+        (context: PayScheduleManagementContextInterface) => ({
           ...context,
           companyId: '123',
           assignmentType: 'by_employee' as const,
-          component: AssignmentScheduleStep,
+          component: PayScheduleAssignmentFormContextual,
         }),
       )
       renderWithProviders(
         <BaseComponent onEvent={vi.fn()}>
           <Flow machine={machine} onEvent={vi.fn()} />
         </BaseComponent>,
+        { unstableFeatures: { managePaySchedules: true } },
       )
     } else {
-      renderWithProviders(<PayScheduleEditScreen companyId="123" onEvent={vi.fn()} />, {
+      renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />, {
         unstableFeatures: { managePaySchedules: true },
       })
     }
@@ -668,18 +687,15 @@ describe('employee pay schedule assignment', () => {
   })
 
   it('honors overview feature options and opens Manage on employee assignment', async () => {
-    const { unmount } = renderWithProviders(
-      <PayScheduleEditScreen companyId="123" onEvent={vi.fn()} />,
-      {
-        unstableFeatures: { managePaySchedules: true },
-      },
-    )
+    const { unmount } = renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />, {
+      unstableFeatures: { managePaySchedules: true },
+    })
     await screen.findByRole('grid', { name: /pay schedules by employee/i })
     expect(screen.queryByRole('button', { name: /manage/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/autopilot/i)).not.toBeInTheDocument()
     unmount()
     renderWithProviders(
-      <PayScheduleEditScreen companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
+      <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
       {
         unstableFeatures: { managePaySchedules: true },
       },

@@ -95,7 +95,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `COMPANY_MANAGEMENT_LOCATIONS_EDIT_CANCELLED` | `"company/management/locations/editCancelled"` |
 | `COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED` | `"company/management/locations/editRequested"` |
 | `COMPANY_MANAGEMENT_LOCATIONS_UPDATED` | `"company/management/locations/updated"` |
-| `COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_CANCELLED` | `"company/management/paySchedule/editCancelled"` |
 | `COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED` | `"company/management/paySchedule/editRequested"` |
 | `COMPANY_MANAGEMENT_SIGNATORY_ALERT_DISMISSED` | `"company/management/signatory/alertDismissed"` |
 | `COMPANY_MANAGEMENT_SIGNATORY_EDIT_CANCELLED` | `"company/management/signatory/editCancelled"` |
@@ -330,7 +329,6 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `PAY_SCHEDULE_ASSIGNED` | `"paySchedule/management/assignment/assigned"` |
 | `PAY_SCHEDULE_ASSIGNMENT_BACK` | `"paySchedule/management/assignment/back"` |
 | `PAY_SCHEDULE_ASSIGNMENT_CANCEL` | `"paySchedule/management/assignment/cancel"` |
-| `PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED` | `"paySchedule/management/assignment/scheduleSelected"` |
 | `PAY_SCHEDULE_ASSIGNMENT_TYPE_SELECTED` | `"paySchedule/management/assignment/typeSelected"` |
 | `PAY_SCHEDULE_AUTO_PILOT_DISABLED` | `"paySchedule/management/autoPilotDisabled"` |
 | `PAY_SCHEDULE_AUTO_PILOT_DISMISSED` | `"paySchedule/management/autoPilotDismissed"` |

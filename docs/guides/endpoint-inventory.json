@@ -2318,7 +2318,7 @@
         "signatoryUuid"
       ]
     },
-    "CompanyManagement.PaySchedule": {
+    "CompanyManagement.PayScheduleFlow": {
       "endpoints": [
         {
           "method": "GET",
@@ -2382,6 +2382,113 @@
         "payScheduleId"
       ]
     },
+    "CompanyManagement.PayScheduleOverview": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/employees",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-employees"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules/:payScheduleId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-pay_schedule_id"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/companies/:companyId/pay_schedules/:payScheduleId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-pay_schedules-pay_schedule_id"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules/assignments",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-assignments"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/departments",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-companies-departments"
+        }
+      ],
+      "variables": [
+        "companyId",
+        "companyUuid",
+        "payScheduleId"
+      ]
+    },
+    "CompanyManagement.PayScheduleEditForm": {
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/companies/:companyId/pay_schedules",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-pay_schedules"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules/:payScheduleId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-pay_schedule_id"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/companies/:companyId/pay_schedules/:payScheduleId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-pay_schedules-pay_schedule_id"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules/preview",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-preview"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/payment_configs",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-payment-configs"
+        }
+      ],
+      "variables": [
+        "companyId",
+        "companyUuid",
+        "payScheduleId"
+      ]
+    },
+    "CompanyManagement.PayScheduleCreateForm": {
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/companies/:companyId/pay_schedules",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-pay_schedules"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules/:payScheduleId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-pay_schedule_id"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/companies/:companyId/pay_schedules/:payScheduleId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-pay_schedules-pay_schedule_id"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules/preview",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-preview"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/payment_configs",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-payment-configs"
+        }
+      ],
+      "variables": [
+        "companyId",
+        "companyUuid",
+        "payScheduleId"
+      ]
+    },
     "CompanyManagement.PaySchedulesCard": {
       "endpoints": [
         {
@@ -2399,7 +2506,45 @@
         "companyId"
       ]
     },
-    "CompanyManagement.PayScheduleAssignment": {
+    "CompanyManagement.PayScheduleAssignmentTypeSelect": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/employees",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-employees"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/companies/:companyId/pay_schedules/assign",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-pay_schedules-assign"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/companies/:companyId/pay_schedules/assignment_preview",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-pay_schedules-assignment_preview"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/pay_schedules/assignments",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-assignments"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/departments",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-companies-departments"
+        }
+      ],
+      "variables": [
+        "companyId",
+        "companyUuid"
+      ]
+    },
+    "CompanyManagement.PayScheduleAssignmentForm": {
       "endpoints": [
         {
           "method": "GET",
@@ -3529,7 +3674,7 @@
         "CompanyManagement.IndustryEditForm",
         "CompanyManagement.LocationsCard",
         "CompanyManagement.LocationsFlow",
-        "CompanyManagement.PaySchedule",
+        "CompanyManagement.PayScheduleFlow",
         "CompanyManagement.PaySchedulesCard",
         "CompanyManagement.SignatoryCard",
         "CompanyManagement.SignatoryEditForm",
@@ -3543,6 +3688,17 @@
       "blocks": [
         "CompanyManagement.LocationsList",
         "CompanyOnboarding.Locations"
+      ]
+    },
+    "CompanyManagement.PayScheduleFlow": {
+      "blocks": [
+        "CompanyManagement.PayScheduleAssignmentForm",
+        "CompanyManagement.PayScheduleAssignmentTypeSelect",
+        "CompanyManagement.PayScheduleCreateForm",
+        "CompanyManagement.PayScheduleEditForm",
+        "CompanyManagement.PayScheduleOverview",
+        "CompanyManagement.PaySchedulesCard",
+        "CompanyOnboarding.PaySchedule"
       ]
     },
     "CompanyManagement.TaxPaymentsFlow": {

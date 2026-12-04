@@ -1,14 +1,24 @@
 export {
-  PaySchedule,
-  type PayScheduleProps,
+  PayScheduleFlow,
+  type PayScheduleFlowProps,
   type PayScheduleDictionary,
+  PayScheduleOverview,
+  type PayScheduleOverviewProps,
+  PayScheduleEditForm,
+  type PayScheduleEditFormProps,
+  PayScheduleCreateForm,
+  type PayScheduleCreateFormProps,
   PaySchedulesCard,
   type PaySchedulesCardProps,
 } from '../PaySchedule/management'
 export {
-  PayScheduleAssignment,
-  type PayScheduleAssignmentProps,
-} from '../PaySchedule/management/PayScheduleAssignment'
+  PayScheduleAssignmentTypeSelect,
+  type PayScheduleAssignmentTypeSelectProps,
+  PayScheduleAssignmentForm,
+  type PayScheduleAssignmentFormProps,
+  type PayScheduleAssignmentDefaultValues,
+  type PayScheduleAssignmentMode,
+} from '../PaySchedule/management'
 export { TaxPaymentsFlow, TaxPaymentsList, TaxPaymentDetail } from '../TaxPayments'
 export type {
   TaxPaymentsFlowProps,
