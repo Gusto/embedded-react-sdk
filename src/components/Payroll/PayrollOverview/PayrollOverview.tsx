@@ -32,7 +32,7 @@ import { PayrollOverviewPresentation } from './PayrollOverviewPresentation'
 import { PayrollOverviewStatus } from './PayrollOverviewTypes'
 import styles from './PayrollOverview.module.scss'
 import { useSubmissionPoll, type PayrollShow } from './useSubmissionPoll'
-import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
+import { selectPayrollFundingBankAccount } from '@/helpers/companyBankAccounts'
 import { useCompanyPaymentSpeed } from '@/hooks/useCompanyPaymentSpeed'
 import {
   componentEvents,
@@ -136,6 +136,10 @@ const findWireInRequestUuid = (
  * totals and submits again. A rejection that also reports a
  * passed deadline (`debit_date`) is not recalculated automatically, because recalculating moves
  * the debit and pay dates; it renders as an error instead.
+ *
+ * The debit account matches the payroll's selected funding method when present.
+ * With no selection it uses the company default, then the first available account.
+ * An explicit selection with no matching account leaves the debit-account cell blank.
  *
  * @events
  * | Event | Description | Data |
@@ -434,7 +438,10 @@ const Root = ({
   const { data: bankAccountData } = useBankAccountsGetSuspense({
     companyId,
   })
-  const bankAccount = selectDefaultCompanyBankAccount(bankAccountData.companyBankAccounts)
+  const bankAccount = selectPayrollFundingBankAccount(
+    bankAccountData.companyBankAccounts,
+    payrollData?.selectedFundingMethodUuid,
+  )
 
   const { paymentSpeed } = useCompanyPaymentSpeed(companyId)
 
