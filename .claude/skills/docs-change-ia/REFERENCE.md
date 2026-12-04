@@ -14,7 +14,7 @@ Regenerate after any change to TSDoc, `router.config.ts`, or `typedoc.config.ts`
 
 ```bash
 test -d typedoc/node_modules || npm run docs:install      # one-time prerequisite
-npm run docs:api:generate   # reference only (TypeDoc) — fast iterate path
+npm run derive:reference-docs   # reference only (TypeDoc) — fast iterate path
 npm run derive              # full pipeline; use for a clean final pass
 git diff docs/reference/    # confirm you changed only what you intended
 ```
@@ -97,7 +97,7 @@ coordinate first.
 ## Verifying reference changes
 
 ```bash
-npm run docs:api:generate   # or npm run derive for a clean pass
+npm run derive:reference-docs   # or npm run derive for a clean pass
 git diff docs/reference/    # only the intended files changed
 npm run docs:lint:links     # relative links still resolve
 ```

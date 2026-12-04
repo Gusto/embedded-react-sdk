@@ -1644,7 +1644,7 @@ describe('serializeFrontmatter', () => {
     expect(lines[2]).toContain('src/')
     expect(lines[3]).toContain('typedoc/typedoc.config.ts')
     expect(lines[3]).toContain('typedoc-custom/')
-    expect(lines[4]).toContain('npm run docs:api:generate')
+    expect(lines[4]).toContain('npm run derive:reference-docs')
   })
 
   it('includes generated_by: typedoc after the frontmatter fields', () => {

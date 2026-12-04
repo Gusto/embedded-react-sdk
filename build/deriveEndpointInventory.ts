@@ -848,7 +848,7 @@ function generateMarkdown(inventory: Inventory, hookDomains: Record<string, stri
     'description: Auto-generated list of every Gusto Embedded API endpoint each SDK block and hook calls, with HTTP methods, paths, and URL parameters for proxy allowlisting.',
     '---',
     '',
-    '<!-- AUTO-GENERATED FILE. Do not edit manually. Run "npm run endpoints:derive" to regenerate. -->',
+    '<!-- AUTO-GENERATED FILE. Do not edit manually. Run "npm run derive:endpoints" to regenerate. -->',
     '',
     '# Endpoint reference',
     '',
@@ -1025,7 +1025,7 @@ function verify() {
   for (const filePath of filesToCheck) {
     if (!existsSync(filePath)) {
       console.error(`ERROR: ${relative(ROOT, filePath)} does not exist.`)
-      console.error('Run "npm run endpoints:derive" to generate it.')
+      console.error('Run "npm run derive:endpoints" to generate it.')
       process.exit(1)
     }
   }
@@ -1054,7 +1054,7 @@ function verify() {
   if (committedJson !== freshJson) printDiff(JSON_OUTPUT_PATH, freshJson)
   if (committedMd !== freshMd) printDiff(MD_OUTPUT_PATH, freshMd)
   console.error('')
-  console.error('Fix: run "npm run endpoints:derive" and commit the updated files.')
+  console.error('Fix: run "npm run derive:endpoints" and commit the updated files.')
   process.exit(1)
 }
 

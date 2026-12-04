@@ -19,8 +19,12 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.LocationsCard': ['companyId'],
   'CompanyManagement.LocationsFlow': ['companyId'],
   'CompanyManagement.LocationsList': ['companyId'],
-  'CompanyManagement.PaySchedule': ['companyId'],
-  'CompanyManagement.PayScheduleAssignment': ['companyId'],
+  'CompanyManagement.PayScheduleAssignmentForm': ['companyId'],
+  'CompanyManagement.PayScheduleAssignmentTypeSelect': ['companyId'],
+  'CompanyManagement.PayScheduleCreateForm': ['companyId'],
+  'CompanyManagement.PayScheduleEditForm': ['companyId'],
+  'CompanyManagement.PayScheduleFlow': ['companyId'],
+  'CompanyManagement.PayScheduleOverview': ['companyId'],
   'CompanyManagement.PaySchedulesCard': ['companyId'],
   'CompanyManagement.SignatoryCard': ['companyId'],
   'CompanyManagement.SignatoryEditForm': ['companyId'],
@@ -184,6 +188,7 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
 }
 
 export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
+  'CompanyManagement.PayScheduleEditForm': ['payScheduleId'],
   'CompanyManagement.TaxPaymentDetail': ['taxPaymentId'],
   'CompanyManagement.TaxRateManagement': ['state'],
   'CompanyOnboarding.SignatureForm': ['formId'],

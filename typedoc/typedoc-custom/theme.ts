@@ -96,7 +96,7 @@ function getEndpointInventory(): EndpointInventory {
     if (!existsSync(inventoryPath)) {
       throw new Error(
         `Endpoint inventory not found at ${inventoryPath}. ` +
-          `Run "npm run endpoints:derive" before generating the docs (the TypeDoc ` +
+          `Run "npm run derive:endpoints" before generating the docs (the TypeDoc ` +
           `theme reads this file to render each page's Endpoints section).`,
       )
     }
