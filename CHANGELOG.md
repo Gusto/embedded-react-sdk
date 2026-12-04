@@ -26,6 +26,7 @@
 
 ### Features & Enhancements
 
+- Add support for recording historical contractor payments, made outside of Gusto ([#3287](https://github.com/Gusto/embedded-react-sdk/issues/3287)). `ContractorManagement.PaymentsList` shows a "Record a historical payment" call to action. `ContractorManagement.PaymentFlow` routes that event to the `ContractorManagement.HistoricalPaymentFlow`. `CreateHistoricalPayment` and `HistoricalPaymentSummary` are also available as standalone blocks. This was previously available behind the `historicalPayments` unstable feature flag; the flag is removed and this is now the default behavior.
 - Add the public `usePayrollList` hook, which exposes the payroll list's data, status, and `onSkip` / `onDelete` actions so you can build your own payroll list UI ([#2893](https://github.com/Gusto/embedded-react-sdk/issues/2893)). Every query error now reaches `errorHandling`, so `retryQueries` refetches as expected, and the `payroll/skipped` and `payroll/deleted` events now include the affected payroll in their payload.
 - Reshape the alpha `CompanyManagement` blocks to follow the dashboard component architecture ([#3250](https://github.com/Gusto/embedded-react-sdk/issues/3250), [#3256](https://github.com/Gusto/embedded-react-sdk/issues/3256), [#3258](https://github.com/Gusto/embedded-react-sdk/issues/3258)):
   - Add `PayScheduleFlow`, `PayScheduleOverview`, `PayScheduleEditForm`, `PayScheduleCreateForm`, `PayScheduleAssignmentTypeSelect`, and `PayScheduleAssignmentForm`.
