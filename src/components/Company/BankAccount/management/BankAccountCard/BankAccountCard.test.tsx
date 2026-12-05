@@ -17,6 +17,9 @@ const fixtureBankAccount = {
   hidden_account_number: 'XXXX4087',
   verification_status: 'verified',
   verification_type: 'bank_deposits',
+  reverse_wire_enabled: false,
+  funding_method_uuid: 'funding-method-1',
+  default: true,
   name: 'Employer Funding Account',
 }
 

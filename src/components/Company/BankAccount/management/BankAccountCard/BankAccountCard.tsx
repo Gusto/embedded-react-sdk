@@ -83,8 +83,6 @@ function BankAccountCardContent({ companyId, onEvent, LoaderComponent }: BankAcc
 
   const emptyPlaceholder = <span aria-label={t('card.listEmptyPlaceholder')}>–</span>
 
-  const verificationStatus = bankAccount?.verificationStatus
-
   const items = bankAccount
     ? [
         {
@@ -101,16 +99,14 @@ function BankAccountCardContent({ companyId, onEvent, LoaderComponent }: BankAcc
         },
         {
           term: t('card.accountType'),
-          description: bankAccount.accountType || emptyPlaceholder,
+          description: bankAccount.accountType,
         },
         {
           term: t('card.verification'),
-          description: verificationStatus ? (
-            <Components.Badge status={VERIFICATION_BADGE_STATUS[verificationStatus]}>
-              {t(`card.verificationStatus.${verificationStatus}`)}
+          description: (
+            <Components.Badge status={VERIFICATION_BADGE_STATUS[bankAccount.verificationStatus]}>
+              {t(`card.verificationStatus.${bankAccount.verificationStatus}`)}
             </Components.Badge>
-          ) : (
-            emptyPlaceholder
           ),
         },
       ]

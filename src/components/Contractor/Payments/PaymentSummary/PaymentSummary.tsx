@@ -4,6 +4,7 @@ import { useBankAccountsGet } from '@gusto/embedded-api/react-query/bankAccounts
 import type { PayrollCreditBlockerType } from '@gusto/embedded-api/models/components/payrollcreditblockertype'
 import type { InternalAlert, PaymentSummaryAlertKey } from '../types'
 import { PaymentSummaryPresentation } from './PaymentSummaryPresentation'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { useI18n } from '@/i18n'
 import { componentEvents, type EventType } from '@/shared/constants'
 
@@ -60,7 +61,7 @@ const findWireInRequestUuid = (
  *
  * - **Success confirmation** — confirms the number of payments scheduled.
  * - **Payment summary** — total amount, debit amount, debit account, debit date, and contractor pay date, plus a per-contractor breakdown.
- * - **Debit account** — shows the company bank account used for the debit.
+ * - **Debit account** — shows the default company bank account, falling back to the first when none is marked.
  * - **Wire transfer confirmation** — when a wire is required, surfaces the wire-details confirmation workflow.
  *
  * @events
@@ -99,7 +100,7 @@ export const PaymentSummaryInternal = ({
   )
 
   const { data: bankAccounts } = useBankAccountsGet({ companyId })
-  const bankAccount = bankAccounts?.companyBankAccounts?.[0]
+  const bankAccount = selectDefaultCompanyBankAccount(bankAccounts?.companyBankAccounts)
 
   if (!contractorPaymentGroup) {
     return null
