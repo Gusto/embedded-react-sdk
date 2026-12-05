@@ -167,6 +167,20 @@ describe('createSplitPaymentsFormSchema', () => {
     expect(result.success).toBe(true)
   })
 
+  it('rejects fractional cents rather than rounding an Amount allocation', () => {
+    const [schema] = createSplitPaymentsFormSchema()
+    const result = schema.safeParse({
+      splitBy: 'Amount',
+      splitAmount: { 'bank-1': 125.501, 'bank-2': null },
+      priority: { 'bank-1': 1, 'bank-2': 2 },
+    })
+    expect(result.success).toBe(false)
+    if (!result.success)
+      expect(result.error.issues).toContainEqual(
+        expect.objectContaining({ message: SplitPaymentsFormErrorCodes.INVALID_AMOUNT }),
+      )
+  })
+
   it('fails with DUPLICATE_PRIORITIES when two splits share a priority in Amount mode', () => {
     const [schema] = createSplitPaymentsFormSchema()
     const result = schema.safeParse({
@@ -498,64 +512,140 @@ describe('useSplitPaymentsForm', () => {
     expect(result.current.status.percentageTotal).toBe(60)
   })
 
-  it('converts amount-mode dollars to cents in the PUT body', async () => {
-    const AMOUNT_PAYMENT_METHOD = {
-      version: 'v1',
-      type: 'Direct Deposit',
+  it('round-trips $125.50 through generated update and reloaded get operations', async () => {
+    const paymentMethod = {
+      ...PERCENTAGE_60_40,
       split_by: 'Amount',
       splits: [
-        {
-          uuid: 'bank-1',
-          name: 'Chase',
-          hidden_account_number: 'XXXX0000',
-          priority: 1,
-          split_amount: 50000, // 500.00 in cents
-        },
-        {
-          uuid: 'bank-2',
-          name: 'Wells Fargo',
-          hidden_account_number: 'XXXX1111',
-          priority: 2,
-          split_amount: null, // remainder
-        },
+        { ...PERCENTAGE_60_40.splits[0], split_amount: '125.50' },
+        { ...PERCENTAGE_60_40.splits[1], split_amount: null },
       ],
     }
-    let putBody: Record<string, unknown> | null = null
+    let putBody: unknown
+    let savedSplits: unknown = paymentMethod.splits
     const putResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
-      putBody = (await request.json()) as Record<string, unknown>
-      return HttpResponse.json({
-        version: 'v2',
-        type: 'Direct Deposit',
-        split_by: 'Amount',
-        splits: (putBody as Record<string, unknown>).splits,
-      })
+      const body: unknown = await request.json()
+      putBody = body
+      if (body && typeof body === 'object' && 'splits' in body) savedSplits = body.splits
+      return HttpResponse.json({ ...paymentMethod, version: 'v2', splits: savedSplits })
     })
+    const getResolver = vi.fn<HttpResponseResolver>(() =>
+      HttpResponse.json({ ...paymentMethod, splits: savedSplits }),
+    )
+    mockTwoBankAccounts(paymentMethod)
+    server.use(
+      http.get(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, getResolver),
+      http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, putResolver),
+    )
+    const { result, unmount } = renderHook(
+      () => useSplitPaymentsForm({ employeeId: 'employee-123' }),
+      { wrapper: GustoTestProvider },
+    )
+    await waitFor(() => {
+      assertReady(result.current)
+      expect(result.current.data.splits[0]?.splitAmount).toBe(125.5)
+    })
+    await act(async () => {
+      assertReady(result.current)
+      const saved = await result.current.actions.onSubmit()
+      expect(saved?.data.splits?.[0]?.splitAmount).toBe('125.50')
+    })
+    expect(putResolver).toHaveBeenCalledTimes(1)
+    expect(putBody).toMatchObject({
+      split_by: 'Amount',
+      splits: [
+        { uuid: 'bank-1', split_amount: '125.50', priority: 1 },
+        { uuid: 'bank-2', split_amount: null, priority: 2 },
+      ],
+    })
+    unmount()
+    const reloaded = renderHook(() => useSplitPaymentsForm({ employeeId: 'employee-123' }), {
+      wrapper: GustoTestProvider,
+    })
+    await waitFor(() => {
+      assertReady(reloaded.result.current)
+      expect(reloaded.result.current.data.splits[0]?.splitAmount).toBe(125.5)
+    })
+    expect(getResolver.mock.calls.length).toBeGreaterThanOrEqual(2)
+  })
 
-    mockTwoBankAccounts(AMOUNT_PAYMENT_METHOD)
+  it('preserves request types through mode switches, reordering and fractional-percentage rejection', async () => {
+    let body: unknown
+    const putResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      body = await request.json()
+      return HttpResponse.json(PERCENTAGE_60_40)
+    })
+    mockTwoBankAccounts()
     server.use(http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, putResolver))
-
     const { result } = renderHook(() => useSplitPaymentsForm({ employeeId: 'employee-123' }), {
       wrapper: GustoTestProvider,
     })
-
     await waitFor(() => {
       expect(result.current.isLoading).toBe(false)
     })
-
+    act(() => {
+      assertReady(result.current)
+      result.current.form.hookFormInternals.formMethods.setValue('splitBy', 'Amount')
+    })
+    await waitFor(() => {
+      assertReady(result.current)
+      expect(result.current.status.splitBy).toBe('Amount')
+    })
+    act(() => {
+      assertReady(result.current)
+      result.current.actions.reorderSplits(['bank-2', 'bank-1'])
+      result.current.form.hookFormInternals.formMethods.setValue('splitAmount.bank-2', 125.5)
+    })
     await act(async () => {
       assertReady(result.current)
       await result.current.actions.onSubmit()
     })
-
-    expect(putResolver).toHaveBeenCalledTimes(1)
-    const finalBody = putBody as {
-      splits?: Array<{ uuid: string; split_amount: number | null }>
-    } | null
-    const chaseSplit = finalBody?.splits?.find(s => s.uuid === 'bank-1')
-    const wellsSplit = finalBody?.splits?.find(s => s.uuid === 'bank-2')
-    // 500 dollars from the form should round-trip back to 50000 cents in the request body.
-    expect(chaseSplit?.split_amount).toBe(50000)
-    expect(wellsSplit?.split_amount).toBeNull()
+    expect(body).toMatchObject({
+      split_by: 'Amount',
+      splits: [
+        { uuid: 'bank-1', split_amount: null, priority: 2 },
+        { uuid: 'bank-2', split_amount: '125.50', priority: 1 },
+      ],
+    })
+    act(() => {
+      assertReady(result.current)
+      result.current.form.hookFormInternals.formMethods.setValue('splitBy', 'Percentage')
+    })
+    await waitFor(() => {
+      assertReady(result.current)
+      expect(result.current.status.splitBy).toBe('Percentage')
+    })
+    act(() => {
+      assertReady(result.current)
+      result.current.form.hookFormInternals.formMethods.setValue('splitAmount', {
+        'bank-1': 33,
+        'bank-2': 67,
+      })
+    })
+    await act(async () => {
+      assertReady(result.current)
+      await result.current.actions.onSubmit()
+    })
+    expect(body).toMatchObject({
+      split_by: 'Percentage',
+      splits: [
+        { uuid: 'bank-1', split_amount: 33 },
+        { uuid: 'bank-2', split_amount: 67 },
+      ],
+    })
+    expect(putResolver).toHaveBeenCalledTimes(2)
+    act(() => {
+      assertReady(result.current)
+      result.current.form.hookFormInternals.formMethods.setValue('splitAmount', {
+        'bank-1': 33.5,
+        'bank-2': 66.5,
+      })
+    })
+    await act(async () => {
+      assertReady(result.current)
+      expect(await result.current.actions.onSubmit()).toBeUndefined()
+    })
+    expect(putResolver).toHaveBeenCalledTimes(2)
   })
 
   it('reorderSplits(uuids) rewrites priorities and re-anchors the remainder', async () => {
@@ -569,7 +659,7 @@ describe('useSplitPaymentsForm', () => {
           name: 'Chase',
           hidden_account_number: 'XXXX0000',
           priority: 1,
-          split_amount: 50000,
+          split_amount: '500.00',
         },
         {
           uuid: 'bank-2',
@@ -667,7 +757,7 @@ describe('useSplitPaymentsForm', () => {
           name: 'Chase',
           hidden_account_number: 'XXXX0000',
           priority: 1,
-          split_amount: 50000,
+          split_amount: '500.00',
         },
         {
           uuid: 'bank-2',
@@ -710,7 +800,7 @@ describe('useSplitPaymentsForm', () => {
           name: 'Chase',
           hidden_account_number: 'XXXX0000',
           priority: 1,
-          split_amount: 50000,
+          split_amount: '500.00',
         },
         {
           uuid: 'bank-2',

@@ -22,7 +22,8 @@ Headless React Hook Form hook for splitting an employee's Direct Deposit across 
 Supports two split modes: Percentage (whole-number shares that sum to 100)
 and Amount (dollar amounts, with the last-priority split absorbing the
 remainder). Always operates in update mode against the employee's existing
-payment method.
+payment method. Amount inputs use numeric dollars; requests serialize them as
+decimal dollar strings, while Percentage allocations remain numeric integers.
 
 The Percentage sum-to-100 invariant is surfaced via
 `status.hasPercentageImbalance` (not as a per-field error). With the default
@@ -277,7 +278,7 @@ Union of split-by mode values that the form accepts.
 
 Validation codes a bound split-amount Field can emit at submit time:
 `REQUIRED` (every non-remainder split must have a value), `INVALID_AMOUNT`
-(Amount mode, `value < 0`), `INVALID_PERCENTAGE` (Percentage mode, non-integer
+(Amount mode, negative values or fractional cents), `INVALID_PERCENTAGE` (Percentage mode, non-integer
 or out of `0..100`). Supply translations for all three via `validationMessages`.
 The sum-to-100 invariant is surfaced separately via `status.hasPercentageImbalance`.
 
@@ -392,8 +393,8 @@ A single split entry — pairs a bank account identifier with its current split 
 
 Surfaced on `data.splits` from [useSplitPaymentsForm](#usesplitpaymentsform). Derived from
 `paymentMethod.splits` when present, otherwise from the employee's bank
-accounts (one entry per account, no allocated amount). Carries the raw
-domain data — use it for label construction or lookups by uuid.
+accounts (one entry per account, no allocated amount). Carries normalized
+allocation data — use it for label construction or lookups by uuid.
 
 #### Properties
 
@@ -402,7 +403,7 @@ domain data — use it for label construction or lookups by uuid.
 | `hiddenAccountNumber` | `string` \| `null` | Masked account number suffix, when available. |
 | `name` | `string` \| `null` | Account nickname, when available. |
 | `priority` | `number` | Ordering value — splits are processed in ascending priority; the highest priority is the remainder. |
-| `splitAmount` | `number` \| `null` | Allocation amount — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. |
+| `splitAmount` | `number` \| `null` | Allocation in dollars for Amount mode or whole-number percent for Percentage mode — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. |
 | `uuid` | `string` | UUID of the underlying bank account. |
 
 ## Endpoints

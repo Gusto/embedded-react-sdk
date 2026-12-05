@@ -12,6 +12,7 @@ import {
 import { useDeleteBankAccount } from '../shared/useDeleteBankAccount'
 import { DeleteBankAccountDialog } from '../shared/DeleteBankAccountDialog'
 import { BankFormBody } from '../shared/BankFormBody'
+import { parseSplitAmount } from '../shared/parseSplitAmount'
 import { useOnboardingBankFormDictionary } from './useFormDictionary'
 import styles from './ListView.module.scss'
 import { ActionsLayout, DataView, useDataView } from '@/components/Common'
@@ -20,9 +21,8 @@ import { BaseLayout } from '@/components/Base/Base'
 import { SDKFormProvider } from '@/partner-hook-utils/form/SDKFormProvider'
 import { composeErrorHandler } from '@/partner-hook-utils/composeErrorHandler'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { centsToDollars } from '@/helpers/currencyHelpers'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
-import { componentEvents, PAYMENT_METHODS, SPLIT_BY, type EventType } from '@/shared/constants'
+import { componentEvents, PAYMENT_METHODS, type EventType } from '@/shared/constants'
 import type { OnEventType } from '@/components/Base/useBase'
 import type { LoaderComponentType } from '@/components/Base'
 import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
@@ -113,10 +113,7 @@ function ListViewReady({
         render: bankAccount => {
           const splitAmount =
             paymentMethod.splits?.find(split => split.uuid === bankAccount.uuid)?.splitAmount ?? 0
-          const displayValue =
-            paymentMethod.splitBy === SPLIT_BY.amount
-              ? (centsToDollars(splitAmount) ?? 0)
-              : splitAmount
+          const displayValue = parseSplitAmount(splitAmount) ?? 0
           return format(displayValue)
         },
       },

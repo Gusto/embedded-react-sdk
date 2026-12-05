@@ -182,7 +182,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
             })
             continue
           }
-          if (value < 0) {
+          if (value < 0 || !/^\d+(?:\.\d{1,2})?$/.test(String(value))) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               path: ['splitAmount', uuid],
