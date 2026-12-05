@@ -109,7 +109,7 @@ Ready state of [usePayrollList](#usepayrolllist).
 | `data.payrolls` | [`Payroll`](../../APIModels/index.md#payroll)[] | Unprocessed regular and off-cycle payrolls on the current page. |
 | `data.paySchedules` | [`PayScheduleShow`](../../APIModels/index.md#payscheduleshow)[] | The company's pay schedules, used to label each row's schedule. |
 | `data.wireInRequests` | [`WireInRequest`](../../APIModels/index.md#wireinrequest)[] | Open wire-in requests, used to show funding status against a payroll. |
-| `dateRangeFilter` | [`UseDateRangeFilterResult`](../../index.mdx#usedaterangefilterresult) | Date range filter applied to the list; changing it returns pagination to the first page. |
+| `dateRangeFilter` | [`UseDateRangeFilterResult`](../../hooks.md#usedaterangefilterresult) | Date range filter applied to the list; changing it returns pagination to the first page. |
 | `errorHandling` | [`HookErrorHandling`](../../hooks.md#hookerrorhandling) | Error state and recovery actions. |
 | `isLoading` | `false` | Always `false` in this branch; discriminates from [HookLoadingResult](../../hooks.md#hookloadingresult). |
 | `pagination` | [`PaginationControlProps`](../../component-inventory.md#paginationcontrolprops) | Pagination controls for the current page of payrolls. |

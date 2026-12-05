@@ -123,7 +123,7 @@ export const STANDALONE_PAGES: StandalonePageConfig[] = [
   },
   {
     id: 'hooks',
-    sources: ['partner-hook-utils'],
+    sources: ['partner-hook-utils', 'hooks/useDateRangeFilter'],
     displayName: 'Hooks',
     emoji: '🪝',
     sidebarGroup: 'build-type',
