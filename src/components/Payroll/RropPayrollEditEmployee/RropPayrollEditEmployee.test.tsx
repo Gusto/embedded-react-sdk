@@ -227,25 +227,36 @@ describe('RropPayrollEditEmployee', () => {
     expect(vacation).toMatchObject({ name: 'Vacation Hours', hours: '5' })
   })
 
-  it('adds, then removes, a one-time reimbursement', async () => {
-    server.use(handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepare('0'))))
-    const user = userEvent.setup()
-    renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+  it.each([false, true])(
+    'adds and removes a one-time reimbursement with offCycle=%s',
+    async offCycle => {
+      server.use(
+        handlePayrollsPrepare(() =>
+          HttpResponse.json({
+            ...multiWorkweekPrepare('0'),
+            off_cycle: offCycle,
+            off_cycle_reason: offCycle ? 'Bonus' : null,
+          }),
+        ),
+      )
+      const user = userEvent.setup()
+      renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
 
-    await user.click(await screen.findByRole('button', { name: 'Add one-time reimbursement' }))
-    await user.type(screen.getByLabelText(/^Description/), 'Client lunch')
-    await user.type(screen.getByLabelText(/^Amount/), '45')
-    await user.click(screen.getByRole('button', { name: 'Save reimbursement' }))
+      await user.click(await screen.findByRole('button', { name: 'Add one-time reimbursement' }))
+      await user.type(screen.getByLabelText(/^Description/), 'Client lunch')
+      await user.type(screen.getByLabelText(/^Amount/), '45')
+      await user.click(screen.getByRole('button', { name: 'Save reimbursement' }))
 
-    expect(await screen.findByText('Client lunch')).toBeInTheDocument()
-    expect(screen.getByText('$45.00')).toBeInTheDocument()
+      expect(await screen.findByText('Client lunch')).toBeInTheDocument()
+      expect(screen.getByText('$45.00')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: /Remove Client lunch reimbursement/ }))
+      await user.click(screen.getByRole('button', { name: /Remove Client lunch reimbursement/ }))
 
-    await waitFor(() => {
-      expect(screen.queryByText('Client lunch')).not.toBeInTheDocument()
-    })
-  })
+      await waitFor(() => {
+        expect(screen.queryByText('Client lunch')).not.toBeInTheDocument()
+      })
+    },
+  )
 
   it('shows reimbursements for an employee without a bank account', async () => {
     server.use(

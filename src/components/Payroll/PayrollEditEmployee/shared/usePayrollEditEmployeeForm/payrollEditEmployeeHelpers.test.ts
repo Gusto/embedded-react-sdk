@@ -538,6 +538,41 @@ describe('buildPayrollUpdateEmployeeCompensation', () => {
     reimbursements: [],
   }
 
+  it.each([PayrollCategory.Regular, PayrollCategory.Bonus])(
+    'keeps array reimbursements and strips legacy entries for %s',
+    payrollCategory => {
+      const formData: PayrollEditEmployeeFormData = {
+        ...emptyFormData,
+        overtimeExcludedEarnings: { 'job-1': { Bonus: '20', Reimbursement: '999' } },
+        reimbursements: [
+          { uuid: 'reimb-1', description: 'Travel', amount: '75.50', recurring: false },
+          { uuid: 'reimb-2', description: 'Removed', amount: '0', recurring: false },
+        ],
+      }
+      const result = buildPayrollUpdateEmployeeCompensation(
+        formData,
+        {
+          ...compensation,
+          excluded: true,
+          reimbursements: [{ uuid: 'reimb-1', description: 'Travel', amount: '10.00' }],
+        },
+        [WEEK_ONE],
+        payrollCategory,
+        true,
+        false,
+      )
+      expect(result).toMatchObject({
+        excluded: true,
+        fixedCompensations: [{ jobUuid: 'job-1', name: 'Bonus', amount: '20' }],
+        reimbursements: [
+          { uuid: 'reimb-1', description: 'Travel', amount: '75.50' },
+          { uuid: 'reimb-2', description: 'Removed', amount: '0' },
+        ],
+      })
+      expect(result.fixedCompensations).toHaveLength(1)
+    },
+  )
+
   it('sends totals without breakdowns for a single-workweek pay period', () => {
     const formData: PayrollEditEmployeeFormData = {
       ...emptyFormData,
