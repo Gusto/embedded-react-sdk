@@ -20,11 +20,18 @@ import type { PayrollType } from './PayrollList/types'
 import { PayrollCategory, isOffCyclePayroll } from './payrollTypes'
 import { formatPayRate } from '@/helpers/formattedStrings'
 import { useLocale } from '@/contexts/LocaleProvider/useLocale'
-import { FlsaStatus, PAYROLL_PROCESSING_STATUS } from '@/shared/constants'
+import { compensationTypeLabels, FlsaStatus, PAYROLL_PROCESSING_STATUS } from '@/shared/constants'
 import { MS_PER_HOUR } from '@/helpers/dateFormatting'
 import { SDKInternalError } from '@/types/sdkError'
 import type { useDateFormatter } from '@/hooks/useDateFormatter'
-const REGULAR_HOURS_NAME = 'regular hours'
+const hourlyPayMultipliers = new Map<string, number>([
+  [compensationTypeLabels.REGULAR_HOURS_NAME, 1],
+  [compensationTypeLabels.OVERTIME_NAME, 1.5],
+  [compensationTypeLabels.DOUBLE_OVERTIME_NAME, 2],
+])
+
+const getHourlyPayMultiplier = (name: string | undefined): number =>
+  hourlyPayMultipliers.get(name?.toLowerCase() ?? '') ?? 1
 
 /**
  * The compensation fields the payroll math helpers operate on.
@@ -54,7 +61,7 @@ const roundToTwoDecimals = (value: number): number => {
 }
 
 const isRegularHours = (compensationName: string): boolean => {
-  return compensationName.toLowerCase() === REGULAR_HOURS_NAME
+  return compensationName.toLowerCase() === compensationTypeLabels.REGULAR_HOURS_NAME
 }
 
 const PAY_PERIOD_HOURS_MAPPINGS: Record<string, number> = {
@@ -146,7 +153,7 @@ export const getRegularHours = (compensation: EmployeeCompensationInput) => {
 }
 
 /**
- * Sums the overtime hours (multiplier greater than `1`) from an employee compensation.
+ * Sums overtime and double-overtime hours, matching the standard earning names without case.
  *
  * @param compensation - The employee compensation entry.
  * @returns The total overtime hours, or `0` when the compensation is excluded or has none.
@@ -158,7 +165,7 @@ export function getOvertimeHours(compensation: EmployeeCompensationInput) {
   }
 
   return compensation.hourlyCompensations
-    .filter(hourlyCompensation => Number(hourlyCompensation.compensationMultiplier) > 1)
+    .filter(hourlyCompensation => getHourlyPayMultiplier(hourlyCompensation.name) > 1)
     .reduce((sum, hourlyCompensation) => sum + parseFloat(hourlyCompensation.hours || '0'), 0)
 }
 
@@ -533,7 +540,7 @@ const calculateRegularPlusOvertimePay = (
     .filter(hc => !isRegularHours(hc.name || ''))
     .reduce((sum, hc) => {
       const hours = parseFloat(hc.hours || '0')
-      const multiplier = hc.compensationMultiplier || 1
+      const multiplier = getHourlyPayMultiplier(hc.name)
       return sum + hours * overtimeWeightedRate * (multiplier - 1)
     }, 0)
 
