@@ -152,7 +152,7 @@ function ProfileEditFormRoot({
                 {contractor.hasEin && !isEditingEin ? (
                   <LockedField
                     label={t('form.einLabel')}
-                    maskedValue={contractor.ein ?? t('form.einMask')}
+                    maskedValue={contractor.maskedEin ?? t('form.einMask')}
                     hint={t('form.onFileHint')}
                     changeLabel={t('form.changeCta')}
                     onEdit={() => {

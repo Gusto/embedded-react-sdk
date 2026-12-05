@@ -88,6 +88,58 @@ describe('Contractor SignatureForm', () => {
     expect(signBody!.fields.find(f => f.key === 'ssn')).toBeUndefined()
   })
 
+  it.each([
+    { state: 'on file without mask text', mask: null, replacement: undefined },
+    { state: 'replaced', mask: 'XXX-XX-3123', replacement: '123456789' },
+    { state: 'replacement cleared', mask: 'XXX-XX-3123', replacement: '' },
+  ])(
+    'preserves an existing SSN when $state and writes only an entered replacement',
+    async ({ mask, replacement }) => {
+      server.use(
+        handleGetContractorDocument(() =>
+          HttpResponse.json(
+            buildW9Document({
+              fields: w9DocumentFields.map(field =>
+                field.key === 'ssn'
+                  ? { ...field, value: null, has_value: true, masked_value: mask }
+                  : field,
+              ),
+            }),
+          ),
+        ),
+      )
+      let fields: unknown
+      const signResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        const body: unknown = await request.json()
+        if (body && typeof body === 'object' && 'fields' in body) fields = body.fields
+        return HttpResponse.json({ uuid: W9_DOCUMENT_UUID, signed_at: '2025-06-26T00:00:00Z' })
+      })
+      server.use(handleSignContractorDocument(signResolver))
+      const user = userEvent.setup()
+      renderForm()
+      await screen.findByRole('button', { name: 'Sign' })
+      expect(screen.getByLabelText(/Social Security Number \(SSN\)/)).toBeDisabled()
+      if (replacement !== undefined) {
+        await user.click(screen.getByRole('button', { name: 'Change SSN' }))
+        const input = screen.getByLabelText(/Social Security Number \(SSN\)/)
+        await user.type(input, '123456789')
+        if (!replacement) await user.clear(input)
+      }
+      await user.click(screen.getByRole('radio', { name: 'C-Corporation' }))
+      await user.type(screen.getByLabelText('Signature'), 'Klay Thompson')
+      await user.click(
+        screen.getByRole('checkbox', { name: 'I agree to electronically sign this form.' }),
+      )
+      await user.click(screen.getByRole('button', { name: 'Sign' }))
+      await waitFor(() => {
+        expect(signResolver).toHaveBeenCalledTimes(1)
+      })
+      if (replacement) expect(fields).toContainEqual({ key: 'ssn', value: '123-45-6789' })
+      else expect(fields).not.toContainEqual(expect.objectContaining({ key: 'ssn' }))
+      expect(fields).toContainEqual({ key: 'ein', value: 'N/A' })
+    },
+  )
+
   it('auto-formats SSN input as XXX-XX-XXXX once the field is editable', async () => {
     const user = userEvent.setup()
     renderForm()
@@ -131,8 +183,10 @@ describe('Contractor SignatureForm', () => {
 
   it('locks the on-file EIN for a business, hides the SSN, and submits ssn N/A', async () => {
     const businessFields = w9DocumentFields.map(field => {
-      if (field.key === 'ssn') return { ...field, value: 'N/A' }
-      if (field.key === 'ein') return { ...field, value: 'XX-XXX4567' }
+      if (field.key === 'ssn')
+        return { ...field, value: 'N/A', masked_value: null, has_value: false }
+      if (field.key === 'ein')
+        return { ...field, value: null, masked_value: 'XX-XXX4567', has_value: true }
       return field
     })
     server.use(
