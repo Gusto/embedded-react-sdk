@@ -617,6 +617,38 @@ describe('usePayScheduleForm', () => {
       expect(result.current.errorHandling.errors).toEqual([])
     })
 
+    it('hides a rejected preview while a required monthly day is incomplete', async () => {
+      const { result } = renderHook(
+        () =>
+          usePayScheduleForm({
+            companyId: 'company-1',
+            defaultValues: {
+              frequency: 'Monthly',
+              anchorPayDate: REJECTED_ANCHOR,
+              anchorEndOfPayPeriod: '2026-04-24',
+              day1: 1,
+            },
+          }),
+        { wrapper: GustoTestProvider },
+      )
+
+      await waitFor(() => {
+        assertReady(result.current)
+        expect(result.current.errorHandling.errors).toHaveLength(1)
+      })
+      const requestCount = previewResolver.mock.calls.length
+      act(() => {
+        assertReady(result.current)
+        result.current.form.hookFormInternals.formMethods.setValue('day1', NaN)
+      })
+
+      await waitFor(() => {
+        assertReady(result.current)
+        expect(result.current.errorHandling.errors).toEqual([])
+      })
+      expect(previewResolver).toHaveBeenCalledTimes(requestCount)
+    })
+
     it('waits for the day fields before previewing a monthly schedule', async () => {
       const { result } = renderHook(
         () =>

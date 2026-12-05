@@ -413,9 +413,8 @@ export function usePayScheduleForm({
     setError: setSubmitError,
   } = useBaseSubmit('PayScheduleForm')
 
-  const queries = payScheduleId
-    ? [payScheduleQuery, paymentConfigsQuery, previewQuery]
-    : [paymentConfigsQuery, previewQuery]
+  const queries = payScheduleId ? [payScheduleQuery, paymentConfigsQuery] : [paymentConfigsQuery]
+  if (previewEnabled) queries.push(previewQuery)
   const errorHandling = composeErrorHandler(queries, { submitError, setSubmitError })
 
   const baseMetadata = useDeriveFieldsMetadata(metadataConfig, formMethods.control)
