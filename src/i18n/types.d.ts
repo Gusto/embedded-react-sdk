@@ -1961,6 +1961,8 @@ export namespace Translations {
     payScheduleList: {
       /** @defaultValue `"Name"` */
       name: string
+      /** @defaultValue `"Untitled schedule"` */
+      unnamedSchedule: string
       /** @defaultValue `"Actions"` */
       actions: string
       /** @defaultValue `"Active"` */

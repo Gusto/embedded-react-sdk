@@ -178,7 +178,7 @@ export function createEmployeeStateTaxesSchema(
   for (const group of groupEntries) {
     const innerShape: Record<string, z.ZodType> = {}
     for (const entry of group.questions) {
-      innerShape[entry.formKey] = z.unknown()
+      innerShape[entry.formKey] = z.unknown().optional()
     }
     statesShape[group.state] = z.object(innerShape).optional()
   }

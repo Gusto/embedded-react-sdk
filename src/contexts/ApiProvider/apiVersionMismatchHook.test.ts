@@ -26,7 +26,7 @@ describe('apiVersionMismatchHook', () => {
   test('does not warn when the response API version matches the requested version', () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     const response = new Response(null, {
-      headers: { 'X-Gusto-API-Version': '2026-06-15' },
+      headers: { 'X-Gusto-API-Version': '2026-12-01' },
     })
 
     apiVersionMismatchHook.afterSuccess(mockContext, response)
