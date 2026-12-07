@@ -286,6 +286,7 @@ function LockedField({
           type="button"
           className={styles.lockedFieldButton}
           onClick={onEdit}
+          aria-label={`${changeLabel} ${label}`}
         >
           {changeLabel}
         </Components.Button>
