@@ -7,8 +7,8 @@ import { server } from '@/test/mocks/server'
 import {
   getEmptyCompanyBankAccounts,
   handleGetCompanyBankAccounts,
+  handlePostCompanyBankAccount,
   handlePutCompanyBankAccountVerify,
-  postCompanyBankAccount,
 } from '@/test/mocks/apis/company_bank_accounts'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { companyEvents, componentEvents } from '@/shared/constants'
@@ -26,6 +26,32 @@ const readyForVerification = {
   verification_status: 'ready_for_verification',
   verification_type: 'bank_deposits',
   name: 'Employer Funding Account',
+}
+
+const newAccount = {
+  ...readyForVerification,
+  uuid: 'new-account-uuid',
+  hidden_account_number: 'XXXX6789',
+  verification_status: 'awaiting_deposits',
+}
+
+function serveAccountsUntilCreated(accountsBeforeCreate: Array<typeof readyForVerification>) {
+  let created = false
+  server.use(
+    handleGetCompanyBankAccounts(() =>
+      HttpResponse.json(created ? [newAccount] : accountsBeforeCreate),
+    ),
+    handlePostCompanyBankAccount(() => {
+      created = true
+      return HttpResponse.json(newAccount, { status: 201 })
+    }),
+  )
+}
+
+async function submitAccountForm(user: ReturnType<typeof userEvent.setup>) {
+  await user.type(await screen.findByLabelText('Routing number'), '851070439')
+  await user.type(screen.getByLabelText('Account number'), '123456789')
+  await user.click(screen.getByTestId('bank-account-submit'))
 }
 
 describe('CompanyManagement.BankAccountFlow', () => {
@@ -85,27 +111,76 @@ describe('CompanyManagement.BankAccountFlow', () => {
     expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
   })
 
-  it('raises the onboarding and management events when an account is added', async () => {
+  it('moves from the add-account form to the new account details, raising both events', async () => {
     const user = userEvent.setup()
-    server.use(getEmptyCompanyBankAccounts, postCompanyBankAccount)
+    serveAccountsUntilCreated([])
     renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
       unstableFeatures,
     })
 
-    await user.type(await screen.findByLabelText('Routing number'), '851070439')
-    await user.type(screen.getByLabelText('Account number'), '123456789')
-    await user.click(screen.getByTestId('bank-account-submit'))
+    await submitAccountForm(user)
 
-    await waitFor(() => {
-      expect(onEvent).toHaveBeenCalledWith(
-        componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED,
-        expect.anything(),
-      )
-    })
+    expect(await screen.findByText('XXXX6789')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Change bank account/i })).toBeInTheDocument()
     expect(onEvent).toHaveBeenCalledWith(
       companyEvents.COMPANY_BANK_ACCOUNT_CREATED,
-      expect.anything(),
+      expect.objectContaining({ uuid: 'new-account-uuid' }),
     )
+    expect(onEvent).toHaveBeenCalledWith(
+      componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED,
+      expect.objectContaining({ uuid: 'new-account-uuid' }),
+    )
+  })
+
+  it('replaces the account through the form and returns to the new details, raising both events', async () => {
+    const user = userEvent.setup()
+    serveAccountsUntilCreated([readyForVerification])
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await user.click(await screen.findByRole('button', { name: /Change bank account/i }))
+    expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_BANK_ACCOUNT_CHANGE, undefined)
+    await submitAccountForm(user)
+
+    expect(await screen.findByText('XXXX6789')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Change bank account/i })).toBeInTheDocument()
+    expect(onEvent).toHaveBeenCalledWith(
+      companyEvents.COMPANY_BANK_ACCOUNT_CREATED,
+      expect.objectContaining({ uuid: 'new-account-uuid' }),
+    )
+    expect(onEvent).toHaveBeenCalledWith(
+      componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED,
+      expect.objectContaining({ uuid: 'new-account-uuid' }),
+    )
+  })
+
+  it('returns the account form to the existing details on cancel while replacing an account', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await user.click(await screen.findByRole('button', { name: /Change bank account/i }))
+    await user.click(await screen.findByRole('button', { name: 'Cancel' }))
+
+    expect(await screen.findByText('XXXX4087')).toBeInTheDocument()
+    expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_BANK_ACCOUNT_CANCEL, undefined)
+  })
+
+  it('starts over on the details of the new company when companyId changes', async () => {
+    const user = userEvent.setup()
+    const { rerender } = renderWithProviders(
+      <BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />,
+      { unstableFeatures },
+    )
+
+    await user.click(await screen.findByRole('button', { name: /Change bank account/i }))
+    expect(await screen.findByLabelText('Routing number')).toBeInTheDocument()
+
+    rerender(<BankAccountFlow companyId="company-456" onEvent={onEvent} />)
+
+    expect(await screen.findByRole('button', { name: /Change bank account/i })).toBeInTheDocument()
   })
 
   it('returns the verification form to the account details on cancel', async () => {
@@ -135,16 +210,21 @@ describe('CompanyManagement.BankAccountFlow', () => {
     await user.type(screen.getByLabelText('Test deposit #2'), '0.78')
     await user.click(screen.getByTestId('bank-account-verify-submit'))
 
+    expect(await screen.findByText('Your bank account has been verified!')).toBeInTheDocument()
+    // The confirmation renders before the refetched account reaches the screen. Verify is only
+    // withdrawn once that verified account has rendered, so the confirmation is asserted again
+    // from that point on rather than racing the refetch.
     await waitFor(() => {
-      expect(onEvent).toHaveBeenCalledWith(
-        componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED,
-        expect.anything(),
-      )
+      expect(screen.queryByRole('button', { name: /Verify bank account/i })).toBeNull()
     })
+    expect(screen.getByText('Your bank account has been verified!')).toBeInTheDocument()
     expect(onEvent).toHaveBeenCalledWith(
       companyEvents.COMPANY_BANK_ACCOUNT_VERIFIED,
       expect.anything(),
     )
-    expect(await screen.findByText('Your bank account has been verified!')).toBeInTheDocument()
+    expect(onEvent).toHaveBeenCalledWith(
+      componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED,
+      expect.anything(),
+    )
   })
 })
