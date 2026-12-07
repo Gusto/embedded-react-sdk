@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import { useWatch, type Control } from 'react-hook-form'
+import { SplitNumberInput } from './SplitNumberInput'
 import type {
   SplitPaymentsFormErrorCodes,
   SplitPaymentsFormData,
@@ -102,7 +103,7 @@ function createBoundSplitField(uuid: string): ComponentType<SplitFieldProps> {
         min={min}
         max={max}
         placeholder={placeholder}
-        FieldComponent={FieldComponent}
+        FieldComponent={FieldComponent ?? SplitNumberInput}
       />
     )
   }

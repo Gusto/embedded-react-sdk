@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import {
   SplitPaymentsFormBody,
   type SplitPaymentsFormBodyDictionary,
@@ -75,6 +75,64 @@ vi.mock('@/hooks/useContainerBreakpoints/useContainerBreakpoints', async () => {
 describe('SplitPaymentsFormBody', () => {
   beforeEach(() => {
     setupApiTestMocks()
+  })
+
+  it.each([
+    { mode: 'Fixed amount', value: '125.501' },
+    { mode: 'Fixed amount', value: '-1' },
+    { mode: 'Percentage', value: '60.5' },
+    { mode: 'Percentage', value: '-1' },
+  ])('rejects $value in $mode without rounding or saving', async ({ mode, value }) => {
+    mockTwoBankAccounts()
+    const updateResolver = vi.fn<HttpResponseResolver>(() =>
+      HttpResponse.json(PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS),
+    )
+    server.use(http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, updateResolver))
+    const user = userEvent.setup()
+    renderWithProviders(
+      <SplitPaymentsFormBody employeeId="employee-123" onSaved={vi.fn()} onCancel={vi.fn()} />,
+    )
+    await user.click(await screen.findByRole('radio', { name: mode }))
+    const input = screen.getByLabelText(/Chase \(XXXX0000\)/)
+    await user.clear(input)
+    await user.type(input, value)
+    await user.tab()
+    expect(Number((input as HTMLInputElement).value)).toBe(Number(value))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => {
+      expect(input).toHaveAttribute('aria-invalid', 'true')
+    })
+    expect(updateResolver).not.toHaveBeenCalled()
+  })
+
+  it('saves dollar strings and a null remainder after switching from Percentage', async () => {
+    mockTwoBankAccounts()
+    let body: unknown
+    const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      body = await request.json()
+      return HttpResponse.json(PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS)
+    })
+    server.use(http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, updateResolver))
+    const user = userEvent.setup()
+    renderWithProviders(
+      <SplitPaymentsFormBody employeeId="employee-123" onSaved={vi.fn()} onCancel={vi.fn()} />,
+    )
+    await user.click(await screen.findByRole('radio', { name: 'Fixed amount' }))
+    const input = screen.getByLabelText(/Chase \(XXXX0000\)/)
+    expect(Number((input as HTMLInputElement).value)).toBe(0)
+    await user.clear(input)
+    await user.type(input, '125.50')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => {
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+    })
+    expect(body).toMatchObject({
+      split_by: 'Amount',
+      splits: [
+        { uuid: 'bank-1', split_amount: '125.50', priority: 1 },
+        { uuid: 'bank-2', split_amount: null, priority: 2 },
+      ],
+    })
   })
 
   it('renders split fields, interpolated account labels, and default action copy', async () => {

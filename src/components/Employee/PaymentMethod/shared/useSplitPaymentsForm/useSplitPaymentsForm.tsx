@@ -358,7 +358,7 @@ export function useSplitPaymentsForm({
   useEffect(() => {
     if (!splitsRef.current.length) return
     if (previousSplitByRef.current === null) {
-      previousSplitByRef.current = watchedSplitBy as SplitByValue
+      previousSplitByRef.current = (paymentMethod?.splitBy ?? watchedSplitBy) as SplitByValue
       return
     }
     if (previousSplitByRef.current === watchedSplitBy) return
@@ -380,7 +380,7 @@ export function useSplitPaymentsForm({
       )
       setValue('splitAmount', newValues)
     }
-  }, [watchedSplitBy, setValue])
+  }, [watchedSplitBy, setValue, splits.length, paymentMethod?.splitBy])
 
   const reorderSplits = useCallback(
     (orderedUuids: string[]) => {
@@ -464,12 +464,18 @@ export function useSplitPaymentsForm({
         async (data: SplitPaymentsFormOutputs) => {
           await baseSubmitHandler(data, async payload => {
             const isAmountSplit = payload.splitBy === SPLIT_BY.amount
+            const amountRemainderId = Object.entries(payload.priority).sort(
+              ([, left], [, right]) => right - left,
+            )[0]?.[0]
             const body = {
               ...currentPaymentMethod,
               version: currentPaymentMethod.version as string,
               splitBy: payload.splitBy,
               splits: currentSplits.map(split => {
-                const splitAmountValue = payload.splitAmount[split.uuid] ?? null
+                const splitAmountValue =
+                  isAmountSplit && split.uuid === amountRemainderId
+                    ? null
+                    : (payload.splitAmount[split.uuid] ?? null)
                 return {
                   uuid: split.uuid,
                   name: split.name ?? undefined,
