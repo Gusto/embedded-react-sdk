@@ -151,15 +151,22 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 | **CompanyManagement.BankAccountDetail** | GET | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-bank-accounts) |
 | **CompanyManagement.BankAccountForm** | POST | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-bank-accounts) |
 | **CompanyManagement.BankAccountVerifyForm** | PUT | [`/v1/companies/:companyId/bank_accounts/:bankAccountUuid/verify`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-bank-accounts-verify) |
-| **CompanyManagement.StateTaxes** | GET | [`/v1/companies/:companyUuid/tax_requirements`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements) |
 | **CompanyManagement.StateTaxesCard** | GET | [`/v1/companies/:companyUuid/tax_requirements`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements) |
+| **CompanyManagement.StateTaxesList** | GET | [`/v1/companies/:companyUuid/tax_requirements`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements) |
+| **CompanyManagement.StateTaxesForm** | GET | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements-state) |
+|  | PUT | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-tax_requirements-state) |
 | **CompanyManagement.TaxRateManagement** | GET | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements-state) |
 |  | PUT | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-tax_requirements-state) |
 | **CompanyManagement.TaxPaymentsCard** | GET | [`/v1/companies/:companyUuid/tax_payments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-tax-payments) |
 | **CompanyManagement.SignatoryCard** | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories) |
-| **CompanyManagement.CompanyForms** | GET | [`/v1/companies/:companyId/forms`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-forms) |
-|  | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories) |
 | **CompanyManagement.CompanyFormsCard** | GET | [`/v1/companies/:companyId/forms`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-forms) |
+| **CompanyManagement.CompanyFormsFlow** | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories) |
+| **CompanyManagement.DocumentList** | GET | [`/v1/companies/:companyId/forms`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-forms) |
+|  | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories) |
+|  | GET | [`/v1/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-form-pdf) |
+| **CompanyManagement.SignatureForm** | GET | [`/v1/forms/:formId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-form) |
+|  | GET | [`/v1/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-form-pdf) |
+|  | PUT | [`/v1/forms/:formId/sign`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-company-form-sign) |
 | **CompanyManagement.Dashboard** | GET | [`/v1/companies/:companyId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies) |
 | **CompanyManagement.DashboardFlow** | GET | [`/v1/companies/:companyId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies) |
 
@@ -168,9 +175,11 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 | Flow | Blocks included |
 | --- | --- |
 | **CompanyManagement.BankAccountFlow** | CompanyManagement.BankAccountDetail, CompanyOnboarding.BankAccount |
-| **CompanyManagement.DashboardFlow** | CompanyManagement.BankAccountCard, CompanyManagement.BankAccountFlow, CompanyManagement.CompanyForms, CompanyManagement.CompanyFormsCard, CompanyManagement.Dashboard, CompanyManagement.FederalTaxesCard, CompanyManagement.FederalTaxesEditForm, CompanyManagement.IndustryCard, CompanyManagement.IndustryEditForm, CompanyManagement.LocationsCard, CompanyManagement.LocationsFlow, CompanyManagement.PayScheduleFlow, CompanyManagement.PaySchedulesCard, CompanyManagement.SignatoryCard, CompanyManagement.SignatoryEditForm, CompanyManagement.StateTaxes, CompanyManagement.StateTaxesCard, CompanyManagement.TaxPaymentsCard, CompanyManagement.TaxPaymentsFlow |
+| **CompanyManagement.CompanyFormsFlow** | CompanyManagement.DocumentList, CompanyOnboarding.DocumentSigner |
+| **CompanyManagement.DashboardFlow** | CompanyManagement.BankAccountCard, CompanyManagement.BankAccountFlow, CompanyManagement.CompanyFormsCard, CompanyManagement.CompanyFormsFlow, CompanyManagement.Dashboard, CompanyManagement.FederalTaxesCard, CompanyManagement.FederalTaxesEditForm, CompanyManagement.IndustryCard, CompanyManagement.IndustryEditForm, CompanyManagement.LocationsCard, CompanyManagement.LocationsFlow, CompanyManagement.PayScheduleFlow, CompanyManagement.PaySchedulesCard, CompanyManagement.SignatoryCard, CompanyManagement.SignatoryEditForm, CompanyManagement.StateTaxesCard, CompanyManagement.StateTaxesFlow, CompanyManagement.TaxPaymentsCard, CompanyManagement.TaxPaymentsFlow |
 | **CompanyManagement.LocationsFlow** | CompanyManagement.LocationsList, CompanyOnboarding.Locations |
 | **CompanyManagement.PayScheduleFlow** | CompanyManagement.PayScheduleAssignmentForm, CompanyManagement.PayScheduleAssignmentTypeSelect, CompanyManagement.PayScheduleCreateForm, CompanyManagement.PayScheduleEditForm, CompanyManagement.PayScheduleOverview, CompanyManagement.PaySchedulesCard, CompanyOnboarding.PaySchedule |
+| **CompanyManagement.StateTaxesFlow** | CompanyManagement.StateTaxesList, CompanyOnboarding.StateTaxes |
 | **CompanyManagement.TaxPaymentsFlow** | CompanyManagement.TaxPaymentDetail, CompanyManagement.TaxPaymentsList |
 | **CompanyOnboarding.OnboardingFlow** | CompanyOnboarding.BankAccount, CompanyOnboarding.DocumentSigner, CompanyOnboarding.FederalTaxes, CompanyOnboarding.Industry, CompanyOnboarding.Locations, CompanyOnboarding.OnboardingOverview, CompanyOnboarding.PaySchedule, CompanyOnboarding.StateTaxes, EmployeeOnboarding.OnboardingFlow |
 | **InformationRequests.InformationRequestsFlow** | InformationRequests.InformationRequestForm, InformationRequests.InformationRequestList |
