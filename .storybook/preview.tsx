@@ -28,11 +28,13 @@ const withProviders: Decorator = (Story, context: StoryContext) => {
 
 const preview: Preview = {
   decorators: [withProviders],
+  initialGlobals: {
+    componentAdapter: 'default',
+  },
   globalTypes: {
     componentAdapter: {
       name: 'Component Adapter',
       description: 'Switch between React Aria and Plain HTML components',
-      defaultValue: 'default',
       toolbar: {
         icon: 'component',
         items: [
