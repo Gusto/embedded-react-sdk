@@ -620,31 +620,14 @@ describe('buildPages — domain hooks page routing', () => {
     expect(urls).toContain('company/hooks/index.mdx')
   })
 
-  it('domain export from a non-hook file is NOT routed to any hooks page', () => {
+  it('domain export from a non-hook file is not routed to a hooks page and fails the build', () => {
     const project = makeProject()
     const helper = makeChild(project, 'formatDate', ReflectionKind.Function)
     helper.sources = sourceRef('/workspace/src/components/Employee/utils/helpers.ts')
 
     const router = new SDKRouter(app)
-    const pages = router.buildPages(project)
-    const urls = pages.map(p => p.url)
 
-    expect(urls.some(u => u.startsWith('employee/hooks/'))).toBe(false)
-    // Falls through to project index anchor instead
-    expect(router.hasOwnDocument(helper)).toBe(false)
-  })
-
-  it('hook function without a domain source does not create a hooks page', () => {
-    const project = makeProject()
-    const hook = makeChild(project, 'useCustomHook', ReflectionKind.Function)
-    // No sources — domainFromSources returns null
-
-    const router = new SDKRouter(app)
-    const pages = router.buildPages(project)
-    const urls = pages.map(p => p.url)
-
-    expect(urls.some(u => u.startsWith('employee/hooks/'))).toBe(false)
-    expect(router.hasOwnDocument(hook)).toBe(false)
+    expect(() => router.buildPages(project)).toThrow(/"formatDate" is not routed/)
   })
 
   it('handled hooks are removed from project groups so they do not also render on the project index', () => {
@@ -667,25 +650,14 @@ describe('buildPages — domain hooks page routing', () => {
 // buildPages — non-domain top-level reflections anchor to the project index
 // ---------------------------------------------------------------------------
 
-describe('buildPages — non-domain top-level anchoring', () => {
-  it('top-level interface without a domain source anchors to the project index', () => {
+describe('buildPages — unrouted top-level exports', () => {
+  it('throws for an export no page claims instead of anchoring it to the project index', () => {
     const project = makeProject()
-    const iface = makeChild(project, 'SomeSharedType', ReflectionKind.Interface)
+    makeChild(project, 'SomeSharedType', ReflectionKind.Interface)
 
     const router = new SDKRouter(app)
-    router.buildPages(project)
 
-    expect(router.hasOwnDocument(iface)).toBe(false)
-  })
-
-  it('top-level function without a source path anchors rather than getting its own page', () => {
-    const project = makeProject()
-    const fn = makeChild(project, 'someHelper', ReflectionKind.Function)
-
-    const router = new SDKRouter(app)
-    router.buildPages(project)
-
-    expect(router.hasOwnDocument(fn)).toBe(false)
+    expect(() => router.buildPages(project)).toThrow(/"SomeSharedType" is not routed/)
   })
 })
 
