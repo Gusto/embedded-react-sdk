@@ -2754,29 +2754,6 @@
         "companyId"
       ]
     },
-    "CompanyManagement.BankAccount": {
-      "endpoints": [
-        {
-          "method": "GET",
-          "path": "/v1/companies/:companyId/bank_accounts",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-bank-accounts"
-        },
-        {
-          "method": "POST",
-          "path": "/v1/companies/:companyId/bank_accounts",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-bank-accounts"
-        },
-        {
-          "method": "PUT",
-          "path": "/v1/companies/:companyId/bank_accounts/:bankAccountUuid/verify",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-bank-accounts-verify"
-        }
-      ],
-      "variables": [
-        "bankAccountUuid",
-        "companyId"
-      ]
-    },
     "CompanyManagement.BankAccountCard": {
       "endpoints": [
         {
@@ -2786,6 +2763,55 @@
         }
       ],
       "variables": [
+        "companyId"
+      ]
+    },
+    "CompanyManagement.BankAccountFlow": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/bank_accounts",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-bank-accounts"
+        }
+      ],
+      "variables": [
+        "companyId"
+      ]
+    },
+    "CompanyManagement.BankAccountDetail": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/bank_accounts",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-bank-accounts"
+        }
+      ],
+      "variables": [
+        "companyId"
+      ]
+    },
+    "CompanyManagement.BankAccountForm": {
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/companies/:companyId/bank_accounts",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-bank-accounts"
+        }
+      ],
+      "variables": [
+        "companyId"
+      ]
+    },
+    "CompanyManagement.BankAccountVerifyForm": {
+      "endpoints": [
+        {
+          "method": "PUT",
+          "path": "/v1/companies/:companyId/bank_accounts/:bankAccountUuid/verify",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-bank-accounts-verify"
+        }
+      ],
+      "variables": [
+        "bankAccountUuid",
         "companyId"
       ]
     },
@@ -3661,10 +3687,16 @@
     }
   },
   "flows": {
+    "CompanyManagement.BankAccountFlow": {
+      "blocks": [
+        "CompanyManagement.BankAccountDetail",
+        "CompanyOnboarding.BankAccount"
+      ]
+    },
     "CompanyManagement.DashboardFlow": {
       "blocks": [
-        "CompanyManagement.BankAccount",
         "CompanyManagement.BankAccountCard",
+        "CompanyManagement.BankAccountFlow",
         "CompanyManagement.CompanyForms",
         "CompanyManagement.CompanyFormsCard",
         "CompanyManagement.Dashboard",
