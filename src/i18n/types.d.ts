@@ -6635,6 +6635,8 @@ export namespace Translations {
     listLabel: string
     /** @defaultValue `"View"` */
     viewCta: string
+    /** @defaultValue `"View {{title}}"` */
+    viewCtaLabel: string
     columns: {
       /** @defaultValue `"Form"` */
       title: string
