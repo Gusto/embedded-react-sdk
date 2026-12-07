@@ -7,6 +7,7 @@ import type { BaseComponentInterface } from '@/components/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { ensureRequired } from '@/helpers/ensureRequired'
 import { useI18n } from '@/i18n'
+import type { ResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props for {@link StateTaxesFlow}.
@@ -15,10 +16,20 @@ import { useI18n } from '@/i18n'
  */
 export interface StateTaxesFlowProps extends Pick<
   BaseComponentInterface<'Company.StateTaxes'>,
-  'onEvent' | 'dictionary'
+  'onEvent'
 > {
   /** Identifier of the company whose state taxes are managed. */
   companyId: string
+  /**
+   * Translation overrides for the state list and the forms it opens, which read from the
+   * `Company.StateTaxes` namespace.
+   *
+   * @remarks
+   * The heading and description above the list belong to the management surface and live in the
+   * `Company.Management.StateTaxes` namespace, which this prop does not reach. Override them with
+   * the `dictionary` prop of {@link GustoProvider}.
+   */
+  dictionary?: ResourceDictionary<'Company.StateTaxes'>
 }
 
 /**
