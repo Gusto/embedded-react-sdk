@@ -7905,6 +7905,8 @@ export namespace Translations {
     cta: {
       /** @defaultValue `"Respond"` */
       respond: string
+      /** @defaultValue `"Respond to {{type}} request"` */
+      respondLabel: string
     }
   }
   /** Translation keys for the `InformationRequests` i18n namespace. */
