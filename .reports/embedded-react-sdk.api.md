@@ -3938,7 +3938,7 @@ interface InformationRequestsFlowProps extends Omit<BaseComponentInterface<'Info
 }
 
 // @public
-export interface InputProps extends Pick<InputHTMLAttributes<HTMLInputElement>, 'className' | 'id' | 'name' | 'placeholder' | 'type' | 'value' | 'onChange' | 'onBlur' | 'onFocus' | 'aria-describedby' | 'aria-labelledby' | 'aria-invalid' | 'min' | 'max' | 'maxLength'> {
+export interface InputProps extends Pick<InputHTMLAttributes<HTMLInputElement>, 'className' | 'id' | 'name' | 'placeholder' | 'type' | 'value' | 'onChange' | 'onBlur' | 'onFocus' | 'aria-describedby' | 'aria-labelledby' | 'aria-invalid' | 'autoComplete' | 'min' | 'max' | 'maxLength'> {
     adornmentEnd?: ReactNode;
     adornmentStart?: ReactNode;
     inputRef?: Ref<HTMLInputElement>;
@@ -6360,6 +6360,7 @@ export interface TextAreaProps extends SharedFieldLayoutProps, Pick<TextareaHTML
 
 // @public
 export interface TextInputHookFieldProps<TErrorCode extends string = never, TOptionalErrorCode extends string = never> extends BaseFieldProps {
+    autoComplete?: string;
     FieldComponent?: ComponentType<TextInputProps>;
     formHookResult?: FormHookResult;
     name: string;
@@ -6369,7 +6370,7 @@ export interface TextInputHookFieldProps<TErrorCode extends string = never, TOpt
 }
 
 // @public
-export interface TextInputProps extends SharedFieldLayoutProps, Pick<InputHTMLAttributes<HTMLInputElement>, 'name' | 'id' | 'placeholder' | 'className' | 'type' | 'min' | 'max' | 'maxLength'>, Pick<InputHTMLAttributes<HTMLInputElement>, 'aria-describedby' | 'aria-labelledby'> {
+export interface TextInputProps extends SharedFieldLayoutProps, Pick<InputHTMLAttributes<HTMLInputElement>, 'name' | 'id' | 'placeholder' | 'className' | 'type' | 'min' | 'max' | 'maxLength' | 'autoComplete'>, Pick<InputHTMLAttributes<HTMLInputElement>, 'aria-describedby' | 'aria-labelledby'> {
     adornmentEnd?: InputProps['adornmentEnd'];
     adornmentStart?: InputProps['adornmentStart'];
     inputRef?: Ref<HTMLInputElement>;

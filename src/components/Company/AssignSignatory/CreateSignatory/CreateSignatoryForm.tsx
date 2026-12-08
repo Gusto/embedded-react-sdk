@@ -35,18 +35,21 @@ export const CreateSignatoryForm = () => {
         <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
           <TextInputField
             name="firstName"
+            autoComplete="given-name"
             label={t('signatoryDetails.firstName')}
             isRequired
             errorMessage={t('validations.firstName')}
           />
           <TextInputField
             name="lastName"
+            autoComplete="family-name"
             label={t('signatoryDetails.lastName')}
             isRequired
             errorMessage={t('validations.lastName')}
           />
           <TextInputField
             name="email"
+            autoComplete="email"
             label={t('signatoryDetails.email')}
             isRequired
             errorMessage={t('validations.email')}
@@ -55,6 +58,7 @@ export const CreateSignatoryForm = () => {
           <TitleSelect />
           <TextInputField
             name="phone"
+            autoComplete="tel"
             label={t('signatoryDetails.phone')}
             isRequired
             errorMessage={t('validations.phone')}
@@ -88,13 +92,19 @@ export const CreateSignatoryForm = () => {
         <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
           <TextInputField
             name="street1"
+            autoComplete="address-line1"
             label={t('address.street1')}
             isRequired
             errorMessage={t('validations.address.street1')}
           />
-          <TextInputField name="street2" label={t('address.street2')} />
+          <TextInputField
+            name="street2"
+            autoComplete="address-line2"
+            label={t('address.street2')}
+          />
           <TextInputField
             name="city"
+            autoComplete="address-level2"
             label={t('address.city')}
             isRequired
             errorMessage={t('validations.address.city')}
@@ -112,6 +122,7 @@ export const CreateSignatoryForm = () => {
           />
           <TextInputField
             name="zip"
+            autoComplete="postal-code"
             label={t('address.zip')}
             isRequired
             errorMessage={t('validations.address.zip')}
