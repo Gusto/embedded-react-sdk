@@ -24,14 +24,18 @@ import { compensationTypeLabels, FlsaStatus, PAYROLL_PROCESSING_STATUS } from '@
 import { MS_PER_HOUR } from '@/helpers/dateFormatting'
 import { SDKInternalError } from '@/types/sdkError'
 import type { useDateFormatter } from '@/hooks/useDateFormatter'
-const hourlyPayMultipliers = new Map<string, number>([
-  [compensationTypeLabels.REGULAR_HOURS_NAME, 1],
-  [compensationTypeLabels.OVERTIME_NAME, 1.5],
-  [compensationTypeLabels.DOUBLE_OVERTIME_NAME, 2],
-])
-
-const getHourlyPayMultiplier = (name: string | undefined): number =>
-  hourlyPayMultipliers.get(name?.toLowerCase() ?? '') ?? 1
+const getHourlyPayMultiplier = (name: string | undefined): number => {
+  switch (name?.toLowerCase()) {
+    case compensationTypeLabels.REGULAR_HOURS_NAME:
+      return 1
+    case compensationTypeLabels.OVERTIME_NAME:
+      return 1.5
+    case compensationTypeLabels.DOUBLE_OVERTIME_NAME:
+      return 2
+    default:
+      return 1
+  }
+}
 
 /**
  * The compensation fields the payroll math helpers operate on.
