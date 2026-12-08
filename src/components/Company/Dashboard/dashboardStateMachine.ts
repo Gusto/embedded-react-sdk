@@ -279,7 +279,7 @@ export const dashboardStateMachine = {
     // several states, or schedules several rates, in one visit, so saves only
     // record the alert and it surfaces once the user leaves.
     // One management event stands in for both onboarding save events, translated by
-    // StateTaxesEditScreen.
+    // StateTaxesFlow.
     transition(
       componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
       'stateTaxes',

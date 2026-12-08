@@ -53,13 +53,10 @@ export {
   BankAccountVerifyForm,
   type BankAccountVerifyFormProps,
 } from '../BankAccount/BankAccountVerifyForm'
-export {
-  StateTaxes,
-  type StateTaxesProps,
-  type StateTaxesDictionary,
-  StateTaxesCard,
-  type StateTaxesCardProps,
-} from '../StateTaxes/management'
+export { StateTaxesCard, type StateTaxesCardProps } from '../StateTaxes/management/StateTaxesCard'
+export { StateTaxesFlow, type StateTaxesFlowProps } from '../StateTaxes/StateTaxesFlow'
+export { StateTaxesList, type StateTaxesListProps } from '../StateTaxes/StateTaxesList'
+export { StateTaxesForm, type StateTaxesFormProps } from '../StateTaxes/StateTaxesForm'
 export { TaxRateManagement, type TaxRateManagementProps } from '../StateTaxes/TaxRateManagement'
 export {
   TaxPaymentsCard,
@@ -71,12 +68,12 @@ export {
   type SignatoryEditFormProps,
 } from '../AssignSignatory/management/SignatoryEditForm'
 export {
-  CompanyForms,
-  type CompanyFormsProps,
-  type CompanyFormsDictionary,
   CompanyFormsCard,
   type CompanyFormsCardProps,
-} from '../DocumentSigner/management'
+} from '../DocumentSigner/management/CompanyFormsCard'
+export { CompanyFormsFlow, type CompanyFormsFlowProps } from '../DocumentSigner/CompanyFormsFlow'
+export { DocumentList, type DocumentListProps } from '../DocumentSigner/DocumentList'
+export { SignatureForm, type SignatureFormProps } from '../DocumentSigner/SignatureForm'
 export {
   Dashboard,
   DashboardFlow,

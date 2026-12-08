@@ -212,6 +212,39 @@ describe('dashboardStateMachine — federalTaxes', () => {
 })
 
 describe('dashboardStateMachine — companyForms', () => {
+  it('opens the forms spoke from the card with its own back header', () => {
+    const service = createService('index')
+    send(service, componentEvents.COMPANY_MANAGEMENT_COMPANY_FORMS_EDIT_REQUESTED)
+
+    expect(service.machine.current).toBe('companyForms')
+    expect(service.context.header).toMatchObject({
+      type: 'minimal',
+      back: { event: componentEvents.COMPANY_DASHBOARD_BACK },
+    })
+  })
+
+  it("ignores the flow's inner navigation events, which CompanyFormsFlow handles itself", () => {
+    // Opening a form, backing out of the signature form and changing the signatory all move
+    // between the flow's own screens. A transition on any of them here would eject the user from
+    // the spoke mid-review.
+    const service = createService()
+    send(service, componentEvents.COMPANY_VIEW_FORM_TO_SIGN)
+    send(service, componentEvents.COMPANY_SIGN_FORM_DONE)
+    send(service, componentEvents.COMPANY_SIGN_FORM_BACK)
+    send(service, componentEvents.COMPANY_FORM_EDIT_SIGNATORY)
+    send(service, componentEvents.CANCEL)
+
+    expect(service.machine.current).toBe('companyForms')
+  })
+
+  it('returns without an alert when nothing was signed during the visit', () => {
+    const service = createService()
+    send(service, componentEvents.COMPANY_DASHBOARD_BACK)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBeNull()
+  })
+
   it('stays on the forms spoke when the signatory is reassigned from inside it', () => {
     const service = createService()
     send(service, componentEvents.COMPANY_ASSIGN_SIGNATORY_DONE)
@@ -226,7 +259,7 @@ describe('dashboardStateMachine — companyForms', () => {
     expect(service.context.successAlert).toBe('formsSigned')
   })
 
-  it('ignores the onboarding signature event, which CompanyFormsEditScreen translates', () => {
+  it('ignores the onboarding signature event, which CompanyFormsFlow translates', () => {
     const service = createService()
     send(service, componentEvents.COMPANY_SIGN_FORM)
     send(service, componentEvents.COMPANY_DASHBOARD_BACK)
@@ -259,6 +292,28 @@ describe('dashboardStateMachine — signatory', () => {
 })
 
 describe('dashboardStateMachine — stateTaxes', () => {
+  it('opens the state taxes spoke from the card with its own back header', () => {
+    const service = createService('index')
+    send(service, componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED)
+
+    expect(service.machine.current).toBe('stateTaxes')
+    expect(service.context.header).toMatchObject({
+      type: 'minimal',
+      back: { event: componentEvents.COMPANY_DASHBOARD_BACK },
+    })
+  })
+
+  it("ignores the flow's inner navigation events, which StateTaxesFlow handles itself", () => {
+    // A state's requirements form and rate history both return to the flow's own list, so a
+    // CANCEL here would eject the user from the whole spoke whenever they backed out of one state.
+    const service = createService('stateTaxes')
+    send(service, componentEvents.COMPANY_STATE_TAX_EDIT)
+    send(service, componentEvents.COMPANY_STATE_TAX_MANAGE_RATES)
+    send(service, componentEvents.CANCEL)
+
+    expect(service.machine.current).toBe('stateTaxes')
+  })
+
   it('stays on the state taxes spoke as states are saved and rates scheduled', () => {
     const service = createService('stateTaxes')
     send(service, componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED)
@@ -273,7 +328,7 @@ describe('dashboardStateMachine — stateTaxes', () => {
     expect(service.context.successAlert).toBe('stateTaxesUpdated')
   })
 
-  it('ignores the onboarding save events, which StateTaxesEditScreen translates', () => {
+  it('ignores the onboarding save events, which StateTaxesFlow translates', () => {
     const service = createService('stateTaxes')
     send(service, componentEvents.COMPANY_STATE_TAX_UPDATED)
     send(service, componentEvents.COMPANY_STATE_TAX_RATE_SCHEDULED)
