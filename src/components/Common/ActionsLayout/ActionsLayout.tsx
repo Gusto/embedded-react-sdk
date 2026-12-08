@@ -13,6 +13,7 @@ export const ActionsLayout = ({ children, justifyContent = 'end' }: ActionsLayou
     <Grid
       gridTemplateColumns={{
         base: '1fr',
+        // eslint-disable-next-line @typescript-eslint/no-deprecated
         small: `repeat(${childrenArray.length}, max-content)`,
       }}
       justifyContent={justifyContent}

@@ -37,7 +37,7 @@ const fieldValidators = {
   street2: z.string(),
   city: z.string(),
   state: z.string(),
-  zip: z.string().regex(ZIP_REGEX, { message: ContractorAddressErrorCodes.INVALID_ZIP }),
+  zip: z.string().regex(ZIP_REGEX, { error: ContractorAddressErrorCodes.INVALID_ZIP }),
 }
 
 /**

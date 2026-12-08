@@ -160,7 +160,7 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
       .superRefine((data, ctx) => {
         if (!data.includeAllEmployees && data.selectedEmployeeUuids.length === 0) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['selectedEmployeeUuids'],
             message: tCreation('errors.noEmployeesSelected'),
           })

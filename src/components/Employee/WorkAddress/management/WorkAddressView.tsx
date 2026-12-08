@@ -425,6 +425,7 @@ export function WorkAddressView({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
+                  // eslint-disable-next-line @typescript-eslint/no-deprecated
                   small: '1fr',
                 }}
                 gap={20}
@@ -456,6 +457,7 @@ export function WorkAddressView({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
+                  // eslint-disable-next-line @typescript-eslint/no-deprecated
                   small: '1fr',
                 }}
                 gap={20}

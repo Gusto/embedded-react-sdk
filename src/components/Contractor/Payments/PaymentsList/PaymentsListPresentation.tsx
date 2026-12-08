@@ -141,11 +141,13 @@ export const PaymentsListPresentation = ({
       <Flex
         flexDirection={{
           base: 'column',
+          // eslint-disable-next-line @typescript-eslint/no-deprecated
           small: 'row',
         }}
         gap={16}
         alignItems={{
           base: 'stretch',
+          // eslint-disable-next-line @typescript-eslint/no-deprecated
           small: 'center',
         }}
         justifyContent="space-between"

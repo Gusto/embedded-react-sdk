@@ -152,13 +152,13 @@ function validateFlsaRules(data: CompensationFormData, ctx: z.RefinementCtx) {
       yearlyRate(rate, paymentUnit) < FLSA_OVERTIME_SALARY_LIMIT
     ) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['rate'],
         message: CompensationErrorCodes.RATE_EXEMPT_THRESHOLD,
       })
     } else if (rate < 1) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['rate'],
         message: CompensationErrorCodes.RATE_MINIMUM,
       })
@@ -166,14 +166,14 @@ function validateFlsaRules(data: CompensationFormData, ctx: z.RefinementCtx) {
   } else if (flsaStatus === FlsaStatus.OWNER) {
     if (paymentUnit !== PAY_PERIODS.PAYCHECK) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['paymentUnit'],
         message: CompensationErrorCodes.PAYMENT_UNIT_OWNER,
       })
     }
     if (rate < 1) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['rate'],
         message: CompensationErrorCodes.RATE_MINIMUM,
       })
@@ -184,14 +184,14 @@ function validateFlsaRules(data: CompensationFormData, ctx: z.RefinementCtx) {
   ) {
     if (paymentUnit !== PAY_PERIODS.YEAR) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['paymentUnit'],
         message: CompensationErrorCodes.PAYMENT_UNIT_COMMISSION,
       })
     }
     if (rate !== 0) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['rate'],
         message: CompensationErrorCodes.RATE_COMMISSION_ZERO,
       })
@@ -311,7 +311,7 @@ export function createCompensationSchema(options: CompensationSchemaOptions = {}
         (mode === 'create' || minEffectiveDate)
       ) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['effectiveDate'],
           message: CompensationErrorCodes.EFFECTIVE_DATE_BEFORE_HIRE,
         })
@@ -321,7 +321,7 @@ export function createCompensationSchema(options: CompensationSchemaOptions = {}
       // CompensationSchemaOptions.minEffectiveDate for details).
       if (minEffectiveDate && data.effectiveDate && data.effectiveDate < minEffectiveDate) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['effectiveDate'],
           message: CompensationErrorCodes.EFFECTIVE_DATE_BEFORE_MIN,
         })

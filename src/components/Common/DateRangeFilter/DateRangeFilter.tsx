@@ -1,10 +1,10 @@
 import { useState, useRef, useCallback, useMemo } from 'react'
 import { Dialog, Popover } from 'react-aria-components'
 import styles from './DateRangeFilter.module.scss'
+import { OverlayPortalProvider } from '@/components/Common/UI/hooks/OverlayPortalProvider'
 import type { DateRange } from '@/components/Common/UI/DateRangePicker/DateRangePickerTypes'
 import { Flex } from '@/components/Common/Flex/Flex'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useTheme } from '@/contexts/ThemeProvider'
 import FilterFunnelIcon from '@/assets/icons/filter-funnel.svg?react'
 
 const formatFilterDate = (date: Date): string =>
@@ -45,8 +45,6 @@ export const DateRangeFilter = ({
   minStartDate,
 }: DateRangeFilterProps) => {
   const { Button, DateRangePicker } = useComponentContext()
-  const { container } = useTheme()
-
   const [isOpen, setIsOpen] = useState(false)
   const [draftRange, setDraftRange] = useState<DateRange | null>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -108,48 +106,49 @@ export const DateRangeFilter = ({
     <>
       {triggerButton}
 
-      <Popover
-        UNSTABLE_portalContainer={container.current ?? undefined}
-        isOpen={isOpen}
-        onOpenChange={open => {
-          if (!open) handleClose()
-        }}
-        triggerRef={triggerRef}
-        placement="bottom end"
-        offset={8}
-        shouldUpdatePosition
-      >
-        <Dialog className={styles.dialog} aria-label={selectDatesLabel}>
-          <div className={styles.popoverContent}>
-            <DateRangePicker
-              label={`${startDateLabel} – ${endDateLabel}`}
-              shouldVisuallyHideLabel
-              value={draftRange}
-              onChange={handleRangeChange}
-              startDateLabel={startDateLabel}
-              endDateLabel={endDateLabel}
-              minValue={minStartDate}
-              maxValue={maxEndDate}
-            />
-          </div>
+      <OverlayPortalProvider>
+        <Popover
+          isOpen={isOpen}
+          onOpenChange={open => {
+            if (!open) handleClose()
+          }}
+          triggerRef={triggerRef}
+          placement="bottom end"
+          offset={8}
+          shouldUpdatePosition
+        >
+          <Dialog className={styles.dialog} aria-label={selectDatesLabel}>
+            <div className={styles.popoverContent}>
+              <DateRangePicker
+                label={`${startDateLabel} – ${endDateLabel}`}
+                shouldVisuallyHideLabel
+                value={draftRange}
+                onChange={handleRangeChange}
+                startDateLabel={startDateLabel}
+                endDateLabel={endDateLabel}
+                minValue={minStartDate}
+                maxValue={maxEndDate}
+              />
+            </div>
 
-          <div className={styles.popoverFooter}>
-            <Flex gap={8} justifyContent="space-between">
-              <Button variant="tertiary" onClick={handleReset}>
-                {resetLabel}
-              </Button>
-              <Flex gap={8} justifyContent="flex-end">
-                <Button variant="secondary" onClick={handleClose}>
-                  {cancelLabel}
+            <div className={styles.popoverFooter}>
+              <Flex gap={8} justifyContent="space-between">
+                <Button variant="tertiary" onClick={handleReset}>
+                  {resetLabel}
                 </Button>
-                <Button variant="primary" onClick={handleApply}>
-                  {applyLabel}
-                </Button>
+                <Flex gap={8} justifyContent="flex-end">
+                  <Button variant="secondary" onClick={handleClose}>
+                    {cancelLabel}
+                  </Button>
+                  <Button variant="primary" onClick={handleApply}>
+                    {applyLabel}
+                  </Button>
+                </Flex>
               </Flex>
-            </Flex>
-          </div>
-        </Dialog>
-      </Popover>
+            </div>
+          </Dialog>
+        </Popover>
+      </OverlayPortalProvider>
     </>
   )
 }

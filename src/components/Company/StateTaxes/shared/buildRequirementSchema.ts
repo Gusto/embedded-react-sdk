@@ -56,7 +56,7 @@ export function buildRequirementSchema(
           .string()
           .optional()
           .refine(val => !val || oneOfValues.includes(val), {
-            message: t('validations.oneOf', { values: oneOfValues.join(', ') }),
+            error: t('validations.oneOf', { values: oneOfValues.join(', ') }),
           })
       } else if (isPercentField && validation.type === 'min_max') {
         const min = validation.min !== undefined ? Number(validation.min) : undefined
@@ -72,12 +72,12 @@ export function buildRequirementSchema(
             if (Number.isNaN(num)) return
             if (min !== undefined && num < min) {
               ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 message: t('validations.minValue', { min: Number((min * 100).toFixed(4)) }),
               })
             } else if (max !== undefined && num > max) {
               ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 message: t('validations.maxValue', { max: Number((max * 100).toFixed(4)) }),
               })
             }

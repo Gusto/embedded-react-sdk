@@ -45,10 +45,10 @@ export type ContractorAccountType = (typeof ACCOUNT_TYPES)[number]
 const fieldValidators = {
   name: z.string(),
   routingNumber: z.string().regex(ROUTING_NUMBER_REGEX, {
-    message: ContractorBankAccountErrorCodes.INVALID_ROUTING_NUMBER,
+    error: ContractorBankAccountErrorCodes.INVALID_ROUTING_NUMBER,
   }),
   accountNumber: z.string().regex(ACCOUNT_NUMBER_REGEX, {
-    message: ContractorBankAccountErrorCodes.INVALID_ACCOUNT_NUMBER,
+    error: ContractorBankAccountErrorCodes.INVALID_ACCOUNT_NUMBER,
   }),
   accountType: z.enum(ACCOUNT_TYPES),
 }
@@ -120,7 +120,7 @@ export function createContractorBankAccountSchema(
     ? z
         .string()
         .refine(value => value === existingAccountNumberMask || ACCOUNT_NUMBER_REGEX.test(value), {
-          message: ContractorBankAccountErrorCodes.INVALID_ACCOUNT_NUMBER,
+          error: ContractorBankAccountErrorCodes.INVALID_ACCOUNT_NUMBER,
         })
     : fieldValidators.accountNumber
 

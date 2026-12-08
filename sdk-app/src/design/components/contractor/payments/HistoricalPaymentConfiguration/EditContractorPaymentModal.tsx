@@ -111,7 +111,14 @@ export function EditContractorPaymentModal({
 
             <Flex flexDirection="column" gap={16}>
               <Components.Heading as="h3">Additional earnings</Components.Heading>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [200, 200] }} gap={16}>
+              <Grid
+                gridTemplateColumns={{
+                  base: '1fr',
+                  // eslint-disable-next-line @typescript-eslint/no-deprecated
+                  small: [200, 200],
+                }}
+                gap={16}
+              >
                 {wageType === 'Hourly' && (
                   <NumberInputField min={0} name="bonus" label="Bonus" format="currency" />
                 )}

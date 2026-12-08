@@ -176,8 +176,16 @@ function ProfileEditFormRoot({
             ) : (
               <>
                 <Grid
-                  gap={{ base: 20, small: 8 }}
-                  gridTemplateColumns={{ base: '1fr', small: ['1fr', 200] }}
+                  gap={{
+                    base: 20,
+                    // eslint-disable-next-line @typescript-eslint/no-deprecated
+                    small: 8,
+                  }}
+                  gridTemplateColumns={{
+                    base: '1fr',
+                    // eslint-disable-next-line @typescript-eslint/no-deprecated
+                    small: ['1fr', 200],
+                  }}
                 >
                   {Fields.FirstName && (
                     <Fields.FirstName

@@ -49,13 +49,13 @@ const schema = z
     if (needsDay1) {
       if (data.day1 == null) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['day1'],
           message: 'First pay day of the month is required',
         })
       } else if (data.day1 < 1 || data.day1 > 31) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['day1'],
           message: 'Must be between 1 and 31',
         })
@@ -64,13 +64,13 @@ const schema = z
     if (needsDay2) {
       if (data.day2 == null) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['day2'],
           message: 'Last pay day of the month is required',
         })
       } else if (data.day2 < 1 || data.day2 > 31) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['day2'],
           message: 'Must be between 1 and 31',
         })
@@ -257,7 +257,14 @@ export function PayScheduleForm({
       <Components.Heading as="h2">
         {isEdit ? 'Edit pay schedule' : 'Add pay schedule'}
       </Components.Heading>
-      <Grid gap={32} gridTemplateColumns={{ base: '1fr', small: '1fr 1fr' }}>
+      <Grid
+        gap={32}
+        gridTemplateColumns={{
+          base: '1fr',
+          // eslint-disable-next-line @typescript-eslint/no-deprecated
+          small: '1fr 1fr',
+        }}
+      >
         <Flex flexDirection="column" gap={20} alignItems="stretch">
           <Controller
             control={control}

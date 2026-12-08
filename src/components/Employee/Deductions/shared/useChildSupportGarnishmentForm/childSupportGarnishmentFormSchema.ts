@@ -81,7 +81,7 @@ const fieldValidators = {
   // Currency cap on the pay-period — required, ≥ 0.
   payPeriodMaximum: z.preprocess(
     coerceNaN(0),
-    z.number().min(0, { message: ChildSupportGarnishmentFormErrorCodes.NEGATIVE_AMOUNT }),
+    z.number().min(0, { error: ChildSupportGarnishmentFormErrorCodes.NEGATIVE_AMOUNT }),
   ),
   // Percentage of paycheck, 0-100. Required.
   amount: z.preprocess(
@@ -89,10 +89,10 @@ const fieldValidators = {
     z
       .number()
       .min(PERCENT_MIN, {
-        message: ChildSupportGarnishmentFormErrorCodes.PERCENT_OUT_OF_RANGE,
+        error: ChildSupportGarnishmentFormErrorCodes.PERCENT_OUT_OF_RANGE,
       })
       .max(PERCENT_MAX, {
-        message: ChildSupportGarnishmentFormErrorCodes.PERCENT_OUT_OF_RANGE,
+        error: ChildSupportGarnishmentFormErrorCodes.PERCENT_OUT_OF_RANGE,
       }),
   ),
   paymentPeriod: z.enum(PaymentPeriod),

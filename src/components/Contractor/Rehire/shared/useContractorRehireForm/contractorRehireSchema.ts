@@ -98,7 +98,7 @@ export function createContractorRehireSchema(options: ContractorRehireSchemaOpti
     superRefine: (data, ctx) => {
       if (minStartDate && data.startDate && data.startDate < minStartDate) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['startDate'],
           message: ContractorRehireErrorCodes.START_DATE_BEFORE_MIN,
         })

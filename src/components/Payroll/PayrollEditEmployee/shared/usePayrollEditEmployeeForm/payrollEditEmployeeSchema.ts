@@ -46,7 +46,7 @@ const NON_NEGATIVE = /^\d+(\.\d+)?$/
 // provided" — see the submit rule), but any provided value must be a valid,
 // non-negative number.
 const nonNegativeAmount = z.string().refine(value => value === '' || NON_NEGATIVE.test(value), {
-  message: PayrollEditEmployeeErrorCodes.NEGATIVE_AMOUNT,
+  error: PayrollEditEmployeeErrorCodes.NEGATIVE_AMOUNT,
 })
 
 /**
@@ -60,7 +60,7 @@ export const MAX_HOURS = 99_999
 
 const nonNegativeHours = nonNegativeAmount.refine(
   value => value === '' || Number(value) <= MAX_HOURS,
-  { message: PayrollEditEmployeeErrorCodes.MAX_HOURS },
+  { error: PayrollEditEmployeeErrorCodes.MAX_HOURS },
 )
 
 // Committed reimbursement rows are presentational passthrough: they hold data
@@ -97,10 +97,10 @@ export const reimbursementDraftSchema = z.object({
   amount: z
     .string()
     .refine(value => parseFloat(value) > 0, {
-      message: PayrollEditEmployeeErrorCodes.REIMBURSEMENT_AMOUNT,
+      error: PayrollEditEmployeeErrorCodes.REIMBURSEMENT_AMOUNT,
     })
     .refine(value => parseFloat(value) <= MAX_REIMBURSEMENT_AMOUNT, {
-      message: PayrollEditEmployeeErrorCodes.MAX_REIMBURSEMENT_AMOUNT,
+      error: PayrollEditEmployeeErrorCodes.MAX_REIMBURSEMENT_AMOUNT,
     }),
 })
 
@@ -122,7 +122,7 @@ function addRequiredWorkweekIssues(
       for (const [workweekStart, value] of entries) {
         if (value === '') {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: PayrollEditEmployeeErrorCodes.REQUIRED_WORKWEEK,
             path: [sectionKey, jobUuid, name, workweekStart],
           })

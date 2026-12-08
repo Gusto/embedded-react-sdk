@@ -26,7 +26,12 @@ describe('Contractor Landing', () => {
     server.use(http.get(`${API_BASE_URL}/v1/companies/:company_id`, companyResolver))
 
     renderWithProviders(
-      <Landing contractorId={CONTRACTOR_ID} companyId={COMPANY_ID} onEvent={vi.fn()} />,
+      <Landing
+        contractorId={CONTRACTOR_ID}
+        // eslint-disable-next-line @typescript-eslint/no-deprecated
+        companyId={COMPANY_ID}
+        onEvent={vi.fn()}
+      />,
     )
 
     await waitFor(() => {

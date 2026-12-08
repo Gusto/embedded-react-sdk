@@ -40,10 +40,10 @@ const PrintChecksFormSchema = z.discriminatedUnion('printingFormat', [
   z.object({
     printingFormat: z.literal(PrintingFormat.Bottom),
     startingCheckNumber: z
-      .number({ message: 'invalidStartingCheckNumber' })
-      .int({ message: 'invalidStartingCheckNumber' })
-      .nonnegative({ message: 'invalidStartingCheckNumber' })
-      .lt(10_000_000_000, { message: 'invalidStartingCheckNumber' })
+      .number({ error: 'invalidStartingCheckNumber' })
+      .int({ error: 'invalidStartingCheckNumber' })
+      .nonnegative({ error: 'invalidStartingCheckNumber' })
+      .lt(10_000_000_000, { error: 'invalidStartingCheckNumber' })
       .or(z.nan().transform(() => undefined))
       .optional(),
   }),

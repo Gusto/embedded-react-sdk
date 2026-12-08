@@ -42,17 +42,17 @@ const fieldValidators = {
   // so the form value stays a number end-to-end (input === output).
   amount: z.preprocess(
     coerceNaN(0),
-    z.number().min(0, { message: DeductionFormErrorCodes.NEGATIVE_AMOUNT }),
+    z.number().min(0, { error: DeductionFormErrorCodes.NEGATIVE_AMOUNT }),
   ),
   // Optional caps. The hook drops them to `null` on the wire when 0 — matches
   // the legacy DeductionSchema's "0 means no cap" behavior.
   totalAmount: z.preprocess(
     coerceNaN(0),
-    z.number().min(0, { message: DeductionFormErrorCodes.NEGATIVE_AMOUNT }),
+    z.number().min(0, { error: DeductionFormErrorCodes.NEGATIVE_AMOUNT }),
   ),
   annualMaximum: z.preprocess(
     coerceNaN(0),
-    z.number().min(0, { message: DeductionFormErrorCodes.NEGATIVE_AMOUNT }),
+    z.number().min(0, { error: DeductionFormErrorCodes.NEGATIVE_AMOUNT }),
   ),
   // Only used when `courtOrdered: true` — see `excludeFields` below.
   garnishmentType: z.enum(GarnishmentType),

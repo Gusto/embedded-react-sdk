@@ -89,10 +89,10 @@ const DraftReimbursementSchema = z.object({
         const num = parseFloat(val)
         return !Number.isNaN(num) && num > 0
       },
-      { message: 'validations.reimbursementAmount' },
+      { error: 'validations.reimbursementAmount' },
     )
     .refine(val => parseFloat(val) <= MAX_REIMBURSEMENT_AMOUNT, {
-      message: 'validations.maxReimbursementAmount',
+      error: 'validations.maxReimbursementAmount',
     }),
 })
 
@@ -104,7 +104,7 @@ const DraftReimbursementSchema = z.object({
 const nonNegativeAmountSchema = z
   .string()
   .optional()
-  .refine(val => !val || parseFloat(val) >= 0, { message: 'validations.negativeAmount' })
+  .refine(val => !val || parseFloat(val) >= 0, { error: 'validations.negativeAmount' })
 
 // Mirrors the server's fixed hours cap (draft_payrolls' MAX_HOURS) so an
 // over-limit value is caught inline instead of round-tripping to a 422.
@@ -113,7 +113,7 @@ const MAX_HOURS = 99_999
 const hoursAmountSchema = z
   .string()
   .optional()
-  .refine(val => !val || parseFloat(val) <= MAX_HOURS, { message: 'validations.maxHours' })
+  .refine(val => !val || parseFloat(val) <= MAX_HOURS, { error: 'validations.maxHours' })
 
 const PayrollEditEmployeeFormSchema = z.object({
   hourlyCompensations: z.record(z.string(), z.record(z.string(), hoursAmountSchema)),
@@ -700,7 +700,14 @@ export const PayrollEditEmployeePresentation = ({
                       {hourlyJob.title}
                     </Heading>
                   )}
-                  <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+                  <Grid
+                    gridTemplateColumns={{
+                      base: '1fr',
+                      // eslint-disable-next-line @typescript-eslint/no-deprecated
+                      small: [320, 320],
+                    }}
+                    gap={20}
+                  >
                     {HOURS_COMPENSATION_NAMES.map(compensationName => {
                       const employeeHourlyCompensation = findMatchingCompensation(
                         hourlyJob.uuid,
@@ -772,7 +779,14 @@ export const PayrollEditEmployeePresentation = ({
                 </Heading>
                 <Text variant="supporting">{t('finalPayoutDescription')}</Text>
               </Flex>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+              <Grid
+                gridTemplateColumns={{
+                  base: '1fr',
+                  // eslint-disable-next-line @typescript-eslint/no-deprecated
+                  small: [320, 320],
+                }}
+                gap={20}
+              >
                 {timeOff.map(timeOffEntry => (
                   <PayoutTimeOffField
                     key={`payout-${timeOffEntry.name}`}
@@ -789,7 +803,12 @@ export const PayrollEditEmployeePresentation = ({
                 {t('additionalEarningsTitle')}
               </Heading>
               <Grid
-                gridTemplateColumns={{ base: '1fr', small: [320, 320], large: [320, 320, 320] }}
+                gridTemplateColumns={{
+                  base: '1fr',
+                  // eslint-disable-next-line @typescript-eslint/no-deprecated
+                  small: [320, 320],
+                  large: [320, 320, 320],
+                }}
                 gap={20}
               >
                 {additionalEarnings.map(fixedCompensation => (
@@ -814,7 +833,14 @@ export const PayrollEditEmployeePresentation = ({
               <Heading as="h2" styledAs="h4">
                 {t('reimbursementTitle')}
               </Heading>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+              <Grid
+                gridTemplateColumns={{
+                  base: '1fr',
+                  // eslint-disable-next-line @typescript-eslint/no-deprecated
+                  small: [320, 320],
+                }}
+                gap={20}
+              >
                 <TextInputField
                   type="number"
                   min={0}
@@ -838,7 +864,14 @@ export const PayrollEditEmployeePresentation = ({
               {isAddingReimbursement ? (
                 <FormProvider {...draftForm}>
                   <Flex flexDirection="column" gap={12}>
-                    <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+                    <Grid
+                      gridTemplateColumns={{
+                        base: '1fr',
+                        // eslint-disable-next-line @typescript-eslint/no-deprecated
+                        small: [320, 320],
+                      }}
+                      gap={20}
+                    >
                       <TextInputField
                         name="description"
                         label={t('reimbursementDescriptionLabel')}

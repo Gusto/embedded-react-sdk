@@ -946,7 +946,14 @@ export const PayrollEditEmployeePresentation = ({
           {showLegacyReimbursementField && (
             <div className={styles.fieldGroup}>
               <Heading as="h4">{t('reimbursementTitle')}</Heading>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+              <Grid
+                gridTemplateColumns={{
+                  base: '1fr',
+                  // eslint-disable-next-line @typescript-eslint/no-deprecated
+                  small: [320, 320],
+                }}
+                gap={20}
+              >
                 <TextInputField
                   type="number"
                   min={0}
@@ -1013,7 +1020,14 @@ export const PayrollEditEmployeePresentation = ({
               })}
               {isAddingReimbursement ? (
                 <Flex flexDirection="column" gap={12}>
-                  <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+                  <Grid
+                    gridTemplateColumns={{
+                      base: '1fr',
+                      // eslint-disable-next-line @typescript-eslint/no-deprecated
+                      small: [320, 320],
+                    }}
+                    gap={20}
+                  >
                     <TextInput
                       name="newReimbursementDescription"
                       label={t('reimbursementDescriptionLabel')}

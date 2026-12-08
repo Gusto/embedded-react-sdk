@@ -24,7 +24,7 @@ export const generateEmploymentEligibilitySchema = (hasDocumentNumber?: boolean 
     .superRefine((data, ctx) => {
       if (!data.authorizationStatus) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'Authorization status is required',
           path: ['authorizationStatus'],
         })
@@ -34,14 +34,14 @@ export const generateEmploymentEligibilitySchema = (hasDocumentNumber?: boolean 
         if (!data.documentNumber) {
           if (!hasDocumentNumber) {
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               message: 'Document number is required',
               path: ['documentNumber'],
             })
           }
         } else if (!isValidUscisNumber(data.documentNumber)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Enter a 7-9 digit USCIS number or A-Number (e.g. A123456789)',
             path: ['documentNumber'],
           })
@@ -50,7 +50,7 @@ export const generateEmploymentEligibilitySchema = (hasDocumentNumber?: boolean 
       if (data.authorizationStatus === 'alien') {
         if (!data.documentType) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Authorization document is required',
             path: ['documentType'],
           })
@@ -58,7 +58,7 @@ export const generateEmploymentEligibilitySchema = (hasDocumentNumber?: boolean 
         if (!data.documentNumber) {
           if (!hasDocumentNumber) {
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               message: 'Document number is required',
               path: ['documentNumber'],
             })
@@ -68,20 +68,20 @@ export const generateEmploymentEligibilitySchema = (hasDocumentNumber?: boolean 
           !isValidUscisNumber(data.documentNumber)
         ) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Enter a 7-9 digit USCIS number or A-Number (e.g. A123456789)',
             path: ['documentNumber'],
           })
         } else if (data.documentType === 'form_i94' && !isValidI94Number(data.documentNumber)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Enter a valid 11-character Form I-94 admission number',
             path: ['documentNumber'],
           })
         }
         if (data.documentType === 'foreign_passport' && !data.country) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Country of issuance is required',
             path: ['country'],
           })

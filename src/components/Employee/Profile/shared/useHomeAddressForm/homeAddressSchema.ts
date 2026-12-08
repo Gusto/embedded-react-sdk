@@ -36,7 +36,7 @@ const fieldValidators = {
   street2: z.string(),
   city: z.string(),
   state: z.string(),
-  zip: z.string().regex(ZIP_REGEX, { message: HomeAddressErrorCodes.INVALID_ZIP }),
+  zip: z.string().regex(ZIP_REGEX, { error: HomeAddressErrorCodes.INVALID_ZIP }),
   courtesyWithholding: z.boolean(),
   effectiveDate: z.iso.date({ error: () => HomeAddressErrorCodes.REQUIRED }),
 }

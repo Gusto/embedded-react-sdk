@@ -74,7 +74,7 @@ const fieldValidators = {
    * value left untouched (empty) is valid — the server keeps the SSN on file.
    */
   ssn: z.string().refine(v => v === NOT_APPLICABLE_VALUE || SSN_REGEX.test(v.replace(/\D/g, '')), {
-    message: ContractorSignatureFormErrorCodes.INVALID_SSN,
+    error: ContractorSignatureFormErrorCodes.INVALID_SSN,
   }),
   /**
    * Employer Identification Number. Accepts a formatted EIN (`NN-NNNNNNN`) or the
@@ -82,7 +82,7 @@ const fieldValidators = {
    * value left untouched (empty) is valid — the server keeps the EIN on file.
    */
   ein: z.string().refine(v => v === NOT_APPLICABLE_VALUE || EIN_REGEX.test(normalizeEin(v)), {
-    message: ContractorSignatureFormErrorCodes.INVALID_EIN,
+    error: ContractorSignatureFormErrorCodes.INVALID_EIN,
   }),
   /** Typed signature. */
   signatureText: z.string(),
@@ -187,7 +187,7 @@ export function createContractorSignatureFormSchema({
     superRefine: (data, ctx) => {
       if (!data.agree) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['agree'],
           message: ContractorSignatureFormErrorCodes.AGREE_REQUIRED,
         })

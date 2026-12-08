@@ -157,7 +157,14 @@ const ReimbursementsSection = ({
       )}
       {isAdding ? (
         <Flex flexDirection="column" gap={12}>
-          <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+          <Grid
+            gridTemplateColumns={{
+              base: '1fr',
+              // eslint-disable-next-line @typescript-eslint/no-deprecated
+              small: [320, 320],
+            }}
+            gap={20}
+          >
             <Description
               label={t('reimbursementDescriptionLabel')}
               placeholder={t('reimbursementDescriptionPlaceholder')}
