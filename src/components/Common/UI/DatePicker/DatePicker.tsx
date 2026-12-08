@@ -12,7 +12,6 @@ import {
   Popover,
   type DateValue,
 } from 'react-aria-components'
-import { useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { parseDate, type CalendarDate } from '@internationalized/date'
@@ -91,18 +90,7 @@ export const DatePicker = ({
   // Convert JavaScript Date to DateValue for internal use
   // Format the date as YYYY-MM-DD for parseDate
   const formattedDate = value ? formatDateToStringDate(value) : ''
-  const lastEmittedDate = useRef(formattedDate)
-  const [previousFormattedDate, setPreviousFormattedDate] = useState(formattedDate)
-  const [internalValue, setInternalValue] = useState<DateValue | null>(() =>
-    formattedDate ? parseDate(formattedDate) : null,
-  )
-
-  if (formattedDate !== previousFormattedDate) {
-    setPreviousFormattedDate(formattedDate)
-    if (formattedDate || formattedDate !== lastEmittedDate.current) {
-      setInternalValue(formattedDate ? parseDate(formattedDate) : null)
-    }
-  }
+  const internalValue = formattedDate ? parseDate(formattedDate) : null
 
   // Convert date constraint props to react-aria DateValue format
   const minValue = minDate ? dateToCalendarDate(minDate) : undefined
@@ -116,19 +104,8 @@ export const DatePicker = ({
 
   // Handle internal onChange to convert DateValue back to Date
   const handleChange = (dateValue: DateValue | null) => {
-    const nextDate = calendarDateValueToDate(dateValue)
-    lastEmittedDate.current = nextDate ? formatDateToStringDate(nextDate) || '' : ''
-    onChange?.(nextDate)
-  }
-
-  const handleIncompleteInput = (event: KeyboardEvent<HTMLElement>) => {
-    if (
-      (event.key === 'Backspace' || event.key === 'Delete') &&
-      event.currentTarget.querySelector('[data-placeholder]') &&
-      lastEmittedDate.current
-    ) {
-      lastEmittedDate.current = ''
-      onChange?.(null)
+    if (onChange) {
+      onChange(calendarDateValueToDate(dateValue))
     }
   }
 
@@ -158,7 +135,7 @@ export const DatePicker = ({
           isDateUnavailable={isDateUnavailable}
           {...props}
         >
-          <Group onKeyUp={handleIncompleteInput}>
+          <Group>
             <DateInput ref={inputRef}>{segment => <DateSegment segment={segment} />}</DateInput>
 
             <div className={styles.icons}>

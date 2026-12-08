@@ -1,6 +1,5 @@
 import { screen, fireEvent, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useState } from 'react'
 import { vi, describe, test, expect, beforeEach, it } from 'vitest'
 import { DatePicker } from './DatePicker'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
@@ -139,67 +138,6 @@ describe('DatePicker Component', () => {
     const testId = 'test-date-picker'
     renderDatePicker({ 'data-testid': testId })
     expect(screen.getByTestId(testId)).toBeInTheDocument()
-  })
-
-  it('preserves partial input and accepts externally reset values', async () => {
-    function ControlledDatePicker() {
-      const [value, setValue] = useState<Date | null>(new Date(2026, 5, 15))
-      return (
-        <>
-          <DatePicker label="Controlled date" value={value} onChange={setValue} />
-          <output>{value ? String(value.getDate()) : 'Incomplete date'}</output>
-          <button
-            onClick={() => {
-              setValue(new Date(2027, 6, 20))
-            }}
-          >
-            Reset date
-          </button>
-          <button
-            onClick={() => {
-              setValue(null)
-            }}
-          >
-            Clear date
-          </button>
-        </>
-      )
-    }
-
-    renderWithProviders(<ControlledDatePicker />)
-    const field = screen.getByRole('group', { name: 'Controlled date' })
-    const day = within(field).getByRole('spinbutton', { name: /day/i })
-    await user.click(day)
-    await user.keyboard('{Backspace}{Backspace}{Tab}')
-    expect(screen.getByText('Incomplete date')).toBeInTheDocument()
-    expect(within(field).getByRole('spinbutton', { name: /month/i })).toHaveAttribute(
-      'aria-valuenow',
-      '6',
-    )
-    expect(within(field).getByRole('spinbutton', { name: /year/i })).toHaveAttribute(
-      'aria-valuenow',
-      '2026',
-    )
-
-    await user.click(day)
-    await user.keyboard('8{Tab}')
-    expect(screen.getByRole('status')).toHaveTextContent('8')
-
-    await user.click(screen.getByRole('button', { name: 'Reset date' }))
-    expect(day).toHaveAttribute('aria-valuenow', '20')
-    expect(within(field).getByRole('spinbutton', { name: /month/i })).toHaveAttribute(
-      'aria-valuenow',
-      '7',
-    )
-    expect(within(field).getByRole('spinbutton', { name: /year/i })).toHaveAttribute(
-      'aria-valuenow',
-      '2027',
-    )
-
-    await user.click(screen.getByRole('button', { name: 'Clear date' }))
-    for (const segment of within(field).getAllByRole('spinbutton')) {
-      expect(segment).toHaveAttribute('data-placeholder', 'true')
-    }
   })
 
   describe('value and onChange', () => {
