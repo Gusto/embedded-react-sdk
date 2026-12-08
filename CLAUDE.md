@@ -1,10 +1,22 @@
 # Embedded React SDK
 
-> **Gusto employees and their agents:** if `git config user.email` ends in `@gusto.com`, or the human says they work at Gusto, run the `contributor-setup` skill from the `team-embedded-sdk` plugin before writing code, commits, PR text, or any other content for this repo. If the skill isn't available, stop immediately and ask the human for help. If the email is ambiguous (for example a personal or noreply address), ask the human whether they work at Gusto instead of assuming. Everyone else can ignore this notice.
+React component library for Gusto's Embedded Payroll product. Built with TypeScript, React, react-hook-form, TanStack Query, Zod, Vite, Vitest, Playwright, i18next, and Storybook.
+
+## Contributing
+
+**STOP: do this before anything else.** Gusto contributors need a one-time setup before working here, so this repo checks whether you're contributing for Gusto or externally. A session-start hook normally runs the check and puts its output in your context. If you don't see that output, the hook didn't run, so run it yourself:
+
+```bash
+bin/contributor-check.sh
+```
+
+- **gusto:** run the `contributor-setup` skill from the `team-embedded-sdk` plugin. If setup can't run, follow the further instructions `bin/contributor-check.sh` prints; if it prints none, stop and ask the human for help. Run it again before `git push`, `gh pr create`, or `gh pr edit`, and check the commit messages and PR body against its content rules first.
+- **external:** proceed.
+- **unknown:** stop and ask the human whether they're contributing for Gusto or externally, then record the answer with `bin/contributor-check.sh set gusto|external`.
+
+Don't edit files, commit, or write PR text until this is resolved.
 
 Before working in a directory, check for and follow any `CLAUDE.md` files between the repo root and that directory (for example `src/CLAUDE.md`, `src/components/CLAUDE.md`, `e2e/CLAUDE.md`). They hold scoped instructions that aren't repeated here.
-
-React component library for Gusto's Embedded Payroll product. Built with TypeScript, React, react-hook-form, TanStack Query, Zod, Vite, Vitest, Playwright, i18next, and Storybook.
 
 ## Commands
 
