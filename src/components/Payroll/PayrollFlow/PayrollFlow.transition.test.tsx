@@ -101,7 +101,7 @@ describe('PayrollFlow transition path', () => {
     const onEvent = vi.fn()
     renderWithProviders(<PayrollFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
-    await user.click(await screen.findByRole('button', { name: 'Run Payroll' }))
+    await user.click(await screen.findByRole('button', { name: /^Run Payroll/ }))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.TRANSITION_PAYROLL_SELECTED,

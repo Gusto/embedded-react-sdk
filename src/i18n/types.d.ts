@@ -8926,6 +8926,8 @@ export namespace Translations {
     payrollsListLabel: string
     /** @defaultValue `"Run Payroll"` */
     runPayrollTitle: string
+    /** @defaultValue `"Run Payroll - {{payPeriod}}"` */
+    runPayrollLabel: string
     /** @defaultValue `"Review and submit"` */
     submitPayrollCta: string
     /** @defaultValue `"Skip payroll"` */
