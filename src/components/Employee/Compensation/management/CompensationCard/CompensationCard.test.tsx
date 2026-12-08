@@ -69,30 +69,35 @@ describe('CompensationCard (standalone)', () => {
     })
   })
 
-  it.each(['single-job', 'multi-job'])(
-    'renders a null job rate as missing in the %s layout',
-    async layout => {
-      const job = { ...buildJob(), rate: null }
-      const jobs =
-        layout === 'single-job'
-          ? [job]
-          : [job, buildJob({ uuid: 'job-2', title: 'Other job', primary: false })]
-      server.use(handleGetEmployeeJobs(() => HttpResponse.json(jobs)))
+  describe('nullable job rate display contract', () => {
+    it('renders the missing-value placeholder for a single job', async () => {
+      server.use(handleGetEmployeeJobs(() => HttpResponse.json([{ ...buildJob(), rate: null }])))
       renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
 
       await screen.findByText('My Job')
-      if (layout === 'single-job') {
-        const rate = screen.getAllByRole('definition')[2]
-        if (!rate) throw new Error('Expected the rate description')
-        expect(within(rate).getByLabelText('No value')).toBeInTheDocument()
-      } else {
-        const row = await screen.findByRole('row', { name: /My Job/ })
-        const titleCell = within(row).getByRole('rowheader')
-        expect(titleCell).toHaveTextContent('My Job')
-        expect(within(titleCell).queryByText(/\$/)).toBeNull()
-      }
-    },
-  )
+      const wageItem = screen.getByText('Wage').closest('div')
+      if (!wageItem) throw new Error('Expected the wage term and description')
+      const rate = within(wageItem).getByRole('definition')
+      expect(within(rate).getByLabelText('No value')).toBeInTheDocument()
+    })
+
+    it('omits the rate from the job title in the multi-job table', async () => {
+      server.use(
+        handleGetEmployeeJobs(() =>
+          HttpResponse.json([
+            { ...buildJob(), rate: null },
+            buildJob({ uuid: 'job-2', title: 'Other job', primary: false }),
+          ]),
+        ),
+      )
+      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
+
+      const row = await screen.findByRole('row', { name: /My Job/ })
+      const titleCell = within(row).getByRole('rowheader')
+      expect(titleCell).toHaveTextContent('My Job')
+      expect(within(titleCell).queryByText(/\$/)).toBeNull()
+    })
+  })
 
   it('uses the current compensation classification when a future compensation comes first', async () => {
     const job = buildJob({

@@ -549,8 +549,8 @@ describe('PayrollOverview tax totals', () => {
   })
 
   it.each([
-    { format: 'numeric', first: 30, second: 5 },
-    { format: 'decimal string', first: '30.00', second: '5.00' },
+    { format: 'legacy numeric', first: 30, second: 5 },
+    { format: 'December decimal string', first: '30.00', second: '5.00' },
   ])('sums multiple $format tax rows before formatting', async ({ first, second }) => {
     const user = userEvent.setup()
     mockPayrollData = {
