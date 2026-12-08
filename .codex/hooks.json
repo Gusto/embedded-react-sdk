@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '\"$(git rev-parse --show-toplevel)/bin/contributor-check.sh\"'"
+          }
+        ]
+      }
+    ]
+  }
+}
