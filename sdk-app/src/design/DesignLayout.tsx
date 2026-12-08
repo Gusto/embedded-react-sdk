@@ -4,6 +4,7 @@ import { useResolvedTheme } from '../useThemeModeContext'
 import { darkTheme } from '../darkTheme'
 import { useUnstableFeaturesPanel } from '../UnstableFeaturesPanelContext'
 import { useFeaturesPanel } from '../FeaturesPanelContext'
+import { useInternalSettingsPanel } from '../InternalSettingsPanelContext'
 import { breakpointToMaxWidth, parseBreakpointParam } from './breakpointConstants'
 import styles from './DesignLayout.module.scss'
 import { GustoProvider } from '@/contexts/GustoProvider/GustoProvider'
@@ -13,6 +14,7 @@ export function DesignLayout() {
   const resolvedTheme = useResolvedTheme()
   const { unstableFeatures } = useUnstableFeaturesPanel()
   const { features } = useFeaturesPanel()
+  const { internalSettings } = useInternalSettingsPanel()
 
   // The active viewport lives in the URL (`?vw=`) and is driven app-wide by the
   // switcher in App; here we only read it to constrain the preview column.
@@ -25,6 +27,7 @@ export function DesignLayout() {
       theme={resolvedTheme === 'dark' ? darkTheme : undefined}
       features={features}
       unstableFeatures={unstableFeatures}
+      internalSettings={internalSettings}
     >
       <div className={styles.shell}>
         <main className={styles.bodyArea}>

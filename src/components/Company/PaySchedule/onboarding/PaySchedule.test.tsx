@@ -416,11 +416,14 @@ describe('PaySchedule', () => {
       expect(requestBodies[0]).toMatchObject({ workweek_start_day: 'Sunday' })
     })
 
-    it('does not render the workweek start day field when regularRateOfPay is opted out', async () => {
+    it('does not render the workweek start day field when legacyPayrollCompensation is on', async () => {
       const user = userEvent.setup()
 
       render(
-        <GustoProvider config={{ baseUrl: API_BASE_URL }} features={{ regularRateOfPay: false }}>
+        <GustoProvider
+          config={{ baseUrl: API_BASE_URL }}
+          internalSettings={{ legacyPayrollCompensation: true }}
+        >
           <PaySchedule
             companyId="123"
             onEvent={() => {}}

@@ -55,7 +55,7 @@ import type {
 import { useBaseSubmit } from '@/components/Base/useBaseSubmit'
 import { parsePaymentSpeedDays } from '@/hooks/useCompanyPaymentSpeed'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
-import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
+import { useInternalSetting } from '@/contexts/InternalSettingsProvider/useInternalSetting'
 
 export type { PayScheduleOptionalFieldsToRequire } from './payScheduleSchema'
 
@@ -296,7 +296,7 @@ export function usePayScheduleForm({
   validationMode = 'onSubmit',
   shouldFocusError = true,
 }: UsePayScheduleFormProps): HookLoadingResult | UsePayScheduleFormReady {
-  const isWorkweekStartDayEnabled = useFeature('regularRateOfPay')
+  const isWorkweekStartDayEnabled = !useInternalSetting('legacyPayrollCompensation')
   const payScheduleQuery = usePaySchedulesGet(
     { companyId, payScheduleId: payScheduleId ?? '' },
     { enabled: !!payScheduleId },

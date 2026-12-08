@@ -3326,10 +3326,9 @@ export type EventType = (typeof componentEvents)[keyof typeof componentEvents];
 // @public
 export type ExtraWithholdingFieldProps = HookFieldProps<NumberInputHookFieldProps<FederalTaxesRequiredValidation>>;
 
-// @internal
-export interface _Features {
-    // (undocumented)
-    regularRateOfPay?: boolean;
+// @public
+export interface Features {
+    selfOnboarding?: boolean;
 }
 
 // @public
@@ -3542,8 +3541,9 @@ export interface GustoBaseProviderProps {
     config: APIConfig;
     currency?: string;
     dictionary?: GlobalResourceDictionary;
-    // @internal
-    features?: _Features;
+    features?: Features;
+    // @internal (undocumented)
+    internalSettings?: _InternalSettings;
     lng?: string;
     LoaderComponent?: (input: {
         children?: ReactNode;
@@ -3929,6 +3929,11 @@ export interface InputProps extends Pick<InputHTMLAttributes<HTMLInputElement>, 
     adornmentStart?: ReactNode;
     inputRef?: Ref<HTMLInputElement>;
     isDisabled?: boolean;
+}
+
+// @internal
+export interface _InternalSettings {
+    legacyPayrollCompensation?: boolean;
 }
 
 // @public

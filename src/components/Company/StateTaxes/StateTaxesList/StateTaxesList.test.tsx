@@ -111,6 +111,36 @@ describe('showSelfOnboardingWarning', () => {
       screen.queryByText('Self-onboarding employees can change your company tax requirements'),
     ).not.toBeInTheDocument()
   })
+
+  it('hides the self-onboarding warning when the selfOnboarding feature is off', async () => {
+    setupApiTestMocks()
+    render(
+      <GustoTestProvider features={{ selfOnboarding: false }}>
+        <StateTaxesList companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('California')).toBeInTheDocument()
+    })
+
+    expect(
+      screen.queryByText('Self-onboarding employees can change your company tax requirements'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows the self-onboarding warning by default', async () => {
+    setupApiTestMocks()
+    render(
+      <GustoTestProvider>
+        <StateTaxesList companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    expect(
+      await screen.findByText('Self-onboarding employees can change your company tax requirements'),
+    ).toBeInTheDocument()
+  })
 })
 
 function renderWithSingleState(state: object, onEvent = vi.fn()) {

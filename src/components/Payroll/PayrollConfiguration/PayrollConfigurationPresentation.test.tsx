@@ -450,7 +450,7 @@ describe('PayrollConfigurationPresentation', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('includes reimbursements in the estimated Total pay column when regularRateOfPay is opted out', async () => {
+  it('includes reimbursements in the estimated Total pay column when legacyPayrollCompensation is on', async () => {
     const compensationWithReimbursement: PayrollEmployeeCompensationsType = {
       ...mockEmployeeCompensations[0],
       reimbursements: [{ description: null, amount: '2000.00' }],
@@ -461,7 +461,7 @@ describe('PayrollConfigurationPresentation', () => {
         {...defaultProps}
         employeeCompensations={[compensationWithReimbursement]}
       />,
-      { features: { regularRateOfPay: false } },
+      { internalSettings: { legacyPayrollCompensation: true } },
     )
 
     const table = await screen.findByRole('grid', { name: 'Employee compensations' })

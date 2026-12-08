@@ -7,15 +7,19 @@ import { createContext, useContext } from 'react'
  * Pass to {@link GustoProvider} via the `features` prop. Each flag documents its default and what
  * changes when you set it. Omitted flags use their default.
  *
- * @internal
+ * @public
  * @page providers
  */
 export interface Features {
   /**
+   * Employee self-onboarding.
+   *
+   * When `false`, SDK components hide the warning that self-onboarding employees can change the
+   * company's state tax requirements.
+   *
    * @defaultValue `true`
-   * @internal
    */
-  regularRateOfPay?: boolean
+  selfOnboarding?: boolean
 }
 
 /**

@@ -3,6 +3,7 @@
 
 import type { UnstableFeatures } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import type { Features } from '@/contexts/FeaturesProvider/useFeature'
+import type { InternalSettings } from '@/contexts/InternalSettingsProvider/useInternalSetting'
 
 export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.BankAccountCard': ['companyId'],
@@ -241,5 +242,9 @@ export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {
 }
 
 export const FEATURES_VALUES: Required<Features> = {
-  regularRateOfPay: true,
+  selfOnboarding: true,
+}
+
+export const INTERNAL_SETTINGS_VALUES: Required<InternalSettings> = {
+  legacyPayrollCompensation: false,
 }

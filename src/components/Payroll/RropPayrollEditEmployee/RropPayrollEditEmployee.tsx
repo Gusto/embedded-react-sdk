@@ -44,7 +44,7 @@ import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
  * @remarks
  * Not exported and not part of the public SDK surface. Partners reach it only through
  * `PayrollEditEmployee`, which renders it in place of the legacy editor unless the
- * `regularRateOfPay` flag in {@link Features} is set to `false`. Once that flag is removed, this
+ * `legacyPayrollCompensation` internal setting is `true`. Once that setting is removed, this
  * component replaces `PayrollEditEmployee` as the public export, and the
  * `Payroll.RropPayrollEditEmployee` translation namespace is renamed with it.
  *

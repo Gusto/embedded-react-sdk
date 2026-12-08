@@ -151,7 +151,7 @@ const defaultProps = {
   onEvent: vi.fn(),
 }
 
-const legacyEditorOptions = { features: { regularRateOfPay: false } }
+const legacyEditorOptions = { internalSettings: { legacyPayrollCompensation: true } }
 
 describe('PayrollEditEmployee', () => {
   beforeEach(() => {
