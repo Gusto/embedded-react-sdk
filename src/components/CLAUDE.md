@@ -43,3 +43,81 @@ Flows (`XxxFlow`, `XxxFlowComponents`, state machines) are thin orchestrators: t
 - **`@example` is required.** Hub/loop flows (resting list, no terminal state, e.g. `PayrollFlow`) show minimal wiring; `onEvent` is optional. Guided flows (linear steps with a real exit, e.g. `TerminationFlow`) must show `onEvent` handling the exit event by name — an example with only `onDone` is incomplete. Take the exact string from `componentEvents` in `src/shared/constants.ts`. If the exit event bubbles via `onEvent` with no machine transition, say so in an example comment.
 - **Product context isn't deducible from block names.** Take a flow's purpose from its colocated `GUIDE.md`, the Jira epic in the conversation, or ask. Don't invent it from block structure.
 - **`@remarks` stays concise** (observable behavior). Walkthroughs, sequencing rationale, and integration notes go in `GUIDE.md` beside the flow source.
+
+## Documenting Components (TSDoc)
+
+- **Release tags.** Block and flow components exported from domain barrels → `@public`. Presentation-only subcomponents not in any barrel → `@internal`.
+- **Every exported component needs an `@events` table** listing every `onEvent` it can emit:
+
+  ```text
+  | Event | Description | Data |
+  | ----- | ----------- | ---- |
+  | `event/name` | What triggers it | {@link DataType} or — |
+  ```
+
+  Find events via the `EVENTS:` section of the `tsdoc-stub` output, or grep `onEvent(` in the component and its direct children. Use plain text or `—` in the Data column when the event carries no data. Omit events that only fire behind `@alpha`/unstable-feature gates, per the rule in "Documenting Flows".
+
+- **`@example`** for all public block components. Even for components usually consumed through a flow, a minimal example (required props only) shows the basic API.
+- **Props interfaces** extend `BaseComponentInterface<'Namespace.Component'>`, pinning the i18n namespace as the type argument. Use `interface`, not `type = { ... }` — TypeDoc renders property tables and IDE hovers only for interfaces. Document only props **declared on this interface**; members inherited from `BaseComponentInterface`/`CommonComponentInterface` (`children`, `className`, `defaultValues`, `dictionary`, `onEvent`, `FallbackComponent`, `LoadingIndicator`) are documented on the base. Exception: a component that re-declares `defaultValues` to narrow it (e.g. `Partial<ContractorProfileFormData>`) gives it a `/** description */`. `require-member-comment` enforces one-line comments on every own member.
+- **The component function** is documented separately, delegating props to the interface:
+
+  ```ts
+  /**
+   * Summary of what the component does.
+   *
+   * @remarks
+   * <optional prose — observable behavior, integration notes>
+   *
+   * @events
+   * | Event | Description | Data |
+   * | ----- | ----------- | ---- |
+   * | `domain/action` | What triggers it | — |
+   *
+   * @param props - See {@link ContractorSubmitProps}.
+   * @returns The rendered <thing>.
+   * @public
+   */
+  ```
+
+  No `@typeParam`: the `TResourceKey` generic is pinned in the props interface.
+
+## Documenting Hooks (TSDoc)
+
+Applies to partner-facing hooks, hook props, return types, and form field types. Scaffolding for new hooks is in `.claude/commands/create-hook.md`.
+
+**Export surface** — document all of these for each form hook:
+
+| Symbol              | Tag       | What to document                                                                                                      |
+| ------------------- | --------- | --------------------------------------------------------------------------------------------------------------------- |
+| `useXxxForm`        | `@public` | `@param`, `@returns` (both branches), `@example`                                                                      |
+| `UseXxxProps`       | `@public` | One `/** description */` per property                                                                                 |
+| `XxxFormData`       | `@public` | Form-values shape; partners type `defaultValues` against it, and it's the type `form.getFormSubmissionValues` returns |
+| `UseXxxReady`       | `@public` | Ready branch shape; document each member                                                                              |
+| `XxxFormFields`     | `@public` | The `form.Fields` interface — the documentation home for each field's behavior (below)                                |
+| `{Field}FieldProps` | `@public` | One per field; partners type `getOptionLabel`/`validationMessages` against these                                      |
+
+Always a bare `/** @internal */`, no prose:
+
+- `XxxFormOutputs` — internal seam between input and parsed-output shapes (today `= XxxFormData`). Keep it defined (the hook uses it as `useForm`'s third generic) but don't export it from `src/index.ts`.
+- `createXxxSchema`, `XxxSchemaOptions`, `XxxMetadataConfig`, raw factories that have a `useXxx` wrapper, internal mapping/resolution utilities.
+- The domain `*Field` components (`NameField`, …): reached only via `form.Fields` and not exported from `src/index.ts`.
+
+**Field behavior goes on the `XxxFormFields` members**, not the `@internal` `*Field` components, since only the former are visible to partners. Document validation pattern, options and default, masking, and whether `getOptionLabel` translates labels. Type members as `ComponentType<{Field}FieldProps>`, not `typeof {Field}Field`, so the public interface doesn't reference the internal function. `useContractorBankAccountForm` and `useContractorPaymentMethodForm` are the reference examples:
+
+```ts
+/**
+ * Field components exposed by {@link useXxxForm} on `form.Fields`.
+ *
+ * @public
+ */
+export interface XxxFormFields {
+  /** Bound to `routingNumber`. Validated against a 9-digit numeric pattern. */
+  RoutingNumber: ComponentType<RoutingNumberFieldProps>
+}
+```
+
+- **Return union.** Data-fetching hooks return a discriminated union; `@returns` documents both branches: `A {@link HookLoadingResult} while loading, or a {@link UseXxxReady} once ready.` The ready branch exposes `data`, `status`, `actions`, `errorHandling`, and for form hooks `form` (`Fields`, `fieldsMetadata`, `getFormSubmissionValues`).
+- **Read the sibling `fields.tsx` before writing `@remarks`.** It defines each field's name and input type, per-field error codes, and which fields are conditionally available (undefined when not applicable) — none of which is inferrable from the hook.
+- **Usage patterns.** Match existing usage in `src/components/` or the flow's `GUIDE.md`. `SDKFormProvider` wraps a group of fields from one hook (`<SDKFormProvider formHookResult={result}><XxxFields.FieldName label="…" /></SDKFormProvider>`); otherwise pass `formHookResult` per field. When one hook's fields are interleaved with other hooks' in a layout, use the per-field prop on all of that hook's fields.
+- **Product context** (business rules behind validation, what error codes mean to the end user, why fields are conditionally visible, what the hook enables) can't be inferred from code. Sources, in order: the Jira ticket or PR description in the conversation, the `GUIDE.md` of the flow using the hook, linked MCP docs, then ask. Don't invent business rules. If none is available, write the structural parts and leave `// TODO: add @remarks with product context — see [ticket/page]`.
+- **`GUIDE.md`.** A hook directory can carry one whose prose the doc engine slots into the generated page. Keep `@remarks` concise; don't create or backfill `GUIDE.md` speculatively.

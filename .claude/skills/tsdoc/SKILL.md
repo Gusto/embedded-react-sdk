@@ -104,15 +104,15 @@ Always `@internal`, no prose needed: `createXxxSchema`, `XxxSchemaOptions`, `Xxx
 
 ## Type-specific guidance
 
-For more depth, Read the relevant guide before writing:
+Read the matching section of `src/components/CLAUDE.md` before writing:
 
-| Symbol type                                      | When to load                                           |
-| ------------------------------------------------ | ------------------------------------------------------ |
-| `.claude/doc-guides/hooks.md`                    | Any hook, hook props, hook return types, form fields   |
-| `.claude/doc-guides/components.md`               | React components — events table format, @example rules |
-| `src/components/CLAUDE.md` ("Documenting Flows") | Flow components and FlowComponents props               |
+| Symbol type                                      | Section                  |
+| ------------------------------------------------ | ------------------------ |
+| Hook, hook props, hook return types, form fields | "Documenting Hooks"      |
+| React component — events table, `@example` rules | "Documenting Components" |
+| Flow components and `FlowComponents` props       | "Documenting Flows"      |
 
-Load the guide when you'd otherwise be guessing: hook field patterns, events table format, what belongs in `@remarks` vs. what to skip.
+Load the section when you'd otherwise be guessing: hook field patterns, events table format, what belongs in `@remarks` vs. what to skip.
 
 ## When to ask instead of guessing
 

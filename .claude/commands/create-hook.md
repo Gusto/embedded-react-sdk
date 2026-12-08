@@ -106,7 +106,7 @@ export type {Domain}FormData = {
 // @internal seam — the hook uses this as useForm's third generic, but it is NOT
 // part of the public surface (don't re-export from src/index.ts). Today it's a
 // plain alias of {Domain}FormData; the name documents the input/output split for
-// the day a schema transform makes them diverge. See .claude/tsdoc-guides/hooks.md.
+// the day a schema transform makes them diverge. See "Documenting Hooks" in src/components/CLAUDE.md.
 /** @internal */
 export type {Domain}FormOutputs = {Domain}FormData
 
@@ -191,7 +191,7 @@ export type {Field}FieldProps = HookFieldProps<TextInputHookFieldProps<RequiredV
 // it is NOT exported from src/index.ts (only {Field}FieldProps is). It gets
 // just `/** @internal */` — no summary, no @remarks. The partner-facing
 // behavior (validation pattern, options/defaults, masking, getOptionLabel)
-// lives on the {Domain}FormFields member instead. See .claude/tsdoc-guides/hooks.md.
+// lives on the {Domain}FormFields member instead. See "Documenting Hooks" in src/components/CLAUDE.md.
 /** @internal */
 export function {Field}Field(props: {Field}FieldProps) {
   return <TextInputHookField {...props} name="{fieldName}" />
@@ -281,7 +281,7 @@ export interface Use{Domain}FormProps {
 // (needs `import type { ComponentType } from 'react'`) so the public interface
 // doesn't reference the internal function. Use
 // `ComponentType<{Field}FieldProps> | undefined` for conditionally rendered
-// fields. See .claude/tsdoc-guides/hooks.md.
+// fields. See "Documenting Hooks" in src/components/CLAUDE.md.
 export interface {Domain}FormFields {
   /** Bound to `{fieldName}`. <one line of observable behavior: validation pattern, options/defaults, masking, getOptionLabel>. */
   {Field}: ComponentType<{Field}FieldProps>
@@ -495,6 +495,6 @@ Hooks must not own translations: do **not** call `useTranslation` or `t()` insid
 
 Document the public surface with **inline TSDoc** and let the reference docs autogenerate. Do **not** hand-write a per-hook Markdown page or hand-maintain a hooks index — the partner-facing reference under `docs/reference/**` is generated from the TSDoc, so the inline comments are the single source of truth.
 
-Run `/tsdoc` once the hook compiles and tests pass. It loads `.claude/tsdoc-guides/hooks.md` and writes TSDoc directly onto the exported symbols: `use{Name}Form`, `Use{Domain}FormProps`, the ready/result/outputs types, the `{Domain}ErrorCodes` constant, the `{Domain}FormFields` interface members (the documentation home for each field's behavior), and every field-prop type. Keep the `{Field}Field` components `@internal` with a one-line summary only, and keep `create{Domain}Schema`, `{Domain}SchemaOptions`, and other factory/internal symbols `@internal` (see Step 4) so the generator leaves them out of the reference.
+Run `/tsdoc` once the hook compiles and tests pass. It loads the "Documenting Hooks" section of `src/components/CLAUDE.md` and writes TSDoc directly onto the exported symbols: `use{Name}Form`, `Use{Domain}FormProps`, the ready/result/outputs types, the `{Domain}ErrorCodes` constant, the `{Domain}FormFields` interface members (the documentation home for each field's behavior), and every field-prop type. Keep the `{Field}Field` components `@internal` with a one-line summary only, and keep `create{Domain}Schema`, `{Domain}SchemaOptions`, and other factory/internal symbols `@internal` (see Step 4) so the generator leaves them out of the reference.
 
 See `.claude/skills/migrate-sdk-component-to-hooks/SKILL.md → 11. Documentation`.

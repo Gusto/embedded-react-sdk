@@ -186,7 +186,7 @@ The `superRefine` callback in `buildFormSchema` options is already typed with th
 - Each field is a thin wrapper around a generic `*HookField` component that binds `name`
 - Export a `*FieldProps` type using `HookFieldProps<*HookFieldProps<TErrorCode, TEntry>>` which strips `name`
 - Derive validation type aliases from the schema's error codes constant so they stay in sync — never hardcode string unions
-- The `*Field` components are `@internal` — partners reach them only via `form.Fields`, and they are **not** exported from `src/index.ts` (only their `*FieldProps` types are public). Tag each with a bare `/** @internal */` — no summary, no `@remarks`. Each field's partner-facing behavior is documented on the public `{Domain}FormFields` member instead (see "Return Shape" below and `.claude/tsdoc-guides/hooks.md`).
+- The `*Field` components are `@internal` — partners reach them only via `form.Fields`, and they are **not** exported from `src/index.ts` (only their `*FieldProps` types are public). Tag each with a bare `/** @internal */` — no summary, no `@remarks`. Each field's partner-facing behavior is documented on the public `{Domain}FormFields` member instead (see "Return Shape" below and the "Documenting Hooks" section of `src/components/CLAUDE.md`).
 
 ```typescript
 // Derive validation types from the error codes constant — not hardcoded strings

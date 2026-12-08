@@ -620,7 +620,7 @@ Reference examples (read the closest match before scaffolding):
 
 Once the migration is complete and tests are passing, run `/tsdoc` to document the new hook before opening the PR. The skill writes TSDoc inline in the source — no separate doc files needed.
 
-Key symbols to document: `useXxxForm`, `UseXxxProps`, `UseXxxFormOutputs` (or equivalent return type alias), and any other exports from the hook's `index.ts`. The `/tsdoc` session will load `.claude/tsdoc-guides/hooks.md` for hook-specific guidance.
+Key symbols to document: `useXxxForm`, `UseXxxProps`, `UseXxxFormOutputs` (or equivalent return type alias), and any other exports from the hook's `index.ts`. The `/tsdoc` session will load the "Documenting Hooks" section of `src/components/CLAUDE.md` for hook-specific guidance.
 
 ## 12. Migration Checklist
 
