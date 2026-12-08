@@ -5983,6 +5983,7 @@ Translation keys for the `Payroll.PayrollList` i18n namespace.
 | <a id="property-payrollpayrolllistpayrollmenulabel"></a> `payrollMenuLabel` | `"Payroll actions"` |
 | <a id="property-payrollpayrolllistpayrollslistlabel"></a> `payrollsListLabel` | `"Payrolls"` |
 | <a id="property-payrollpayrolllistpayrolltriggerlabel"></a> `payrollTriggerLabel` | `"Payroll actions - {{payPeriod}}"` |
+| <a id="property-payrollpayrolllistrunpayrolllabel"></a> `runPayrollLabel` | `"Run Payroll - {{payPeriod}}"` |
 | <a id="property-payrollpayrolllistrunpayrolltitle"></a> `runPayrollTitle` | `"Run Payroll"` |
 | <a id="property-payrollpayrolllistskippayrollcta"></a> `skipPayrollCta` | `"Skip payroll"` |
 | <a id="property-payrollpayrolllistskippayrolldialog"></a> `skipPayrollDialog` | |
