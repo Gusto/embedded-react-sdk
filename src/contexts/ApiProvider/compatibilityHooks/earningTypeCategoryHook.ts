@@ -1,5 +1,5 @@
 import { EarningTypeCategory } from '@gusto/embedded-api/models/components/earningtype'
-import { createResponseBodyHook, isRecord } from './createResponseBodyHook'
+import { createResponseBodyHook, isRecord, isUnknownArray } from './createResponseBodyHook'
 
 const EARNING_TYPES_LIST_OPERATION_ID = 'get-v1-companies-company_id-earning_types'
 
@@ -20,10 +20,10 @@ const stripUnknownCategory = (earningType: Record<string, unknown>): Record<stri
 }
 
 const listHasUnknownCategory = (list: unknown): boolean =>
-  Array.isArray(list) && list.some(hasUnknownCategory)
+  isUnknownArray(list) && list.some(hasUnknownCategory)
 
 const stripUnknownCategories = (list: unknown): unknown =>
-  Array.isArray(list)
+  isUnknownArray(list)
     ? list.map(earningType =>
         hasUnknownCategory(earningType) ? stripUnknownCategory(earningType) : earningType,
       )

@@ -43,7 +43,10 @@ import type { DescriptionListProps } from '@/components/Common/UI/DescriptionLis
 import { DescriptionListDefaults } from '@/components/Common/UI/DescriptionList/DescriptionListTypes'
 
 /** @internal */
-function composeWithDefaults<TProps>(defaults: Partial<TProps>, componentName: string) {
+function composeWithDefaults<TProps extends object>(
+  defaults: Partial<TProps>,
+  componentName: string,
+) {
   return (customComponent: FunctionComponent<TProps>) => {
     const wrappedComponent = (props: TProps) => {
       const propsWithDefaults = applyMissingDefaults(props, defaults)
@@ -101,10 +104,10 @@ export function createComponents(
     if (componentName in componentCreators) {
       const creatorKey = componentName as keyof typeof componentCreators
       const creator = componentCreators[creatorKey]
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument
       components[typedComponentName] = creator(providedComponent as any) as any
     } else {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment
       components[typedComponentName] = providedComponent as any
     }
   }

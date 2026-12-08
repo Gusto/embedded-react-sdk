@@ -1,4 +1,4 @@
-import { createResponseBodyHook, isRecord } from './createResponseBodyHook'
+import { createResponseBodyHook, isRecord, isUnknownArray } from './createResponseBodyHook'
 
 const PAY_SCHEDULE_LIST_OPERATION_ID = 'get-v1-companies-company_id-pay_schedules'
 const PAY_SCHEDULE_OBJECT_OPERATION_IDS = [
@@ -31,7 +31,7 @@ export const payScheduleCustomNameHook = createResponseBodyHook(
   [PAY_SCHEDULE_LIST_OPERATION_ID, ...PAY_SCHEDULE_OBJECT_OPERATION_IDS],
   (body, operationID) => {
     if (operationID === PAY_SCHEDULE_LIST_OPERATION_ID) {
-      if (!Array.isArray(body) || !body.some(hasNullCustomName)) return undefined
+      if (!isUnknownArray(body) || !body.some(hasNullCustomName)) return undefined
       return body.map(item => (hasNullCustomName(item) ? stripNullCustomName(item) : item))
     }
 

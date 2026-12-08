@@ -52,7 +52,16 @@ export default [
         { js: 'never', svg: 'always', png: 'always', scss: 'always', json: 'always' },
       ],
       // Enable error for unused imports (and variables)
-      '@typescript-eslint/no-unused-vars': ['error'],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          ignoreRestSiblings: true,
+        },
+      ],
       // Pin to the rules enforced by eslint-plugin-react-hooks < v7.
       // v7's "recommended" preset additionally turns on React Compiler rules
       // (refs, purity, set-state-in-effect, immutability, preserve-manual-memoization,
@@ -103,16 +112,14 @@ export default [
     rules: {
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/restrict-template-expressions': 'off',
-      '@typescript-eslint/no-unused-vars': 'off', // TODO SDK-486: this override is load-bearing; removing it unmasked 35 violations across src/. Address in a dedicated cleanup PR.
       '@typescript-eslint/no-unnecessary-condition': ['error', { checkTypePredicates: true }],
-      '@typescript-eslint/no-unnecessary-type-assertion': 'off', // TODO: fix instances; auto-fix in typescript-eslint 8.59 removes `as` casts that tsc still requires
+      '@typescript-eslint/no-unnecessary-type-assertion': 'off', // TODO SDK-486: 117 hits; `--fix` strips `as` casts tsc still requires (union narrowing, literal widening in object-literal arrays) and leaves unused imports. Fix by hand, using tsc as the oracle.
       '@typescript-eslint/no-deprecated': 'off', // TODO: fix instances
-      '@typescript-eslint/no-misused-promises': 'off', // TODO: fix instances
+      '@typescript-eslint/no-misused-promises': [
+        'error',
+        { checksVoidReturn: { attributes: false } },
+      ],
       '@typescript-eslint/no-non-null-assertion': 'off', // TODO: fix instances
-      '@typescript-eslint/no-unsafe-argument': 'off', // TODO: fix instances
-      '@typescript-eslint/no-unsafe-assignment': 'off', // TODO: fix instances
-      '@typescript-eslint/no-unsafe-member-access': 'off', // TODO: fix instances
-      '@typescript-eslint/no-unsafe-return': 'off', // TODO: fix instances
       '@typescript-eslint/no-unused-expressions': 'error',
       '@typescript-eslint/unified-signatures': 'error',
       'no-console': 'error',
@@ -150,6 +157,20 @@ export default [
     ],
     rules: {
       'no-restricted-imports': 'off',
+    },
+  },
+  /**
+   * Tests, stories, mocks, and the dev app build deliberately untyped payloads (parsed JSON,
+   * MSW responses, fixtures). The `no-unsafe-*` family stays enforced for library source; these
+   * paths are tracked for a later ratchet under SDK-332.
+   */
+  {
+    files: [...LIBRARY_IGNORE_PATHS, 'src/test/**/*.js', 'sdk-app/**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
     },
   },
   {

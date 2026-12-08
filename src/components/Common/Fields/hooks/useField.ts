@@ -66,8 +66,6 @@ export function useField<TValue = string, TRef = HTMLInputElement>({
     defaultValue,
   })
 
-  const { value } = field
-
   const fieldElementRegistry = useFieldElementRegistryContext()
   const registryRef = useCallback(
     (element: HTMLElement | null) => {
@@ -100,7 +98,7 @@ export function useField<TValue = string, TRef = HTMLInputElement>({
 
   return {
     name: field.name,
-    value: value as TValue,
+    value: field.value as TValue,
     inputRef: ref,
     isInvalid,
     errorMessage: isInvalid ? (errorMessage ?? fieldState.error?.message) : undefined,

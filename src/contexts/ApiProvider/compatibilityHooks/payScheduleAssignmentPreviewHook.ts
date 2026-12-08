@@ -1,4 +1,4 @@
-import { createResponseBodyHook, isRecord } from './createResponseBodyHook'
+import { createResponseBodyHook, isRecord, isUnknownArray } from './createResponseBodyHook'
 
 const ASSIGNMENT_PREVIEW_OPERATION_ID =
   'post-v1-companies-company_id-pay_schedules-assignment_preview'
@@ -26,7 +26,7 @@ const stripNullPayPeriods = (change: Record<string, unknown>): Record<string, un
 export const payScheduleAssignmentPreviewHook = createResponseBodyHook(
   [ASSIGNMENT_PREVIEW_OPERATION_ID],
   body => {
-    if (!isRecord(body) || !Array.isArray(body.employee_changes)) return undefined
+    if (!isRecord(body) || !isUnknownArray(body.employee_changes)) return undefined
     if (!body.employee_changes.some(hasNullPayPeriod)) return undefined
 
     return {

@@ -131,7 +131,7 @@ export const createTheme = (colors: Partial<GustoSDKThemeColors> = {}): GustoSDK
 /** @internal */
 export const mergePartnerTheme = (partnerTheme: Partial<GustoSDKTheme>): GustoSDKTheme => {
   const colors = Object.entries(defaultThemeColors).reduce(
-    (acc, [key, value]) => {
+    (acc, [key, value]: [string, string]) => {
       acc[key as keyof GustoSDKThemeColors] =
         partnerTheme[key as keyof GustoSDKThemeColors] || value
       return acc
