@@ -135,6 +135,50 @@ describe('SplitPaymentsFormBody', () => {
     })
   })
 
+  it('saves numeric integers after switching Amount to Percentage through the fields', async () => {
+    mockTwoBankAccounts()
+    server.use(
+      http.get(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, () =>
+        HttpResponse.json({
+          ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS,
+          split_by: 'Amount',
+          splits: [
+            { ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS.splits[0], split_amount: '125.50' },
+            { ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS.splits[1], split_amount: null },
+          ],
+        }),
+      ),
+    )
+    let body: unknown
+    const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      body = await request.json()
+      return HttpResponse.json(PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS)
+    })
+    server.use(http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, updateResolver))
+    const user = userEvent.setup()
+    renderWithProviders(
+      <SplitPaymentsFormBody employeeId="employee-123" onSaved={vi.fn()} onCancel={vi.fn()} />,
+    )
+    await user.click(await screen.findByRole('radio', { name: 'Percentage' }))
+    const first = screen.getByLabelText(/Chase \(XXXX0000\)/)
+    const second = screen.getByLabelText(/Wells Fargo \(XXXX1111\)/)
+    await user.clear(first)
+    await user.type(first, '33')
+    await user.clear(second)
+    await user.type(second, '67')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => {
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+    })
+    expect(body).toMatchObject({
+      split_by: 'Percentage',
+      splits: [
+        { uuid: 'bank-1', split_amount: 33 },
+        { uuid: 'bank-2', split_amount: 67 },
+      ],
+    })
+  })
+
   it('renders split fields, interpolated account labels, and default action copy', async () => {
     mockTwoBankAccounts()
     renderWithProviders(

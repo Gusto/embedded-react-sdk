@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — API 2026-12-01
+
+### ⚠ BREAKING CHANGES
+
+- In `useSplitPaymentsForm`, `data.splits[].splitAmount` (`WorkingSplit.splitAmount`) now uses **dollars instead of cents** in Amount mode. For example, $500 changes from `50000` to `500`, while the TypeScript type remains `number | null`. Remove any cents-to-dollars conversion applied to these working values. Form inputs also use numeric dollars; API Amount requests and `data.paymentMethod.splits` use decimal dollar strings such as `"500.00"`. Percentage values remain numeric integers and the Amount remainder remains `null` ([#3269](https://github.com/Gusto/embedded-react-sdk/pull/3269)).
+
 ## [0.60.1](https://github.com/Gusto/embedded-react-sdk/compare/v0.60.0...v0.60.1) (2026-12-02)
 
 ### Fixes

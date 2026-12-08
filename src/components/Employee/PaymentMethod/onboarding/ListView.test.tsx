@@ -96,7 +96,7 @@ describe('PaymentMethod onboarding ListView', () => {
           ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS,
           split_by: 'Amount',
           splits: [
-            { ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS.splits[0], split_amount: '125.50' },
+            { ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS.splits[0], split_amount: '125.500' },
             { ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS.splits[1], split_amount: null },
           ],
         }),

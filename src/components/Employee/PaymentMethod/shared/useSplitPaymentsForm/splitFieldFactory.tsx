@@ -28,8 +28,8 @@ export type SplitFieldValidation =
  * Props accepted by a bound split-amount Field exposed on
  * `form.Fields.splits[i].Field`. The Field is pre-bound to its split; it
  * formats values as currency in Amount mode and as a percentage in
- * Percentage mode. The remainder split is auto-disabled and treated as not
- * required by the hook; the rest are required.
+ * Percentage mode. The remainder split is auto-disabled and submitted as
+ * `null`; all other splits require an allocation.
  *
  * @public
  */
@@ -48,7 +48,11 @@ export interface SplitFieldProps {
   max?: NumberInputProps['max']
   /** Forwarded to the underlying number input. */
   placeholder?: NumberInputProps['placeholder']
-  /** Override the rendered number input component. */
+  /**
+   * Override the rendered number input component. Custom components must preserve
+   * input precision without rounding; validation rejects fractional cents in
+   * Amount mode and fractional percentages in Percentage mode.
+   */
   FieldComponent?: ComponentType<NumberInputProps>
 }
 

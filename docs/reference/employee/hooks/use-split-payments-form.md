@@ -224,14 +224,14 @@ Field component for its split amount.
 Props accepted by a bound split-amount Field exposed on
 `form.Fields.splits[i].Field`. The Field is pre-bound to its split; it
 formats values as currency in Amount mode and as a percentage in
-Percentage mode. The remainder split is auto-disabled and treated as not
-required by the hook; the rest are required.
+Percentage mode. The remainder split is auto-disabled and submitted as
+`null`; all other splits require an allocation.
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | `label` | `string` | Label shown above the input. |
 | `description?` | `ReactNode` | Optional descriptive text rendered below the label. |
-| `FieldComponent?` | `ComponentType`\<[`NumberInputProps`](../../component-inventory.md#numberinputprops)\> | Override the rendered number input component. |
+| `FieldComponent?` | `ComponentType`\<[`NumberInputProps`](../../component-inventory.md#numberinputprops)\> | Override the rendered number input component. Custom components must preserve input precision without rounding; validation rejects fractional cents in Amount mode and fractional percentages in Percentage mode. |
 | `formHookResult?` | [`FormHookResult`](../../hooks.md#formhookresult) | Pass-through of the parent form hook result for cross-field validation context. |
 | `max?` | `string` \| `number` | Forwarded to the underlying number input. |
 | `min?` | `string` \| `number` | Forwarded to the underlying number input. |
@@ -403,7 +403,7 @@ allocation data — use it for label construction or lookups by uuid.
 | `hiddenAccountNumber` | `string` \| `null` | Masked account number suffix, when available. |
 | `name` | `string` \| `null` | Account nickname, when available. |
 | `priority` | `number` | Ordering value — splits are processed in ascending priority; the highest priority is the remainder. |
-| `splitAmount` | `number` \| `null` | Allocation in dollars for Amount mode or whole-number percent for Percentage mode — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. |
+| `splitAmount` | `number` \| `null` | Allocation in dollars for Amount mode (previously cents) or whole-number percent for Percentage mode — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. |
 | `uuid` | `string` | UUID of the underlying bank account. |
 
 ## Endpoints

@@ -11,6 +11,7 @@ import { useEmployeePaymentMethodUpdateMutation } from '@gusto/embedded-api/reac
 import { parseSplitAmount } from '../parseSplitAmount'
 import {
   PERCENTAGE_TOTAL_PATH,
+  resolveRemainderUuid,
   SPLIT_BY_VALUES,
   SplitPaymentsFormErrorCodes,
   type SplitByValue,
@@ -55,7 +56,7 @@ export interface WorkingSplit {
   name: string | null
   /** Masked account number suffix, when available. */
   hiddenAccountNumber: string | null
-  /** Allocation in dollars for Amount mode or whole-number percent for Percentage mode — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. */
+  /** Allocation in dollars for Amount mode (previously cents) or whole-number percent for Percentage mode — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. */
   splitAmount: number | null
   /** Ordering value — splits are processed in ascending priority; the highest priority is the remainder. */
   priority: number
@@ -162,6 +163,22 @@ const buildWorkingSplits = (
     splitAmount: null,
     priority: index + 1,
   }))
+}
+
+function buildSplitAllocations(splits: WorkingSplit[], values: SplitPaymentsFormOutputs) {
+  const isAmount = values.splitBy === SPLIT_BY.amount
+  const remainderId = resolveRemainderUuid(values.priority)
+  return splits.map(split => {
+    const amount =
+      isAmount && split.uuid === remainderId ? null : (values.splitAmount[split.uuid] ?? null)
+    return {
+      uuid: split.uuid,
+      name: split.name ?? undefined,
+      hiddenAccountNumber: split.hiddenAccountNumber ?? undefined,
+      splitAmount: isAmount && amount !== null ? amount.toFixed(2) : amount,
+      priority: values.priority[split.uuid],
+    }
+  })
 }
 
 /**
@@ -336,51 +353,30 @@ export function useSplitPaymentsForm({
     void trigger(PERCENTAGE_TOTAL_PATH as Parameters<typeof trigger>[0])
   }, [isSubmitted, watchedSplitBy, watchedSplitAmount, trigger])
 
-  const remainderId = useMemo(() => {
-    if (!Object.keys(watchedPriority).length) return ''
-    return Object.entries(watchedPriority).reduce((maxId, [uuid, priority]) => {
-      if (!maxId) return uuid
-      const currentMax = watchedPriority[maxId] ?? 0
-      return priority > currentMax ? uuid : maxId
-    }, '')
-  }, [watchedPriority])
-
-  // Reset splitAmount values when the user toggles splitBy. Skip the first
-  // post-load run so values loaded from `paymentMethod.splits` are preserved
-  // on mount — only the user's explicit toggle should clear them.
+  const remainderId = resolveRemainderUuid(watchedPriority)
   const splitsRef = useRef(splits)
   splitsRef.current = splits
   const remainderIdRef = useRef(remainderId)
   remainderIdRef.current = remainderId
-  const previousSplitByRef = useRef<SplitByValue | null>(null)
-  const { setValue, resetField } = formMethods
+  const { setValue, resetField, watch } = formMethods
 
   useEffect(() => {
-    if (!splitsRef.current.length) return
-    if (previousSplitByRef.current === null) {
-      previousSplitByRef.current = (paymentMethod?.splitBy ?? watchedSplitBy) as SplitByValue
-      return
+    const subscription = watch((values, event) => {
+      if (event.name !== 'splitBy' || event.type !== 'change') return
+      const amounts: Record<string, number | null> = {}
+      splitsRef.current.forEach((split, index) => {
+        if (values.splitBy === SPLIT_BY.amount) {
+          amounts[split.uuid] = split.uuid === remainderIdRef.current ? null : 0
+        } else {
+          amounts[split.uuid] = index === 0 ? 100 : 0
+        }
+      })
+      setValue('splitAmount', amounts, { shouldDirty: true })
+    })
+    return () => {
+      subscription.unsubscribe()
     }
-    if (previousSplitByRef.current === watchedSplitBy) return
-    previousSplitByRef.current = watchedSplitBy as SplitByValue
-
-    if (watchedSplitBy === SPLIT_BY.amount) {
-      const newValues = splitsRef.current.reduce<Record<string, number | null>>((acc, curr) => {
-        acc[curr.uuid] = curr.uuid === remainderIdRef.current ? null : 0
-        return acc
-      }, {})
-      setValue('splitAmount', newValues)
-    } else {
-      const newValues = splitsRef.current.reduce<Record<string, number | null>>(
-        (acc, curr, index) => {
-          acc[curr.uuid] = index === 0 ? 100 : 0
-          return acc
-        },
-        {},
-      )
-      setValue('splitAmount', newValues)
-    }
-  }, [watchedSplitBy, setValue, splits.length, paymentMethod?.splitBy])
+  }, [watch, setValue])
 
   const reorderSplits = useCallback(
     (orderedUuids: string[]) => {
@@ -463,30 +459,11 @@ export function useSplitPaymentsForm({
       void formMethods.handleSubmit(
         async (data: SplitPaymentsFormOutputs) => {
           await baseSubmitHandler(data, async payload => {
-            const isAmountSplit = payload.splitBy === SPLIT_BY.amount
-            const amountRemainderId = Object.entries(payload.priority).sort(
-              ([, left], [, right]) => right - left,
-            )[0]?.[0]
             const body = {
               ...currentPaymentMethod,
               version: currentPaymentMethod.version as string,
               splitBy: payload.splitBy,
-              splits: currentSplits.map(split => {
-                const splitAmountValue =
-                  isAmountSplit && split.uuid === amountRemainderId
-                    ? null
-                    : (payload.splitAmount[split.uuid] ?? null)
-                return {
-                  uuid: split.uuid,
-                  name: split.name ?? undefined,
-                  hiddenAccountNumber: split.hiddenAccountNumber ?? undefined,
-                  splitAmount:
-                    isAmountSplit && splitAmountValue !== null
-                      ? splitAmountValue.toFixed(2)
-                      : splitAmountValue,
-                  priority: payload.priority[split.uuid],
-                }
-              }),
+              splits: buildSplitAllocations(currentSplits, payload),
             }
 
             const response = await updateMutation.mutateAsync({

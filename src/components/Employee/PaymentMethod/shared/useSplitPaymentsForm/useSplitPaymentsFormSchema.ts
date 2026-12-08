@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { DOLLAR_SPLIT_AMOUNT_PATTERN } from '../parseSplitAmount'
 import {
   buildFormSchema,
   type OptionalFieldsToRequire,
@@ -114,10 +115,12 @@ interface SplitPaymentsFormSchemaOptions {
 
 /**
  * Resolves the remainder uuid (highest priority value) from a priority map.
- * Exported so the hook can mirror the same selection rule when deriving
- * dynamic field metadata.
+ *
+ * @param priority - Per-account priority values.
+ * @returns The UUID with the highest priority, or an empty string for no splits.
+ * @internal
  */
-function resolveRemainderUuid(priority: Record<string, number>): string {
+export function resolveRemainderUuid(priority: Record<string, number>): string {
   return Object.entries(priority).reduce<string>((maxId, [uuid, value]) => {
     if (!maxId) return uuid
     const currentMax = priority[maxId] ?? 0
@@ -182,7 +185,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
             })
             continue
           }
-          if (value < 0 || !/^\d+(?:\.\d{1,2})?$/.test(String(value))) {
+          if (!DOLLAR_SPLIT_AMOUNT_PATTERN.test(String(value))) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               path: ['splitAmount', uuid],
