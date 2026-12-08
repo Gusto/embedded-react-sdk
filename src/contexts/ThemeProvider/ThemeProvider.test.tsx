@@ -24,6 +24,18 @@ describe('<ThemeProvider />', () => {
     expect(GSDK).toHaveClass('GSDK')
   })
 
+  test('Root is an unnamed section so it exposes neither an article nor a region landmark', () => {
+    render(
+      <ThemeProvider>
+        <p>Child</p>
+      </ThemeProvider>,
+    )
+
+    expect(screen.getByTestId('GSDK').tagName).toBe('SECTION')
+    expect(screen.queryByRole('article')).not.toBeInTheDocument()
+    expect(screen.queryByRole('region')).not.toBeInTheDocument()
+  })
+
   test('Reuses style tag after initial insertion', () => {
     const { rerender } = render(
       <ThemeProvider theme={{ colorPrimary: '#000' }}>
@@ -73,9 +85,9 @@ describe('<ThemeProvider />', () => {
         </ThemeProvider>,
       )
 
-      const article = screen.getByTestId('GSDK')
+      const root = screen.getByTestId('GSDK')
       expect(capturedContainer).not.toBeNull()
-      expect(capturedContainer).not.toBe(article)
+      expect(capturedContainer).not.toBe(root)
       expect(capturedContainer!.parentElement).toBe(document.body)
       expect(capturedContainer).toHaveClass('GSDK')
       expect(capturedContainer).toHaveClass('GSDK-portal-root')
@@ -96,7 +108,7 @@ describe('<ThemeProvider />', () => {
       expect(document.body.contains(portalRoot)).toBe(false)
     })
 
-    test('uses the supplied portalContainer element instead of article.GSDK', () => {
+    test('uses the supplied portalContainer element instead of the GSDK root', () => {
       const portalTarget = document.createElement('div')
       document.body.appendChild(portalTarget)
       let capturedContainer: HTMLElement | null = null
