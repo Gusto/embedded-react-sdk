@@ -51,6 +51,21 @@ describe('BankAccounts', () => {
     })
   })
 
+  it('displays the marked default account when it is second', async () => {
+    server.use(
+      handleGetCompanyBankAccounts(() =>
+        HttpResponse.json([
+          { ...mockAccount, default: false, hidden_account_number: 'XXXX1111' },
+          { ...mockAccount, uuid: 'default-bank', hidden_account_number: 'XXXX2222' },
+        ]),
+      ),
+    )
+
+    renderBankAccountList()
+
+    expect(await screen.findByText('XXXX2222')).toBeInTheDocument()
+  })
+
   it('renders verification pending alert', async () => {
     server.use(handleGetCompanyBankAccounts(() => HttpResponse.json([mockAccount])))
     renderBankAccountList()

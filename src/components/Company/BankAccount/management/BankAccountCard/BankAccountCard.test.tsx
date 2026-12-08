@@ -64,6 +64,29 @@ describe('BankAccountCard', () => {
     expect(screen.getByText('Verified')).toBeInTheDocument()
   })
 
+  it('displays the marked default account when it is second', async () => {
+    server.use(
+      handleGetCompanyBankAccounts(() =>
+        HttpResponse.json([
+          {
+            ...fixtureBankAccount,
+            default: false,
+            hidden_account_number: 'XXXX1111',
+            verification_status: 'awaiting_deposits',
+          },
+          { ...fixtureBankAccount, uuid: 'default-bank', hidden_account_number: 'XXXX2222' },
+        ]),
+      ),
+    )
+
+    renderWithProviders(<BankAccountCard companyId="company-123" onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    expect(await screen.findByText('XXXX2222')).toBeInTheDocument()
+    expect(screen.getByText('Verified')).toBeInTheDocument()
+  })
+
   it('emits the edit-requested event with the company id when Manage is clicked', async () => {
     const user = userEvent.setup()
     renderWithProviders(<BankAccountCard companyId="company-123" onEvent={onEvent} />, {
