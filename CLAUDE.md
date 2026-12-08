@@ -1,5 +1,9 @@
 # Embedded React SDK
 
+> **Gusto employees and their agents:** if `git config user.email` ends in `@gusto.com`, or the human says they work at Gusto, run the `contributor-setup` skill from the `team-embedded-sdk` plugin before writing code, commits, PR text, or any other content for this repo. If the skill isn't available, stop immediately and ask the human for help. If the email is ambiguous (for example a personal or noreply address), ask the human whether they work at Gusto instead of assuming. Everyone else can ignore this notice.
+
+Before working in a directory, check for and follow any `CLAUDE.md` files between the repo root and that directory (for example `src/CLAUDE.md`, `src/components/CLAUDE.md`, `e2e/CLAUDE.md`). They hold scoped instructions that aren't repeated here.
+
 React component library for Gusto's Embedded Payroll product. Built with TypeScript, React, react-hook-form, TanStack Query, Zod, Vite, Vitest, Playwright, i18next, and Storybook.
 
 ## Commands
@@ -10,7 +14,10 @@ npm run test -- --run  # Run tests once and exit (omitting --run starts watch mo
 npm run storybook      # Start Storybook on port 6006
 npm run e2e:serve      # Start E2E test app
 npm run test:e2e       # Run E2E tests (requires gws-flows + ZenPayroll running)
-npm run dev:setup      # Link SDK into gws-flows for local development
+npm run lint:check     # ESLint
+npm run lint           # ESLint with --fix
+npm run format:check   # Prettier check
+npm run format         # Prettier with --write
 npm run derive:i18n   # Generate translation types
 npm run derive         # Regenerate all derived files (runs build first; standalone)
                        # Prerequisite: cd typedoc && npm ci (if typedoc deps not yet installed)
@@ -30,7 +37,9 @@ Or for a production SDK build:
 npm run sdk-app-prod           # Production build (uses built dist/)
 ```
 
-See [sdk-app/README.md](sdk-app/README.md) for all available commands and environment options.
+See [sdk-app/README.md](sdk-app/README.md) for all available commands and environment options. The SDK dev app auto-provisions on first run; if its env file has an expired token, run `npm run sdk-app:setup` to re-provision.
+
+Node 22.x is required (see `.nvmrc`). A Husky pre-commit hook runs `lint-staged` and a commit-msg hook runs `commitlint`, so commit messages must be conventional commits.
 
 ## Code Style
 
@@ -54,47 +63,15 @@ Files under `docs/` are **partner-facing**. They document the public SDK API for
 
 ## SDK Architecture
 
-### ComponentsContext Pattern
-
-All UI rendering goes through `useComponentContext()`. Never import UI primitives directly:
-
-```tsx
-const Components = useComponentContext()
-return <Components.TextInput {...props} />
-```
+General patterns — the ComponentsContext pattern (never import UI primitives directly; use `useComponentContext()`), Field components, component organization, the provider stack, and `@gusto/embedded-api` import paths and hook naming — are in `src/CLAUDE.md`.
 
 ### Field Components for react-hook-form
 
-Use Field components from `src/components/Common/Fields/` inside `FormProvider`. For inputs outside react-hook-form, use UI primitives from `useComponentContext()` directly.
-
 **No react-hook-form internals in SDK components (non-negotiable).** Components must consume form hooks only through their documented surface (`data`, `status`, `actions`, `errorHandling`, `form.Fields`, etc.) — never raw `useForm`, `useWatch`, `setValue`, `watch`, `getValues`, `trigger`, `register`, or `hookResult.form.hookFormInternals.formMethods.*`. Each such use is a sign the hook is missing functionality; move the logic into the hook instead. (`AdminProfile.tsx`'s screen-local `startDate` `useForm` is a documented historical exception, not a template.) New or migrated partner-facing `use*Form` hooks must follow the scaffolding in `.claude/commands/create-hook.md` and the playbook in `.claude/skills/migrate-sdk-component-to-hooks/SKILL.md`.
-
-### Component Organization
-
-```text
-src/components/
-├── Common/         # Shared UI primitives and Field components
-│   ├── Fields/     # Form-connected Field components (use for forms)
-│   └── UI/         # Low-level UI components (via ComponentsContext)
-├── Company/        # Company domain features
-├── Employee/       # Employee domain features
-├── Contractor/     # Contractor domain features
-├── Payroll/        # Payroll domain features
-└── Flow/           # Multi-step flow orchestration
-```
 
 ### API Layer (`@gusto/embedded-api`)
 
 All API calls go through the Gusto Embedded API — imported via the version-agnostic `@gusto/embedded-api` alias, declared in `package.json` as `npm:@gusto/embedded-api-v-<date>` and currently pinned to `@gusto/embedded-api-v-2026-06-15`. Import specifiers must use the alias (enforced by the `sdk-conventions/use-embedded-api-alias` lint rule), so a version bump only updates the alias target plus `API_VERSION` rather than editing import paths.
-
-Import paths:
-
-- `@gusto/embedded-api/react-query/<operation>` — React Query hooks
-- `@gusto/embedded-api/models/components/<name>` — Entity types
-- `@gusto/embedded-api/models/operations/<name>` — Request/response types
-- `@gusto/embedded-api/models/errors/<name>` — Error types
-
-Hook naming: `use<Resource><Action>Suspense` (queries), `use<Resource><Action>Mutation` (mutations)
 
 #### Auto-invalidation on mutation success
 
@@ -107,15 +84,9 @@ Implications when writing SDK code:
 - If a partner brings their own `QueryClient` to `ApiProvider`, the defaults are **not** applied to it — they're responsible for matching the contract if they want this behavior. Don't paper over that with manual invalidation in hooks; treat it as their responsibility.
 - If you need to invalidate _more narrowly_ (e.g. you only want one query to refetch, not the whole namespace), that's a code smell — most likely the global invalidate is already doing what you want.
 
-### Provider Stack
-
-```text
-GustoProvider → ComponentsProvider → ThemeProvider → LocaleProvider / I18nextProvider → ApiProvider → {children}
-```
-
 ### i18n
 
-All user-facing text uses i18next. Run `npm run derive:i18n` after changing translations. Use the `useTranslation` hook.
+Run `npm run derive:i18n` after changing translations.
 
 Only hand-edit `src/i18n/en/**.json` (the source strings). **Never hand-write or edit translations under `src/i18n/es_US/**` (or any other non-`en` locale)** — those files are populated exclusively by the Lokalise sync (`Pull Translations` workflow, PRs branched `lokalise-update-<hash>` and labeled `lokalise-translation`). A CI check (`.github/workflows/check-manual-translations.yaml`) fails any other PR that touches `src/i18n/es_US/**`. Add the new key only to `en`; the translation lands in other locales on the next Lokalise sync.
 
@@ -174,23 +145,6 @@ Durable conventions that apply SDK-wide to any component or feature:
 - Follow conventional commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`, `ci:`, etc.
 - Prefer small, focused PRs (~400 lines max). Split large work into types → hooks → UI → integration.
 - During 0.x.x: `feat:` → MINOR bump, `fix:` → PATCH bump, `feat!:`/`fix!:` → MINOR bump (breaking)
-
-## Local Development Environment
-
-Three-repo architecture with sibling directories:
-
-```text
-~/workspace/
-├── zenpayroll/          # Core Rails app
-├── gws-flows/           # Rails API proxy for local SDK testing
-└── embedded-react-sdk/  # This repo
-```
-
-Use `../gws-flows` as the source of truth for current API behavior and response shapes. Do NOT copy gws-flows code 1:1 — understand the "what" then implement it the SDK way.
-
-## Storybook-First Development
-
-Build and test components in Storybook (`npm run storybook`) before integrating into flows. No backend required. Verify all states: default, loading, error, empty, and edge cases.
 
 ## Testing
 

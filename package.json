@@ -48,7 +48,6 @@
     "watch:vite": "vite build --watch --mode development",
     "watch:translations": "node ./build/translationWatcher.js",
     "dev": "node ./build/prompt.js && npm run derive:i18n && npm-run-all --parallel watch:vite watch:translations",
-    "dev:setup": "npm link ../gws-flows/node_modules/react ../gws-flows/node_modules/react-dom && (cd ../gws-flows && yarn link -r ../embedded-react-sdk)",
     "docs:install": "npm --prefix typedoc install",
     "docs:lint:frontmatter": "npx tsx ./build/lintDocsFrontmatter.ts",
     "docs:lint:links": "npx tsx ./build/lintDocsLinks.ts",
