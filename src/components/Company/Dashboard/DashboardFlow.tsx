@@ -43,8 +43,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * {@link IndustryEditForm}, {@link FederalTaxesEditForm} and {@link SignatoryEditForm} — are
  * submit-only, and the others open directly into a form when there is no record yet. The other
  * destinations are {@link LocationsFlow}, {@link BankAccountFlow}, {@link StateTaxesFlow},
- * {@link CompanyFormsFlow}, `CompanyManagement.PayScheduleFlow` and
- * `CompanyManagement.TaxPaymentsFlow`.
+ * {@link CompanyFormsFlow}, {@link TaxPaymentsFlow} and `CompanyManagement.PayScheduleFlow`.
  *
  * Every card is also exported on its own (see the components below), as are the destinations
  * listed above and the tabbed {@link Dashboard} layout without the navigation. Cards own no
