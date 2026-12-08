@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse } from 'msw'
-import { BankAccountList } from './BankAccountList'
+import { BankAccountDetail } from './BankAccountDetail'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import {
   getCompanyBankAccounts,
@@ -32,7 +32,7 @@ describe('BankAccounts', () => {
   })
 
   const renderBankAccountList = () =>
-    renderWithProviders(<BankAccountList companyId="company-123" onEvent={onEvent} />)
+    renderWithProviders(<BankAccountDetail companyId="company-123" onEvent={onEvent} />)
 
   it('renders empty list of bank accounts', async () => {
     server.use(getEmptyCompanyBankAccounts)
@@ -89,5 +89,14 @@ describe('BankAccounts', () => {
     await user.click(changeButton)
 
     expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_BANK_ACCOUNT_CHANGE)
+  })
+
+  it('keeps the change action and drops Continue when showContinueButton is false', async () => {
+    renderWithProviders(
+      <BankAccountDetail companyId="company-123" onEvent={onEvent} showContinueButton={false} />,
+    )
+
+    expect(await screen.findByRole('button', { name: 'Change bank account' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
   })
 })
