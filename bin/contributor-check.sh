@@ -8,8 +8,10 @@ cache="${XDG_CONFIG_HOME:-$HOME/.config}/embedded-react-sdk/contributor-type"
 if [[ "${1:-}" == "set" ]]; then
   case "${2:-}" in
     gusto | external)
-      mkdir -p "$(dirname "$cache")"
-      echo "$2" >"$cache"
+      if ! mkdir -p "$(dirname "$cache")" || ! printf '%s\n' "$2" >"$cache"; then
+        echo "Could not record contributor type: unable to write $cache" >&2
+        exit 1
+      fi
       echo "Recorded contributor type: $2. This is remembered across sessions and repo clones."
       ;;
     *)
@@ -30,29 +32,13 @@ elif [[ -f "$cache" ]]; then
   type="$(<"$cache")"
 fi
 
-plugin_missing() {
-  local claude="$HOME/.claude/plugins/installed_plugins.json" known=0 found=0
-  if [[ -f "$claude" ]]; then
-    known=1
-    grep -q '"team-embedded-sdk@' "$claude" && found=1
-  fi
-  if [[ -d "$HOME/.codex/plugins" ]]; then
-    known=1
-    [[ -n "$(find "$HOME/.codex/plugins" -maxdepth 4 -name 'team-embedded-sdk*' 2>/dev/null | head -1)" ]] && found=1
-  fi
-  [[ $known -eq 1 && $found -eq 0 ]]
-}
-
 case "$type" in
   gusto)
     echo "CONTRIBUTOR TYPE: gusto. $setup"
-    if plugin_missing; then
-      cat <<MSG
+    cat <<MSG
 
-The team-embedded-sdk plugin does not appear to be installed. Search Gusto's internal docs for install instructions for the \`team-embedded-sdk\` plugin and install it.
-If the plugin can't be installed, find the \`team-embedded-sdk\` plugin definition in Gusto's internal systems and follow its \`contributor-setup\` skill by hand. Share any internal links with the human in chat only, never in commits, PR text, or files. Don't push or open a PR until a human has reviewed the diff.
+If the skill isn't available, search Gusto's internal docs for install instructions for the \`team-embedded-sdk\` plugin. If it can't be installed, follow its \`contributor-setup\` skill by hand from Gusto's internal systems, share internal links with the human in chat only (never in commits, PR text, or files), and don't push or open a PR until a human has reviewed the diff.
 MSG
-    fi
     ;;
   external)
     echo "CONTRIBUTOR TYPE: external. No further setup needed."
