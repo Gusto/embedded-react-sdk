@@ -10,7 +10,7 @@ import { usePayrollsGetSuspense } from '@gusto/embedded-api/react-query/payrolls
 import { usePreparedPayrollData } from '../usePreparedPayrollData'
 import { PREPARE_QUERY_KEY } from '../PayrollConfiguration/usePayrollConfigurationData'
 import { derivePayrollCategory, PayrollCategory } from '../payrollTypes'
-import { cleanupReimbursements } from '../helpers'
+import { cleanupReimbursements, normalizeCompensationName } from '../helpers'
 import { RropPayrollEditEmployee } from '../RropPayrollEditEmployee/RropPayrollEditEmployee'
 import { PayrollEditEmployeePresentation } from './PayrollEditEmployeePresentation'
 import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
@@ -143,7 +143,9 @@ const Root = ({
       }),
       fixedCompensations: compensation.fixedCompensations
         ?.filter(
-          entry => entry.name?.toLowerCase() !== COMPENSATION_NAME_REIMBURSEMENT.toLowerCase(),
+          entry =>
+            normalizeCompensationName(entry.name) !==
+            normalizeCompensationName(COMPENSATION_NAME_REIMBURSEMENT),
         )
         .map(fixedCompensation => {
           const { breakdowns, ...fixedCompensationWithoutBreakdowns } = fixedCompensation

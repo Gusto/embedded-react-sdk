@@ -6,7 +6,6 @@ import type {
   FixedCompensations,
   PayrollEmployeeCompensationsType,
   PayrollEmployeeCompensationsTypePaidTimeOff,
-  Reimbursements as Reimbursement,
 } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
 import { PayrollEmployeeCompensationsTypePaymentMethod } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
 import type { PayrollFixedCompensationTypesType } from '@gusto/embedded-api/models/components/payrollfixedcompensationtypestype'
@@ -275,10 +274,7 @@ export const PayrollEditEmployeePresentation = ({
     excludedTypes: EXCLUDED_ADDITIONAL_EARNINGS,
   })
 
-  const initialReimbursements: Reimbursement[] = useMemo(
-    () => employeeCompensation?.reimbursements ?? [],
-    [employeeCompensation?.reimbursements],
-  )
+  const initialReimbursements = employeeCompensation?.reimbursements ?? []
 
   const findMatchingCompensation = (jobUuid: string, compensationName: string) => {
     return employeeCompensation?.hourlyCompensations?.find(

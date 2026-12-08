@@ -470,8 +470,6 @@ export function usePayrollEditEmployeeForm({
   // subcomponent.
   const watchedTimeOff = useWatch({ control: formMethods.control, name: 'timeOff' })
 
-  const showReimbursements = withReimbursements
-
   const {
     fields: reimbursementArrayFields,
     append: appendReimbursement,
@@ -762,13 +760,13 @@ export function usePayrollEditEmployeeForm({
       isOvertimeEligible,
       withOvertime,
       hasDirectDepositSetup,
-      ...(showReimbursements ? { reimbursements: reimbursementRows } : {}),
+      ...(withReimbursements ? { reimbursements: reimbursementRows } : {}),
     },
     status: { isPending, mode: 'update' as const },
     actions: {
       onSubmit,
       addOvertime,
-      ...(showReimbursements
+      ...(withReimbursements
         ? {
             beginAddReimbursement,
             saveReimbursement,
@@ -782,12 +780,12 @@ export function usePayrollEditEmployeeForm({
       Fields: {
         ...fields,
         timeOff: timeOffFields,
-        reimbursementDraft: showReimbursements ? reimbursementDraftFields : undefined,
+        reimbursementDraft: withReimbursements ? reimbursementDraftFields : undefined,
       },
       fieldsMetadata,
       hookFormInternals,
       getFormSubmissionValues: createGetFormSubmissionValues(formMethods, schema),
-      ...(showReimbursements ? { reimbursementDraft: { isAdding: isAddingReimbursement } } : {}),
+      ...(withReimbursements ? { reimbursementDraft: { isAdding: isAddingReimbursement } } : {}),
     },
   }
 }

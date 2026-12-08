@@ -61,7 +61,7 @@ const SINGLE_WORKWEEK_PREPARE = {
       hourly_compensations: [
         { job_uuid: 'job-1', name: 'Regular Hours', hours: '40.0', flsa_status: 'Nonexempt' },
       ],
-      fixed_compensations: [{ job_uuid: 'job-1', name: 'Bonus', amount: '500.00' }],
+      fixed_compensations: [{ job_uuid: 'job-1', name: 'Bonus', amount: '500' }],
       paid_time_off: [],
       reimbursements: [],
     },
@@ -185,7 +185,7 @@ function multiWorkweekPrepareWithFlsa(flsaStatus: string | undefined) {
             ...(flsaStatus ? { flsa_status: flsaStatus } : {}),
           },
         ],
-        fixed_compensations: [{ job_uuid: 'job-1', name: 'Bonus', amount: '500.00' }],
+        fixed_compensations: [{ job_uuid: 'job-1', name: 'Bonus', amount: '500' }],
         paid_time_off: [],
         reimbursements: [],
       },
@@ -234,68 +234,141 @@ describe('usePayrollEditEmployeeForm', () => {
     )
   })
 
-  it('adds and removes array-only off-cycle reimbursements through the update operation', async () => {
-    const prepared = {
-      ...SINGLE_WORKWEEK_PREPARE,
-      off_cycle: true,
-      off_cycle_reason: 'Bonus',
-      fixed_compensation_types: [{ name: 'Bonus' }],
-      employee_compensations: SINGLE_WORKWEEK_PREPARE.employee_compensations.map(compensation => ({
-        ...compensation,
-        reimbursements: [
-          { uuid: 'reimb-1', description: 'Travel', amount: '75.50', recurring: false },
-        ],
-      })),
-    }
-    let body: unknown
-    const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
-      body = await request.json()
-      return HttpResponse.json(prepared)
-    })
-    server.use(
-      handlePayrollsPrepare(() => HttpResponse.json(prepared)),
-      handlePayrollsUpdate(updateResolver),
-    )
-    const { result } = renderPayrollEditEmployeeForm()
-    await waitFor(() => {
-      assertReady(result.current)
-    })
-    assertReady(result.current)
-    expect(result.current.data.reimbursements).toHaveLength(1)
-    act(() => {
-      assertReady(result.current)
-      const { removeReimbursement, beginAddReimbursement } = result.current.actions
-      if (!removeReimbursement || !beginAddReimbursement)
-        throw new Error('Expected off-cycle reimbursement controls')
-      removeReimbursement(0)
-      beginAddReimbursement()
-      result.current.form.hookFormInternals.formMethods.setValue('reimbursementDraft', {
-        description: 'Office supplies',
-        amount: '25.00',
+  it.each([false, true])(
+    'adds and removes array reimbursements through the update operation (off-cycle: %s)',
+    async offCycle => {
+      const prepared = {
+        ...SINGLE_WORKWEEK_PREPARE,
+        off_cycle: offCycle,
+        ...(offCycle ? { off_cycle_reason: 'Bonus' } : {}),
+        fixed_compensation_types: [{ name: 'Bonus' }],
+        employee_compensations: SINGLE_WORKWEEK_PREPARE.employee_compensations.map(
+          compensation => ({
+            ...compensation,
+            reimbursements: [
+              { uuid: 'reimb-1', description: 'Travel', amount: '75.50', recurring: false },
+            ],
+          }),
+        ),
+      }
+      let body: unknown
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json(prepared)
       })
-    })
-    act(() => {
+      server.use(
+        handlePayrollsPrepare(() => HttpResponse.json(prepared)),
+        handlePayrollsUpdate(updateResolver),
+      )
+      const { result } = renderPayrollEditEmployeeForm()
+      await waitFor(() => {
+        assertReady(result.current)
+      })
       assertReady(result.current)
-      const { saveReimbursement } = result.current.actions
-      if (!saveReimbursement) throw new Error('Expected reimbursement save action')
-      saveReimbursement()
-    })
-    await act(async () => {
+      expect(result.current.data.reimbursements).toHaveLength(1)
+      act(() => {
+        assertReady(result.current)
+        const { removeReimbursement, beginAddReimbursement } = result.current.actions
+        if (!removeReimbursement || !beginAddReimbursement)
+          throw new Error('Expected reimbursement controls')
+        removeReimbursement(0)
+        beginAddReimbursement()
+        result.current.form.hookFormInternals.formMethods.setValue('reimbursementDraft', {
+          description: 'Office supplies',
+          amount: '25.00',
+        })
+      })
+      act(() => {
+        assertReady(result.current)
+        const { saveReimbursement } = result.current.actions
+        if (!saveReimbursement) throw new Error('Expected reimbursement save action')
+        saveReimbursement()
+      })
+      await act(async () => {
+        assertReady(result.current)
+        await result.current.actions.onSubmit()
+      })
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+      expect(body).toMatchObject({
+        employee_compensations: [
+          {
+            reimbursements: [
+              { uuid: 'reimb-1', description: 'Travel', amount: '0' },
+              { description: 'Office supplies', amount: '25.00' },
+            ],
+          },
+        ],
+      })
+    },
+  )
+
+  it.each([false, true])(
+    'preserves existing array reimbursements when controls are hidden (off-cycle: %s)',
+    async offCycle => {
+      const prepared = {
+        ...SINGLE_WORKWEEK_PREPARE,
+        off_cycle: offCycle,
+        ...(offCycle ? { off_cycle_reason: 'Bonus' } : {}),
+        fixed_compensation_types: [{ name: 'Bonus' }],
+        employee_compensations: SINGLE_WORKWEEK_PREPARE.employee_compensations.map(
+          compensation => ({
+            ...compensation,
+            reimbursements: [
+              { uuid: 'reimb-1', description: 'Travel', amount: '75.50', recurring: false },
+              { description: null, amount: '12.25', recurring: false },
+            ],
+          }),
+        ),
+      }
+      let body: unknown
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json(prepared)
+      })
+      server.use(
+        handlePayrollsPrepare(() => HttpResponse.json(prepared)),
+        handlePayrollsUpdate(updateResolver),
+      )
+      const { result } = renderHook(
+        () => usePayrollEditEmployeeForm({ ...HOOK_PROPS, withReimbursements: false }),
+        { wrapper: Wrapper },
+      )
+      await waitFor(() => {
+        assertReady(result.current)
+      })
       assertReady(result.current)
-      await result.current.actions.onSubmit()
-    })
-    expect(updateResolver).toHaveBeenCalledTimes(1)
-    expect(body).toMatchObject({
-      employee_compensations: [
-        {
-          reimbursements: [
-            { uuid: 'reimb-1', description: 'Travel', amount: '0' },
-            { description: 'Office supplies', amount: '25.00' },
-          ],
-        },
-      ],
-    })
-  })
+      expect(result.current.data.reimbursements).toBeUndefined()
+      expect(result.current.form.Fields.reimbursementDraft).toBeUndefined()
+      expect(result.current.form.reimbursementDraft).toBeUndefined()
+      expect(result.current.actions.beginAddReimbursement).toBeUndefined()
+      expect(result.current.actions.saveReimbursement).toBeUndefined()
+      expect(result.current.actions.cancelReimbursement).toBeUndefined()
+      expect(result.current.actions.removeReimbursement).toBeUndefined()
+
+      act(() => {
+        assertReady(result.current)
+        result.current.form.hookFormInternals.formMethods.setValue('paymentMethod', 'Check')
+      })
+      await act(async () => {
+        assertReady(result.current)
+        await result.current.actions.onSubmit()
+      })
+
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+      expect(body).toMatchObject({
+        employee_compensations: [
+          {
+            payment_method: 'Check',
+            fixed_compensations: [{ job_uuid: 'job-1', name: 'Bonus', amount: '500' }],
+            reimbursements: [
+              { uuid: 'reimb-1', description: 'Travel', amount: '75.50' },
+              { amount: '12.25' },
+            ],
+          },
+        ],
+      })
+    },
+  )
 
   it('transitions from loading to ready with the prepared payroll and normalized workweeks', async () => {
     server.use(handlePayrollsPrepare(() => HttpResponse.json(SINGLE_WORKWEEK_PREPARE)))

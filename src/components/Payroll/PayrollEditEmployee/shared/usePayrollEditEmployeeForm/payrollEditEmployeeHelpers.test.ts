@@ -543,7 +543,7 @@ describe('buildPayrollUpdateEmployeeCompensation', () => {
     payrollCategory => {
       const formData: PayrollEditEmployeeFormData = {
         ...emptyFormData,
-        overtimeExcludedEarnings: { 'job-1': { Bonus: '20', Reimbursement: '999' } },
+        overtimeExcludedEarnings: { 'job-1': { Bonus: '20', rEiMbUrSeMeNt: '999' } },
         reimbursements: [
           { uuid: 'reimb-1', description: 'Travel', amount: '75.50', recurring: false },
           { uuid: 'reimb-2', description: 'Removed', amount: '0', recurring: false },
