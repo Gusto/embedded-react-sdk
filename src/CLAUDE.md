@@ -126,3 +126,85 @@ GustoProvider
   → ApiProvider (React Query + auth)
   → {children}
 ```
+
+## Testing
+
+- Prefer a small set of representative test cases (happy path, key error path, meaningful edge case) over many shallow variations that assert the same behavior with different data — e.g. don't write separate tests for rendering with the name "Alice", "Bob", and "Charlie" when one case covers the behavior.
+
+### Assertion style: prefer positive contracts
+
+Assert what something **is**, not what it **isn't**. The set of properties an object doesn't have, methods it doesn't expose, or strings it doesn't contain is unbounded — every passing negative assertion is one of infinite possibilities, and the test gains no real signal from it.
+
+```ts
+// BAD — negative-space assertions over an infinite solution space
+expect(entry).not.toHaveProperty('format')
+expect(entry).not.toHaveProperty('isRemainder')
+expect(rendered).not.toContain('admin')
+expect(api).not.toBeUndefined()
+```
+
+```ts
+// GOOD — positive shape assertion. If the shape changes intentionally (e.g.
+// a new field is added), this test still passes. If a field changes type or
+// goes missing, it fails — exactly when you want it to.
+expect(entry).toMatchObject({
+  uuid: 'bank-1',
+  name: 'Chase',
+  hiddenAccountNumber: 'XXXX0000',
+})
+expect(typeof entry.Field).toBe('function')
+```
+
+Use a negative assertion only when the **absence** is the contract under test — e.g. `expect(mutationResolver).not.toHaveBeenCalled()` when the test exists specifically to prove the API wasn't hit, or `expect(screen.queryByRole('dialog')).toBeNull()` when verifying a modal didn't open. The principle: a negative assertion needs a _named, observable behavior_ it's guarding, not just "this object happens not to have X right now."
+
+If you're tempted to add `not.toHaveProperty` to assert internal encapsulation (e.g. "the hook doesn't leak internal state"), prefer instead a positive assertion on the documented contract — partner-facing types and integration tests carry that load far better than property-absence checks.
+
+### Asserting on HTTP requests
+
+When a test needs to verify which HTTP requests went out (verb, path, body, call count, ordering across endpoints), use `vi.fn()` to wrap the MSW resolver. Do **not** introduce a custom request-spy utility — vitest and MSW already provide everything needed.
+
+Always pass the resolver type as a generic to `vi.fn` — without it, `request` is inferred as `any` and `request.json()` / `request.url` fail `@typescript-eslint/no-unsafe-call`. Import the type from `msw`:
+
+```ts
+import { HttpResponse, type HttpResponseResolver } from 'msw'
+```
+
+Per-endpoint assertions (call count, request body):
+
+```ts
+let createJobBody: Record<string, unknown> | null = null
+const createJobResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+  createJobBody = (await request.json()) as Record<string, unknown>
+  return HttpResponse.json({ uuid: 'new-job-uuid' /* ... */ }, { status: 201 })
+})
+
+server.use(handleCreateEmployeeJob(createJobResolver))
+
+// ...interact with the component...
+
+expect(createJobResolver).toHaveBeenCalledTimes(1)
+expect(createJobBody).toMatchObject({ title: 'Engineer', hire_date: '2025-01-15' })
+```
+
+Cross-endpoint ordering — use `toHaveBeenCalledBefore`:
+
+```ts
+expect(createJobResolver).toHaveBeenCalledBefore(updateCompensationResolver)
+```
+
+Path assertions when the path itself encodes IDs (e.g., `PUT /v1/jobs/:id`) — capture the URL inside the resolver:
+
+```ts
+let updateJobPath: string | null = null
+const updateJobResolver = vi.fn<HttpResponseResolver>(({ request }) => {
+  updateJobPath = new URL(request.url).pathname
+  return HttpResponse.json({/* ... */})
+})
+
+// ...
+expect(updateJobPath).toBe('/v1/jobs/job-uuid')
+```
+
+When you want to assert that a specific endpoint was _not_ called, register its handler with a `vi.fn()` resolver alongside the one(s) you do expect, then `expect(resolver).not.toHaveBeenCalled()`. This is more explicit than relying on the default mock returning success.
+
+Most form-hook tests don't need this at all — assertions on the rendered DOM, the `onEvent`/`onSaved` callback payload, and the hook's `data`/`status` typically pin behavior sufficiently. Reach for resolver spies only when the wire-level contract (verb, path, version, sequence) is the thing under test, e.g. when a refactor needs to prove that two endpoints are still called in the right order or that the body still carries an optimistic-locking `version`.
