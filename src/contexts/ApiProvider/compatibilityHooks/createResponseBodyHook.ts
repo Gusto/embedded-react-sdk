@@ -15,6 +15,19 @@ export const isRecord = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
 
 /**
+ * Narrows a parsed JSON value to an array of unknown items.
+ *
+ * @remarks
+ * `Array.isArray` narrows `unknown` to `any[]`, which lets untyped items flow into the remapped
+ * body; this guard keeps the items `unknown` so each one has to be checked before it is read.
+ *
+ * @param value - Any value parsed out of a response body.
+ * @returns `true` when the value is an array.
+ * @internal
+ */
+export const isUnknownArray = (value: unknown): value is unknown[] => Array.isArray(value)
+
+/**
  * Rewrites a parsed response body so it satisfies the generated schema.
  *
  * @param body - The response body as parsed by `JSON.parse`, of unknown shape.

@@ -203,7 +203,9 @@ function Root({ companyId, defaultTab = 'holidays', className }: HolidayPolicyDe
       removeDialog={{
         isOpen: removeDialogTarget !== null,
         employeeName: removeDialogTarget?.name ?? '',
-        onConfirm: handleRemoveEmployee,
+        onConfirm: () => {
+          void handleRemoveEmployee()
+        },
         onClose: () => {
           setRemoveDialogTarget(null)
         },

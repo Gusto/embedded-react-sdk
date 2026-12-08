@@ -77,7 +77,6 @@ export function WorkAddressView({
   editWorkAddressForm,
   changeWorkAddressForm,
   workAddresses,
-  editTargetUuid,
   onEditTargetUuidChange,
   employeeDisplayName,
   onConfirmDelete,

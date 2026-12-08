@@ -74,7 +74,7 @@ export const getAllStateTaxRequirementsWithStatus = http.get(
 
 export const updateStateTaxRequirements = http.put(
   `${API_BASE_URL}/v1/companies/:company_id/tax_requirements/:state`,
-  async ({ request }) => {
+  async () => {
     const responseFixture = await getFixture('get-v1-companies-company_id-tax_requirements-GA')
     return HttpResponse.json(responseFixture)
   },

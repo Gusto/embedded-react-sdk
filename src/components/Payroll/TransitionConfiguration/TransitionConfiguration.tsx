@@ -156,7 +156,11 @@ function Root({ dictionary, companyId, payrollId, className }: TransitionConfigu
           payrollId,
           payrollUpdate: {
             employeeCompensations: [
-              { employeeUuid: compensation.employeeUuid, version: compensation.version },
+              {
+                employeeUuid: compensation.employeeUuid,
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- generated client types `version` as `any`
+                version: compensation.version,
+              },
             ],
             skipRegularDeductions,
             withholdingPayPeriod: taxWithholdingConfig.withholdingPayPeriod,

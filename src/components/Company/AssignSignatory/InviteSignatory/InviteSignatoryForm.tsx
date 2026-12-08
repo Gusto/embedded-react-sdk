@@ -35,7 +35,7 @@ export const InviteSignatoryForm = () => {
     clearErrors,
     formState: { errors, isSubmitted },
     watch,
-  } = useFormContext()
+  } = useFormContext<InviteSignatoryInputs>()
 
   // Some workarounds here to also ensure that modifying the email field
   // sets and clears the confirm_email field error state

@@ -26,7 +26,7 @@ optional, or open enums, in which case nothing is needed.
 Build on `createResponseBodyHook(operationIDs, remapBody)`. The factory owns operation gating,
 reading the body off a clone, and rebuilding the response; your remapper returns a new body, or
 `undefined` to pass the response through untouched. Don't mutate the body, and use the shared
-`isRecord` guard rather than writing another one.
+`isRecord` and `isUnknownArray` guards rather than writing another one (`Array.isArray` narrows `unknown` to `any[]`).
 
 - **Preserve meaning.** Collapse to a shape the schema already accepts — `null` for a nullable
   field, an omitted key for an optional one — or fall back to a known-safe member. Never relabel a

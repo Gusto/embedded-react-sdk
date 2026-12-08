@@ -50,7 +50,7 @@ export function handleGetPayrolls(
 
 const getHistoricalPayrolls = http.get<PathParams, GetV1CompaniesCompanyIdPayrollsRequest>(
   `${API_BASE_URL}/v1/companies/:company_id/payrolls`,
-  async ({ params }) => {
+  async () => {
     const responseFixture = await getFixture(
       'get-v1-companies-company_id-payrolls-processed-payrolls',
     )
