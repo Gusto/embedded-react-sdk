@@ -116,32 +116,16 @@ export const W9_FIELD_API_KEYS = {
 /** A pass-through W-9 field name (one with a single backing API key). */
 type PassThroughFieldName = keyof typeof W9_FIELD_API_KEYS
 
-/** API field keys whose values are sensitive and arrive masked when on file. */
-const SENSITIVE_FIELD_KEYS = new Set(['ssn', 'ein'])
-
-/** Whether a value is a server-side mask (e.g. `XXX-XX-1111`) rather than real input. */
-function isMaskedValue(value: string | null | undefined): boolean {
-  return typeof value === 'string' && /[X•*]/i.test(value)
-}
-
-/** Whether a document field carries a redacted (masked) sensitive value. */
+/** Whether an SSN/EIN field has an on-file ID rather than the inapplicable sentinel. */
 function hasRedactedValue(field: DocumentField | undefined): boolean {
-  if (!field) return false
-  const isSensitive =
-    SENSITIVE_FIELD_KEYS.has(field.key ?? '') ||
-    field.dataType === 'ssn' ||
-    field.dataType === 'ein'
   return (
-    isSensitive &&
-    field.value !== NOT_APPLICABLE_VALUE &&
-    field.maskedValue !== NOT_APPLICABLE_VALUE &&
-    (field.hasValue === true || isMaskedValue(field.maskedValue) || isMaskedValue(field.value))
+    field?.value !== NOT_APPLICABLE_VALUE &&
+    (Boolean(field?.maskedValue) || field?.hasValue === true)
   )
 }
 
 function maskedPlaceholder(field: DocumentField | undefined): string | undefined {
-  const value = field?.maskedValue || field?.value
-  return isMaskedValue(value) ? (value ?? undefined) : undefined
+  return field?.maskedValue ?? undefined
 }
 
 function indexFields(document: Document): Map<string, DocumentField> {
@@ -252,10 +236,7 @@ export function getPresentFieldNames(document: Document): Set<string> {
 export function buildW9Defaults(document: Document): ContractorSignatureFormData {
   const byKey = indexFields(document)
   const redaction = getRedactionState(document)
-  const textValue = (apiKey: string): string => {
-    const field = byKey.get(apiKey)
-    return field?.value ?? (field?.maskedValue === NOT_APPLICABLE_VALUE ? NOT_APPLICABLE_VALUE : '')
-  }
+  const textValue = (apiKey: string): string => byKey.get(apiKey)?.value ?? ''
   const selectedClassification =
     TAX_CLASSIFICATION_OPTION_KEYS.find(key => toBoolean(byKey.get(key)?.value)) ?? ''
 

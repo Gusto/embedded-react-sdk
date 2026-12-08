@@ -67,7 +67,14 @@ function w9Document(overrides: Partial<Document> = {}): Document {
         dataType: 'ssn',
         required: true,
       },
-      { key: 'ein', value: 'N/A', dataType: 'ein', required: true },
+      {
+        key: 'ein',
+        value: 'N/A',
+        maskedValue: null,
+        hasValue: true,
+        dataType: 'ein',
+        required: true,
+      },
       { key: 'signature_text', value: null, dataType: 'signature', required: true },
       { key: 'date', value: '9/17/2025', dataType: 'date', required: true },
     ],
@@ -132,15 +139,7 @@ describe('getRedactionState', () => {
     expect(buildW9Defaults(document)).toMatchObject({ ssn: '', ein: '' })
   })
 
-  it('preserves an inapplicable N/A sentinel returned in maskedValue', () => {
-    const document = w9Document({
-      fields: [{ key: 'ein', dataType: 'ein', value: null, maskedValue: 'N/A', hasValue: true }],
-    })
-    expect(getRedactionState(document).einRedacted).toBe(false)
-    expect(buildW9Defaults(document).ein).toBe('N/A')
-  })
-
-  it('does not flag an unmasked sensitive value (EIN "N/A") as redacted', () => {
+  it('keeps N/A in value unredacted even when hasValue is true', () => {
     expect(getRedactionState(w9Document())).toMatchObject({ einRedacted: false })
   })
 })
