@@ -21,12 +21,6 @@ export interface OnboardingFlowProps extends BaseComponentInterface<never> {
   /** Default values for individual flow step components. */
   defaultValues?: RequireAtLeastOne<OnboardingDefaultValues>
   /**
-   * When true, presents the self-onboarding toggle allowing the admin to opt
-   * the employee into self-onboarding. When false, the option to self-onboard
-   * is not available. Defaults to `true`.
-   */
-  isSelfOnboardingEnabled?: boolean
-  /**
    * When true, enables the Employee Documents step in the onboarding flow,
    * allowing the admin to configure I-9 document requirements. Defaults to
    * `false`.
@@ -100,7 +94,6 @@ export const OnboardingFlow = ({
   companyId,
   onEvent,
   defaultValues,
-  isSelfOnboardingEnabled = true,
   withEmployeeI9 = false,
   showContinueButton = false,
 }: OnboardingFlowProps) => {
@@ -115,12 +108,11 @@ export const OnboardingFlow = ({
           companyId,
           isAdmin: true,
           defaultValues,
-          isSelfOnboardingEnabled,
           withEmployeeI9,
           showContinueButton,
         }),
       ),
-    [companyId, defaultValues, isSelfOnboardingEnabled, withEmployeeI9, showContinueButton],
+    [companyId, defaultValues, withEmployeeI9, showContinueButton],
   )
   return <Flow machine={manageEmployees} onEvent={onEvent} />
 }

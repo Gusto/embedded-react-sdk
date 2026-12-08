@@ -56,7 +56,6 @@ Props for OnboardingExecutionFlow.
 | `initialOnboardingStatus?` | `"admin_onboarding_incomplete"` \| `"self_onboarding_pending_invite"` \| `"self_onboarding_invited"` \| `"self_onboarding_invited_started"` \| `"self_onboarding_invited_overdue"` \| `"self_onboarding_completed_by_employee"` \| `"self_onboarding_awaiting_admin_review"` \| `"onboarding_completed"` | The current onboarding status of the employee being onboarded. Drives skip behavior for self-onboarding and document steps. |
 | `initialState?` | `"employeeProfile"` | The step the flow starts on. Defaults to `employeeProfile`. |
 | `isAdmin?` | `boolean` | When true, the flow renders in the admin context. When false, it is configured for employee self-onboarding. Defaults to `true`. |
-| `isSelfOnboardingEnabled?` | `boolean` | When true, presents the self-onboarding toggle on the profile step. Defaults to `true`. |
 | `withEmployeeI9?` | `boolean` | When true, enables the Employee Documents step in the flow, allowing the admin to configure I-9 document requirements. Defaults to `false`. |
 
 ## Sub-components
@@ -80,7 +79,7 @@ Props for OnboardingExecutionFlow.
 - **Admin onboarding** — the admin completes every step, including federal taxes, state taxes, and payment method.
 - **Self-onboarding** — the admin sets up the basics and the employee completes federal taxes, state taxes, and payment method themselves, so those three steps are skipped here.
 
-The `isSelfOnboardingEnabled` prop only controls whether that toggle is offered: when `false`, the toggle is hidden and the flow always takes the admin path; when `true` (the default), the branch follows the admin's selection.
+The `selfOnboarding` flag in `features` on `GustoProvider` only controls whether that toggle is offered: when `false`, the toggle is hidden and the flow always takes the admin path; when `true` (the default), the branch follows the admin's selection.
 
 The documents step appears only when `withEmployeeI9` is set.
 

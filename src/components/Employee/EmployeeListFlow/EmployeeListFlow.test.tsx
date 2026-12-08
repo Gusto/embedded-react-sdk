@@ -59,11 +59,11 @@ describe('EmployeeListFlow', () => {
     expect(screen.getByLabelText(/last name/i)).toBeInTheDocument()
   })
 
-  it('hides the self-onboarding toggle on the Profile step when isSelfOnboardingEnabled is false', async () => {
+  it('hides the self-onboarding toggle on the Profile step when the selfOnboarding feature is off', async () => {
     const user = userEvent.setup()
     render(
-      <GustoProvider config={{ baseUrl: API_BASE_URL }}>
-        <EmployeeListFlow companyId="123" isSelfOnboardingEnabled={false} onEvent={() => {}} />
+      <GustoProvider config={{ baseUrl: API_BASE_URL }} features={{ selfOnboarding: false }}>
+        <EmployeeListFlow companyId="123" onEvent={() => {}} />
       </GustoProvider>,
     )
 

@@ -3130,7 +3130,6 @@ const EmployeeListFlow: (input: EmployeeListFlowProps) => JSX;
 // @public
 interface EmployeeListFlowProps extends BaseComponentInterface<never> {
     companyId: string;
-    isSelfOnboardingEnabled?: boolean;
     withEmployeeI9?: boolean;
 }
 
@@ -4393,7 +4392,6 @@ interface OnboardingExecutionFlowProps {
     initialOnboardingStatus?: (typeof EmployeeOnboardingStatus)[keyof typeof EmployeeOnboardingStatus];
     initialState?: OnboardingExecutionInitialState;
     isAdmin?: boolean;
-    isSelfOnboardingEnabled?: boolean;
     onEvent: OnEventType<EventType, unknown>;
     withEmployeeI9?: boolean;
 }
@@ -4426,7 +4424,6 @@ type OnboardingFlowDefaultValues_2 = RequireAtLeastOne<{
 interface OnboardingFlowProps extends BaseComponentInterface<never> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingDefaultValues>;
-    isSelfOnboardingEnabled?: boolean;
     showContinueButton?: boolean;
     withEmployeeI9?: boolean;
 }
@@ -5258,7 +5255,6 @@ interface ProfileProps extends BaseComponentInterface<'Employee.Profile'> {
     defaultValues?: ProfileDefaultValues;
     employeeId?: string;
     isAdmin?: boolean;
-    isSelfOnboardingEnabled?: boolean;
 }
 
 // @public

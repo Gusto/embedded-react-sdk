@@ -24,6 +24,7 @@ import { componentEvents, EmployeeOnboardingStatus, type EventType } from '@/sha
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { useComponentDictionary } from '@/i18n/I18n'
 import type { LoaderComponentType } from '@/components/Base'
+import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
 
 const checkHasCompletedSelfOnboarding = (employee?: Employee) => {
   return (
@@ -54,7 +55,6 @@ export function AdminProfile({
   companyId,
   employeeId,
   defaultValues,
-  isSelfOnboardingEnabled = true,
   className = '',
   dictionary,
   onEvent,
@@ -63,6 +63,7 @@ export function AdminProfile({
   useI18n('Employee.Profile')
   useI18n('Employee.HomeAddress')
   useComponentDictionary('Employee.Profile', dictionary)
+  const isSelfOnboardingEnabled = useFeature('selfOnboarding')
 
   const [resolvedEmployeeId, setResolvedEmployeeId] = useState(employeeId)
   const isCreateMode = !resolvedEmployeeId
