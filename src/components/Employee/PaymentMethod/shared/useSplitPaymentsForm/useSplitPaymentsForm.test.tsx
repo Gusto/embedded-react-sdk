@@ -184,6 +184,24 @@ describe('createSplitPaymentsFormSchema', () => {
       )
   })
 
+  it.each([
+    { amount: 2 ** 46 - 0.01, valid: true },
+    { amount: 2 ** 46, valid: false },
+    { amount: 123456789012345.67, valid: false },
+  ])('guards cent precision for Amount allocation $amount', ({ amount, valid }) => {
+    const [schema] = createSplitPaymentsFormSchema()
+    const result = schema.safeParse({
+      splitBy: 'Amount',
+      splitAmount: { 'bank-1': amount, 'bank-2': null },
+      priority: { 'bank-1': 1, 'bank-2': 2 },
+    })
+    expect(result.success).toBe(valid)
+    if (!result.success)
+      expect(result.error.issues).toContainEqual(
+        expect.objectContaining({ message: SplitPaymentsFormErrorCodes.INVALID_AMOUNT }),
+      )
+  })
+
   it('fails with DUPLICATE_PRIORITIES when two splits share a priority in Amount mode', () => {
     const [schema] = createSplitPaymentsFormSchema()
     const result = schema.safeParse({
@@ -664,6 +682,81 @@ describe('useSplitPaymentsForm', () => {
       splits: [
         { uuid: 'bank-1', split_amount: 33 },
         { uuid: 'bank-2', split_amount: 67 },
+      ],
+    })
+  })
+
+  it.each(['Amount', 'Percentage'] as const)(
+    'resets allocations before submitting a programmatic switch to %s',
+    async splitBy => {
+      let body: unknown
+      const putResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json(PERCENTAGE_60_40)
+      })
+      mockTwoBankAccounts(
+        splitBy === 'Amount'
+          ? PERCENTAGE_60_40
+          : {
+              ...PERCENTAGE_60_40,
+              split_by: 'Amount',
+              splits: PERCENTAGE_60_40.splits.map(split => ({
+                ...split,
+                split_amount: '50.00',
+              })),
+            },
+      )
+      server.use(http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, putResolver))
+      const { result } = await renderSplitForm()
+      act(() => {
+        assertReady(result.current)
+        result.current.form.hookFormInternals.formMethods.setValue('splitBy', splitBy)
+      })
+      assertReady(result.current)
+      expect(result.current.form.hookFormInternals.formMethods.getValues('splitAmount')).toEqual(
+        splitBy === 'Amount' ? { 'bank-1': 0, 'bank-2': null } : { 'bank-1': 100, 'bank-2': 0 },
+      )
+      await act(async () => {
+        assertReady(result.current)
+        await result.current.actions.onSubmit()
+      })
+      expect(putResolver).toHaveBeenCalledTimes(1)
+      expect(body).toMatchObject({
+        split_by: splitBy,
+        splits: [
+          { uuid: 'bank-1', split_amount: splitBy === 'Amount' ? '0.00' : 100 },
+          { uuid: 'bank-2', split_amount: splitBy === 'Amount' ? null : 0 },
+        ],
+      })
+    },
+  )
+
+  it('submits a fractional-cent server remainder as null without blocking editable allocations', async () => {
+    let body: unknown
+    const putResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      body = await request.json()
+      return HttpResponse.json(PERCENTAGE_60_40)
+    })
+    mockTwoBankAccounts({
+      ...PERCENTAGE_60_40,
+      split_by: 'Amount',
+      splits: [
+        { ...PERCENTAGE_60_40.splits[0], split_amount: '125.50' },
+        { ...PERCENTAGE_60_40.splits[1], split_amount: '100.123' },
+      ],
+    })
+    server.use(http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, putResolver))
+    const { result } = await renderSplitForm()
+    await act(async () => {
+      assertReady(result.current)
+      await result.current.actions.onSubmit()
+    })
+    expect(putResolver).toHaveBeenCalledTimes(1)
+    expect(body).toMatchObject({
+      split_by: 'Amount',
+      splits: [
+        { uuid: 'bank-1', split_amount: '125.50' },
+        { uuid: 'bank-2', split_amount: null },
       ],
     })
   })

@@ -224,8 +224,9 @@ Field component for its split amount.
 Props accepted by a bound split-amount Field exposed on
 `form.Fields.splits[i].Field`. The Field is pre-bound to its split; it
 formats values as currency in Amount mode and as a percentage in
-Percentage mode. The remainder split is auto-disabled and submitted as
-`null`; all other splits require an allocation.
+Percentage mode. In Amount mode, the remainder split is auto-disabled and
+submitted as `null`; all other splits require an allocation. In Percentage
+mode, every split submits an integer percentage.
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
@@ -298,7 +299,7 @@ Shape of the values managed by the split payments form. `splitAmount` and
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | `priority` | `Record`\<`string`, `number`\> | Per-account priority values keyed by bank account uuid; the highest priority receives the remainder. |
-| `splitAmount` | `Record`\<`string`, `number` \| `null`\> | Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). |
+| `splitAmount` | `Record`\<`string`, `number` \| `null`\> | Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). Amount allocations must be below `2 ** 46` dollars to preserve cent precision. |
 | `splitBy` | [`SplitByValue`](#splitbyvalue) | Selected split mode — by percentage or by fixed amount. |
 
 ***

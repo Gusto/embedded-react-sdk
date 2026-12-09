@@ -282,6 +282,11 @@ export function useSplitPaymentsForm({
     }
   }, [paymentMethod, splits])
 
+  const defaultsSync = useRef({ values: resolvedDefaults, pending: false })
+  if (defaultsSync.current.values !== resolvedDefaults) {
+    defaultsSync.current = { values: resolvedDefaults, pending: true }
+  }
+
   const formMethods = useForm<SplitPaymentsFormData, unknown, SplitPaymentsFormOutputs>({
     resolver: zodResolver(schema),
     mode: validationMode,
@@ -290,6 +295,10 @@ export function useSplitPaymentsForm({
     values: resolvedDefaults,
     resetOptions: { keepDirtyValues: true },
   })
+
+  useEffect(() => {
+    defaultsSync.current.pending = false
+  }, [resolvedDefaults])
 
   const updateMutation = useEmployeePaymentMethodUpdateMutation()
   const isPending = updateMutation.isPending
@@ -358,11 +367,14 @@ export function useSplitPaymentsForm({
   splitsRef.current = splits
   const remainderIdRef = useRef(remainderId)
   remainderIdRef.current = remainderId
-  const { setValue, resetField, watch } = formMethods
+  const { setValue, resetField, watch, getValues } = formMethods
 
   useEffect(() => {
+    let previousSplitBy: SplitPaymentsFormData['splitBy'] | undefined = getValues('splitBy')
     const subscription = watch((values, event) => {
-      if (event.name !== 'splitBy' || event.type !== 'change') return
+      const modeChanged = values.splitBy !== previousSplitBy
+      previousSplitBy = values.splitBy
+      if (event.name !== 'splitBy' || !modeChanged || defaultsSync.current.pending) return
       const amounts: Record<string, number | null> = {}
       splitsRef.current.forEach((split, index) => {
         if (values.splitBy === SPLIT_BY.amount) {
@@ -376,7 +388,7 @@ export function useSplitPaymentsForm({
     return () => {
       subscription.unsubscribe()
     }
-  }, [watch, setValue])
+  }, [watch, setValue, getValues])
 
   const reorderSplits = useCallback(
     (orderedUuids: string[]) => {

@@ -62,6 +62,9 @@ const splitAmountValueSchema = z.preprocess(
   z.number().nullable(),
 )
 
+/** Exclusive numeric-input limit below which every cent remains distinguishable. */
+const MAX_EXCLUSIVE_DOLLAR_AMOUNT = 2 ** 46
+
 const fieldValidators = {
   splitBy: z.enum(SPLIT_BY_VALUES),
   splitAmount: z.record(z.string(), splitAmountValueSchema),
@@ -84,7 +87,7 @@ export type SplitPaymentsFormField = keyof typeof fieldValidators
 export type SplitPaymentsFormData = {
   /** Selected split mode — by percentage or by fixed amount. */
   splitBy: SplitByValue
-  /** Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). */
+  /** Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). Amount allocations must be below `2 ** 46` dollars to preserve cent precision. */
   splitAmount: Record<string, number | null>
   /** Per-account priority values keyed by bank account uuid; the highest priority receives the remainder. */
   priority: Record<string, number>
@@ -176,8 +179,8 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
       } else {
         const remainderUuid = resolveRemainderUuid(data.priority)
         for (const [uuid, value] of Object.entries(data.splitAmount)) {
+          if (uuid === remainderUuid) continue
           if (value === null) {
-            if (uuid === remainderUuid) continue
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               path: ['splitAmount', uuid],
@@ -185,7 +188,10 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
             })
             continue
           }
-          if (!DOLLAR_SPLIT_AMOUNT_PATTERN.test(String(value))) {
+          if (
+            value >= MAX_EXCLUSIVE_DOLLAR_AMOUNT ||
+            !DOLLAR_SPLIT_AMOUNT_PATTERN.test(String(value))
+          ) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               path: ['splitAmount', uuid],

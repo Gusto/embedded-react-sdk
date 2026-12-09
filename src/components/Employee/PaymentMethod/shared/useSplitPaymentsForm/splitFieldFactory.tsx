@@ -28,8 +28,9 @@ export type SplitFieldValidation =
  * Props accepted by a bound split-amount Field exposed on
  * `form.Fields.splits[i].Field`. The Field is pre-bound to its split; it
  * formats values as currency in Amount mode and as a percentage in
- * Percentage mode. The remainder split is auto-disabled and submitted as
- * `null`; all other splits require an allocation.
+ * Percentage mode. In Amount mode, the remainder split is auto-disabled and
+ * submitted as `null`; all other splits require an allocation. In Percentage
+ * mode, every split submits an integer percentage.
  *
  * @public
  */
