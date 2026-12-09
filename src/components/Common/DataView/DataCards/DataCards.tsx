@@ -83,7 +83,7 @@ export const DataCards = <T,>({
     applySortByValue.set(`${column.key}:descending`, controls.onSortDescending)
   })
 
-  const renderAction = (item: T, index: number) => {
+  const renderAction = (item: T) => {
     if (!onSelect) return undefined
 
     const isSelected = getIsItemSelected?.(item) ?? false
@@ -163,7 +163,7 @@ export const DataCards = <T,>({
           <div role="listitem" key={index}>
             <Components.Card
               menu={itemMenu && itemMenu(item)}
-              action={renderAction(item, index)}
+              action={renderAction(item)}
               className={isWithinBox ? styles.flushCard : undefined}
             >
               {columns.map((column, colIndex) => (

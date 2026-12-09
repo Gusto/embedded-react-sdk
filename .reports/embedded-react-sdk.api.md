@@ -806,9 +806,6 @@ export interface BadgeProps extends Pick<HTMLAttributes<HTMLSpanElement>, 'class
 function BankAccount(props: BankAccountProps): JSX;
 
 // @alpha
-function BankAccount_2(input: BankAccountProps_2): JSX;
-
-// @alpha
 function BankAccountCard(props: BankAccountCardProps): JSX;
 
 // @alpha
@@ -819,12 +816,31 @@ interface BankAccountCardProps {
 }
 
 // @alpha
-type BankAccountDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.BankAccount'?: DeepPartial<Resources['Company.Management.BankAccount']>;
-        'Company.BankAccount'?: DeepPartial<Resources['Company.BankAccount']>;
-    };
-};
+function BankAccountDetail(props: BankAccountDetailProps): JSX;
+
+// @alpha
+interface BankAccountDetailProps extends BaseComponentInterface<'Company.BankAccount'> {
+    companyId: string;
+    showContinueButton?: boolean;
+    showVerifiedMessage?: boolean;
+}
+
+// @alpha
+const BankAccountFlow: (props: BankAccountFlowProps) => JSX;
+
+// @alpha
+interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+    companyId: string;
+}
+
+// @alpha
+function BankAccountForm(props: BankAccountFormProps): JSX;
+
+// @alpha
+interface BankAccountFormProps extends BaseComponentInterface<'Company.BankAccount'> {
+    companyId: string;
+    isEditing?: boolean;
+}
 
 // @public
 interface BankAccountProps extends BaseComponentInterface<'Company.BankAccount'> {
@@ -832,9 +848,12 @@ interface BankAccountProps extends BaseComponentInterface<'Company.BankAccount'>
 }
 
 // @alpha
-interface BankAccountProps_2 extends Omit<BaseComponentInterface<'Company.Management.BankAccount'>, 'dictionary'> {
+function BankAccountVerifyForm(props: BankAccountVerifyFormProps): JSX;
+
+// @alpha
+interface BankAccountVerifyFormProps extends BaseComponentInterface<'Company.BankAccount'> {
+    bankAccountId: string;
     companyId: string;
-    dictionary?: BankAccountDictionary;
 }
 
 // @public
@@ -1146,9 +1165,6 @@ export interface CommonComponentInterface<TResourceKey extends keyof Resources =
 }
 
 // @alpha
-function CompanyForms(input: CompanyFormsProps): JSX;
-
-// @alpha
 function CompanyFormsCard(props: CompanyFormsCardProps): JSX;
 
 // @alpha
@@ -1159,18 +1175,11 @@ interface CompanyFormsCardProps {
 }
 
 // @alpha
-type CompanyFormsDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.CompanyForms'?: DeepPartial<Resources['Company.Management.CompanyForms']>;
-        'Company.DocumentList'?: DeepPartial<Resources['Company.DocumentList']>;
-        'Company.SignatureForm'?: DeepPartial<Resources['Company.SignatureForm']>;
-    };
-};
+const CompanyFormsFlow: (props: CompanyFormsFlowProps) => JSX;
 
 // @alpha
-interface CompanyFormsProps extends Omit<BaseComponentInterface<'Company.Management.CompanyForms'>, 'dictionary'> {
+interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
-    dictionary?: CompanyFormsDictionary;
     viewerSignatoryId?: string;
 }
 
@@ -1215,16 +1224,24 @@ declare namespace CompanyManagement {
         FederalTaxesCardProps_2 as FederalTaxesCardProps,
         FederalTaxesEditForm_2 as FederalTaxesEditForm,
         FederalTaxesEditFormProps_2 as FederalTaxesEditFormProps,
-        BankAccount_2 as BankAccount,
-        BankAccountProps_2 as BankAccountProps,
-        BankAccountDictionary,
         BankAccountCard,
         BankAccountCardProps,
-        StateTaxes_3 as StateTaxes,
-        StateTaxesProps_3 as StateTaxesProps,
-        StateTaxesDictionary,
+        BankAccountFlow,
+        BankAccountFlowProps,
+        BankAccountDetail,
+        BankAccountDetailProps,
+        BankAccountForm,
+        BankAccountFormProps,
+        BankAccountVerifyForm,
+        BankAccountVerifyFormProps,
         StateTaxesCard_2 as StateTaxesCard,
         StateTaxesCardProps_2 as StateTaxesCardProps,
+        StateTaxesFlow,
+        StateTaxesFlowProps,
+        StateTaxesList,
+        StateTaxesListProps,
+        StateTaxesForm,
+        StateTaxesFormProps,
         TaxRateManagement,
         TaxRateManagementProps,
         TaxPaymentsCard,
@@ -1233,11 +1250,14 @@ declare namespace CompanyManagement {
         SignatoryCardProps,
         SignatoryEditForm,
         SignatoryEditFormProps,
-        CompanyForms,
-        CompanyFormsProps,
-        CompanyFormsDictionary,
         CompanyFormsCard,
         CompanyFormsCardProps,
+        CompanyFormsFlow,
+        CompanyFormsFlowProps,
+        DocumentList_2 as DocumentList,
+        DocumentListProps_2 as DocumentListProps,
+        SignatureForm_2 as SignatureForm,
+        SignatureFormProps_2 as SignatureFormProps,
         Dashboard_2 as Dashboard,
         DashboardFlow_2 as DashboardFlow,
         DashboardProps_2 as DashboardProps,
@@ -1684,37 +1704,23 @@ export const componentEvents: {
     readonly COMPANY_OVERVIEW_CONTINUE: "company/overview/continue";
     readonly COMPANY_MANAGEMENT_INDUSTRY_EDIT_REQUESTED: "company/management/industry/editRequested";
     readonly COMPANY_MANAGEMENT_INDUSTRY_UPDATED: "company/management/industry/updated";
-    readonly COMPANY_MANAGEMENT_INDUSTRY_EDIT_CANCELLED: "company/management/industry/editCancelled";
-    readonly COMPANY_MANAGEMENT_INDUSTRY_ALERT_DISMISSED: "company/management/industry/alertDismissed";
     readonly COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED: "company/management/locations/editRequested";
     readonly COMPANY_MANAGEMENT_LOCATIONS_UPDATED: "company/management/locations/updated";
-    readonly COMPANY_MANAGEMENT_LOCATIONS_EDIT_CANCELLED: "company/management/locations/editCancelled";
-    readonly COMPANY_MANAGEMENT_LOCATIONS_ALERT_DISMISSED: "company/management/locations/alertDismissed";
     readonly COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED: "company/management/federalTaxes/editRequested";
     readonly COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED: "company/management/federalTaxes/updated";
-    readonly COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_CANCELLED: "company/management/federalTaxes/editCancelled";
-    readonly COMPANY_MANAGEMENT_FEDERAL_TAXES_ALERT_DISMISSED: "company/management/federalTaxes/alertDismissed";
     readonly COMPANY_DASHBOARD_TAB_CHANGE: "company/dashboard/tabChange";
     readonly COMPANY_DASHBOARD_ALERT_DISMISSED: "company/dashboard/alertDismissed";
     readonly COMPANY_DASHBOARD_BACK: "company/dashboard/back";
     readonly COMPANY_MANAGEMENT_BANK_ACCOUNT_EDIT_REQUESTED: "company/management/bankAccount/editRequested";
     readonly COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED: "company/management/bankAccount/updated";
-    readonly COMPANY_MANAGEMENT_BANK_ACCOUNT_EDIT_CANCELLED: "company/management/bankAccount/editCancelled";
-    readonly COMPANY_MANAGEMENT_BANK_ACCOUNT_ALERT_DISMISSED: "company/management/bankAccount/alertDismissed";
     readonly COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED: "company/management/paySchedule/editRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: "company/management/stateTaxes/editRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_UPDATED: "company/management/stateTaxes/updated";
-    readonly COMPANY_MANAGEMENT_STATE_TAXES_EDIT_CANCELLED: "company/management/stateTaxes/editCancelled";
-    readonly COMPANY_MANAGEMENT_STATE_TAXES_ALERT_DISMISSED: "company/management/stateTaxes/alertDismissed";
     readonly COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED: "company/management/taxPayments/editRequested";
     readonly COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED: "company/management/signatory/editRequested";
     readonly COMPANY_MANAGEMENT_SIGNATORY_UPDATED: "company/management/signatory/updated";
-    readonly COMPANY_MANAGEMENT_SIGNATORY_EDIT_CANCELLED: "company/management/signatory/editCancelled";
-    readonly COMPANY_MANAGEMENT_SIGNATORY_ALERT_DISMISSED: "company/management/signatory/alertDismissed";
     readonly COMPANY_MANAGEMENT_COMPANY_FORMS_EDIT_REQUESTED: "company/management/companyForms/editRequested";
     readonly COMPANY_MANAGEMENT_COMPANY_FORMS_UPDATED: "company/management/companyForms/updated";
-    readonly COMPANY_MANAGEMENT_COMPANY_FORMS_EDIT_CANCELLED: "company/management/companyForms/editCancelled";
-    readonly COMPANY_MANAGEMENT_COMPANY_FORMS_ALERT_DISMISSED: "company/management/companyForms/alertDismissed";
     readonly EMPLOYEE_CREATE: "employee/create";
     readonly EMPLOYEE_CREATED: "employee/created";
     readonly EMPLOYEE_UPDATE: "employee/update";
@@ -2967,6 +2973,7 @@ interface DocumentListProps extends BaseComponentInterface<'Employee.DocumentSig
 // @public
 interface DocumentListProps_2 extends BaseComponentInterface<'Company.DocumentList'> {
     companyId: string;
+    showContinueButton?: boolean;
     signatoryId?: string;
 }
 
@@ -6059,9 +6066,6 @@ function StateTaxes(input: StateTaxesProps): JSX;
 // @public
 function StateTaxes_2(input: StateTaxesProps_2): JSX;
 
-// @alpha
-function StateTaxes_3(input: StateTaxesProps_3): JSX;
-
 // @public
 function StateTaxesCard(input: StateTaxesCardProps): JSX;
 
@@ -6082,20 +6086,21 @@ interface StateTaxesCardProps_2 {
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
-type StateTaxesDictionary = {
-    [Lang in SupportedLanguages]?: {
-        'Company.Management.StateTaxes'?: DeepPartial<Resources['Company.Management.StateTaxes']>;
-        'Company.StateTaxes'?: DeepPartial<Resources['Company.StateTaxes']>;
-    };
-};
-
 // @public
 function StateTaxesEditForm(input: StateTaxesEditFormProps): JSX;
 
 // @public
 interface StateTaxesEditFormProps extends BaseComponentInterface<'Employee.Management.StateTaxes'> {
     employeeId: string;
+}
+
+// @alpha
+const StateTaxesFlow: (input: StateTaxesFlowProps) => JSX;
+
+// @alpha
+interface StateTaxesFlowProps extends Pick<BaseComponentInterface<'Company.StateTaxes'>, 'onEvent'> {
+    companyId: string;
+    dictionary?: ResourceDictionary<'Company.StateTaxes'>;
 }
 
 // @public
@@ -6114,6 +6119,7 @@ function StateTaxesList(props: StateTaxesListProps): JSX;
 interface StateTaxesListProps extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
     showContinueButton?: boolean;
+    showSelfOnboardingWarning?: boolean;
 }
 
 // @public
@@ -6126,12 +6132,6 @@ interface StateTaxesProps extends BaseComponentInterface<'Employee.StateTaxes'> 
 interface StateTaxesProps_2 extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
     showContinueButton?: boolean;
-}
-
-// @alpha
-interface StateTaxesProps_3 extends Omit<BaseComponentInterface<'Company.Management.StateTaxes'>, 'dictionary'> {
-    companyId: string;
-    dictionary?: StateTaxesDictionary;
 }
 
 // @public

@@ -24,7 +24,7 @@ type FillSelectArgs = {
 }
 export const fillSelect = async ({ optionNames, selectName, user }: FillSelectArgs) => {
   await user.click(await screen.findByRole('button', { name: selectName }))
-  optionNames.forEach(async optionName => {
+  for (const optionName of optionNames) {
     await user.click(await screen.findByRole('option', { name: optionName }))
-  })
+  }
 }

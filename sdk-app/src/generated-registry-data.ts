@@ -5,12 +5,16 @@ import type { UnstableFeatures } from '@/contexts/UnstableFeaturesProvider/useUn
 import type { Features } from '@/contexts/FeaturesProvider/useFeature'
 
 export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
-  'CompanyManagement.BankAccount': ['companyId'],
   'CompanyManagement.BankAccountCard': ['companyId'],
-  'CompanyManagement.CompanyForms': ['companyId'],
+  'CompanyManagement.BankAccountDetail': ['companyId'],
+  'CompanyManagement.BankAccountFlow': ['companyId'],
+  'CompanyManagement.BankAccountForm': ['companyId'],
+  'CompanyManagement.BankAccountVerifyForm': ['companyId'],
   'CompanyManagement.CompanyFormsCard': ['companyId'],
+  'CompanyManagement.CompanyFormsFlow': ['companyId'],
   'CompanyManagement.Dashboard': ['companyId'],
   'CompanyManagement.DashboardFlow': ['companyId'],
+  'CompanyManagement.DocumentList': ['companyId'],
   'CompanyManagement.FederalTaxesCard': ['companyId'],
   'CompanyManagement.FederalTaxesEditForm': ['companyId'],
   'CompanyManagement.IndustryCard': ['companyId'],
@@ -28,8 +32,11 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.PaySchedulesCard': ['companyId'],
   'CompanyManagement.SignatoryCard': ['companyId'],
   'CompanyManagement.SignatoryEditForm': ['companyId'],
-  'CompanyManagement.StateTaxes': ['companyId'],
+  'CompanyManagement.SignatureForm': ['companyId'],
   'CompanyManagement.StateTaxesCard': ['companyId'],
+  'CompanyManagement.StateTaxesFlow': ['companyId'],
+  'CompanyManagement.StateTaxesForm': ['companyId'],
+  'CompanyManagement.StateTaxesList': ['companyId'],
   'CompanyManagement.TaxPaymentDetail': ['companyId'],
   'CompanyManagement.TaxPaymentsCard': ['companyId'],
   'CompanyManagement.TaxPaymentsFlow': ['companyId'],
@@ -188,7 +195,10 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
 }
 
 export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
+  'CompanyManagement.BankAccountVerifyForm': ['bankAccountId'],
   'CompanyManagement.PayScheduleEditForm': ['payScheduleId'],
+  'CompanyManagement.SignatureForm': ['formId'],
+  'CompanyManagement.StateTaxesForm': ['state'],
   'CompanyManagement.TaxPaymentDetail': ['taxPaymentId'],
   'CompanyManagement.TaxRateManagement': ['state'],
   'CompanyOnboarding.SignatureForm': ['formId'],

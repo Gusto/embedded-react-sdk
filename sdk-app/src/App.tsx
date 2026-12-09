@@ -260,7 +260,9 @@ export function App() {
     setDesignSystem: designSystemState.setDesignSystem,
     demoManager,
     manualMode: manual.mode,
-    switchToAuto: manual.switchToAuto,
+    switchToAuto: () => {
+      void manual.switchToAuto()
+    },
     shortcutHelper,
     onCreateNewDemo: onCreateNewDemoCommand,
     resetEntitiesToDefaults: resetToDefaults,

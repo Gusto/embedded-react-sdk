@@ -1,14 +1,17 @@
 import { fn } from 'storybook/test'
 import { TaxPaymentsCard } from './TaxPaymentsCard'
 import { BaseComponent } from '@/components/Base'
+import { UnstableFeaturesProvider } from '@/contexts/UnstableFeaturesProvider/UnstableFeaturesProvider'
 
 export default {
   title: 'Domain/CompanyManagement/TaxPayments/TaxPaymentsCard',
   decorators: [
     (Story: React.ComponentType) => (
-      <BaseComponent onEvent={fn().mockName('onEvent')}>
-        <Story />
-      </BaseComponent>
+      <UnstableFeaturesProvider value={{ companySettingsDashboard: true }}>
+        <BaseComponent onEvent={fn().mockName('onEvent')}>
+          <Story />
+        </BaseComponent>
+      </UnstableFeaturesProvider>
     ),
   ],
 }

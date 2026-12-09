@@ -3,7 +3,7 @@ import {
   InformationRequestStatus,
   ResponseType,
 } from '@gusto/embedded-api/models/components/informationrequest'
-import { createResponseBodyHook, isRecord } from './createResponseBodyHook'
+import { createResponseBodyHook, isRecord, isUnknownArray } from './createResponseBodyHook'
 
 const GET_INFORMATION_REQUESTS_OPERATION_ID = 'get-information-requests'
 
@@ -28,7 +28,7 @@ const requestNeedsRemap = (request: unknown): request is Record<string, unknown>
   isRecord(request) &&
   (hasUnknownEnum(request.type, KNOWN_TYPES) ||
     hasUnknownEnum(request.status, KNOWN_STATUSES) ||
-    (Array.isArray(request.required_questions) &&
+    (isUnknownArray(request.required_questions) &&
       request.required_questions.some(questionHasUnknownResponseType)))
 
 const remapRequest = (request: Record<string, unknown>): Record<string, unknown> => {
@@ -42,7 +42,7 @@ const remapRequest = (request: Record<string, unknown>): Record<string, unknown>
     next.status = FALLBACK_STATUS
   }
 
-  if (Array.isArray(request.required_questions)) {
+  if (isUnknownArray(request.required_questions)) {
     next.required_questions = request.required_questions.map(question =>
       questionHasUnknownResponseType(question)
         ? { ...question, response_type: FALLBACK_RESPONSE_TYPE }
@@ -70,7 +70,7 @@ export const informationRequestEnumHook = createResponseBodyHook(
   // The endpoint's body is a bare array of information requests (Speakeasy wraps it under
   // `Information-Requests` before parsing), so read and rewrite that array directly.
   body => {
-    if (!Array.isArray(body) || !body.some(requestNeedsRemap)) return undefined
+    if (!isUnknownArray(body) || !body.some(requestNeedsRemap)) return undefined
     return body.map(request => (isRecord(request) ? remapRequest(request) : request))
   },
 )

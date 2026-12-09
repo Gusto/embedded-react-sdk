@@ -1,5 +1,5 @@
 import { OffCycleReasonType } from '@gusto/embedded-api/models/components/unprocessedpayroll'
-import { createResponseBodyHook, isRecord } from './createResponseBodyHook'
+import { createResponseBodyHook, isRecord, isUnknownArray } from './createResponseBodyHook'
 
 const PAYROLL_LIST_OPERATION_ID = 'get-v1-companies-company_id-payrolls'
 
@@ -41,7 +41,7 @@ export const payrollOffCycleReasonEnumHook = createResponseBodyHook(
   [PAYROLL_LIST_OPERATION_ID, ...SINGLE_PAYROLL_OPERATIONS],
   (body, operationID) => {
     if (operationID === PAYROLL_LIST_OPERATION_ID) {
-      if (!Array.isArray(body) || !body.some(hasUnknownOffCycleReason)) return undefined
+      if (!isUnknownArray(body) || !body.some(hasUnknownOffCycleReason)) return undefined
       return body.map(payroll =>
         hasUnknownOffCycleReason(payroll) ? clearOffCycleReason(payroll) : payroll,
       )

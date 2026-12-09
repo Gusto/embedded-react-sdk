@@ -20,7 +20,7 @@ export const Default = () => {
       handlePreviousPage={() => setCurrentPage(Math.max(1, currentPage - 1))}
       handleNextPage={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
       handleLastPage={() => setCurrentPage(totalPages)}
-      handleItemsPerPageChange={n => {
+      handleItemsPerPageChange={() => {
         setCurrentPage(1)
       }}
     />

@@ -4,12 +4,12 @@ import { useViewerSignatoryId } from './ViewerSignatoryContext'
 import { IndustryEditForm } from '@/components/Company/Industry/management/IndustryEditForm'
 import { LocationsFlow } from '@/components/Company/Locations/LocationsFlow'
 import { FederalTaxesEditForm } from '@/components/Company/FederalTaxes/management/FederalTaxesEditForm'
-import { BankAccountEditScreen } from '@/components/Company/BankAccount/management/BankAccountEditScreen'
+import { BankAccountFlow } from '@/components/Company/BankAccount/BankAccountFlow'
 import { PayScheduleFlow } from '@/components/Company/PaySchedule/management/PayScheduleFlow'
-import { StateTaxesEditScreen } from '@/components/Company/StateTaxes/management/StateTaxesEditScreen'
+import { StateTaxesFlow } from '@/components/Company/StateTaxes/StateTaxesFlow'
 import { TaxPaymentsFlow } from '@/components/Company/TaxPayments'
 import { SignatoryEditForm } from '@/components/Company/AssignSignatory/management/SignatoryEditForm'
-import { CompanyFormsEditScreen } from '@/components/Company/DocumentSigner/management/CompanyFormsEditScreen'
+import { CompanyFormsFlow } from '@/components/Company/DocumentSigner/CompanyFormsFlow'
 import { useFlow, type FlowContextInterface } from '@/components/Flow/useFlow'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { ensureRequired } from '@/helpers/ensureRequired'
@@ -116,7 +116,7 @@ export function FederalTaxesContextual() {
 /** @internal */
 export function BankAccountContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
-  return <BankAccountEditScreen companyId={ensureRequired(companyId)} onEvent={onEvent} />
+  return <BankAccountFlow companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */
@@ -136,7 +136,7 @@ export function PayScheduleContextual() {
 /** @internal */
 export function StateTaxesContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
-  return <StateTaxesEditScreen companyId={ensureRequired(companyId)} onEvent={onEvent} />
+  return <StateTaxesFlow companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */
@@ -146,7 +146,8 @@ export function TaxPaymentsContextual() {
 }
 
 /**
- * Keyed on the viewer because `DocumentSigner` reads `signatoryId` only when it mounts.
+ * Passes the viewer from context rather than the machine, so a change to it reaches the flow,
+ * which resets, without recreating the dashboard's machine.
  *
  * @internal
  */
@@ -154,10 +155,9 @@ export function CompanyFormsContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
   const viewerSignatoryId = useViewerSignatoryId()
   return (
-    <CompanyFormsEditScreen
-      key={viewerSignatoryId}
+    <CompanyFormsFlow
       companyId={ensureRequired(companyId)}
-      signatoryId={viewerSignatoryId}
+      viewerSignatoryId={viewerSignatoryId}
       onEvent={onEvent}
     />
   )

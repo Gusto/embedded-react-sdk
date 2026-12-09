@@ -682,7 +682,7 @@ export const PayrollOverviewPresentation = ({
             {wireInConfirmationRequest}
             {alerts.length > 0 && (
               <Flex flexDirection={'column'} gap={16}>
-                {alerts.map((alert, index) => (
+                {alerts.map(alert => (
                   <Alert
                     key={`${alert.type}-${alert.title}`}
                     label={alert.title}
