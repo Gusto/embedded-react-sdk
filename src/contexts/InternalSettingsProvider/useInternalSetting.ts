@@ -1,11 +1,10 @@
 import { createContext, useContext } from 'react'
 
 /**
- * Settings reserved for Gusto-hosted integrations of the SDK.
+ * Undocumented settings outside the supported SDK API.
  *
  * @remarks
- * Not part of the partner integration contract. Every setting defaults to `false` and may change
- * or be removed without notice.
+ * Every setting defaults to `false` and may change or be removed without notice.
  *
  * @internal
  */
