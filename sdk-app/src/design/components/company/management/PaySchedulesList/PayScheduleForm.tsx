@@ -8,9 +8,11 @@ import { usePaySchedulesGet } from '@gusto/embedded-api/react-query/paySchedules
 import { usePaySchedulesGetPreview } from '@gusto/embedded-api/react-query/paySchedulesGetPreview'
 import type { PayScheduleFrequency } from '@gusto/embedded-api/models/components/payschedulefrequency'
 import type { Frequency as PayScheduleCreateFrequency } from '@gusto/embedded-api/models/components/payschedulecreaterequest'
+import { RFCDate } from '@gusto/embedded-api/types/rfcdate'
 import type { PaySchedulePreviewPayPeriod } from '@gusto/embedded-api/models/components/payschedulepreviewpayperiod'
 import { ActionsLayout, Flex, Grid } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
+import { getPayScheduleDayFields } from '@/components/Company/PaySchedule/shared/usePayScheduleForm/payScheduleRequest'
 import { toRFCDate } from '@/helpers/dateFormatting'
 
 export interface PayScheduleFormProps {
@@ -37,41 +39,47 @@ const schema = z
     customTwicePerMonth: z.enum(['1st15th', 'custom']).optional(),
     anchorPayDate: z.date({ error: 'First pay date is required' }),
     anchorEndOfPayPeriod: z.date({ error: 'First pay period end date is required' }),
-    day1: z.number().nullable().optional(),
-    day2: z.number().nullable().optional(),
+    firstPayPeriodPayDay: z.number().nullable().optional(),
+    secondPayPeriodPayDay: z.number().nullable().optional(),
+    firstPayPeriodEndDay: z.number().nullable().optional(),
+    secondPayPeriodEndDay: z.number().nullable().optional(),
   })
   .superRefine((data, ctx) => {
-    const needsDay1 =
+    if (data.frequency === 'Twice per month' && !data.customTwicePerMonth) {
+      ctx.addIssue({ code: 'custom', path: ['customTwicePerMonth'], message: 'Select pay days' })
+    }
+    const needsFirstPayPeriodPayDay =
       data.frequency === 'Monthly' ||
       (data.frequency === 'Twice per month' && data.customTwicePerMonth === 'custom')
-    const needsDay2 = data.frequency === 'Twice per month' && data.customTwicePerMonth === 'custom'
+    const needsSecondPayPeriodPayDay =
+      data.frequency === 'Twice per month' && data.customTwicePerMonth === 'custom'
 
-    if (needsDay1) {
-      if (data.day1 == null) {
+    if (needsFirstPayPeriodPayDay) {
+      if (data.firstPayPeriodPayDay == null) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ['day1'],
+          path: ['firstPayPeriodPayDay'],
           message: 'First pay day of the month is required',
         })
-      } else if (data.day1 < 1 || data.day1 > 31) {
+      } else if (data.firstPayPeriodPayDay < 1 || data.firstPayPeriodPayDay > 31) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ['day1'],
+          path: ['firstPayPeriodPayDay'],
           message: 'Must be between 1 and 31',
         })
       }
     }
-    if (needsDay2) {
-      if (data.day2 == null) {
+    if (needsSecondPayPeriodPayDay) {
+      if (data.secondPayPeriodPayDay == null) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ['day2'],
+          path: ['secondPayPeriodPayDay'],
           message: 'Last pay day of the month is required',
         })
-      } else if (data.day2 < 1 || data.day2 > 31) {
+      } else if (data.secondPayPeriodPayDay < 1 || data.secondPayPeriodPayDay > 31) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ['day2'],
+          path: ['secondPayPeriodPayDay'],
           message: 'Must be between 1 and 31',
         })
       }
@@ -94,11 +102,11 @@ function toLocalDate(rfc: { toString(): string }): Date {
 
 function deriveCustomTwicePerMonth(
   frequency: string,
-  day1: number | null | undefined,
-  day2: number | null | undefined,
+  firstPayPeriodPayDay: number | null | undefined,
+  secondPayPeriodPayDay: number | null | undefined,
 ): '1st15th' | 'custom' | undefined {
   if (frequency !== 'Twice per month') return undefined
-  if (day1 === 15 && day2 === 31) return '1st15th'
+  if (firstPayPeriodPayDay === 15 && secondPayPeriodPayDay === 31) return '1st15th'
   return 'custom'
 }
 
@@ -122,7 +130,6 @@ export function PayScheduleForm({
     handleSubmit,
     reset,
     watch,
-    setValue,
     formState: { isSubmitting },
   } = useForm<FormData>({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -133,29 +140,31 @@ export function PayScheduleForm({
       customTwicePerMonth: undefined,
       anchorPayDate: undefined as unknown as Date,
       anchorEndOfPayPeriod: undefined as unknown as Date,
-      day1: null,
-      day2: null,
+      firstPayPeriodPayDay: null,
+      secondPayPeriodPayDay: null,
     },
   })
 
   useEffect(() => {
     if (existing) {
-      const existingDay1 = existing.day1 ?? null
-      const existingDay2 = existing.day2 ?? null
+      const existingFirstPayPeriodPayDay = existing.firstPayPeriodPayDay ?? null
+      const existingSecondPayPeriodPayDay = existing.secondPayPeriodPayDay ?? null
       reset({
         customName: existing.customName ?? '',
         frequency: (existing.frequency ?? 'Every other week') as Frequency,
         customTwicePerMonth: deriveCustomTwicePerMonth(
           existing.frequency ?? '',
-          existingDay1,
-          existingDay2,
+          existingFirstPayPeriodPayDay,
+          existingSecondPayPeriodPayDay,
         ),
         anchorPayDate: fromRfcDate(existing.anchorPayDate?.toString()) as unknown as Date,
         anchorEndOfPayPeriod: fromRfcDate(
           existing.anchorEndOfPayPeriod?.toString(),
         ) as unknown as Date,
-        day1: existingDay1,
-        day2: existingDay2,
+        firstPayPeriodPayDay: existingFirstPayPeriodPayDay,
+        secondPayPeriodPayDay: existingSecondPayPeriodPayDay,
+        firstPayPeriodEndDay: existing.firstPayPeriodEndDay,
+        secondPayPeriodEndDay: existing.secondPayPeriodEndDay,
       })
     }
   }, [existing, reset])
@@ -164,35 +173,43 @@ export function PayScheduleForm({
   const customTwicePerMonth = watch('customTwicePerMonth')
   const anchorPayDate = watch('anchorPayDate')
   const anchorEndOfPayPeriod = watch('anchorEndOfPayPeriod')
-  const day1 = watch('day1')
-  const day2 = watch('day2')
+  const firstPayPeriodPayDay = watch('firstPayPeriodPayDay')
+  const secondPayPeriodPayDay = watch('secondPayPeriodPayDay')
+  const firstPayPeriodEndDay = watch('firstPayPeriodEndDay')
+  const secondPayPeriodEndDay = watch('secondPayPeriodEndDay')
 
   const showCustomTwicePerMonth = frequency === 'Twice per month'
-  const showDay1 =
+  const showFirstPayPeriodPayDay =
     frequency === 'Monthly' || (frequency === 'Twice per month' && customTwicePerMonth === 'custom')
-  const showDay2 = frequency === 'Twice per month' && customTwicePerMonth === 'custom'
-
-  useEffect(() => {
-    if (frequency === 'Twice per month' && customTwicePerMonth === '1st15th') {
-      setValue('day1', 15)
-      setValue('day2', 31)
-    }
-  }, [frequency, customTwicePerMonth, setValue])
+  const showSecondPayPeriodPayDay =
+    frequency === 'Twice per month' && customTwicePerMonth === 'custom'
 
   const rfcAnchorPay = anchorPayDate instanceof Date ? toRFCDate(anchorPayDate) : null
   const rfcAnchorEnd = anchorEndOfPayPeriod instanceof Date ? toRFCDate(anchorEndOfPayPeriod) : null
-  const previewEnabled = Boolean(rfcAnchorPay && rfcAnchorEnd)
+  const dayFields = getPayScheduleDayFields({
+    frequency,
+    customTwicePerMonth,
+    firstPayPeriodPayDay,
+    secondPayPeriodPayDay,
+    firstPayPeriodEndDay,
+    secondPayPeriodEndDay,
+  })
+  const previewEnabled = Boolean(
+    rfcAnchorPay &&
+    rfcAnchorEnd &&
+    (!(frequency === 'Monthly' || showCustomTwicePerMonth) || dayFields.firstPayPeriodPayDay) &&
+    (!showCustomTwicePerMonth || (customTwicePerMonth && dayFields.secondPayPeriodPayDay)),
+  )
 
   const previewQuery = usePaySchedulesGetPreview(
     {
       companyId,
       payScheduleUuid: existing?.uuid,
       frequency: frequency as PayScheduleFrequency,
-      ...(rfcAnchorPay && { anchorPayDate: rfcAnchorPay }),
-      ...(rfcAnchorEnd && { anchorEndOfPayPeriod: rfcAnchorEnd }),
-      day1: day1 ?? undefined,
-      day2: day2 ?? undefined,
-    } as Parameters<typeof usePaySchedulesGetPreview>[0],
+      anchorPayDate: rfcAnchorPay ?? RFCDate.today(),
+      anchorEndOfPayPeriod: rfcAnchorEnd ?? RFCDate.today(),
+      ...dayFields,
+    },
     { enabled: previewEnabled },
   )
 
@@ -207,8 +224,7 @@ export function PayScheduleForm({
   const onSubmit = handleSubmit(async (data: FormData) => {
     const anchorPayDate = toRFCDate(data.anchorPayDate)
     const anchorEndOfPayPeriod = toRFCDate(data.anchorEndOfPayPeriod)
-    const day1 = showDay1 ? (data.day1 ?? undefined) : undefined
-    const day2 = showDay2 ? (data.day2 ?? undefined) : undefined
+    const dayFields = getPayScheduleDayFields(data)
 
     if (isEdit && existing) {
       await updatePaySchedule({
@@ -221,8 +237,7 @@ export function PayScheduleForm({
             frequency: data.frequency,
             anchorPayDate,
             anchorEndOfPayPeriod,
-            day1,
-            day2,
+            ...dayFields,
           },
         },
       })
@@ -235,8 +250,7 @@ export function PayScheduleForm({
             frequency: data.frequency as PayScheduleCreateFrequency,
             anchorPayDate,
             anchorEndOfPayPeriod,
-            day1,
-            day2,
+            ...dayFields,
           },
         },
       })
@@ -336,10 +350,10 @@ export function PayScheduleForm({
               />
             )}
           />
-          {showDay1 && (
+          {showFirstPayPeriodPayDay && (
             <Controller
               control={control}
-              name="day1"
+              name="firstPayPeriodPayDay"
               render={({ field, fieldState }) => (
                 <Components.NumberInput
                   label="First pay day of the month"
@@ -357,10 +371,10 @@ export function PayScheduleForm({
               )}
             />
           )}
-          {showDay2 && (
+          {showSecondPayPeriodPayDay && (
             <Controller
               control={control}
-              name="day2"
+              name="secondPayPeriodPayDay"
               render={({ field, fieldState }) => (
                 <Components.NumberInput
                   label="Last pay day of the month"

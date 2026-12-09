@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { usePayScheduleForm } from './usePayScheduleForm'
 import type { UsePayScheduleFormResult } from './usePayScheduleForm'
+import { getPayScheduleDayFields } from './payScheduleRequest'
 import { createPayScheduleSchema, PayScheduleErrorCodes } from './payScheduleSchema'
 import { server } from '@/test/mocks/server'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -27,7 +28,7 @@ function setupPaymentConfigsMock() {
     http.get(`${API_BASE_URL}/v1/companies/:company_uuid/payment_configs`, () => {
       return HttpResponse.json({
         payment_speed: '2-day',
-        fast_payment_limit: 5000000,
+        fast_payment_limit: '5000000',
       })
     }),
   )
@@ -78,12 +79,12 @@ describe('usePayScheduleForm', () => {
       expect(readyResult.form.Fields.Frequency).toBeDefined()
       expect(readyResult.form.Fields.AnchorPayDate).toBeDefined()
       expect(readyResult.form.Fields.AnchorEndOfPayPeriod).toBeDefined()
-      // Day1/Day2 are undefined for weekly (only shown for Monthly / Twice per month custom)
-      expect(readyResult.form.Fields.Day1).toBeUndefined()
-      expect(readyResult.form.Fields.Day2).toBeUndefined()
+      // FirstPayPeriodPayDay/SecondPayPeriodPayDay are undefined for weekly (only shown for Monthly / Twice per month custom)
+      expect(readyResult.form.Fields.FirstPayPeriodPayDay).toBeUndefined()
+      expect(readyResult.form.Fields.SecondPayPeriodPayDay).toBeUndefined()
     })
 
-    it('conditionally shows Day1 for Monthly frequency', async () => {
+    it('conditionally shows FirstPayPeriodPayDay for Monthly frequency', async () => {
       const { result } = renderHook(
         () =>
           usePayScheduleForm({
@@ -98,8 +99,8 @@ describe('usePayScheduleForm', () => {
       })
 
       assertReady(result.current)
-      expect(result.current.form.Fields.Day1).toBeDefined()
-      expect(result.current.form.Fields.Day2).toBeUndefined()
+      expect(result.current.form.Fields.FirstPayPeriodPayDay).toBeDefined()
+      expect(result.current.form.Fields.SecondPayPeriodPayDay).toBeUndefined()
       expect(result.current.form.Fields.CustomTwicePerMonth).toBeUndefined()
     })
 
@@ -166,7 +167,7 @@ describe('usePayScheduleForm', () => {
       expect(submitResult).toEqual(expect.objectContaining({ mode: 'create' }))
     })
 
-    it('sends day1 and day2 for monthly frequency', async () => {
+    it('sends the explicit first pay day for monthly frequency', async () => {
       const { result } = renderHook(
         () =>
           usePayScheduleForm({
@@ -176,7 +177,7 @@ describe('usePayScheduleForm', () => {
               frequency: 'Monthly',
               anchorPayDate: '2026-05-01',
               anchorEndOfPayPeriod: '2026-04-30',
-              day1: 1,
+              firstPayPeriodPayDay: 1,
             },
           }),
         { wrapper: GustoTestProvider },
@@ -195,7 +196,9 @@ describe('usePayScheduleForm', () => {
 
       expect(createRequestBody).not.toBeNull()
       expect(createRequestBody?.frequency).toBe('Monthly')
-      expect(createRequestBody?.day_1).toBe(1)
+      expect(createRequestBody?.first_pay_period_pay_day).toBe(1)
+      expect(createRequestBody).not.toHaveProperty('day_1')
+      expect(createRequestBody).not.toHaveProperty('day_2')
     })
 
     it('blocks submission when required fields are empty', async () => {
@@ -332,6 +335,381 @@ describe('usePayScheduleForm', () => {
 
       expect(createRequestBody).not.toBeNull()
       expect(createRequestBody?.workweek_start_day).toBeUndefined()
+    })
+  })
+
+  describe('December schedule contracts', () => {
+    it.each([
+      { frequency: 'Monthly', expectFirstField: true, days: { first_pay_period_pay_day: 5 } },
+      {
+        frequency: 'Twice per month',
+        expectFirstField: false,
+        days: { first_pay_period_pay_day: 15, second_pay_period_pay_day: 31 },
+      },
+      {
+        frequency: 'Twice per month',
+        expectFirstField: true,
+        days: {
+          first_pay_period_pay_day: 5,
+          second_pay_period_pay_day: 20,
+          first_pay_period_end_day: 31,
+          second_pay_period_end_day: 15,
+        },
+      },
+    ])(
+      'retains $frequency dates through load, preview and update: $days',
+      async ({ frequency, days, expectFirstField }) => {
+        const schedule = {
+          uuid: 'schedule-1',
+          version: 'schedule-version',
+          custom_name: 'Existing schedule',
+          frequency,
+          anchor_pay_date: '2026-12-05',
+          anchor_end_of_pay_period: '2026-11-30',
+          ...days,
+        }
+        let updatedBody: unknown
+        let previewParams: URLSearchParams | undefined
+        const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+          updatedBody = await request.json()
+          return HttpResponse.json(schedule)
+        })
+        const previewResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+          previewParams = new URL(request.url).searchParams
+          return HttpResponse.json(
+            await getFixture('get-v1-companies-company_id-pay_schedules-preview'),
+          )
+        })
+        server.use(
+          http.get(
+            `${API_BASE_URL}/v1/companies/:company_id/pay_schedules/preview`,
+            previewResolver,
+          ),
+          http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules/:schedule_id`, () =>
+            HttpResponse.json(schedule),
+          ),
+          http.put(
+            `${API_BASE_URL}/v1/companies/:company_id/pay_schedules/:schedule_id`,
+            updateResolver,
+          ),
+        )
+        const { result } = renderHook(
+          () => usePayScheduleForm({ companyId: 'company-1', payScheduleId: 'schedule-1' }),
+          { wrapper: GustoTestProvider },
+        )
+        await waitFor(() => {
+          assertReady(result.current)
+          expect(result.current.data.payPeriodPreview).toBeDefined()
+          expect(previewResolver).toHaveBeenCalled()
+        })
+        assertReady(result.current)
+        expect(result.current.form.Fields.FirstPayPeriodPayDay).toEqual(
+          expectFirstField ? expect.any(Function) : undefined,
+        )
+        for (const [field, value] of Object.entries(days)) {
+          expect(previewParams?.get(field)).toBe(String(value))
+        }
+        expect(previewParams?.get('pay_schedule_uuid')).toBe('schedule-1')
+        expect(previewParams?.has('day_1')).toBe(false)
+        expect(previewParams?.has('day_2')).toBe(false)
+        await act(async () => {
+          assertReady(result.current)
+          await result.current.actions.onSubmit()
+        })
+        expect(updateResolver).toHaveBeenCalledTimes(1)
+        expect(updatedBody).toMatchObject({ version: 'schedule-version', ...days })
+        expect(updatedBody).not.toHaveProperty('day_1')
+        expect(updatedBody).not.toHaveProperty('day_2')
+        if (!('first_pay_period_end_day' in days)) {
+          expect(previewParams?.has('first_pay_period_end_day')).toBe(false)
+          expect(previewParams?.has('second_pay_period_end_day')).toBe(false)
+          expect(updatedBody).not.toHaveProperty('first_pay_period_end_day')
+          expect(updatedBody).not.toHaveProperty('second_pay_period_end_day')
+        }
+      },
+    )
+
+    it.each([
+      { label: 'no strategy', strategy: '', first: NaN, second: NaN, expectedRequests: 0 },
+      {
+        label: 'custom missing second day',
+        strategy: 'custom',
+        first: 10,
+        second: NaN,
+        expectedRequests: 0,
+      },
+      {
+        label: 'standard preset',
+        strategy: '1st15th',
+        first: NaN,
+        second: NaN,
+        expectedRequests: 1,
+      },
+    ])(
+      'gates semimonthly previews for $label',
+      async ({ strategy, first, second, expectedRequests }) => {
+        const previewResolver = vi.fn<HttpResponseResolver>(async () =>
+          HttpResponse.json(await getFixture('get-v1-companies-company_id-pay_schedules-preview')),
+        )
+        server.use(
+          http.get(
+            `${API_BASE_URL}/v1/companies/:company_id/pay_schedules/preview`,
+            previewResolver,
+          ),
+        )
+        const { result } = renderHook(
+          () =>
+            usePayScheduleForm({
+              companyId: 'company-1',
+              defaultValues: {
+                customName: 'Schedule',
+                frequency: 'Twice per month',
+                anchorPayDate: '2026-12-15',
+                anchorEndOfPayPeriod: '2026-12-14',
+              },
+            }),
+          { wrapper: GustoTestProvider },
+        )
+        await waitFor(() => {
+          assertReady(result.current)
+        })
+        act(() => {
+          assertReady(result.current)
+          const { setValue } = result.current.form.hookFormInternals.formMethods
+          setValue('customTwicePerMonth', strategy)
+          setValue('firstPayPeriodPayDay', first)
+          setValue('secondPayPeriodPayDay', second)
+        })
+        if (expectedRequests)
+          await waitFor(() => {
+            expect(previewResolver).toHaveBeenCalledTimes(expectedRequests)
+          })
+        else expect(previewResolver).not.toHaveBeenCalled()
+        if (strategy === '1st15th') {
+          const request = previewResolver.mock.calls[0]?.[0].request
+          expect(request).toBeDefined()
+          const params = new URL(request?.url ?? '').searchParams
+          expect(params.get('first_pay_period_pay_day')).toBe('15')
+          expect(params.get('second_pay_period_pay_day')).toBe('31')
+        }
+      },
+    )
+
+    it.each(['Every week', 'Monthly'] as const)(
+      'drops stale flexible fields when switching to %s',
+      async frequency => {
+        const schedule = {
+          uuid: 'schedule-1',
+          version: 'v1',
+          custom_name: 'Flexible',
+          frequency: 'Twice per month',
+          anchor_pay_date: '2026-12-05',
+          anchor_end_of_pay_period: '2026-11-30',
+          first_pay_period_pay_day: 5,
+          second_pay_period_pay_day: 20,
+          first_pay_period_end_day: 31,
+          second_pay_period_end_day: 15,
+        }
+        const previews: URLSearchParams[] = []
+        let body: unknown
+        const previewResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+          previews.push(new URL(request.url).searchParams)
+          return HttpResponse.json(
+            await getFixture('get-v1-companies-company_id-pay_schedules-preview'),
+          )
+        })
+        const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+          body = await request.json()
+          return HttpResponse.json(schedule)
+        })
+        server.use(
+          http.get(
+            `${API_BASE_URL}/v1/companies/:company_id/pay_schedules/preview`,
+            previewResolver,
+          ),
+          http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules/:schedule_id`, () =>
+            HttpResponse.json(schedule),
+          ),
+          http.put(
+            `${API_BASE_URL}/v1/companies/:company_id/pay_schedules/:schedule_id`,
+            updateResolver,
+          ),
+        )
+        const { result } = renderHook(
+          () => usePayScheduleForm({ companyId: 'company-1', payScheduleId: 'schedule-1' }),
+          { wrapper: GustoTestProvider },
+        )
+        await waitFor(() => {
+          assertReady(result.current)
+          expect(previewResolver).toHaveBeenCalledTimes(1)
+        })
+        act(() => {
+          assertReady(result.current)
+          result.current.form.hookFormInternals.formMethods.setValue('frequency', frequency)
+        })
+        await waitFor(() => {
+          expect(previewResolver).toHaveBeenCalledTimes(2)
+        })
+        await act(async () => {
+          assertReady(result.current)
+          await result.current.actions.onSubmit()
+        })
+        expect(updateResolver).toHaveBeenCalledTimes(1)
+        const params = previews[1]
+        for (const key of [
+          'second_pay_period_pay_day',
+          'first_pay_period_end_day',
+          'second_pay_period_end_day',
+        ]) {
+          expect(params?.has(key)).toBe(false)
+          expect(body).not.toHaveProperty(key)
+        }
+        if (frequency === 'Every week') {
+          expect(params?.has('first_pay_period_pay_day')).toBe(false)
+          expect(body).not.toHaveProperty('first_pay_period_pay_day')
+        } else {
+          expect(params?.get('first_pay_period_pay_day')).toBe('5')
+          expect(body).toHaveProperty('first_pay_period_pay_day', 5)
+        }
+      },
+    )
+
+    it('omits unspecified anchors from partial updates', async () => {
+      const schedule = {
+        uuid: 'schedule-1',
+        version: 'v1',
+        custom_name: 'Weekly',
+        frequency: 'Every week',
+        anchor_pay_date: '2026-12-11',
+        anchor_end_of_pay_period: '2026-12-04',
+      }
+      let body: unknown
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json(schedule)
+      })
+      server.use(
+        http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules/:schedule_id`, () =>
+          HttpResponse.json(schedule),
+        ),
+        http.put(
+          `${API_BASE_URL}/v1/companies/:company_id/pay_schedules/:schedule_id`,
+          updateResolver,
+        ),
+      )
+      const { result } = renderHook(
+        () => usePayScheduleForm({ companyId: 'company-1', payScheduleId: 'schedule-1' }),
+        { wrapper: GustoTestProvider },
+      )
+      await waitFor(() => {
+        assertReady(result.current)
+      })
+      act(() => {
+        assertReady(result.current)
+        const { setValue } = result.current.form.hookFormInternals.formMethods
+        setValue('anchorPayDate', null)
+        setValue('anchorEndOfPayPeriod', null)
+      })
+      await act(async () => {
+        assertReady(result.current)
+        await result.current.actions.onSubmit()
+      })
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+      expect(body).not.toHaveProperty('anchor_pay_date')
+      expect(body).not.toHaveProperty('anchor_end_of_pay_period')
+    })
+
+    it.each([
+      { first: 15, second: 31, endDays: {} },
+      { first: 5, second: 20, endDays: { firstPayPeriodEndDay: 31, secondPayPeriodEndDay: 15 } },
+    ])(
+      'creates preset or explicit flexible days: $first/$second',
+      async ({ first, second, endDays }) => {
+        let body: unknown
+        const createResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+          body = await request.json()
+          return HttpResponse.json(await getFixture('post-v1-companies-company_id-pay_schedules'), {
+            status: 201,
+          })
+        })
+        server.use(
+          http.post(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules`, createResolver),
+        )
+        const { result } = renderHook(
+          () =>
+            usePayScheduleForm({
+              companyId: 'company-1',
+              defaultValues: {
+                customName: 'Schedule',
+                frequency: 'Twice per month',
+                firstPayPeriodPayDay: first,
+                secondPayPeriodPayDay: second,
+                anchorPayDate: '2026-12-15',
+                anchorEndOfPayPeriod: '2026-12-14',
+                ...endDays,
+              },
+            }),
+          { wrapper: GustoTestProvider },
+        )
+        await waitFor(() => {
+          assertReady(result.current)
+        })
+        await act(async () => {
+          assertReady(result.current)
+          await result.current.actions.onSubmit()
+        })
+        expect(createResolver).toHaveBeenCalledTimes(1)
+        expect(body).toHaveProperty('first_pay_period_pay_day', first)
+        expect(body).toHaveProperty('second_pay_period_pay_day', second)
+        if (endDays.firstPayPeriodEndDay) {
+          expect(body).toHaveProperty('first_pay_period_end_day', 31)
+          expect(body).toHaveProperty('second_pay_period_end_day', 15)
+        } else {
+          expect(body).not.toHaveProperty('first_pay_period_end_day')
+          expect(body).not.toHaveProperty('second_pay_period_end_day')
+        }
+      },
+    )
+
+    it('creates a semimonthly schedule using only explicit pay-day fields', async () => {
+      let body: unknown
+      const createResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json(await getFixture('post-v1-companies-company_id-pay_schedules'), {
+          status: 201,
+        })
+      })
+      server.use(
+        http.post(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules`, createResolver),
+      )
+      const { result } = renderHook(
+        () =>
+          usePayScheduleForm({
+            companyId: 'company-1',
+            defaultValues: {
+              customName: 'Semimonthly',
+              frequency: 'Twice per month',
+              firstPayPeriodPayDay: 10,
+              secondPayPeriodPayDay: 25,
+              anchorPayDate: '2026-12-10',
+              anchorEndOfPayPeriod: '2026-12-05',
+            },
+          }),
+        { wrapper: GustoTestProvider },
+      )
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false)
+      })
+      await act(async () => {
+        assertReady(result.current)
+        await result.current.actions.onSubmit()
+      })
+      expect(createResolver).toHaveBeenCalledTimes(1)
+      expect(body).toMatchObject({ first_pay_period_pay_day: 10, second_pay_period_pay_day: 25 })
+      expect(body).not.toHaveProperty('day_1')
+      expect(body).not.toHaveProperty('day_2')
+      expect(body).not.toHaveProperty('first_pay_period_end_day')
+      expect(body).not.toHaveProperty('second_pay_period_end_day')
     })
   })
 
@@ -626,7 +1004,7 @@ describe('usePayScheduleForm', () => {
               frequency: 'Monthly',
               anchorPayDate: REJECTED_ANCHOR,
               anchorEndOfPayPeriod: '2026-04-24',
-              day1: 1,
+              firstPayPeriodPayDay: 1,
             },
           }),
         { wrapper: GustoTestProvider },
@@ -639,7 +1017,7 @@ describe('usePayScheduleForm', () => {
       const requestCount = previewResolver.mock.calls.length
       act(() => {
         assertReady(result.current)
-        result.current.form.hookFormInternals.formMethods.setValue('day1', NaN)
+        result.current.form.hookFormInternals.formMethods.setValue('firstPayPeriodPayDay', NaN)
       })
 
       await waitFor(() => {
@@ -672,7 +1050,7 @@ describe('usePayScheduleForm', () => {
 
       act(() => {
         assertReady(result.current)
-        result.current.form.hookFormInternals.formMethods.setValue('day1', 31)
+        result.current.form.hookFormInternals.formMethods.setValue('firstPayPeriodPayDay', 31)
       })
 
       await waitFor(() => {
@@ -690,8 +1068,10 @@ const VALID_FORM_DATA = {
   customTwicePerMonth: '',
   anchorPayDate: '2026-05-01',
   anchorEndOfPayPeriod: '2026-04-24',
-  day1: 0,
-  day2: 0,
+  firstPayPeriodPayDay: 0,
+  secondPayPeriodPayDay: 0,
+  firstPayPeriodEndDay: 0,
+  secondPayPeriodEndDay: 0,
 }
 
 function getFieldErrors(
@@ -746,69 +1126,69 @@ describe('createPayScheduleSchema', () => {
     expect(result.success).toBe(false)
   })
 
-  describe('day1/day2 conditional requirements', () => {
-    it('requires day1 for Monthly frequency', () => {
+  describe('firstPayPeriodPayDay/secondPayPeriodPayDay conditional requirements', () => {
+    it('requires firstPayPeriodPayDay for Monthly frequency', () => {
       const [schema] = createPayScheduleSchema({ mode: 'create' })
       const result = schema.safeParse({
         ...VALID_FORM_DATA,
         frequency: 'Monthly',
-        day1: 0,
+        firstPayPeriodPayDay: 0,
       })
       const errors = getFieldErrors(result)
-      expect(errors.day1).toContain(PayScheduleErrorCodes.REQUIRED)
+      expect(errors.firstPayPeriodPayDay).toContain(PayScheduleErrorCodes.REQUIRED)
     })
 
-    it('does not require day1 for weekly frequencies', () => {
+    it('does not require firstPayPeriodPayDay for weekly frequencies', () => {
       const [schema] = createPayScheduleSchema({ mode: 'create' })
       const result = schema.safeParse({
         ...VALID_FORM_DATA,
         frequency: 'Every week',
-        day1: 0,
+        firstPayPeriodPayDay: 0,
       })
       expect(result.success).toBe(true)
     })
 
-    it('requires day1 and day2 for Twice per month custom', () => {
+    it('requires firstPayPeriodPayDay and secondPayPeriodPayDay for Twice per month custom', () => {
       const [schema] = createPayScheduleSchema({ mode: 'create' })
       const result = schema.safeParse({
         ...VALID_FORM_DATA,
         frequency: 'Twice per month',
         customTwicePerMonth: 'custom',
-        day1: 0,
-        day2: 0,
+        firstPayPeriodPayDay: 0,
+        secondPayPeriodPayDay: 0,
       })
       const errors = getFieldErrors(result)
-      expect(errors.day1).toContain(PayScheduleErrorCodes.REQUIRED)
-      expect(errors.day2).toContain(PayScheduleErrorCodes.REQUIRED)
+      expect(errors.firstPayPeriodPayDay).toContain(PayScheduleErrorCodes.REQUIRED)
+      expect(errors.secondPayPeriodPayDay).toContain(PayScheduleErrorCodes.REQUIRED)
     })
 
-    it('does not require day1/day2 for Twice per month 1st15th preset', () => {
+    it('does not require firstPayPeriodPayDay/secondPayPeriodPayDay for Twice per month 1st15th preset', () => {
       const [schema] = createPayScheduleSchema({ mode: 'create' })
       const result = schema.safeParse({
         ...VALID_FORM_DATA,
         frequency: 'Twice per month',
         customTwicePerMonth: '1st15th',
-        day1: 0,
-        day2: 0,
+        firstPayPeriodPayDay: 0,
+        secondPayPeriodPayDay: 0,
       })
       expect(result.success).toBe(true)
     })
 
-    it('requires customTwicePerMonth for Twice per month, without leaking day1/day2 errors', () => {
+    it('requires customTwicePerMonth for Twice per month, without leaking firstPayPeriodPayDay/secondPayPeriodPayDay errors', () => {
       const [schema] = createPayScheduleSchema({ mode: 'create' })
       const result = schema.safeParse({
         ...VALID_FORM_DATA,
         frequency: 'Twice per month',
         customTwicePerMonth: '',
-        day1: 0,
-        day2: 0,
+        firstPayPeriodPayDay: 0,
+        secondPayPeriodPayDay: 0,
       })
       const errors = getFieldErrors(result)
       expect(errors.customTwicePerMonth).toContain(PayScheduleErrorCodes.REQUIRED)
-      // day1/day2 stay unflagged until 'custom' is chosen — the actionable error
+      // firstPayPeriodPayDay/secondPayPeriodPayDay stay unflagged until 'custom' is chosen — the actionable error
       // is on the visible radio, not the hidden day fields.
-      expect(errors.day1).toBeUndefined()
-      expect(errors.day2).toBeUndefined()
+      expect(errors.firstPayPeriodPayDay).toBeUndefined()
+      expect(errors.secondPayPeriodPayDay).toBeUndefined()
     })
 
     it('does not require customTwicePerMonth for non-twice-per-month frequencies', () => {
@@ -821,28 +1201,28 @@ describe('createPayScheduleSchema', () => {
       expect(result.success).toBe(true)
     })
 
-    it('produces DAY_RANGE error for day1 > 31', () => {
+    it('produces DAY_RANGE error for firstPayPeriodPayDay > 31', () => {
       const [schema] = createPayScheduleSchema({ mode: 'create' })
       const result = schema.safeParse({
         ...VALID_FORM_DATA,
         frequency: 'Monthly',
-        day1: 32,
+        firstPayPeriodPayDay: 32,
       })
       const errors = getFieldErrors(result)
-      expect(errors.day1).toContain(PayScheduleErrorCodes.DAY_RANGE)
+      expect(errors.firstPayPeriodPayDay).toContain(PayScheduleErrorCodes.DAY_RANGE)
     })
 
-    it('produces DAY_RANGE error for day2 > 31', () => {
+    it('produces DAY_RANGE error for secondPayPeriodPayDay > 31', () => {
       const [schema] = createPayScheduleSchema({ mode: 'create' })
       const result = schema.safeParse({
         ...VALID_FORM_DATA,
         frequency: 'Twice per month',
         customTwicePerMonth: 'custom',
-        day1: 10,
-        day2: 32,
+        firstPayPeriodPayDay: 10,
+        secondPayPeriodPayDay: 32,
       })
       const errors = getFieldErrors(result)
-      expect(errors.day2).toContain(PayScheduleErrorCodes.DAY_RANGE)
+      expect(errors.secondPayPeriodPayDay).toContain(PayScheduleErrorCodes.DAY_RANGE)
     })
 
     it('accepts valid day values', () => {
@@ -851,46 +1231,46 @@ describe('createPayScheduleSchema', () => {
         ...VALID_FORM_DATA,
         frequency: 'Twice per month',
         customTwicePerMonth: 'custom',
-        day1: 10,
-        day2: 25,
+        firstPayPeriodPayDay: 10,
+        secondPayPeriodPayDay: 25,
       })
       expect(result.success).toBe(true)
     })
   })
 
   describe('fieldsMetadata', () => {
-    it('reports day1 as required for Monthly', () => {
+    it('reports firstPayPeriodPayDay as required for Monthly', () => {
       const [, { getFieldsMetadata }] = createPayScheduleSchema({ mode: 'create' })
       const metadata = getFieldsMetadata({ frequency: 'Monthly', customTwicePerMonth: '' })
-      expect(metadata.day1.isRequired).toBe(true)
-      expect(metadata.day2.isRequired).toBe(false)
+      expect(metadata.firstPayPeriodPayDay.isRequired).toBe(true)
+      expect(metadata.secondPayPeriodPayDay.isRequired).toBe(false)
     })
 
-    it('reports day1 and day2 as required for Twice per month custom', () => {
+    it('reports firstPayPeriodPayDay and secondPayPeriodPayDay as required for Twice per month custom', () => {
       const [, { getFieldsMetadata }] = createPayScheduleSchema({ mode: 'create' })
       const metadata = getFieldsMetadata({
         frequency: 'Twice per month',
         customTwicePerMonth: 'custom',
       })
-      expect(metadata.day1.isRequired).toBe(true)
-      expect(metadata.day2.isRequired).toBe(true)
+      expect(metadata.firstPayPeriodPayDay.isRequired).toBe(true)
+      expect(metadata.secondPayPeriodPayDay.isRequired).toBe(true)
     })
 
-    it('reports day1 and day2 as not required for Twice per month 1st15th', () => {
+    it('reports firstPayPeriodPayDay and secondPayPeriodPayDay as not required for Twice per month 1st15th', () => {
       const [, { getFieldsMetadata }] = createPayScheduleSchema({ mode: 'create' })
       const metadata = getFieldsMetadata({
         frequency: 'Twice per month',
         customTwicePerMonth: '1st15th',
       })
-      expect(metadata.day1.isRequired).toBe(false)
-      expect(metadata.day2.isRequired).toBe(false)
+      expect(metadata.firstPayPeriodPayDay.isRequired).toBe(false)
+      expect(metadata.secondPayPeriodPayDay.isRequired).toBe(false)
     })
 
-    it('reports day1 and day2 as not required for weekly', () => {
+    it('reports firstPayPeriodPayDay and secondPayPeriodPayDay as not required for weekly', () => {
       const [, { getFieldsMetadata }] = createPayScheduleSchema({ mode: 'create' })
       const metadata = getFieldsMetadata({ frequency: 'Every week', customTwicePerMonth: '' })
-      expect(metadata.day1.isRequired).toBe(false)
-      expect(metadata.day2.isRequired).toBe(false)
+      expect(metadata.firstPayPeriodPayDay.isRequired).toBe(false)
+      expect(metadata.secondPayPeriodPayDay.isRequired).toBe(false)
     })
 
     it('reports customTwicePerMonth as required for Twice per month', () => {
@@ -925,4 +1305,22 @@ describe('createPayScheduleSchema', () => {
       expect(metadata.customTwicePerMonth.isRequired).toBe(true)
     })
   })
+})
+
+describe('period-end pass-through validation', () => {
+  it.each(['firstPayPeriodEndDay', 'secondPayPeriodEndDay'] as const)(
+    'validates %s without treating an empty sentinel as a wire day',
+    field => {
+      const [schema] = createPayScheduleSchema()
+      for (const value of [-1, 32, 1.5])
+        expect(schema.safeParse({ ...VALID_FORM_DATA, [field]: value }).success).toBe(false)
+      for (const value of [1, 31])
+        expect(schema.safeParse({ ...VALID_FORM_DATA, [field]: value }).success).toBe(true)
+      for (const value of [0, NaN]) {
+        const result = schema.safeParse({ ...VALID_FORM_DATA, [field]: value })
+        expect(result.success).toBe(true)
+        if (result.success) expect(getPayScheduleDayFields(result.data)[field]).toBeUndefined()
+      }
+    },
+  )
 })
