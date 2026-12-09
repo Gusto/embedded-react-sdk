@@ -118,10 +118,7 @@ type PassThroughFieldName = keyof typeof W9_FIELD_API_KEYS
 
 /** Whether an SSN/EIN field has an on-file ID rather than the inapplicable sentinel. */
 function hasRedactedValue(field: DocumentField | undefined): boolean {
-  return (
-    field?.value !== NOT_APPLICABLE_VALUE &&
-    (Boolean(field?.maskedValue) || field?.hasValue === true)
-  )
+  return Boolean(field?.maskedValue)
 }
 
 function maskedPlaceholder(field: DocumentField | undefined): string | undefined {

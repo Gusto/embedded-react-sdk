@@ -123,15 +123,15 @@ describe('getRedactionState', () => {
     })
   })
 
-  it('uses hasValue without requiring usable mask text and recognizes missing values', () => {
+  it('leaves genuinely missing identifiers unredacted with empty defaults', () => {
     const document = w9Document({
       fields: [
-        { key: 'ssn', dataType: 'ssn', value: null, maskedValue: null, hasValue: true },
+        { key: 'ssn', dataType: 'ssn', value: null, maskedValue: null, hasValue: false },
         { key: 'ein', dataType: 'ein', value: null, maskedValue: null, hasValue: false },
       ],
     })
     expect(getRedactionState(document)).toEqual({
-      ssnRedacted: true,
+      ssnRedacted: false,
       einRedacted: false,
       ssnPlaceholder: undefined,
       einPlaceholder: undefined,

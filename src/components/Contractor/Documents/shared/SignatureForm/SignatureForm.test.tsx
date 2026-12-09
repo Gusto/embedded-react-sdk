@@ -89,7 +89,6 @@ describe('Contractor SignatureForm', () => {
   })
 
   it.each([
-    { state: 'on file without mask text', mask: null, replacement: undefined },
     { state: 'replaced', mask: 'XXX-XX-3123', replacement: '123456789' },
     { state: 'replacement cleared', mask: 'XXX-XX-3123', replacement: '' },
   ])(
@@ -119,12 +118,10 @@ describe('Contractor SignatureForm', () => {
       renderForm()
       await screen.findByRole('button', { name: 'Sign' })
       expect(screen.getByLabelText(/Social Security Number \(SSN\)/)).toBeDisabled()
-      if (replacement !== undefined) {
-        await user.click(screen.getByRole('button', { name: 'Change SSN' }))
-        const input = screen.getByLabelText(/Social Security Number \(SSN\)/)
-        await user.type(input, '123456789')
-        if (!replacement) await user.clear(input)
-      }
+      await user.click(screen.getByRole('button', { name: 'Change SSN' }))
+      const input = screen.getByLabelText(/Social Security Number \(SSN\)/)
+      await user.type(input, '123456789')
+      if (!replacement) await user.clear(input)
       await user.click(screen.getByRole('radio', { name: 'C-Corporation' }))
       await user.type(screen.getByLabelText('Signature'), 'Klay Thompson')
       await user.click(
