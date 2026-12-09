@@ -2487,6 +2487,8 @@ Translation keys for the `Contractor.Management.Profile` i18n namespace.
 | `form.businessName` | `"Business name"` |
 | `form.cancelCta` | `"Cancel"` |
 | `form.changeCta` | `"Change"` |
+| `form.changeEinAriaLabel` | `"Change Employer Identification Number (EIN)"` |
+| `form.changeSsnAriaLabel` | `"Change Social security number"` |
 | `form.einLabel` | `"Employer Identification Number (EIN)"` |
 | `form.einMask` | `"••-•••••••"` |
 | `form.email` | `"Email address"` |
