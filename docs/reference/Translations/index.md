@@ -4337,6 +4337,7 @@ Translation keys for the `Employee.Management.Documents` i18n namespace.
 | `status.final` | `"Final"` |
 | <a id="property-employeemanagementdocumentstitle"></a> `title` | `"Forms"` |
 | <a id="property-employeemanagementdocumentsviewcta"></a> `viewCta` | `"View"` |
+| <a id="property-employeemanagementdocumentsviewctalabel"></a> `viewCtaLabel` | `"View {{title}}"` |
 
 ***
 
