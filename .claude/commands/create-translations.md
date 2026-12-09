@@ -7,12 +7,11 @@ This command creates a new translation file following the i18n guidelines from C
 1. **Ask for inputs**:
    - Component namespace (e.g., `Employee.ManagementEmployeeList`, `Company.Locations`)
    - Component purpose/description (to help generate relevant keys)
-   - Figma URL (optional) - If provided, inspect the design to extract actual copy text for translations
+   - High-fidelity design (optional) — a design prototype in the SDK app's design mode, design screenshots, or a link to a design file. If provided, inspect it to extract the actual copy.
 
-2. **If Figma URL provided**:
-   - View the Figma design to identify all text content
-   - Extract labels, button text, headings, descriptions, etc.
-   - Use actual copy from Figma for translation values instead of placeholders
+2. **If a high-fidelity design is provided**:
+   - Review it to identify all text content (labels, button text, headings, descriptions, etc.)
+   - Use the actual copy from the design for translation values instead of placeholders
    - Generate keys based on the text found in the design
 
 3. **Generate starter translation keys**:
@@ -41,8 +40,8 @@ This command creates a new translation file following the i18n guidelines from C
 5. **Create the file**:
    - File path: `src/i18n/en/<ComponentNamespace>.json`
    - Format as pretty JSON with 2-space indentation
-   - If Figma provided: Use actual copy from the design
-   - If no Figma: Add placeholder text values that describe the key's purpose
+   - If a design was provided: use the actual copy from it
+   - Otherwise: add placeholder text values that describe the key's purpose
 
 6. **Generate types**:
    - Run `npm run derive:i18n` to regenerate the checked-in `src/i18n/types.d.ts` (the `Translations` namespace + `Resources` map that type i18next). Commit it alongside the JSON — CI's `derive-check-i18n` check fails if it's stale.
@@ -108,35 +107,32 @@ This command creates a new translation file following the i18n guidelines from C
 
 ## Example Interactions
 
-### With Figma URL
+### With a high-fidelity design
+
+**User**: "Create translations for Employee.ProfileForm" (with a design prototype or screenshots)
+
+**Assistant**:
+
+1. Inspects the design to extract the actual text content
+2. Generates translation keys with the actual copy from the design
+3. Creates `src/i18n/en/Employee.ProfileForm.json`
+4. Runs `npm run derive:i18n`
+5. Shows usage example
+
+### Without a design
 
 **User**: "Create translations for Employee.ProfileForm"
 
 **Assistant**:
 
-1. Asks: "Do you have a Figma URL for this component?"
-2. User provides: `https://www.figma.com/design/abc123...`
-3. Inspects Figma design to extract actual text content
-4. Generates translation keys with actual copy from design
-5. Creates `src/i18n/en/Employee.ProfileForm.json`
-6. Runs `npm run derive:i18n`
-7. Shows usage example
-
-### Without Figma URL
-
-**User**: "Create translations for Employee.ProfileForm"
-
-**Assistant**:
-
-1. Asks: "Do you have a Figma URL for this component?" (user says no)
-2. Asks: "What type of component is this?"
+1. Asks: "What type of component is this?"
    - Form with fields and submit button
    - List/table with data
    - Custom
-3. Generates appropriate template with placeholders
-4. Creates `src/i18n/en/Employee.ProfileForm.json`
-5. Runs `npm run derive:i18n`
-6. Shows usage example
+2. Generates appropriate template with placeholders
+3. Creates `src/i18n/en/Employee.ProfileForm.json`
+4. Runs `npm run derive:i18n`
+5. Shows usage example
 
 ## Notes
 
