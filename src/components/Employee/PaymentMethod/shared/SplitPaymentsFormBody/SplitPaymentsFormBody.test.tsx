@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
+import { useEffect, useId, useState } from 'react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import {
@@ -10,6 +11,9 @@ import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { server } from '@/test/mocks/server'
 import { API_BASE_URL } from '@/test/constants'
+import type { NumberInputProps } from '@/components/Common/UI/NumberInput/NumberInputTypes'
+import { ComponentsProvider } from '@/contexts/ComponentAdapter/ComponentsProvider'
+import { defaultComponents } from '@/contexts/ComponentAdapter/adapters/defaultComponentAdapter'
 
 const TWO_BANK_ACCOUNTS = [
   {
@@ -63,6 +67,70 @@ const mockTwoBankAccounts = () => {
   )
 }
 
+function CustomNumberInput({
+  name,
+  id,
+  label,
+  value,
+  onChange,
+  onBlur,
+  inputRef,
+  isDisabled,
+  isRequired,
+  isInvalid,
+  errorMessage,
+  format,
+  minimumFractionDigits,
+  maximumFractionDigits,
+  adornmentStart,
+}: NumberInputProps) {
+  const generatedId = useId()
+  const inputId = id ?? generatedId
+  const maximumDigits = maximumFractionDigits ?? (format === 'currency' ? 2 : 0)
+  const formatter = new Intl.NumberFormat('en-US', {
+    useGrouping: false,
+    minimumFractionDigits: minimumFractionDigits ?? (format === 'currency' ? 2 : 0),
+    maximumFractionDigits: maximumDigits,
+  })
+  const formattedValue = value === undefined || Number.isNaN(value) ? '' : formatter.format(value)
+  const [draft, setDraft] = useState(formattedValue)
+  useEffect(() => {
+    setDraft(formattedValue)
+  }, [formattedValue])
+
+  return (
+    <div
+      data-testid={`custom-number-${name}`}
+      data-format={format}
+      data-maximum-fraction-digits={maximumFractionDigits}
+    >
+      <label htmlFor={inputId}>{label}</label>
+      <span>{adornmentStart}</span>
+      <input
+        id={inputId}
+        name={name}
+        ref={inputRef}
+        value={draft}
+        disabled={isDisabled}
+        required={isRequired}
+        aria-invalid={isInvalid}
+        aria-describedby={errorMessage ? `${inputId}-error` : undefined}
+        onChange={event => {
+          setDraft(event.currentTarget.value)
+        }}
+        onBlur={() => {
+          const parsed = draft === '' ? Number.NaN : Number(draft)
+          const committed = Number.isFinite(parsed) ? Number(parsed.toFixed(maximumDigits)) : parsed
+          setDraft(Number.isNaN(committed) ? '' : formatter.format(committed))
+          onChange?.(committed)
+          onBlur?.()
+        }}
+      />
+      {errorMessage && <span id={`${inputId}-error`}>{errorMessage}</span>}
+    </div>
+  )
+}
+
 vi.mock('@/hooks/useContainerBreakpoints/useContainerBreakpoints', async () => {
   const actual = await vi.importActual('@/hooks/useContainerBreakpoints/useContainerBreakpoints')
   return {
@@ -104,6 +172,83 @@ describe('SplitPaymentsFormBody', () => {
     })
     expect(updateResolver).not.toHaveBeenCalled()
   })
+
+  it.each([
+    {
+      mode: 'Fixed amount',
+      format: 'decimal',
+      invalid: '125.501',
+      corrected: '125.50',
+      firstAmount: '125.50',
+      remainderAmount: null,
+      error: 'Please enter valid amount',
+    },
+    {
+      mode: 'Percentage',
+      format: 'percent',
+      invalid: '60.5',
+      corrected: '60',
+      firstAmount: 60,
+      remainderAmount: 40,
+      error: 'Percentage should be a whole number between 0 and 100',
+    },
+  ])(
+    'preserves and validates fractional input through a custom NumberInput adapter in $mode mode',
+    async ({ mode, format, invalid, corrected, firstAmount, remainderAmount, error }) => {
+      mockTwoBankAccounts()
+      let body: unknown
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json(PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS)
+      })
+      server.use(
+        http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, updateResolver),
+      )
+      const onSaved = vi.fn()
+      const user = userEvent.setup()
+      renderWithProviders(
+        <ComponentsProvider value={{ ...defaultComponents, NumberInput: CustomNumberInput }}>
+          <SplitPaymentsFormBody employeeId="employee-123" onSaved={onSaved} onCancel={vi.fn()} />
+        </ComponentsProvider>,
+      )
+      await user.click(await screen.findByRole('radio', { name: mode }))
+      const adaptedField = screen.getByTestId('custom-number-splitAmount.bank-1')
+      const input = within(adaptedField).getByRole('textbox', { name: /Chase/ })
+      expect(adaptedField).toHaveAttribute('data-format', format)
+      expect(adaptedField).toHaveAttribute('data-maximum-fraction-digits', '20')
+      if (mode === 'Fixed amount') {
+        expect(within(adaptedField).getByText('$')).toBeInTheDocument()
+        expect(
+          within(screen.getByTestId('custom-number-splitAmount.bank-2')).getByRole('textbox'),
+        ).toBeDisabled()
+      }
+      await user.clear(input)
+      await user.type(input, invalid)
+      await user.tab()
+      expect(input).toHaveValue(invalid)
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+      expect(await screen.findByText(error)).toBeVisible()
+      expect(input).toHaveAttribute('aria-invalid', 'true')
+      expect(updateResolver).not.toHaveBeenCalled()
+      expect(onSaved).not.toHaveBeenCalled()
+
+      await user.clear(input)
+      await user.type(input, corrected)
+      await user.tab()
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+      await waitFor(() => {
+        expect(onSaved).toHaveBeenCalledTimes(1)
+      })
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+      expect(body).toMatchObject({
+        split_by: mode === 'Fixed amount' ? 'Amount' : 'Percentage',
+        splits: [
+          { uuid: 'bank-1', split_amount: firstAmount },
+          { uuid: 'bank-2', split_amount: remainderAmount },
+        ],
+      })
+    },
+  )
 
   it('saves dollar strings and a null remainder after switching from Percentage', async () => {
     mockTwoBankAccounts()
