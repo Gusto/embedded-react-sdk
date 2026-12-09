@@ -296,7 +296,8 @@ export function usePayScheduleForm({
   validationMode = 'onSubmit',
   shouldFocusError = true,
 }: UsePayScheduleFormProps): HookLoadingResult | UsePayScheduleFormReady {
-  const isWorkweekStartDayEnabled = !useInternalSetting('legacyPayrollCompensation')
+  const isLegacyPayrollCompensation = useInternalSetting('legacyPayrollCompensation')
+  const isWorkweekStartDayEnabled = !isLegacyPayrollCompensation
   const payScheduleQuery = usePaySchedulesGet(
     { companyId, payScheduleId: payScheduleId ?? '' },
     { enabled: !!payScheduleId },
