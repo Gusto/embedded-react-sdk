@@ -91,7 +91,11 @@ function DocumentsCardContent({ employeeId, onEvent, LoaderComponent }: Document
     itemMenu: (form: Form) => (
       <Components.Button
         variant="secondary"
-        aria-label={form.title ? t('viewCtaLabel', { title: form.title }) : undefined}
+        aria-label={
+          form.title
+            ? t('viewCtaLabel', { title: form.title, interpolation: { escapeValue: false } })
+            : undefined
+        }
         onClick={() => {
           onEvent(componentEvents.EMPLOYEE_MANAGEMENT_DOCUMENTS_CARD_VIEW_REQUESTED, {
             employeeId,

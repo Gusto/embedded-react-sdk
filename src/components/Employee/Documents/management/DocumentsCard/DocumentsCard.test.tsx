@@ -35,6 +35,15 @@ describe('DocumentsCard', () => {
     expect(await screen.findByText('No forms')).toBeInTheDocument()
   })
 
+  it('names the View button with the exact form title, including apostrophes and ampersands', async () => {
+    const title = "Employee's W-4 & Addendum"
+    server.use(handleGetEmployeeForms(() => HttpResponse.json([{ ...i9Form, title }])))
+
+    renderWithProviders(<DocumentsCard employeeId="employee-123" onEvent={onEvent} />)
+
+    expect(await screen.findByRole('button', { name: `View ${title}` })).toBeInTheDocument()
+  })
+
   it('fires EMPLOYEE_MANAGEMENT_DOCUMENTS_CARD_VIEW_REQUESTED with { employeeId, formId } when View is clicked', async () => {
     server.use(handleGetEmployeeForms(() => HttpResponse.json([i9Form])))
 
