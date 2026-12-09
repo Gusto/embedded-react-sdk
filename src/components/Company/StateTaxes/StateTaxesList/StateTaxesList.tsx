@@ -27,17 +27,6 @@ export interface StateTaxesListProps extends BaseComponentInterface<'Company.Sta
    * @defaultValue `true`
    */
   showContinueButton?: boolean
-  /**
-   * Controls visibility of the warning above the list that self-onboarding employees can change
-   * the company's tax requirements.
-   *
-   * When `false`, hides the warning. Use this when the list is a resting screen rather than one
-   * step in a setup flow. The warning is also hidden when the `selfOnboarding` flag in
-   * {@link Features} is `false`.
-   *
-   * @defaultValue `true`
-   */
-  showSelfOnboardingWarning?: boolean
 }
 
 /**
@@ -65,13 +54,7 @@ export function StateTaxesList(props: StateTaxesListProps) {
   )
 }
 
-function Root({
-  className,
-  children,
-  companyId,
-  showContinueButton = true,
-  showSelfOnboardingWarning = true,
-}: StateTaxesListProps) {
+function Root({ className, children, companyId, showContinueButton = true }: StateTaxesListProps) {
   useI18n('Company.StateTaxes')
   const { onEvent } = useBase()
   const { data } = useTaxRequirementsGetAllSuspense({ companyUuid: companyId })
@@ -105,7 +88,7 @@ function Root({
             children
           ) : (
             <>
-              {showSelfOnboardingWarning && <Head />}
+              <Head />
               <List />
               {showContinueButton && <Actions />}
             </>

@@ -90,28 +90,7 @@ describe('showContinueButton', () => {
   })
 })
 
-describe('showSelfOnboardingWarning', () => {
-  it('hides the self-onboarding warning when showSelfOnboardingWarning is false', async () => {
-    setupApiTestMocks()
-    render(
-      <GustoTestProvider>
-        <StateTaxesList
-          companyId="company-123"
-          onEvent={vi.fn()}
-          showSelfOnboardingWarning={false}
-        />
-      </GustoTestProvider>,
-    )
-
-    await waitFor(() => {
-      expect(screen.getByText('California')).toBeInTheDocument()
-    })
-
-    expect(
-      screen.queryByText('Self-onboarding employees can change your company tax requirements'),
-    ).not.toBeInTheDocument()
-  })
-
+describe('self-onboarding warning', () => {
   it('hides the self-onboarding warning when the selfOnboarding feature is off', async () => {
     setupApiTestMocks()
     render(

@@ -49,6 +49,7 @@ import { EmployeeOnboardingStatus } from '@/shared/constants'
 import { useBaseSubmit } from '@/components/Base/useBaseSubmit'
 import { SDKInternalError } from '@/types/sdkError'
 import { removeNonDigits } from '@/helpers/formattedStrings'
+import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
 
 export type { EmployeeDetailsOptionalFieldsToRequire } from './employeeDetailsSchema'
 
@@ -94,8 +95,6 @@ export interface EmployeeDetailsSubmitCallbacks {
  * @public
  */
 export type UseEmployeeDetailsFormSharedProps = {
-  /** Whether to expose the self-onboarding toggle as `form.Fields.SelfOnboarding`. Defaults to `true`. */
-  withSelfOnboardingField?: boolean
   /** Fields that are optional by default but should be promoted to required for this form instance. */
   optionalFieldsToRequire?: EmployeeDetailsOptionalFieldsToRequire
   /** Initial values applied before any employee data loads. */
@@ -210,8 +209,9 @@ const canToggleSelfOnboarding = (employee?: Employee) => {
  * Returns a discriminated union: a loading variant while the underlying
  * employee fetch resolves, and a ready variant exposing the form's data,
  * pending status, submit action, error handling, and bound `Fields`.
- * Self-onboarding is only toggleable when the employee's onboarding status
- * allows it; otherwise `form.Fields.SelfOnboarding` is `undefined`.
+ * Self-onboarding is only toggleable when the `selfOnboarding` flag in
+ * {@link Features} is on and the employee's onboarding status allows it;
+ * otherwise `form.Fields.SelfOnboarding` is `undefined`.
  *
  * @param input - See {@link UseEmployeeDetailsFormProps}.
  * @returns A {@link HookLoadingResult} while loading, or a {@link UseEmployeeDetailsFormReady} once ready.
@@ -261,7 +261,6 @@ const canToggleSelfOnboarding = (employee?: Employee) => {
 export function useEmployeeDetailsForm({
   companyId,
   employeeId,
-  withSelfOnboardingField = true,
   optionalFieldsToRequire,
   defaultValues: partnerDefaults,
   validationMode = 'onSubmit',
@@ -272,7 +271,8 @@ export function useEmployeeDetailsForm({
   const employee = employeeQuery.data?.employeeShow
 
   const isCreateMode = !employeeId
-  const isSelfOnboardingToggleable = canToggleSelfOnboarding(employee)
+  const isSelfOnboardingEnabled = useFeature('selfOnboarding')
+  const isSelfOnboardingToggleable = isSelfOnboardingEnabled && canToggleSelfOnboarding(employee)
 
   const mode = isCreateMode ? 'create' : 'update'
 
@@ -288,7 +288,9 @@ export function useEmployeeDetailsForm({
     email: employee?.email ?? partnerDefaults?.email ?? '',
     dateOfBirth: employee?.dateOfBirth ?? normalizeToISOString(partnerDefaults?.dateOfBirth),
     ssn: partnerDefaults?.ssn ?? '',
-    selfOnboarding: partnerDefaults?.selfOnboarding ?? isCurrentlySelfOnboarding(employee),
+    selfOnboarding: isSelfOnboardingEnabled
+      ? (partnerDefaults?.selfOnboarding ?? isCurrentlySelfOnboarding(employee))
+      : isCurrentlySelfOnboarding(employee),
   }
 
   const formMethods = useForm<EmployeeDetailsFormData, unknown, EmployeeDetailsFormOutputs>({
@@ -449,8 +451,7 @@ export function useEmployeeDetailsForm({
         Email: EmailField,
         DateOfBirth: DateOfBirthField,
         Ssn: SsnField,
-        SelfOnboarding:
-          withSelfOnboardingField && isSelfOnboardingToggleable ? SelfOnboardingField : undefined,
+        SelfOnboarding: isSelfOnboardingToggleable ? SelfOnboardingField : undefined,
       },
       fieldsMetadata,
       hookFormInternals,

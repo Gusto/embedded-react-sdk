@@ -6120,7 +6120,6 @@ function StateTaxesList(props: StateTaxesListProps): JSX;
 interface StateTaxesListProps extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
     showContinueButton?: boolean;
-    showSelfOnboardingWarning?: boolean;
 }
 
 // @public
@@ -7124,7 +7123,6 @@ export type UseEmployeeDetailsFormResult = HookLoadingResult | UseEmployeeDetail
 
 // @public
 export type UseEmployeeDetailsFormSharedProps = {
-    withSelfOnboardingField?: boolean;
     optionalFieldsToRequire?: EmployeeDetailsOptionalFieldsToRequire;
     defaultValues?: Partial<EmployeeDetailsFormData>;
     validationMode?: UseFormProps['mode'];

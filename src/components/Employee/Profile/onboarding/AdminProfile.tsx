@@ -89,7 +89,6 @@ export function AdminProfile({
   const employeeDetails = useEmployeeDetailsForm({
     companyId,
     employeeId: resolvedEmployeeId,
-    withSelfOnboardingField: true,
     optionalFieldsToRequire,
     defaultValues: employeeDetailsDefaults,
     shouldFocusError: false,
@@ -127,7 +126,6 @@ export function AdminProfile({
       employeeDetails={employeeDetails}
       homeAddress={homeAddress}
       workAddress={workAddress}
-      isSelfOnboardingEnabled={isSelfOnboardingEnabled}
       isCreateMode={isCreateMode}
       employeeId={employeeId}
       setResolvedEmployeeId={setResolvedEmployeeId}
@@ -143,7 +141,6 @@ interface AdminProfileReadyProps {
   employeeDetails: UseEmployeeDetailsFormReady
   homeAddress: UseHomeAddressFormReady
   workAddress: UseWorkAddressFormReady
-  isSelfOnboardingEnabled: boolean
   isCreateMode: boolean
   employeeId?: string
   setResolvedEmployeeId: (id: string) => void
@@ -157,7 +154,6 @@ function AdminProfileReady({
   employeeDetails,
   homeAddress,
   workAddress,
-  isSelfOnboardingEnabled,
   isCreateMode,
   employeeId,
   setResolvedEmployeeId,
@@ -276,7 +272,7 @@ function AdminProfileReady({
               <Components.Text variant="supporting">{t('description')}</Components.Text>
             </Flex>
 
-            {isSelfOnboardingEnabled && EmployeeFields.SelfOnboarding && (
+            {EmployeeFields.SelfOnboarding && (
               <Components.Box>
                 <EmployeeFields.SelfOnboarding
                   label={t('selfOnboardingLabel')}
