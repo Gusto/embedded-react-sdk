@@ -234,6 +234,71 @@ describe('usePayrollEditEmployeeForm', () => {
     )
   })
 
+  it('preserves the single unnamed off-cycle reimbursement through save and a fresh reload', async () => {
+    let saved = false
+    const prepared = {
+      ...SINGLE_WORKWEEK_PREPARE,
+      off_cycle: true,
+      off_cycle_reason: 'Bonus',
+      fixed_compensation_types: [{ name: 'Bonus' }],
+      employee_compensations: SINGLE_WORKWEEK_PREPARE.employee_compensations.map(compensation => ({
+        ...compensation,
+        reimbursements: [{ description: null, amount: '50.0', recurring: false }],
+      })),
+    }
+    const prepareResolver = vi.fn<HttpResponseResolver>(() =>
+      HttpResponse.json({
+        ...prepared,
+        employee_compensations: prepared.employee_compensations.map(compensation => ({
+          ...compensation,
+          version: saved ? 'comp-v2' : 'comp-v1',
+        })),
+      }),
+    )
+    let body: unknown
+    const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      body = await request.json()
+      saved = true
+      return HttpResponse.json(prepared)
+    })
+    server.use(handlePayrollsPrepare(prepareResolver), handlePayrollsUpdate(updateResolver))
+
+    const first = renderPayrollEditEmployeeFormWithClient(createSdkQueryClient())
+    await waitFor(() => {
+      assertReady(first.result.current)
+    })
+    assertReady(first.result.current)
+    expect(first.result.current.data.reimbursements).toMatchObject([{ amount: '50.0' }])
+    await act(async () => {
+      assertReady(first.result.current)
+      await first.result.current.actions.onSubmit()
+    })
+    expect(updateResolver).toHaveBeenCalledTimes(1)
+    expect(body).toMatchObject({
+      employee_compensations: [
+        {
+          fixed_compensations: [{ job_uuid: 'job-1', name: 'Bonus', amount: '500' }],
+          reimbursements: [{ amount: '50.00' }],
+        },
+      ],
+    })
+    first.unmount()
+
+    const reloaded = renderPayrollEditEmployeeFormWithClient(createSdkQueryClient())
+    await waitFor(() => {
+      assertReady(reloaded.result.current)
+      expect(reloaded.result.current.data.employeeCompensation).toMatchObject({
+        version: 'comp-v2',
+        reimbursements: [{ description: null, amount: '50.0' }],
+      })
+    })
+    assertReady(reloaded.result.current)
+    expect(reloaded.result.current.data.reimbursements).toMatchObject([{ amount: '50.0' }])
+    expect(prepareResolver.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
+      updateResolver.mock.invocationCallOrder[0] ?? 0,
+    )
+  })
+
   it.each([false, true])(
     'adds and removes array reimbursements through the update operation (off-cycle: %s)',
     async offCycle => {
