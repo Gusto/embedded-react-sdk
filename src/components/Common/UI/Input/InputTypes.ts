@@ -24,6 +24,7 @@ export interface InputProps extends Pick<
   | 'aria-describedby'
   | 'aria-labelledby'
   | 'aria-invalid'
+  | 'autoComplete'
   | 'min'
   | 'max'
   | 'maxLength'

@@ -24,6 +24,8 @@
     "einMask": "••-•••••••",
     "onFileHint": "Already on file.",
     "changeCta": "Change",
+    "changeSsnAriaLabel": "Change Social security number",
+    "changeEinAriaLabel": "Change Employer Identification Number (EIN)",
     "email": "Email address",
     "emailDescription": "Used to send onboarding and payment notifications.",
     "cancelCta": "Cancel",

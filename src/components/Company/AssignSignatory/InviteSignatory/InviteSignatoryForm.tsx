@@ -35,7 +35,7 @@ export const InviteSignatoryForm = () => {
     clearErrors,
     formState: { errors, isSubmitted },
     watch,
-  } = useFormContext()
+  } = useFormContext<InviteSignatoryInputs>()
 
   // Some workarounds here to also ensure that modifying the email field
   // sets and clears the confirm_email field error state
@@ -65,6 +65,7 @@ export const InviteSignatoryForm = () => {
       <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
         <TextInputField
           name="email"
+          autoComplete="email"
           label={t('inviteSignatory.signatoryEmail')}
           isRequired
           errorMessage={t('validations.email')}
@@ -82,12 +83,14 @@ export const InviteSignatoryForm = () => {
         />
         <TextInputField
           name="firstName"
+          autoComplete="given-name"
           label={t('inviteSignatory.firstName')}
           isRequired
           errorMessage={t('validations.firstName')}
         />
         <TextInputField
           name="lastName"
+          autoComplete="family-name"
           label={t('inviteSignatory.lastName')}
           isRequired
           errorMessage={t('validations.lastName')}

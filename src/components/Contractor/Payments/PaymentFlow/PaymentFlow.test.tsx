@@ -311,10 +311,10 @@ describe('PaymentFlow', () => {
 
     renderWithProviders(<PaymentFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
-    await user.click(await screen.findByRole('button', { name: 'Respond' }))
+    await user.click(await screen.findByRole('button', { name: /^Respond/ }))
     await screen.findByRole('heading', { name: 'Information requests' })
 
-    await user.click(await screen.findByRole('button', { name: 'Respond' }))
+    await user.click(await screen.findByRole('button', { name: /^Respond/ }))
     await screen.findByText('Request for information')
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
 
@@ -343,10 +343,10 @@ describe('PaymentFlow', () => {
 
     renderWithProviders(<PaymentFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
-    await user.click(await screen.findByRole('button', { name: 'Respond' }))
+    await user.click(await screen.findByRole('button', { name: /^Respond/ }))
     await screen.findByRole('heading', { name: 'Information requests' })
 
-    await user.click(await screen.findByRole('button', { name: 'Respond' }))
+    await user.click(await screen.findByRole('button', { name: /^Respond/ }))
     await screen.findByText('Request for information')
     await user.type(screen.getByPlaceholderText('Your answer'), 'Confirm')
     await user.click(screen.getByRole('button', { name: 'Submit response' }))

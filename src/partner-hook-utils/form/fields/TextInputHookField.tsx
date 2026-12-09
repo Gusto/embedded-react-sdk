@@ -30,6 +30,8 @@ export interface TextInputHookFieldProps<
   transform?: (value: string) => string
   /** Placeholder text displayed when the field has no value. */
   placeholder?: string
+  /** HTML `autocomplete` token that identifies the purpose of the field to browsers and assistive technology (for example `given-name` or `email`). */
+  autoComplete?: string
   /** Replaces the default text input UI component; must accept the same props as `TextInputProps`. */
   FieldComponent?: ComponentType<TextInputProps>
 }
@@ -54,6 +56,7 @@ export function TextInputHookField<
   validationMessages,
   transform,
   placeholder,
+  autoComplete,
   FieldComponent,
 }: TextInputHookFieldProps<TErrorCode, TOptionalErrorCode>) {
   const { metadata, control, errorMessage, fieldElementRegistry } = useHookFieldResolution(
@@ -75,6 +78,7 @@ export function TextInputHookField<
       isDisabled={fieldMetadata?.isDisabled}
       transform={transform}
       placeholder={placeholder}
+      autoComplete={autoComplete}
       FieldComponent={FieldComponent}
     />,
   )

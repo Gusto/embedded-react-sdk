@@ -54,7 +54,7 @@ describe('InformationRequestsFlow', () => {
 
   const respondTo = async (rowTypeLabel: string) => {
     const row = (await screen.findByText(rowTypeLabel)).closest('tr') as HTMLElement
-    await user.click(within(row).getByRole('button', { name: 'Respond' }))
+    await user.click(within(row).getByRole('button', { name: /^Respond/ }))
   }
 
   it('shows Submit and Cancel buttons in the modal footer when responding to a request', async () => {

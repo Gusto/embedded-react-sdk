@@ -42,9 +42,8 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * header, which is the reliable way back: the single-form destinations —
  * {@link IndustryEditForm}, {@link FederalTaxesEditForm} and {@link SignatoryEditForm} — are
  * submit-only, and the others open directly into a form when there is no record yet. The other
- * destinations are {@link LocationsFlow}, `CompanyManagement.BankAccount`,
- * `CompanyManagement.PayScheduleFlow`, `CompanyManagement.StateTaxes`,
- * `CompanyManagement.TaxPaymentsFlow` and `CompanyManagement.CompanyForms`.
+ * destinations are {@link LocationsFlow}, {@link BankAccountFlow}, {@link StateTaxesFlow},
+ * {@link CompanyFormsFlow}, {@link TaxPaymentsFlow} and `CompanyManagement.PayScheduleFlow`.
  *
  * Every card is also exported on its own (see the components below), as are the destinations
  * listed above and the tabbed {@link Dashboard} layout without the navigation. Cards own no
@@ -120,14 +119,18 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * - {@link LocationsCard}
  * - {@link LocationsFlow}
  * - {@link BankAccountCard}
+ * - {@link BankAccountFlow}
  * - {@link PaySchedulesCard}
  * - {@link FederalTaxesCard}
  * - {@link FederalTaxesEditForm}
  * - {@link StateTaxesCard}
+ * - {@link StateTaxesFlow}
  * - {@link TaxPaymentsCard}
+ * - {@link TaxPaymentsFlow}
  * - {@link SignatoryCard}
  * - {@link SignatoryEditForm}
  * - {@link CompanyFormsCard}
+ * - {@link CompanyFormsFlow}
  *
  * @param props - See {@link DashboardFlowProps}.
  * @returns The tabbed dashboard with internal navigation between cards and edit screens.

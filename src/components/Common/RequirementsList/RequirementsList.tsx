@@ -24,7 +24,7 @@ export const RequirementsList = ({ requirements }: RequirementsListProps) => {
       <Components.UnorderedList
         className={styles.list}
         items={requirements
-          .sort((a, b) => (a.completed ? -1 : 1))
+          .sort(a => (a.completed ? -1 : 1))
           .map((step, i) => {
             return (
               <div key={`${id}-${i}-${step.description}`} className={styles.listItem}>

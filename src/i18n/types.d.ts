@@ -1144,14 +1144,6 @@ export namespace Translations {
         description: string
       }
     }
-    header: {
-      /** @defaultValue `"Back to bank account"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Bank account updated."` */
-      bankAccountUpdated: string
-    }
   }
   /** Translation keys for the `Company.Management.CompanyForms` i18n namespace. */
   export interface CompanyManagementCompanyForms {
@@ -1186,14 +1178,6 @@ export namespace Translations {
         /** @defaultValue `"Documents appear here once this company's tax and authorization forms are generated."` */
         description: string
       }
-    }
-    header: {
-      /** @defaultValue `"Back to company documents"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Documents signed."` */
-      formsSigned: string
     }
   }
   /** Translation keys for the `Company.Management.FederalTaxes` i18n namespace. */
@@ -1604,14 +1588,6 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Review each state's tax setup and schedule upcoming tax rate changes."` */
       description: string
-    }
-    header: {
-      /** @defaultValue `"Back to state taxes"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"State tax settings updated."` */
-      stateTaxesUpdated: string
     }
   }
   /** Translation keys for the `Company.Management.TaxPaymentDetail` i18n namespace. */
@@ -3667,6 +3643,10 @@ export namespace Translations {
       onFileHint: string
       /** @defaultValue `"Change"` */
       changeCta: string
+      /** @defaultValue `"Change Social security number"` */
+      changeSsnAriaLabel: string
+      /** @defaultValue `"Change Employer Identification Number (EIN)"` */
+      changeEinAriaLabel: string
       /** @defaultValue `"Email address"` */
       email: string
       /** @defaultValue `"Used to send onboarding and payment notifications."` */
@@ -6635,6 +6615,8 @@ export namespace Translations {
     listLabel: string
     /** @defaultValue `"View"` */
     viewCta: string
+    /** @defaultValue `"View {{title}}"` */
+    viewCtaLabel: string
     columns: {
       /** @defaultValue `"Form"` */
       title: string
@@ -7905,6 +7887,8 @@ export namespace Translations {
     cta: {
       /** @defaultValue `"Respond"` */
       respond: string
+      /** @defaultValue `"Respond to {{type}} request"` */
+      respondLabel: string
     }
   }
   /** Translation keys for the `InformationRequests` i18n namespace. */

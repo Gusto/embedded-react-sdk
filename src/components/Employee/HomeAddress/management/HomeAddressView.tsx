@@ -85,7 +85,6 @@ export function HomeAddressView({
   createHomeAddressForm,
   employeeHomeAddresses,
   employeeDisplayName,
-  editingHomeAddressUuid,
   onEditAddressTargetChange,
   onSaved,
   onConfirmDelete,

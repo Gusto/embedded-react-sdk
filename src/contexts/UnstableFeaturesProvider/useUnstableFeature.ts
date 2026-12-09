@@ -62,8 +62,9 @@ export interface UnstableFeatures {
    * `CompanyManagement.StateTaxesCard`, `CompanyManagement.TaxPaymentsCard`,
    * `CompanyManagement.SignatoryCard` and `CompanyManagement.CompanyFormsCard`, and the forms and
    * flows their actions open: `CompanyManagement.IndustryEditForm`,
-   * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm` and
-   * `CompanyManagement.LocationsFlow`. The Pay schedules and Tax payments cards additionally
+   * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm`,
+   * `CompanyManagement.LocationsFlow`, `CompanyManagement.BankAccountFlow`,
+   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`. The Pay schedules and Tax payments cards additionally
    * require `managePaySchedules` and `taxPayments` respectively, and are omitted from the
    * dashboard when their flag is off; every other card renders regardless.
    *

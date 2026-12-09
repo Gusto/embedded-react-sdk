@@ -14,7 +14,15 @@ export interface TextInputProps
     SharedFieldLayoutProps,
     Pick<
       InputHTMLAttributes<HTMLInputElement>,
-      'name' | 'id' | 'placeholder' | 'className' | 'type' | 'min' | 'max' | 'maxLength'
+      | 'name'
+      | 'id'
+      | 'placeholder'
+      | 'className'
+      | 'type'
+      | 'min'
+      | 'max'
+      | 'maxLength'
+      | 'autoComplete'
     >,
     Pick<InputHTMLAttributes<HTMLInputElement>, 'aria-describedby' | 'aria-labelledby'> {
   /**
