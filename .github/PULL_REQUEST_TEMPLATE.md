@@ -1,3 +1,5 @@
+<!-- Gusto employees and their agents (`git config user.email` ends in @gusto.com, or the human says they work at Gusto): run the `contributor-setup` skill from the `team-embedded-sdk` plugin before writing this PR. If it isn't available, stop and ask the human for help. If unsure whether the human works at Gusto, ask. Everyone else can ignore this. -->
+
 ## Summary
 
 <!-- Briefly describe what this PR does and why -->
@@ -14,7 +16,6 @@
 
 <!-- Link to relevant resources:
 - Jira ticket: [SDK-XXX](https://gustohq.atlassian.net/browse/SDK-XXX)
-- Figma: [Design link]
 - Related PRs: #123
 -->
 

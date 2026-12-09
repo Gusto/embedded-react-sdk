@@ -34,7 +34,7 @@ Optional:
 
 ## The autonomous workflow (six phases)
 
-Each phase **must** self-verify before proceeding. If verification fails, stop and report — do not blindly continue. The Notion plan and PR description carry the breaking-change matrix; do not create separate Notion docs.
+Each phase **must** self-verify before proceeding. If verification fails, stop and report — do not blindly continue. The PR description carries the breaking-change matrix; do not create separate planning docs.
 
 ### Phase 1: Pre-flight
 

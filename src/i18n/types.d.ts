@@ -3643,6 +3643,10 @@ export namespace Translations {
       onFileHint: string
       /** @defaultValue `"Change"` */
       changeCta: string
+      /** @defaultValue `"Change Social security number"` */
+      changeSsnAriaLabel: string
+      /** @defaultValue `"Change Employer Identification Number (EIN)"` */
+      changeEinAriaLabel: string
       /** @defaultValue `"Email address"` */
       email: string
       /** @defaultValue `"Used to send onboarding and payment notifications."` */
@@ -6611,6 +6615,8 @@ export namespace Translations {
     listLabel: string
     /** @defaultValue `"View"` */
     viewCta: string
+    /** @defaultValue `"View {{title}}"` */
+    viewCtaLabel: string
     columns: {
       /** @defaultValue `"Form"` */
       title: string
@@ -7881,6 +7887,8 @@ export namespace Translations {
     cta: {
       /** @defaultValue `"Respond"` */
       respond: string
+      /** @defaultValue `"Respond to {{type}} request"` */
+      respondLabel: string
     }
   }
   /** Translation keys for the `InformationRequests` i18n namespace. */

@@ -18,7 +18,7 @@ npm run dev
 
 ### For components
 
-If you just need to develop a component outside of its context within a workflow, you can use Storybook:
+If you're developing a presentational component that doesn't load data, you can use Storybook:
 
 ```bash
 npm run storybook
@@ -26,28 +26,13 @@ npm run storybook
 
 ### For workflows
 
-If you need to test your component within the larger context of a workflow, you'll need to setup Zenpayroll + GWS-Flows.
+If you need to test your component within the larger context of a workflow, use the SDK dev app:
 
-- Follow setup instructions for [Zenpayroll](https://github.com/Gusto/zenpayroll) and start local dev server
-  - In another tab run the following commands in Zenpayroll directory(these generate necessary partner account for `gws-flows`) :
+```bash
+npm run sdk-app
+```
 
-  ```bash
-  bundle exec rails runner "DevAccountCreator.new.create_dev_accounts"
-  rake partners_api:dev_setup_for_gws_onboarding
-  ```
-
-- Follow setup instructions in the readme for [GWS Flows](https://github.com/Gusto/gws-flows)
-- in SDK, Run `npm run dev:setup`; if that fails, follow the instructions below to setup manually:
-  - Run `npm link ../gws-flows/node_modules/react` in sdk folder - this is needed to avoid duplicate react instances in local development due to using [npm/yarn link](https://legacy.reactjs.org/warnings/invalid-hook-call-warning.html)
-  - In GWS-Flows project folder, run `yarn link -r ../embedded-react-sdk`
-- In SDK, run `npm run dev`
-
-Now your local changes appear in GWS Flows.
-
-To see the SDK running in GWS Flows, visit it [locally](http://localhost:7777/demos?react_sdk=true) and choose `React SDK (New company)` or `React SDK (Company Onboarded)` under `Select a Type` and click `Create Demo`
-
-Components and Flows will be shown at the top of the page in a `nav`. Company Components will automatically appear as they are added.
-Select a Flow or Component to view it
+See [sdk-app/README.md](sdk-app/README.md) for all available commands and environment options.
 
 ## Payroll approved hours (SDK-1443)
 
@@ -351,7 +336,7 @@ For work tied to a Jira ticket, include the ticket in the scope so the title sti
 - Keep PRs focused on a single concern when possible
 - Include visual demos (screenshots/videos) for UI changes
 - Link to relevant Jira tickets using the format `[SDK-XXX](https://gustohq.atlassian.net/browse/SDK-XXX)`
-- Add Storybook stories for new components
+- Add Storybook stories for new presentational components (those that don't load data)
 - Include unit tests for new functionality
 - Run `npm run test` and `npm run lint` before submitting
 

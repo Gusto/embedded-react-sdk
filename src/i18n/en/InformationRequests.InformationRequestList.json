@@ -20,6 +20,7 @@
     "payrollBlocking": "Payroll blocking"
   },
   "cta": {
-    "respond": "Respond"
+    "respond": "Respond",
+    "respondLabel": "Respond to {{type}} request"
   }
 }
