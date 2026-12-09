@@ -89,6 +89,15 @@ for how to recompose these blocks into your own flow.
 | [StateTaxes](blocks.md#statetaxes) | Orchestrated flow for managing a company's state tax setup. |
 | [DocumentSigner](blocks.md#documentsigner) | Company onboarding step for reading and signing required company documents. |
 
+## Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Behavior |
+| ------ | ------ |
+| [`selfOnboarding`](../../providers.md#features) | In `StateTaxes`: When `false`, hides the warning that self-onboarding employees can change the company's state tax requirements. |
+| [`selfOnboarding`](../../providers.md#features) | In `Profile`: When `false`, the admin variant hides the self-onboarding invitation toggle, so onboarding always takes the admin path. |
+
 <!-- guide-source: src/components/Company/OnboardingFlow/GUIDE.md (slot: appendix) -->
 ## Step flow
 

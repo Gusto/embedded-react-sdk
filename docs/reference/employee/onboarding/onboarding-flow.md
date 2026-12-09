@@ -76,6 +76,14 @@ _Inherits `children`, `className`, `dictionary`, `FallbackComponent`, `LoaderCom
 | [EmployeeList](blocks.md#employeelist) | Renders a paginated list of a company's employees with per-row onboarding actions (edit, delete, review, cancel self-onboarding) and an "Add employee" entry point. |
 | [OnboardingExecutionFlow](onboarding-execution-flow.md) | Guided flow to onboard an employee. |
 
+## Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Behavior |
+| ------ | ------ |
+| [`selfOnboarding`](../../providers.md#features) | In `Profile`: When `false`, the admin variant hides the self-onboarding invitation toggle, so onboarding always takes the admin path. |
+
 <!-- guide-source: src/components/Employee/OnboardingFlow/GUIDE.md (slot: appendix) -->
 ## Step flow
 

@@ -1,6 +1,7 @@
 import { FlatConfig } from 'typescript-eslint'
 import noInternalReexportFromIndex from './no-internal-reexport-from-index'
 import requireComment from './tsdoc-require-comment'
+import requireFeaturesTag from './tsdoc-require-features-tag'
 import requireFormDataInterface from './tsdoc-require-form-data-interface'
 import requireFormFieldsComponentType from './tsdoc-require-form-fields-component-type'
 import requireHookReadyInterface from './tsdoc-require-hook-ready-interface'
@@ -24,6 +25,7 @@ export const tsdocCoverage: FlatConfig.Plugin = {
     'require-release-tag': requireReleaseTag,
     'require-comment': requireComment,
     'require-member-comment': requireMemberComment,
+    'require-features-tag': requireFeaturesTag,
     'require-form-data-interface': requireFormDataInterface,
     'require-form-fields-component-type': requireFormFieldsComponentType,
     'require-hook-ready-interface': requireHookReadyInterface,

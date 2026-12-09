@@ -70,6 +70,14 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | [DocumentSigner](blocks.md#documentsigner) | Onboarding step for signing employee documents. |
 | [OnboardingSummary](blocks.md#onboardingsummary) | Displays a summary of an employee's onboarding status, listing completed and outstanding steps. Rendered as a standalone step inside `OnboardingFlow`. |
 
+## Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Behavior |
+| ------ | ------ |
+| [`selfOnboarding`](../../providers.md#features) | In `Profile`: When `false`, the admin variant hides the self-onboarding invitation toggle, so onboarding always takes the admin path. |
+
 <!-- guide-source: src/components/Employee/SelfOnboardingFlow/GUIDE.md (slot: appendix) -->
 ## Step flow
 

@@ -581,9 +581,12 @@ function renderBlocksPage(context: SDKThemeContext, model: DeclarationReflection
   const parts: string[] = []
   for (const block of blockComps) {
     if (parts.length > 0) parts.push('***')
+    const featuresTable = renderFeaturesTable(context, collectFeatureEntries(block), block.name, 3)
+    stripBlockTag(block, '@features')
     const rendered = context.partials.memberContainer(block, { headingLevel: 2 })
     // Inject a forced blank line before each H3 subsection (Remarks → Props → Events).
     parts.push(rendered.replace(/\n\n(### (?!Remarks))/g, '\n\n<br />\n\n$1'))
+    if (featuresTable) parts.push(`<br />\n\n${featuresTable}`)
     const section = renderEndpointsSection(
       endpointsForBlockOrHook((context.router as SDKRouter).endpointKeys.get(block)),
       3,
@@ -1190,6 +1193,135 @@ function findComponentsTag(
     if (comment && tag) return { comment, tag }
   }
   return null
+}
+
+/** Remove a block tag from a reflection's comments so the default renderer doesn't emit it raw. */
+function stripBlockTag(model: DeclarationReflection, tagName: string): void {
+  for (const comment of [model.comment, ...(model.signatures ?? []).map(sig => sig.comment)]) {
+    if (comment) comment.blockTags = comment.blockTags.filter(tag => tag.tag !== tagName)
+  }
+}
+
+/**
+ * Find a block tag by name on a reflection's own comment or its first signature
+ * comment (function components carry their TSDoc on the signature).
+ */
+function findBlockTag(
+  model: DeclarationReflection,
+  tagName: string,
+): { comment: Comment; tag: CommentTag } | null {
+  const comments = [model.comment, ...(model.signatures ?? []).map(sig => sig.comment)]
+  for (const comment of comments) {
+    const tag = comment?.blockTags.find(t => t.tag === tagName)
+    if (comment && tag) return { comment, tag }
+  }
+  return null
+}
+
+interface FeatureFlagEntry {
+  flag: string
+  behavior: string
+  /** The components, outermost first, whose `@features` tag documents the entry. */
+  via: string[]
+}
+
+/** Parse the `- \`flag\`: behavior` lines of a `@features` tag, folding continuation lines. */
+function parseFeaturesTag(tag: CommentTag): Array<{ flag: string; behavior: string }> {
+  const text = tag.content.map(part => part.text).join('')
+  const entries: Array<{ flag: string; behavior: string }> = []
+  for (const line of text.split('\n')) {
+    const entry = line.match(/^\s*-\s+`([^`]+)`\s*:\s*(.*)$/)
+    if (entry?.[1]) entries.push({ flag: entry[1], behavior: (entry[2] ?? '').trim() })
+    else if (line.trim() !== '' && entries.length > 0) entries.at(-1)!.behavior += ` ${line.trim()}`
+  }
+  return entries
+}
+
+interface FeaturesSource {
+  own: Array<{ flag: string; behavior: string }>
+  composed: DeclarationReflection[]
+}
+
+/**
+ * Per-reflection snapshot of its `@features` entries and linked `@components`. Page
+ * rendering strips both tags from the comment, so the first read is kept for pages
+ * that render later (a flow's page can render after its blocks' pages).
+ */
+const featuresSources = new WeakMap<DeclarationReflection, FeaturesSource>()
+
+function readFeaturesSource(model: DeclarationReflection): FeaturesSource {
+  const cached = featuresSources.get(model)
+  if (cached) return cached
+  const own = findBlockTag(model, '@features')
+  const composed = findBlockTag(model, '@components')
+  const source: FeaturesSource = {
+    own: own ? parseFeaturesTag(own.tag) : [],
+    composed: (composed?.tag.content ?? []).flatMap(part => {
+      const target = part.kind === 'inline-tag' && part.tag === '@link' && 'target' in part
+      return target && part.target instanceof DeclarationReflection ? [part.target] : []
+    }),
+  }
+  featuresSources.set(model, source)
+  return source
+}
+
+/**
+ * Collect the `@features` entries of a component, plus those of every component
+ * its `@components` tag links to (recursively), so flows need no tag of their own.
+ */
+function collectFeatureEntries(
+  model: DeclarationReflection,
+  via: string[] = [],
+  visited = new Set<DeclarationReflection>(),
+): FeatureFlagEntry[] {
+  if (visited.has(model)) return []
+  visited.add(model)
+  const { own, composed } = readFeaturesSource(model)
+  return [
+    ...own.map(entry => ({ ...entry, via: [...via, model.name] })),
+    ...composed.flatMap(child => collectFeatureEntries(child, [...via, model.name], visited)),
+  ]
+}
+
+/**
+ * Render a `## Feature flags` table: each flag links to the `Features` reference,
+ * followed by what it changes. Entries inherited from composed components name the
+ * component that reads the flag.
+ */
+function renderFeaturesTable(
+  context: SDKThemeContext,
+  entries: FeatureFlagEntry[],
+  ownName: string,
+  headingLevel = 2,
+): string | null {
+  if (entries.length === 0) return null
+  const featuresReflection = Object.values(context.page.project.reflections).find(
+    reflection => reflection.name === 'Features' && reflection.kind === ReflectionKind.Interface,
+  )
+  const flagLink = (flag: string) => {
+    const url =
+      featuresReflection instanceof DeclarationReflection &&
+      context.router.hasUrl(featuresReflection)
+        ? context.urlTo(featuresReflection)
+        : null
+    return url ? `[\`${flag}\`](${url})` : `\`${flag}\``
+  }
+  const rows = entries
+    .sort((a, b) => a.flag.localeCompare(b.flag) || a.via.length - b.via.length)
+    .map(({ flag, behavior, via }) => {
+      const reader = via.at(-1)
+      const prefix = reader && reader !== ownName ? `In \`${reader}\`: ` : ''
+      return `| ${flagLink(flag)} | ${prefix}${behavior} |`
+    })
+  return [
+    `${'#'.repeat(headingLevel)} Feature flags`,
+    '',
+    'Set these with the `features` prop on `GustoProvider`.',
+    '',
+    '| Flag | Behavior |',
+    '| ------ | ------ |',
+    ...rows,
+  ].join('\n')
 }
 
 /**
@@ -3149,6 +3281,15 @@ export class SDKThemeContext extends MarkdownThemeContext {
         if (standaloneLayout) return renderStandalonePage(this, page.model, standaloneLayout)
         if (isBlocksPage(page.model)) return renderBlocksPage(this, page.model)
 
+        // Collect the @features flags (own plus those of composed components)
+        // before @components is stripped (flows read it) so the default renderer doesn't emit it raw.
+        const featuresTable = renderFeaturesTable(
+          this,
+          collectFeatureEntries(page.model),
+          page.model.name,
+        )
+        stripBlockTag(page.model, '@features')
+
         // Build the @components table, then strip the tag so the default
         // renderer doesn't also emit it as a raw block-tag section.
         const componentsTag = findComponentsTag(page.model)
@@ -3163,6 +3304,7 @@ export class SDKThemeContext extends MarkdownThemeContext {
 
         let rendered = origReflectionTemplate(page)
         if (componentsTable) rendered = insertComponentsTable(rendered, componentsTable)
+        if (featuresTable) rendered = insertComponentsTable(rendered, featuresTable)
 
         // Hook page: reformat section headings and inject fields table.
         if (isHookPage(page.model)) {

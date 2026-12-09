@@ -52,7 +52,9 @@ export const baseOptions = {
   blockTagsPreserveOrder: ['@remarks', '@example'],
 
   // Custom block tags. `@components` lists the components/hooks a flow composes
-  // (rendered as a table by the SDK theme); `@events` documents events separately
+  // (rendered as a table by the SDK theme); `@features` lists the `useFeature` flags a
+  // component reads and what each changes (rendered as a "Feature flags" table, rolled
+  // up through `@components`); `@events` documents events separately
   // from `@remarks`; `@siblingOf {@link X}` pins a type to render immediately after
   // peer `X` at the same level in its group; `@childOf {@link X}` renders a type
   // nested beneath `X` (one deeper heading level) instead of as its own top-level
@@ -62,6 +64,7 @@ export const baseOptions = {
   blockTags: [
     ...OptionDefaults.blockTags,
     '@components',
+    '@features',
     '@events',
     '@siblingOf',
     '@childOf',

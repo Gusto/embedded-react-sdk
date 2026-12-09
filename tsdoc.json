@@ -209,6 +209,10 @@
       "syntaxKind": "block"
     },
     {
+      "tagName": "@features",
+      "syntaxKind": "block"
+    },
+    {
       "tagName": "@events",
       "syntaxKind": "block"
     }

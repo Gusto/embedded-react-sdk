@@ -50,7 +50,12 @@ function computeOptionalFieldsToRequire(
   }
 }
 
-/** @internal */
+/**
+ * @features
+ * - `selfOnboarding`: When `false`, hides the self-onboarding invitation toggle, so onboarding always takes the admin path.
+ *
+ * @internal
+ */
 export function AdminProfile({
   companyId,
   employeeId,

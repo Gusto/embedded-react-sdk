@@ -834,6 +834,16 @@ _Inherits `children`, `className`, `FallbackComponent`, `LoaderComponent` from [
 
 <br />
 
+### Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Behavior |
+| ------ | ------ |
+| [`selfOnboarding`](../../providers.md#features) | When `false`, the admin variant hides the self-onboarding invitation toggle, so onboarding always takes the admin path. |
+
+<br />
+
 ### Endpoints
 
 | Method | Path |

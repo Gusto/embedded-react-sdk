@@ -2,7 +2,12 @@ import { useTranslation } from 'react-i18next'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
 
-/** @internal */
+/**
+ * @features
+ * - `selfOnboarding`: When `false`, hides the warning that self-onboarding employees can change the company's state tax requirements.
+ *
+ * @internal
+ */
 export function Head() {
   const { t } = useTranslation('Company.StateTaxes')
   const Components = useComponentContext()
