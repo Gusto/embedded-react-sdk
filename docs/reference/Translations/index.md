@@ -5223,6 +5223,7 @@ Translation keys for the `InformationRequests.InformationRequestList` i18n names
 | `columns.type` | `"Type"` |
 | <a id="property-informationrequestsinformationrequestlistcta"></a> `cta` | |
 | `cta.respond` | `"Respond"` |
+| `cta.respondLabel` | `"Respond to {{type}} request"` |
 | <a id="property-informationrequestsinformationrequestlistdescription"></a> `description` | `"We need you to share some more information about your business. This info will be used to keep your business secure and ensure that our data about your company is correct. Please make sure to do this soon since it may otherwise impact your ability to run payroll."` |
 | <a id="property-informationrequestsinformationrequestlistemptytabledescription"></a> `emptyTableDescription` | `"There are no information requests that need your response at this time."` |
 | <a id="property-informationrequestsinformationrequestlistemptytabletitle"></a> `emptyTableTitle` | `"No information requests"` |
