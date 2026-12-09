@@ -3643,6 +3643,10 @@ export namespace Translations {
       onFileHint: string
       /** @defaultValue `"Change"` */
       changeCta: string
+      /** @defaultValue `"Change Social security number"` */
+      changeSsnAriaLabel: string
+      /** @defaultValue `"Change Employer Identification Number (EIN)"` */
+      changeEinAriaLabel: string
       /** @defaultValue `"Email address"` */
       email: string
       /** @defaultValue `"Used to send onboarding and payment notifications."` */
