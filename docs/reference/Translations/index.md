@@ -2487,6 +2487,8 @@ Translation keys for the `Contractor.Management.Profile` i18n namespace.
 | `form.businessName` | `"Business name"` |
 | `form.cancelCta` | `"Cancel"` |
 | `form.changeCta` | `"Change"` |
+| `form.changeEinAriaLabel` | `"Change Employer Identification Number (EIN)"` |
+| `form.changeSsnAriaLabel` | `"Change Social security number"` |
 | `form.einLabel` | `"Employer Identification Number (EIN)"` |
 | `form.einMask` | `"••-•••••••"` |
 | `form.email` | `"Email address"` |
@@ -4335,6 +4337,7 @@ Translation keys for the `Employee.Management.Documents` i18n namespace.
 | `status.final` | `"Final"` |
 | <a id="property-employeemanagementdocumentstitle"></a> `title` | `"Forms"` |
 | <a id="property-employeemanagementdocumentsviewcta"></a> `viewCta` | `"View"` |
+| <a id="property-employeemanagementdocumentsviewctalabel"></a> `viewCtaLabel` | `"View {{title}}"` |
 
 ***
 
@@ -5223,6 +5226,7 @@ Translation keys for the `InformationRequests.InformationRequestList` i18n names
 | `columns.type` | `"Type"` |
 | <a id="property-informationrequestsinformationrequestlistcta"></a> `cta` | |
 | `cta.respond` | `"Respond"` |
+| `cta.respondLabel` | `"Respond to {{type}} request"` |
 | <a id="property-informationrequestsinformationrequestlistdescription"></a> `description` | `"We need you to share some more information about your business. This info will be used to keep your business secure and ensure that our data about your company is correct. Please make sure to do this soon since it may otherwise impact your ability to run payroll."` |
 | <a id="property-informationrequestsinformationrequestlistemptytabledescription"></a> `emptyTableDescription` | `"There are no information requests that need your response at this time."` |
 | <a id="property-informationrequestsinformationrequestlistemptytabletitle"></a> `emptyTableTitle` | `"No information requests"` |
