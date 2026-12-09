@@ -805,7 +805,7 @@ Higher-level field components like TextInput and NumberInput reuse the
 
 #### Extends
 
-- `Pick`\<`InputHTMLAttributes`\<`HTMLInputElement`\>, `"className"` \| `"id"` \| `"name"` \| `"placeholder"` \| `"type"` \| `"value"` \| `"onChange"` \| `"onBlur"` \| `"onFocus"` \| `"aria-describedby"` \| `"aria-labelledby"` \| `"aria-invalid"` \| `"min"` \| `"max"` \| `"maxLength"`\>
+- `Pick`\<`InputHTMLAttributes`\<`HTMLInputElement`\>, `"className"` \| `"id"` \| `"name"` \| `"placeholder"` \| `"type"` \| `"value"` \| `"onChange"` \| `"onBlur"` \| `"onFocus"` \| `"aria-describedby"` \| `"aria-labelledby"` \| `"aria-invalid"` \| `"autoComplete"` \| `"min"` \| `"max"` \| `"maxLength"`\>
 
 #### Properties
 
@@ -816,6 +816,7 @@ Higher-level field components like TextInput and NumberInput reuse the
 | `aria-describedby?` | `string` | | Identifies the element (or elements) that describes the object. **See** aria-labelledby |
 | `aria-invalid?` | `boolean` \| `"false"` \| `"true"` \| `"grammar"` \| `"spelling"` | `undefined` | Indicates the entered value does not conform to the format expected by the application. **See** aria-errormessage. |
 | `aria-labelledby?` | `string` | | Identifies the element (or elements) that labels the current element. **See** aria-describedby. |
+| `autoComplete?` | `HTMLInputAutoCompleteAttribute` | | - |
 | `className?` | `string` | | - |
 | `id?` | `string` | | - |
 | `inputRef?` | `Ref`\<`HTMLInputElement`\> | | Ref for the input element |
@@ -1523,7 +1524,7 @@ Renders a form field wrapping an `<input />` with a label, description, error me
 
 #### Extends
 
-- [`SharedFieldLayoutProps`](#sharedfieldlayoutprops).`Pick`\<`InputHTMLAttributes`\<`HTMLInputElement`\>, `"name"` \| `"id"` \| `"placeholder"` \| `"className"` \| `"type"` \| `"min"` \| `"max"` \| `"maxLength"`\>.`Pick`\<`InputHTMLAttributes`\<`HTMLInputElement`\>, `"aria-describedby"` \| `"aria-labelledby"`\>
+- [`SharedFieldLayoutProps`](#sharedfieldlayoutprops).`Pick`\<`InputHTMLAttributes`\<`HTMLInputElement`\>, `"name"` \| `"id"` \| `"placeholder"` \| `"className"` \| `"type"` \| `"min"` \| `"max"` \| `"maxLength"` \| `"autoComplete"`\>.`Pick`\<`InputHTMLAttributes`\<`HTMLInputElement`\>, `"aria-describedby"` \| `"aria-labelledby"`\>
 
 #### Indexable
 
@@ -1538,6 +1539,7 @@ Renders a form field wrapping an `<input />` with a label, description, error me
 | `adornmentStart?` | `ReactNode` | | Element to display at the start of the input |
 | `aria-describedby?` | `string` | | Identifies the element (or elements) that describes the object. **See** aria-labelledby |
 | `aria-labelledby?` | `string` | | Identifies the element (or elements) that labels the current element. **See** aria-describedby. |
+| `autoComplete?` | `HTMLInputAutoCompleteAttribute` | | - |
 | `className?` | `string` | | - |
 | `description?` | `ReactNode` | | Optional description text for the field |
 | `errorMessage?` | `string` | | Error message to display when the field is invalid |

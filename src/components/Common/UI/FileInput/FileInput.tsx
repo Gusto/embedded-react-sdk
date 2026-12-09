@@ -5,6 +5,7 @@ import {
   type DropItem,
   type FileDropItem,
 } from 'react-aria-components'
+import { useId } from 'react'
 import classNames from 'classnames'
 import { Trans, useTranslation } from 'react-i18next'
 import { useFieldIds } from '../hooks/useFieldIds'
@@ -113,6 +114,12 @@ export function FileInput(rawProps: FileInputProps) {
     ariaDescribedBy: ariaDescribedByFromProps,
   })
 
+  const acceptedTypesId = useId()
+  const acceptedTypes = formatAcceptedTypes(accept)
+  const triggerDescribedBy = [ariaDescribedBy, acceptedTypes ? acceptedTypesId : null]
+    .filter(Boolean)
+    .join(' ')
+
   const handleSelect = (files: FileList | null) => {
     const file = files?.[0] ?? null
     onChange(file)
@@ -194,7 +201,7 @@ export function FileInput(rawProps: FileInputProps) {
               <AriaButton
                 id={inputId}
                 isDisabled={isDisabled}
-                aria-describedby={ariaDescribedBy}
+                aria-describedby={triggerDescribedBy}
                 onBlur={onBlur}
                 className={styles.trigger}
               >
@@ -206,11 +213,11 @@ export function FileInput(rawProps: FileInputProps) {
                       components={{ clickToUpload: <span className={styles.clickToUpload} /> }}
                     />
                   </span>
-                  {(formatAcceptedTypes(accept) || description) && (
+                  {(acceptedTypes || description) && (
                     <span className={styles.hintContainer}>
-                      {formatAcceptedTypes(accept) && (
-                        <span className={styles.hint}>
-                          {t('fileInput.acceptedTypes', { types: formatAcceptedTypes(accept) })}
+                      {acceptedTypes && (
+                        <span id={acceptedTypesId} className={styles.hint}>
+                          {t('fileInput.acceptedTypes', { types: acceptedTypes })}
                         </span>
                       )}
                       {description && (

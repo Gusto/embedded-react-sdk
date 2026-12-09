@@ -303,7 +303,7 @@ Props accepted by [useSignEmployeeForm](#usesignemployeeform)'s `Fields.Signatur
 | `FieldComponent?` | `ComponentType`\<[`TextInputProps`](../../component-inventory.md#textinputprops)\> | Replaces the default text input UI component; must accept the same props as `TextInputProps`. |
 | `validationMessages?` | [`ValidationMessages`](../../hooks.md#validationmessages)\<[`SignEmployeeFormRequiredValidation`](#signemployeeformrequiredvalidation)\> | Custom error text keyed by validation error code. |
 
-_Also accepts `description`, `formHookResult`, `placeholder`, `transform` from [TextInputHookFieldProps](../../hooks.md#textinputhookfieldprops)._
+_Also accepts `autoComplete`, `description`, `formHookResult`, `placeholder`, `transform` from [TextInputHookFieldProps](../../hooks.md#textinputhookfieldprops)._
 
 ***
 
@@ -378,7 +378,7 @@ Props accepted by the text-input preparer fields of [useSignEmployeeForm](#usesi
 | `FieldComponent?` | `ComponentType`\<[`TextInputProps`](../../component-inventory.md#textinputprops)\> | Replaces the default text input UI component; must accept the same props as `TextInputProps`. |
 | `validationMessages?` | [`ValidationMessages`](../../hooks.md#validationmessages)\<[`SignEmployeeFormRequiredValidation`](#signemployeeformrequiredvalidation)\> | Custom error text keyed by validation error code. |
 
-_Also accepts `description`, `formHookResult`, `placeholder`, `transform` from [TextInputHookFieldProps](../../hooks.md#textinputhookfieldprops)._
+_Also accepts `autoComplete`, `description`, `formHookResult`, `placeholder`, `transform` from [TextInputHookFieldProps](../../hooks.md#textinputhookfieldprops)._
 
 <a id="preparercheckboxfieldprops"></a>
 

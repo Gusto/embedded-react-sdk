@@ -15,6 +15,16 @@ describe('TextInput', () => {
     expect(screen.getByRole('textbox')).toBeInTheDocument()
   })
 
+  it('passes autoComplete through to the input element', () => {
+    renderWithProviders(<TextInput {...defaultProps} autoComplete="given-name" />)
+    expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'given-name')
+  })
+
+  it('does not set an autocomplete attribute by default', () => {
+    renderWithProviders(<TextInput {...defaultProps} />)
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('autocomplete')
+  })
+
   it('calls onChange when value changes', async () => {
     const onChange = vi.fn()
     renderWithProviders(<TextInput {...defaultProps} onChange={onChange} />)

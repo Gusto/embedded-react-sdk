@@ -902,6 +902,7 @@ attributes (`label`, `description`).
 | ------ | ------ | ------ |
 | `label` | `string` | Visible label rendered above the field. |
 | `name` | `string` | The field name; must match the corresponding key in the form schema. |
+| `autoComplete?` | `string` | HTML `autocomplete` token that identifies the purpose of the field to browsers and assistive technology (for example `given-name` or `email`). |
 | `description?` | `ReactNode` | Optional helper text rendered below the field. |
 | `FieldComponent?` | `ComponentType`\<[`TextInputProps`](component-inventory.md#textinputprops)\> | Replaces the default text input UI component; must accept the same props as `TextInputProps`. |
 | `formHookResult?` | [`FormHookResult`](#formhookresult) | Form hook result to connect to; falls back to the nearest `SDKFormProvider` when omitted. |

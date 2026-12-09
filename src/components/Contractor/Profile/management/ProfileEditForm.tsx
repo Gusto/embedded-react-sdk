@@ -155,6 +155,7 @@ function ProfileEditFormRoot({
                     maskedValue={contractor.ein ?? t('form.einMask')}
                     hint={t('form.onFileHint')}
                     changeLabel={t('form.changeCta')}
+                    changeAriaLabel={t('form.changeEinAriaLabel')}
                     onEdit={() => {
                       setIsEditingEin(true)
                       setValue('ein', '')
@@ -208,6 +209,7 @@ function ProfileEditFormRoot({
                     maskedValue={t('form.ssnMask')}
                     hint={t('form.onFileHint')}
                     changeLabel={t('form.changeCta')}
+                    changeAriaLabel={t('form.changeSsnAriaLabel')}
                     onEdit={() => {
                       setIsEditingSsn(true)
                       setValue('ssn', '')
@@ -256,12 +258,14 @@ function LockedField({
   maskedValue,
   hint,
   changeLabel,
+  changeAriaLabel,
   onEdit,
 }: {
   label: string
   maskedValue: string
   hint: string
   changeLabel: string
+  changeAriaLabel: string
   onEdit: () => void
 }) {
   const Components = useComponentContext()
@@ -286,6 +290,7 @@ function LockedField({
           type="button"
           className={styles.lockedFieldButton}
           onClick={onEdit}
+          aria-label={changeAriaLabel}
         >
           {changeLabel}
         </Components.Button>
