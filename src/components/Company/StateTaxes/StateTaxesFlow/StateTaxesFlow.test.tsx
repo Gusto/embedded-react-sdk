@@ -29,7 +29,7 @@ describe('CompanyManagement.StateTaxesFlow', () => {
     consoleErrorSpy.mockRestore()
   })
 
-  it('opens on a steady-state list without the onboarding warning or Continue button', async () => {
+  it('opens on a steady-state list without the Continue button', async () => {
     renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />, {
       unstableFeatures,
     })
@@ -38,9 +38,6 @@ describe('CompanyManagement.StateTaxesFlow', () => {
     expect(
       await screen.findByRole('button', { name: /Actions for California/i }),
     ).toBeInTheDocument()
-    expect(
-      screen.queryByText('Self-onboarding employees can change your company tax requirements'),
-    ).toBeNull()
     expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
   })
 

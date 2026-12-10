@@ -64,7 +64,6 @@ export function StateTaxesFlowListContextual() {
         companyId={ensureRequired(companyId)}
         onEvent={onEvent}
         showContinueButton={false}
-        showSelfOnboardingWarning={false}
       />
     </Flex>
   )

@@ -24,6 +24,7 @@ import { componentEvents, EmployeeOnboardingStatus, type EventType } from '@/sha
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { useComponentDictionary } from '@/i18n/I18n'
 import type { LoaderComponentType } from '@/components/Base'
+import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
 
 const checkHasCompletedSelfOnboarding = (employee?: Employee) => {
   return (
@@ -54,7 +55,6 @@ export function AdminProfile({
   companyId,
   employeeId,
   defaultValues,
-  isSelfOnboardingEnabled = true,
   className = '',
   dictionary,
   onEvent,
@@ -63,6 +63,7 @@ export function AdminProfile({
   useI18n('Employee.Profile')
   useI18n('Employee.HomeAddress')
   useComponentDictionary('Employee.Profile', dictionary)
+  const isSelfOnboardingEnabled = useFeature('employeeSelfOnboarding')
 
   const [resolvedEmployeeId, setResolvedEmployeeId] = useState(employeeId)
   const isCreateMode = !resolvedEmployeeId
@@ -88,7 +89,7 @@ export function AdminProfile({
   const employeeDetails = useEmployeeDetailsForm({
     companyId,
     employeeId: resolvedEmployeeId,
-    withSelfOnboardingField: true,
+    withSelfOnboardingField: isSelfOnboardingEnabled,
     optionalFieldsToRequire,
     defaultValues: employeeDetailsDefaults,
     shouldFocusError: false,
@@ -126,7 +127,6 @@ export function AdminProfile({
       employeeDetails={employeeDetails}
       homeAddress={homeAddress}
       workAddress={workAddress}
-      isSelfOnboardingEnabled={isSelfOnboardingEnabled}
       isCreateMode={isCreateMode}
       employeeId={employeeId}
       setResolvedEmployeeId={setResolvedEmployeeId}
@@ -142,7 +142,6 @@ interface AdminProfileReadyProps {
   employeeDetails: UseEmployeeDetailsFormReady
   homeAddress: UseHomeAddressFormReady
   workAddress: UseWorkAddressFormReady
-  isSelfOnboardingEnabled: boolean
   isCreateMode: boolean
   employeeId?: string
   setResolvedEmployeeId: (id: string) => void
@@ -156,7 +155,6 @@ function AdminProfileReady({
   employeeDetails,
   homeAddress,
   workAddress,
-  isSelfOnboardingEnabled,
   isCreateMode,
   employeeId,
   setResolvedEmployeeId,
@@ -275,7 +273,7 @@ function AdminProfileReady({
               <Components.Text variant="supporting">{t('description')}</Components.Text>
             </Flex>
 
-            {isSelfOnboardingEnabled && EmployeeFields.SelfOnboarding && (
+            {EmployeeFields.SelfOnboarding && (
               <Components.Box>
                 <EmployeeFields.SelfOnboarding
                   label={t('selfOnboardingLabel')}

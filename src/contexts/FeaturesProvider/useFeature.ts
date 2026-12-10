@@ -14,8 +14,13 @@ export interface Features {
   /**
    * Employee self-onboarding.
    *
-   * When `false`, SDK components hide the warning that self-onboarding employees can change the
-   * company's state tax requirements.
+   * When `false`, employee onboarding always takes the admin path:
+   *
+   * - The admin employee profile step hides the toggle that invites the employee to self-onboard.
+   * - The state tax list hides the warning that self-onboarding employees can change the
+   *   company's state tax requirements.
+   *
+   * When `true`, the state tax warning shows wherever the state tax list renders.
    *
    * @defaultValue `true`
    */

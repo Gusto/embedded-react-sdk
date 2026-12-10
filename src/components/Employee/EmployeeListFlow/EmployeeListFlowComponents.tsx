@@ -15,8 +15,6 @@ import { ensureRequired } from '@/helpers/ensureRequired'
 export interface EmployeeListFlowProps extends BaseComponentInterface<never> {
   /** The associated company identifier. */
   companyId: string
-  /** When true, presents the self-onboarding toggle in the onboarding flow. Defaults to `true`. */
-  isSelfOnboardingEnabled?: boolean
   /** When true, enables the Employee Documents step in the onboarding flow, allowing the admin to configure I-9 document requirements. Defaults to `false`. */
   withEmployeeI9?: boolean
 }
@@ -26,7 +24,6 @@ export interface EmployeeListFlowContextInterface extends FlowContextInterface {
   companyId: string
   employeeId?: string
   onboardingStatus?: OnboardingStatus
-  isSelfOnboardingEnabled?: boolean
   withEmployeeI9?: boolean
 }
 
@@ -56,21 +53,14 @@ export function TerminationFlowContextual() {
 
 /** @internal */
 export function OnboardingExecutionFlowContextual() {
-  const {
-    companyId,
-    employeeId,
-    onboardingStatus,
-    onEvent,
-    isSelfOnboardingEnabled,
-    withEmployeeI9,
-  } = useFlow<EmployeeListFlowContextInterface>()
+  const { companyId, employeeId, onboardingStatus, onEvent, withEmployeeI9 } =
+    useFlow<EmployeeListFlowContextInterface>()
   return (
     <OnboardingExecutionFlow
       companyId={ensureRequired(companyId)}
       initialEmployeeId={employeeId}
       initialOnboardingStatus={onboardingStatus}
       onEvent={onEvent}
-      isSelfOnboardingEnabled={isSelfOnboardingEnabled}
       withEmployeeI9={withEmployeeI9}
     />
   )

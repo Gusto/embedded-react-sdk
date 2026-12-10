@@ -814,7 +814,6 @@ Props for [Profile](#profile).
 | `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`EmployeeProfile`](../../Translations/index.md#employeeprofile)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
 | `employeeId?` | `string` | The associated employee identifier. Omit to create a new employee. |
 | `isAdmin?` | `boolean` | When `true`, renders the admin variant (collects work address, start date, and self-onboarding toggle). Defaults to `false`. |
-| `isSelfOnboardingEnabled?` | `boolean` | When `true`, the admin variant exposes the self-onboarding toggle. Defaults to `true`. |
 
 _Inherits `children`, `className`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
 

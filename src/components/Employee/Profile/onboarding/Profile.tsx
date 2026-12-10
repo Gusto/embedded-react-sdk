@@ -61,8 +61,6 @@ export interface ProfileProps extends BaseComponentInterface<'Employee.Profile'>
   defaultValues?: ProfileDefaultValues
   /** When `true`, renders the admin variant (collects work address, start date, and self-onboarding toggle). Defaults to `false`. */
   isAdmin?: boolean
-  /** When `true`, the admin variant exposes the self-onboarding toggle. Defaults to `true`. */
-  isSelfOnboardingEnabled?: boolean
 }
 
 /**
@@ -115,15 +113,8 @@ export function Profile({
 
 /** @internal */
 export const ProfileContextual = () => {
-  const {
-    companyId,
-    employeeId,
-    onEvent,
-    isAdmin,
-    defaultValues,
-    isSelfOnboardingEnabled,
-    LoaderComponent,
-  } = useFlow<OnboardingContextInterface>()
+  const { companyId, employeeId, onEvent, isAdmin, defaultValues, LoaderComponent } =
+    useFlow<OnboardingContextInterface>()
 
   return (
     <Profile
@@ -132,7 +123,6 @@ export const ProfileContextual = () => {
       onEvent={onEvent}
       isAdmin={isAdmin}
       defaultValues={defaultValues?.profile}
-      isSelfOnboardingEnabled={isSelfOnboardingEnabled}
       LoaderComponent={LoaderComponent}
     />
   )
