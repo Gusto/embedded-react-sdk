@@ -38,6 +38,17 @@ const getHourlyPayMultiplier = (name: string | undefined): number => {
 }
 
 /**
+ * Normalizes a compensation name for case-insensitive matching.
+ *
+ * @param name - The compensation name returned by the API or configured for a field.
+ * @returns The lowercase name, or an empty string when no name is supplied.
+ * @internal
+ */
+export function normalizeCompensationName(name: string | undefined): string {
+  return name?.toLowerCase() ?? ''
+}
+
+/**
  * The compensation fields the payroll math helpers operate on.
  *
  * @remarks

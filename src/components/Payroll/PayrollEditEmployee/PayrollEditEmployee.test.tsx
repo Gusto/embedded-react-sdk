@@ -169,6 +169,49 @@ describe('PayrollEditEmployee', () => {
     })
   })
 
+  test('submits off-cycle arrays and strips a stale named reimbursement in the legacy editor', async () => {
+    mockUsePreparedPayrollData.mockReturnValue({
+      preparedPayroll: {
+        offCycle: true,
+        offCycleReason: 'Bonus',
+        employeeCompensations: [
+          {
+            ...mockEmployeeCompensation,
+            fixedCompensations: [
+              { name: 'Reimbursement', amount: '999', jobUuid: 'test-job-uuid' },
+            ],
+            reimbursements: [
+              { uuid: 'reimb-1', description: 'Travel', amount: '75.50', recurring: false },
+            ],
+          },
+        ],
+        fixedCompensationTypes: [],
+        payPeriod: { startDate: '2025-01-01', endDate: '2025-01-15' },
+      },
+      paySchedule: undefined,
+      isLoading: false,
+    })
+    const user = userEvent.setup()
+    renderWithProviders(<PayrollEditEmployee {...defaultProps} />, legacyEditorOptions)
+    expect(await screen.findByText('$75.50')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => {
+      expect(mockMutateAsync).toHaveBeenCalledTimes(1)
+    })
+    expect(mockMutateAsync).toHaveBeenCalledWith({
+      request: expect.objectContaining({
+        payrollUpdate: {
+          employeeCompensations: [
+            expect.objectContaining({
+              fixedCompensations: [],
+              reimbursements: [{ uuid: 'reimb-1', description: 'Travel', amount: '75.50' }],
+            }),
+          ],
+        },
+      }),
+    })
+  })
+
   test('renders the regular-rate-of-pay editor by default', () => {
     renderWithProviders(<PayrollEditEmployee {...defaultProps} />)
 
