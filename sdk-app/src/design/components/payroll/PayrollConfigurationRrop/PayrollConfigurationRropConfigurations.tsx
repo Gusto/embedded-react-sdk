@@ -89,19 +89,16 @@ function buildCompensation(overrides: BuildCompensationOverrides): EmployeeCompe
         name: 'Regular Hours',
         hours: overrides.regularHours ?? '40.0',
         jobUuid: PRIMARY_JOB_UUID,
-        compensationMultiplier: 1,
       },
       {
         name: 'Overtime',
         hours: overrides.overtime ?? '0.0',
         jobUuid: PRIMARY_JOB_UUID,
-        compensationMultiplier: 1.5,
       },
       {
         name: 'Double overtime',
         hours: overrides.doubleOvertime ?? '0.0',
         jobUuid: PRIMARY_JOB_UUID,
-        compensationMultiplier: 2,
       },
     ],
     paidTimeOff: [
