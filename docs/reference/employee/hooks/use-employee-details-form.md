@@ -22,9 +22,8 @@ Headless hook for creating or updating an employee's profile details — name, e
 Returns a discriminated union: a loading variant while the underlying
 employee fetch resolves, and a ready variant exposing the form's data,
 pending status, submit action, error handling, and bound `Fields`.
-Self-onboarding is only toggleable when the `selfOnboarding` flag in
-[Features](../../providers.md#features) is on and the employee's onboarding status allows it;
-otherwise `form.Fields.SelfOnboarding` is `undefined`.
+Self-onboarding is only toggleable when the employee's onboarding status
+allows it; otherwise `form.Fields.SelfOnboarding` is `undefined`.
 
 ## Example
 
@@ -90,6 +89,7 @@ Discriminated by mode: in create mode supply `companyId` and omit
 | `optionalFieldsToRequire?` | [`EmployeeDetailsOptionalFieldsToRequire`](#employeedetailsoptionalfieldstorequire) | Fields that are optional by default but should be promoted to required for this form instance. |
 | `shouldFocusError?` | `boolean` | Whether react-hook-form should focus the first error on validation failure. Defaults to `true`. |
 | `validationMode?` | `UseFormProps`\[`"mode"`\] | When validation runs. Forwarded to react-hook-form's `mode`. Defaults to `'onSubmit'`. |
+| `withSelfOnboardingField?` | `boolean` | Whether to expose the self-onboarding toggle as `form.Fields.SelfOnboarding`. Defaults to `true`. |
 
 Supply the fields for exactly one of the following variants:
 

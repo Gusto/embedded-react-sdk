@@ -71,6 +71,7 @@ function ProfileEditFormRoot({
 
   const employeeDetails = useEmployeeDetailsForm({
     employeeId,
+    withSelfOnboardingField: false,
     optionalFieldsToRequire: {
       update: ['firstName', 'lastName', 'email', 'dateOfBirth', 'ssn'],
     },

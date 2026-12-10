@@ -48,6 +48,7 @@ export function EmployeeProfile({
   const employeeDetails = useEmployeeDetailsForm({
     companyId,
     employeeId: resolvedEmployeeId,
+    withSelfOnboardingField: false,
     optionalFieldsToRequire: SELF_OPTIONAL_FIELDS,
     defaultValues: defaultValues?.employee,
     shouldFocusError: false,

@@ -17,7 +17,6 @@ export interface Features {
    * When `false`, employee onboarding always takes the admin path:
    *
    * - The admin employee profile step hides the toggle that invites the employee to self-onboard.
-   * - `useEmployeeDetailsForm` returns `form.Fields.SelfOnboarding` as `undefined`.
    * - The state tax list hides the warning that self-onboarding employees can change the
    *   company's state tax requirements.
    *

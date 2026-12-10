@@ -71,30 +71,6 @@ describe('useEmployeeDetailsForm', () => {
       expect(readyResult.form.Fields.SelfOnboarding).toBeDefined()
     })
 
-    it('omits the self-onboarding field when the selfOnboarding feature is off', async () => {
-      const { result } = renderHook(
-        () =>
-          useEmployeeDetailsForm({
-            companyId: 'company-1',
-          }),
-        {
-          wrapper: ({ children }) => (
-            <GustoTestProvider features={{ selfOnboarding: false }}>{children}</GustoTestProvider>
-          ),
-        },
-      )
-
-      await waitFor(() => {
-        expect(result.current.isLoading).toBe(false)
-      })
-
-      const readyResult = result.current
-      assertReady(readyResult)
-
-      expect(readyResult.form.Fields.FirstName).toBeDefined()
-      expect(readyResult.form.Fields.SelfOnboarding).toBeUndefined()
-    })
-
     it('creates an employee with required fields', async () => {
       const { result } = renderHook(
         () =>

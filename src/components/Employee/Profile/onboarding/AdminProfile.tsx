@@ -89,6 +89,7 @@ export function AdminProfile({
   const employeeDetails = useEmployeeDetailsForm({
     companyId,
     employeeId: resolvedEmployeeId,
+    withSelfOnboardingField: isSelfOnboardingEnabled,
     optionalFieldsToRequire,
     defaultValues: employeeDetailsDefaults,
     shouldFocusError: false,

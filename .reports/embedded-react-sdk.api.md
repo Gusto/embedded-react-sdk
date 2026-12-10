@@ -7123,6 +7123,7 @@ export type UseEmployeeDetailsFormResult = HookLoadingResult | UseEmployeeDetail
 
 // @public
 export type UseEmployeeDetailsFormSharedProps = {
+    withSelfOnboardingField?: boolean;
     optionalFieldsToRequire?: EmployeeDetailsOptionalFieldsToRequire;
     defaultValues?: Partial<EmployeeDetailsFormData>;
     validationMode?: UseFormProps['mode'];
