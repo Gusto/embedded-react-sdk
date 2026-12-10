@@ -18,8 +18,12 @@ function assertReady(hookResult: UsePayScheduleFormResult): asserts hookResult i
   }
 }
 
-function withoutRegularRateOfPay({ children }: { children: React.ReactNode }) {
-  return <GustoTestProvider features={{ regularRateOfPay: false }}>{children}</GustoTestProvider>
+function withLegacyPayrollCompensation({ children }: { children: React.ReactNode }) {
+  return (
+    <GustoTestProvider internalSettings={{ legacyPayrollCompensation: true }}>
+      {children}
+    </GustoTestProvider>
+  )
 }
 
 function setupPaymentConfigsMock() {
@@ -271,7 +275,7 @@ describe('usePayScheduleForm', () => {
       expect(createRequestBody?.workweek_start_day).toBe('Monday')
     })
 
-    it('hides Fields.WorkweekStartDay and omits it from the payload when regularRateOfPay is opted out', async () => {
+    it('hides Fields.WorkweekStartDay and omits it from the payload when legacyPayrollCompensation is on', async () => {
       const { result } = renderHook(
         () =>
           usePayScheduleForm({
@@ -284,7 +288,7 @@ describe('usePayScheduleForm', () => {
               workweekStartDay: 'Monday',
             },
           }),
-        { wrapper: withoutRegularRateOfPay },
+        { wrapper: withLegacyPayrollCompensation },
       )
 
       await waitFor(() => {

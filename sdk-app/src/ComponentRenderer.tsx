@@ -17,6 +17,7 @@ import { useThemeEditor } from './ThemePanel/ThemeEditorContext'
 import { useDesignSystem } from './ThemePanel/DesignSystemContext'
 import { useUnstableFeaturesPanel } from './UnstableFeaturesPanelContext'
 import { useFeaturesPanel } from './FeaturesPanelContext'
+import { useInternalSettingsPanel } from './InternalSettingsPanelContext'
 import { nativeComponents } from './ThemePanel/adapters/nativeAdapter'
 import type { EntityIds } from './useEntities'
 import styles from './ComponentRenderer.module.scss'
@@ -168,6 +169,7 @@ export function ComponentRenderer({ entities, chromeHidden = false }: ComponentR
   const resolvedComponents = designSystem === 'native' ? nativeComponents : undefined
   const { unstableFeatures } = useUnstableFeaturesPanel()
   const { features } = useFeaturesPanel()
+  const { internalSettings } = useInternalSettingsPanel()
   const resolvedSDKTheme = useMemo(() => {
     const base = resolvedTheme === 'dark' ? darkTheme : undefined
     const hasOverrides = Object.keys(themeOverrides).length > 0
@@ -324,6 +326,7 @@ export function ComponentRenderer({ entities, chromeHidden = false }: ComponentR
                 components={resolvedComponents}
                 features={features}
                 unstableFeatures={unstableFeatures}
+                internalSettings={internalSettings}
                 lng={lng}
                 locale={locale}
                 key={providerKey}

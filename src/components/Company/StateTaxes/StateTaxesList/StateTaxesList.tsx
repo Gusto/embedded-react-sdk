@@ -32,7 +32,8 @@ export interface StateTaxesListProps extends BaseComponentInterface<'Company.Sta
    * the company's tax requirements.
    *
    * When `false`, hides the warning. Use this when the list is a resting screen rather than one
-   * step in a setup flow.
+   * step in a setup flow. The warning is also hidden when the `employeeSelfOnboarding` flag in
+   * {@link Features} is `false`.
    *
    * @defaultValue `true`
    */

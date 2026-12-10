@@ -13,7 +13,7 @@ import { derivePayrollCategory, isOffCyclePayroll, PayrollCategory } from '../pa
 import { cleanupReimbursements } from '../helpers'
 import { RropPayrollEditEmployee } from '../RropPayrollEditEmployee/RropPayrollEditEmployee'
 import { PayrollEditEmployeePresentation } from './PayrollEditEmployeePresentation'
-import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
+import { useInternalSetting } from '@/contexts/InternalSettingsProvider/useInternalSetting'
 import { componentEvents } from '@/shared/constants'
 import type { BaseComponentInterface } from '@/components/Base/Base'
 import { BaseComponent } from '@/components/Base/Base'
@@ -71,9 +71,9 @@ export interface PayrollEditEmployeeProps extends BaseComponentInterface<'Payrol
  * ```
  */
 export function PayrollEditEmployee(props: PayrollEditEmployeeProps) {
-  const isRegularRateOfPayEnabled = useFeature('regularRateOfPay')
+  const isLegacyPayrollCompensation = useInternalSetting('legacyPayrollCompensation')
 
-  if (isRegularRateOfPayEnabled) {
+  if (!isLegacyPayrollCompensation) {
     return <RropPayrollEditEmployee {...props} />
   }
 

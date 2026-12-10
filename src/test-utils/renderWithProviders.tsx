@@ -7,6 +7,7 @@ import { initReactI18next } from 'react-i18next'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import type { UnstableFeatures } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import type { Features } from '@/contexts/FeaturesProvider/useFeature'
+import type { InternalSettings } from '@/contexts/InternalSettingsProvider/useInternalSetting'
 
 // Initialize i18next for testing
 const i18n = i18next.createInstance()
@@ -37,11 +38,16 @@ export const renderWithProviders = (
   options?: Omit<RenderOptions, 'wrapper'> & {
     features?: Features
     unstableFeatures?: UnstableFeatures
+    internalSettings?: InternalSettings
   },
 ) => {
-  const { features, unstableFeatures, ...renderOptions } = options ?? {}
+  const { features, unstableFeatures, internalSettings, ...renderOptions } = options ?? {}
   const TestProvider = ({ children }: { children: React.ReactNode }) => (
-    <GustoTestProvider features={features} unstableFeatures={unstableFeatures}>
+    <GustoTestProvider
+      features={features}
+      unstableFeatures={unstableFeatures}
+      internalSettings={internalSettings}
+    >
       {children}
     </GustoTestProvider>
   )

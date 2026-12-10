@@ -33,7 +33,7 @@ import CoinsHandSvg from '@/assets/icons/coins-hand.svg?react'
 import { firstLastName, formatNumberAsCurrency } from '@/helpers/formattedStrings'
 import { useDateFormatter } from '@/hooks/useDateFormatter'
 import useContainerBreakpoints from '@/hooks/useContainerBreakpoints/useContainerBreakpoints'
-import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
+import { useInternalSetting } from '@/contexts/InternalSettingsProvider/useInternalSetting'
 
 interface PayrollConfigurationPresentationProps {
   /** CSS class name applied to the root element. */
@@ -101,7 +101,7 @@ export const PayrollConfigurationPresentation = ({
   const { t } = useTranslation('Payroll.PayrollConfiguration')
   const dateFormatter = useDateFormatter()
   const formatEmployeePayRate = useFormatEmployeePayRate()
-  const isRegularRateOfPayEnabled = useFeature('regularRateOfPay')
+  const isLegacyPayrollCompensation = useInternalSetting('legacyPayrollCompensation')
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
   const isDesktop = breakpoints.includes('small')
@@ -279,8 +279,8 @@ export const PayrollConfigurationPresentation = ({
                       // TODO: The API leaves the grossPay key out of unprocessed payrolls until
                       // regular rate of pay is enabled for the partner, so fall back to the client
                       // estimate only when the key is absent. Remove the fallback once it's enabled
-                      // for every partner and the regularRateOfPay flag is removed.
-                      if (isRegularRateOfPayEnabled && 'grossPay' in item) {
+                      // for every partner and the legacyPayrollCompensation setting is removed.
+                      if (!isLegacyPayrollCompensation && 'grossPay' in item) {
                         return formatNumberAsCurrency(
                           Number(item.grossPay ?? 0) + getReimbursements(item),
                         )
