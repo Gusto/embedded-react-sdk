@@ -1580,7 +1580,7 @@ Renders body text as `<p>`, `<span>`, `<div>`, or `<pre>`, with size, weight, al
 | `children?` | `ReactNode` | | Content to be displayed |
 | `className?` | `string` | | - |
 | `id?` | `string` | | - |
-| `size?` | `"xs"` \| `"sm"` \| `"md"` \| `"lg"` | `'md'` | Size variant of the text |
+| `size?` | `"sm"` \| `"md"` \| `"lg"` \| `"xs"` | `'md'` | Size variant of the text |
 | `textAlign?` | `"center"` \| `"end"` \| `"start"` | `undefined` | Text alignment within the container |
 | `variant?` | `"supporting"` \| `"leading"` | `undefined` | Visual style variant of the text |
 | `weight?` | `"bold"` \| `"medium"` \| `"regular"` \| `"semibold"` | `undefined` | Font weight of the text |
