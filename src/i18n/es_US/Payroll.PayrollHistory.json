@@ -1,7 +1,6 @@
 {
   "cancelDialog": {
     "body": "Todos los cambios que hayas realizado en esta nómina se guardarán.",
-    "deadline": "Ejecuta esta nómina para {{deadline}} a fin de asegurarte de que tus empleados reciban su pago a tiempo.",
     "primaryAction": "Sí, cancelar la nómina",
     "secondaryAction": "No, regresar",
     "title": "¿Cancelar la nómina de {{payPeriod}}?"
@@ -19,7 +18,7 @@
     "reset": "Restablecer",
     "selectDates": "Seleccionar fechas",
     "startDate": "De",
-    "trigger": "Filtrar por fecha"
+    "triggerLabel": "Filtrar por fecha, {{selection}}"
   },
   "emptyState": {
     "default": {
@@ -39,5 +38,6 @@
     "viewReceipt": "Ver recibo de nómina",
     "viewSummary": "Ver resumen de nómina"
   },
+  "rowActionsLabel": "Acciones de nómina - {{payPeriod}}",
   "title": "Historial de nómina"
 }
