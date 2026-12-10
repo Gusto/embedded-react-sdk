@@ -1,4 +1,5 @@
 {
+  "accountNumberColumn": "Account number",
   "accountNumberLabel": "Account number",
   "accountTypeColumn": "Account type",
   "accountTypeLabel": "Account type",

@@ -88,6 +88,17 @@ describe('PaymentMethod onboarding ListView', () => {
     expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument()
   })
 
+  it('shows the masked account number for each bank account', async () => {
+    mockTwoBankAccounts()
+    renderWithProviders(<PaymentMethod employeeId="employee-123" onEvent={onEvent} />)
+
+    const list = await screen.findByRole('grid', { name: /bank accounts/i }, { timeout: 5000 })
+
+    expect(within(list).getByRole('columnheader', { name: 'Account number' })).toBeInTheDocument()
+    expect(within(list).getByText('XXXX0000')).toBeInTheDocument()
+    expect(within(list).getByText('XXXX1111')).toBeInTheDocument()
+  })
+
   it('shows Add another bank account button in footer when direct deposit is selected with accounts', async () => {
     renderWithProviders(<PaymentMethod employeeId="employee-123" onEvent={onEvent} />)
 

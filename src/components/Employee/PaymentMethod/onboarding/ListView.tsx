@@ -105,6 +105,7 @@ function ListViewReady({
     columns: [
       { key: 'name', title: t('nicknameColumn') },
       { key: 'routingNumber', title: t('routingNumberColumn') },
+      { key: 'hiddenAccountNumber', title: t('accountNumberColumn') },
       { key: 'accountType', title: t('accountTypeColumn') },
       {
         key: 'splitAmount',
