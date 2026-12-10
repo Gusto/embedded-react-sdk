@@ -160,8 +160,7 @@ const ReimbursementsSection = ({
           <Grid
             gridTemplateColumns={{
               base: '1fr',
-              // eslint-disable-next-line @typescript-eslint/no-deprecated
-              small: [320, 320],
+              sm: [320, 320],
             }}
             gap={20}
           >
@@ -216,7 +215,7 @@ const Root = ({
 
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isSmallOrGreater = breakpoints.includes('small')
+  const isSmallOrGreater = breakpoints.includes('sm')
 
   // Error copy keyed by code, supplied to the hook once. Every bound field
   // resolves and renders its own message from this — the consumer never

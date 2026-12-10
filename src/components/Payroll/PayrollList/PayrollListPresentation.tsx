@@ -113,7 +113,7 @@ export const PayrollListPresentation = ({
   const dateFormatter = useDateFormatter()
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isDesktop = breakpoints.includes('large')
+  const isDesktop = breakpoints.includes('lg')
 
   const todayAtMidnight = useMemo(() => {
     const todayDateString = formatDateToStringDate(new Date())
@@ -288,7 +288,7 @@ export const PayrollListPresentation = ({
         </Flex>
 
         <DataView
-          breakAt="large"
+          breakAt="lg"
           pagination={pagination}
           isFetching={pagination?.isFetching}
           emptyState={() =>

@@ -270,7 +270,7 @@ export const PayrollEditEmployeePresentation = ({
   const breakpoints = useContainerBreakpoints({
     ref: containerRef,
   })
-  const isSmallOrGreater = breakpoints.includes('small')
+  const isSmallOrGreater = breakpoints.includes('sm')
 
   employeeCompensation?.hourlyCompensations?.forEach(compensation => {
     const job = employee.jobs?.find(job => job.uuid === compensation.jobUuid)
@@ -703,8 +703,7 @@ export const PayrollEditEmployeePresentation = ({
                   <Grid
                     gridTemplateColumns={{
                       base: '1fr',
-                      // eslint-disable-next-line @typescript-eslint/no-deprecated
-                      small: [320, 320],
+                      sm: [320, 320],
                     }}
                     gap={20}
                   >
@@ -782,8 +781,7 @@ export const PayrollEditEmployeePresentation = ({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  // eslint-disable-next-line @typescript-eslint/no-deprecated
-                  small: [320, 320],
+                  sm: [320, 320],
                 }}
                 gap={20}
               >
@@ -805,9 +803,8 @@ export const PayrollEditEmployeePresentation = ({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  // eslint-disable-next-line @typescript-eslint/no-deprecated
-                  small: [320, 320],
-                  large: [320, 320, 320],
+                  sm: [320, 320],
+                  lg: [320, 320, 320],
                 }}
                 gap={20}
               >
@@ -836,8 +833,7 @@ export const PayrollEditEmployeePresentation = ({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  // eslint-disable-next-line @typescript-eslint/no-deprecated
-                  small: [320, 320],
+                  sm: [320, 320],
                 }}
                 gap={20}
               >
@@ -867,8 +863,7 @@ export const PayrollEditEmployeePresentation = ({
                     <Grid
                       gridTemplateColumns={{
                         base: '1fr',
-                        // eslint-disable-next-line @typescript-eslint/no-deprecated
-                        small: [320, 320],
+                        sm: [320, 320],
                       }}
                       gap={20}
                     >

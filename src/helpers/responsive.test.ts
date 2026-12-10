@@ -19,7 +19,7 @@ describe('toRemIfNumeric', () => {
 
 describe('isResponsiveValue', () => {
   it('returns true when value contains breakpoint keys', () => {
-    const value = { base: '1fr', small: '1fr 1fr' }
+    const value = { base: '1fr', sm: '1fr 1fr' }
     expect(isResponsiveValue(value)).toBe(true)
   })
 
@@ -33,12 +33,12 @@ describe('createResponsiveCustomProperties', () => {
   it('creates custom properties for responsive values', () => {
     const result = createResponsiveCustomProperties('grid-template-columns', {
       base: ['1fr'],
-      small: ['1fr', 16],
+      sm: ['1fr', 16],
     })
 
     expect(result).toEqual({
       '--g-grid-template-columns-base': '1fr',
-      '--g-grid-template-columns-small': '1fr 1rem',
+      '--g-grid-template-columns-sm': '1fr 1rem',
     })
   })
 
@@ -54,18 +54,18 @@ describe('createResponsiveCustomProperties', () => {
 describe('setResponsiveCustomProperties', () => {
   it('creates custom properties for multiple responsive properties', () => {
     const result = setResponsiveCustomProperties({
-      gap: { base: 16, small: 8 },
+      gap: { base: 16, sm: 8 },
       'grid-template-columns': {
         base: ['1fr'],
-        small: ['1fr', '1fr'],
+        sm: ['1fr', '1fr'],
       },
     })
 
     expect(result).toEqual({
       '--g-gap-base': '1rem',
-      '--g-gap-small': '0.5rem',
+      '--g-gap-sm': '0.5rem',
       '--g-grid-template-columns-base': '1fr',
-      '--g-grid-template-columns-small': '1fr 1fr',
+      '--g-grid-template-columns-sm': '1fr 1fr',
     })
   })
 
@@ -81,10 +81,10 @@ describe('transformResponsiveValue', () => {
   })
 
   it('transforms responsive values using the provided transform function', () => {
-    const result = transformResponsiveValue({ small: 24 }, value => `${value}px`)
+    const result = transformResponsiveValue({ sm: 24 }, value => `${value}px`)
 
     expect(result).toEqual({
-      small: '24px',
+      sm: '24px',
     })
   })
 })

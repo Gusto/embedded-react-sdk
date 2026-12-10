@@ -615,7 +615,7 @@ describe('PayrollEditEmployeePresentation', () => {
     })
 
     it('renders unused time off payout section for dismissal payrolls', async () => {
-      mockUseContainerBreakpoints.mockReturnValue(['base', 'small', 'medium', 'large'])
+      mockUseContainerBreakpoints.mockReturnValue(['base', 'sm', 'md', 'lg'])
       renderWithProviders(
         <PayrollEditEmployeePresentation
           {...defaultProps}
@@ -1962,7 +1962,7 @@ describe('preapproved time off', () => {
   it.each(['0', '2.5'])(
     'keeps approved hours separate from %s additional hours on save',
     async additionalHours => {
-      mockUseContainerBreakpoints.mockReturnValue(['base', 'small', 'medium', 'large'])
+      mockUseContainerBreakpoints.mockReturnValue(['base', 'sm', 'md', 'lg'])
       const user = userEvent.setup()
       const onSave = vi.fn<(compensation: PayrollEmployeeCompensationsType) => void>()
       renderWithProviders(

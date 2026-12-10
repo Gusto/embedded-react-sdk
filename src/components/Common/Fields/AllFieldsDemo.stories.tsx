@@ -86,8 +86,7 @@ export const AllFieldsDemo = () => {
         <Grid
           gridTemplateColumns={{
             base: '1fr',
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            small: ['1fr', '1fr'],
+            sm: ['1fr', '1fr'],
           }}
           gap={16}
         >
@@ -112,8 +111,7 @@ export const AllFieldsDemo = () => {
         <Grid
           gridTemplateColumns={{
             base: '1fr',
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            small: ['1fr', '1fr'],
+            sm: ['1fr', '1fr'],
           }}
           gap={16}
         >
@@ -152,8 +150,7 @@ export const AllFieldsDemo = () => {
         <Grid
           gridTemplateColumns={{
             base: '1fr',
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            small: ['2fr', '1fr'],
+            sm: ['2fr', '1fr'],
           }}
           gap={16}
         >
@@ -179,8 +176,7 @@ export const AllFieldsDemo = () => {
         <Grid
           gridTemplateColumns={{
             base: '1fr',
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            small: ['1fr', '1fr'],
+            sm: ['1fr', '1fr'],
           }}
           gap={16}
         >
@@ -245,8 +241,7 @@ export const AllFieldsDemo = () => {
         <Grid
           gridTemplateColumns={{
             base: '1fr',
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            small: ['1fr', '1fr', '1fr'],
+            sm: ['1fr', '1fr', '1fr'],
           }}
           gap={16}
         >

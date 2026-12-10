@@ -370,7 +370,7 @@ function Root({
 
             {shouldShowIndividualFields && (
               <>
-                <Grid gridTemplateColumns={{ base: '1fr', medium: '1fr 1fr' }} gap={16}>
+                <Grid gridTemplateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={16}>
                   <TextInputField name="firstName" label="First name" isRequired />
                   <TextInputField name="middleInitial" label="Middle initial" />
                 </Grid>

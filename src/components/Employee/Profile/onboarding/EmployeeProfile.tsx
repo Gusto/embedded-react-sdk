@@ -139,13 +139,11 @@ export function EmployeeProfile({
               <Grid
                 gap={{
                   base: 20,
-                  // eslint-disable-next-line @typescript-eslint/no-deprecated
-                  small: 8,
+                  sm: 8,
                 }}
                 gridTemplateColumns={{
                   base: '1fr',
-                  // eslint-disable-next-line @typescript-eslint/no-deprecated
-                  small: ['1fr', 200],
+                  sm: ['1fr', 200],
                 }}
               >
                 <EmpFields.FirstName
@@ -185,8 +183,7 @@ export function EmployeeProfile({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  // eslint-disable-next-line @typescript-eslint/no-deprecated
-                  small: ['1fr', '1fr'],
+                  sm: ['1fr', '1fr'],
                 }}
                 gap={20}
               >

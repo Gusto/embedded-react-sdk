@@ -114,8 +114,7 @@ export function EditContractorPaymentModal({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  // eslint-disable-next-line @typescript-eslint/no-deprecated
-                  small: [200, 200],
+                  sm: [200, 200],
                 }}
                 gap={16}
               >

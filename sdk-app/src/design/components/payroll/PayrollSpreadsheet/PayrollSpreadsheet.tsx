@@ -1020,8 +1020,7 @@ function ReimbursementsModalBody({
           <Grid
             gridTemplateColumns={{
               base: '1fr',
-              // eslint-disable-next-line @typescript-eslint/no-deprecated
-              small: [320, 320],
+              sm: [320, 320],
             }}
             gap={20}
           >

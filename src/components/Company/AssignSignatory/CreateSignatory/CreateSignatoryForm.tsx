@@ -35,8 +35,7 @@ export const CreateSignatoryForm = () => {
         <Grid
           gridTemplateColumns={{
             base: '1fr',
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            small: ['1fr', '1fr'],
+            sm: ['1fr', '1fr'],
           }}
           gap={20}
         >
@@ -99,8 +98,7 @@ export const CreateSignatoryForm = () => {
         <Grid
           gridTemplateColumns={{
             base: '1fr',
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            small: ['1fr', '1fr'],
+            sm: ['1fr', '1fr'],
           }}
           gap={20}
         >
