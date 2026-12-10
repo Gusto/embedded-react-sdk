@@ -30,7 +30,16 @@ type NumberFieldProps = { isCurrency?: boolean; isPercent?: boolean }
 
 type TextInputProps = { type?: string; isPercent?: boolean }
 
-/** @internal */
+/**
+ * Renders the input that matches a tax question or requirement type.
+ *
+ * @remarks
+ * Employee questions render as required. Company requirements never do: the tax requirements API
+ * carries no required/optional metadata and the company state taxes form accepts partial answers,
+ * so marking one required would claim something nothing enforces.
+ *
+ * @internal
+ */
 export function QuestionInput({
   questionType,
   ...props
@@ -77,7 +86,7 @@ export function SelectInput({ question, requirement, isDisabled = false }: EmpQ 
 
   return (
     <SelectField
-      isRequired
+      isRequired={question !== undefined}
       name={key}
       defaultValue={value}
       label={label as string}
@@ -111,7 +120,7 @@ export function TextInput({
   if (!key) return null
   return (
     <TextInputField
-      isRequired
+      isRequired={question !== undefined}
       name={key}
       label={label}
       // @ts-expect-error HACK value is insufficiently narrowed here
@@ -153,7 +162,7 @@ export function NumberInput({
 
   return (
     <NumberInputField
-      isRequired
+      isRequired={question !== undefined}
       name={key}
       label={label}
       description={description ?? wcDescription}
@@ -179,7 +188,7 @@ export function RadioInput({ question, requirement, isDisabled = false }: EmpQ |
 
   return (
     <RadioGroupField
-      isRequired
+      isRequired={question !== undefined}
       name={key}
       //File new hire report setting cannot be changed after it has been configured.
       isDisabled={
@@ -218,7 +227,7 @@ export function DateField({
 
   return (
     <DatePickerField
-      isRequired
+      isRequired={question !== undefined}
       name={key}
       defaultValue={value ? new Date(value) : null}
       label={label as string}
@@ -240,7 +249,6 @@ export function TaxRateInput({ requirement, question, ...props }: EmpQ | CompR) 
     if (validation?.type === 'one_of') {
       return (
         <SelectField
-          isRequired
           name={key || ''}
           label={label || ''}
           description={description}
@@ -257,7 +265,6 @@ export function TaxRateInput({ requirement, question, ...props }: EmpQ | CompR) 
 
     return (
       <PercentageField
-        isRequired
         name={key || ''}
         label={label || ''}
         description={description}
