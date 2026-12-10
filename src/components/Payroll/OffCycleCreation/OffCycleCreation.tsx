@@ -82,7 +82,11 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
     usePayrollsCreateOffCycleMutation()
   const { mutateAsync: preparePayroll, isPending: isPreparing } = usePayrollsPrepareMutation()
   const isPending = isCreating || isPreparing
-  const pendingBatchesRef = useRef<{ payrollUuid: string; batches: string[][] } | null>(null)
+  const pendingBatchesRef = useRef<{
+    submissionKey: string
+    payrollUuid: string
+    batches: string[][]
+  } | null>(null)
 
   const { data: paySchedulesData } = usePaySchedulesGetAllSuspense({ companyId })
   const paySchedule = paySchedulesData.payScheduleShowResponse?.find(schedule => schedule.active)
@@ -212,8 +216,19 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
         ? data.selectedEmployeeUuids
         : undefined
 
+    const submissionKey = JSON.stringify({
+      reason,
+      startDate: toRFCDate(startDate),
+      endDate: toRFCDate(endDate),
+      checkDate: toRFCDate(checkDate),
+      skipRegularDeductions: data.skipRegularDeductions,
+      isCheckOnly: data.isCheckOnly,
+      employeeUuids,
+      taxWithholdingConfig,
+    })
+
     await baseSubmitHandler(data, async () => {
-      if (!pendingBatchesRef.current) {
+      if (pendingBatchesRef.current?.submissionKey !== submissionKey) {
         const [createBatch = [], ...prepareBatches] = chunkEmployeeUuids(employeeUuids ?? [])
         const response = await createOffCyclePayroll({
           request: {
@@ -240,7 +255,11 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
           throw new SDKInternalError(tCreation('errors.missingPayrollId'))
         }
 
-        pendingBatchesRef.current = { payrollUuid: createdPayrollUuid, batches: prepareBatches }
+        pendingBatchesRef.current = {
+          submissionKey,
+          payrollUuid: createdPayrollUuid,
+          batches: prepareBatches,
+        }
       }
 
       const pending = pendingBatchesRef.current

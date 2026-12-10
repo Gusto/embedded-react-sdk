@@ -704,6 +704,42 @@ describe('OffCycleCreation', () => {
         expect(rosters.map(roster => roster.length)).toEqual([25, 25, 25])
         expect(rosters[2]).toEqual(rosters[1])
       })
+
+      it('creates a new payroll when the form is edited after a failed prepare batch', async () => {
+        mockExtraEmployeeCount = 71
+        mockCreateOffCyclePayroll
+          .mockResolvedValueOnce({ payrollUnprocessed: { payrollUuid: 'first-payroll-uuid' } })
+          .mockResolvedValueOnce({ payrollUnprocessed: { payrollUuid: 'second-payroll-uuid' } })
+        mockPreparePayroll.mockResolvedValueOnce({}).mockRejectedValueOnce(
+          new APIError('batch failed', {
+            response: new Response('', { status: 500 }),
+            request: new Request('https://api.gusto.com/v1/test'),
+            body: '',
+          }),
+        )
+        const onEvent = vi.fn()
+        const user = userEvent.setup()
+        renderComponent({ onEvent })
+
+        await submitWithAllEmployees(user)
+        await waitFor(() => {
+          expect(mockPreparePayroll).toHaveBeenCalledTimes(2)
+        })
+
+        const checkDateGroup = screen.getByRole('group', { name: 'Payment date' })
+        await user.type(within(checkDateGroup).getByRole('spinbutton', { name: /day/i }), '18')
+        await user.click(screen.getByRole('button', { name: /continue/i }))
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith('offCycle/created', {
+            payrollUuid: 'second-payroll-uuid',
+          })
+        })
+        expect(mockCreateOffCyclePayroll).toHaveBeenCalledTimes(2)
+        expect(
+          String(mockCreateOffCyclePayroll.mock.calls[1]![0].request.requestBody.checkDate),
+        ).toBe('2026-12-18')
+      })
     })
 
     it('shows validation error when submitting with no employees selected', async () => {
