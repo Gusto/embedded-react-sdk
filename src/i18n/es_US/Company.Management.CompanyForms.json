@@ -1,0 +1,24 @@
+{
+  "alerts": {
+    "formsSigned": "Documentos firmados."
+  },
+  "card": {
+    "allSigned": "Todos los formularios están firmados",
+    "awaitingCount_one": "{{count}} formulario pendiente de firma",
+    "awaitingCount_other": "{{count}} formularios pendientes de firma",
+    "awaitingSignature": "Pendiente de firma",
+    "documentCount_one": "{{count}} documento",
+    "documentCount_other": "{{count}} documentos",
+    "emptyState": {
+      "description": "Los documentos aparecerán aquí una vez que se generen los formularios fiscales y de autorización de esta empresa.",
+      "title": "Aún no hay documentos de la empresa"
+    },
+    "manageAriaLabel": "Administrar documentos de la empresa",
+    "manageCta": "Administrar",
+    "signatures": "Firmas",
+    "untitledForm": "Formulario sin título"
+  },
+  "header": {
+    "backCta": "Volver a los documentos de la empresa"
+  }
+}

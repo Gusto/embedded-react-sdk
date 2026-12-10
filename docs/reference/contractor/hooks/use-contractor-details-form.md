@@ -732,7 +732,7 @@ hook.
 | `selfOnboarding` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `ssn` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `startDate` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
-| `type` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"Individual"` \| `"Business"`\> |
+| `type` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"Business"` \| `"Individual"`\> |
 | `wageType` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"Fixed"` \| `"Hourly"`\> |
 | `workState` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"AL"` \| `"AK"` \| `"AZ"` \| `"AR"` \| `"CA"` \| `"CO"` \| `"CT"` \| `"DE"` \| `"DC"` \| `"FL"` \| `"GA"` \| `"HI"` \| `"ID"` \| `"IL"` \| `"IN"` \| `"IA"` \| `"KS"` \| `"KY"` \| `"LA"` \| `"ME"` \| `"MD"` \| `"MA"` \| `"MI"` \| `"MN"` \| `"MS"` \| `"MO"` \| `"MT"` \| `"NE"` \| `"NV"` \| `"NH"` \| `"NJ"` \| `"NM"` \| `"NY"` \| `"NC"` \| `"ND"` \| `"OH"` \| `"OK"` \| `"OR"` \| `"PA"` \| `"RI"` \| `"SC"` \| `"SD"` \| `"TN"` \| `"TX"` \| `"UT"` \| `"VT"` \| `"VA"` \| `"WA"` \| `"WV"` \| `"WI"` \| `"WY"`\> |
 
@@ -761,7 +761,7 @@ Shape of the values managed by the contractor details form.
 | `selfOnboarding` | `boolean` |
 | `ssn` | `string` |
 | `startDate` | `string` |
-| `type` | `"Individual"` \| `"Business"` |
+| `type` | `"Business"` \| `"Individual"` |
 | `wageType` | `"Fixed"` \| `"Hourly"` |
 | `workState` | `string` |
 

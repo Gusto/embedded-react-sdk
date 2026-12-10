@@ -1,5 +1,3 @@
-export { FederalTaxes } from './FederalTaxes'
-export type { FederalTaxesProps } from './FederalTaxes'
 export { FederalTaxesCard } from './FederalTaxesCard'
 export type { FederalTaxesCardProps } from './FederalTaxesCard'
 export { FederalTaxesEditForm } from './FederalTaxesEditForm'

@@ -1,0 +1,18 @@
+{
+  "emptyPlaceholder": "–",
+  "emptyState": {
+    "description": "Una vez que le pagues a este contratista, los pagos aparecerán aquí.",
+    "title": "Aún no hay pagos"
+  },
+  "errors": {
+    "contractorNotFound": "No pudimos cargar a este contratista."
+  },
+  "listLabel": "Lista de pagos recientes",
+  "status": {
+    "funded": "Financiado",
+    "unfunded": "Sin financiar"
+  },
+  "title": "Pagos recientes",
+  "totalColumn": "Total",
+  "viewDetailsCta": "Ver detalles"
+}

@@ -1,0 +1,64 @@
+{
+  "addOvertimeCta": "Agregar horas extra",
+  "addReimbursementCta": "Agregar reembolso único",
+  "addReimbursementLink": "Agregar reembolso único",
+  "additionalEarningsTitle": "Ingresos adicionales",
+  "additionalHoursColumn": "Horas adicionales",
+  "alreadySubmitted": {
+    "backCta": "Volver a la nómina",
+    "description": "Ya no se puede editar. Para hacer cambios, cancele la nómina y ejecútela de nuevo.",
+    "title": "Esta nómina ya se envió"
+  },
+  "breadcrumbLabel": "{{firstName}} {{lastName}}",
+  "cancelReimbursementCta": "Cancelar reembolso",
+  "compensationNames": {
+    "doubleOvertime": "Horas extra dobles"
+  },
+  "finalPayoutDescription": "Ingrese las horas no utilizadas que se pagarán en el cheque de pago final. Esto es independiente de las horas de tiempo libre utilizadas durante el período de pago.",
+  "finalPayoutTitle": "Pago por tiempo libre no utilizado",
+  "fixedCompensationNames": {
+    "cashTips": "Propinas en efectivo",
+    "correctionPayment": "Pago de corrección",
+    "paycheckTips": "Propinas en el cheque de pago",
+    "reimbursement": "Reembolso"
+  },
+  "hourTypeColumn": "Tipo de hora",
+  "overtimeExcludedEarningsGroupLabel": "No es un factor para el cálculo de horas extra",
+  "overtimeIncludedEarningsGroupLabel": "Incluido en el cálculo del multiplicador de horas extra",
+  "overtimeMultiplierEarningsAlert": "Ciertos tipos de ingresos adicionales afectan la prima por horas extra (el multiplicador utilizado para calcular las tarifas de horas extra).",
+  "overtimeMultiplierEarningsAlertDescription": "A continuación, solo deben ingresarse los ingresos adicionales atribuibles a este período de pago. Estos montos se incluirán en los cálculos de la prima por horas extra de esta nómina. Los ingresos del empleado atribuibles a un período distinto de este período de pago (como una bonificación trimestral o anual) deben ingresarse como una nómina independiente fuera de ciclo, especificando las fechas correspondientes.",
+  "overtimeWorkweekAlert": "Al agregar horas extra, debe registrar las horas y los ingresos por semana laboral para que el pago de {{employeeName}} se calcule correctamente.",
+  "pageTitle": "Editar nómina para {{employeeName}}",
+  "paymentMethodDescription": "Cambiar el método de pago predeterminado solo se aplicará a esta nómina.",
+  "paymentMethodOptions": {
+    "check": "Cheque",
+    "directDeposit": "Depósito directo"
+  },
+  "paymentMethodTitle": "Pago",
+  "preapprovedHoursColumn": "Horas preaprobadas",
+  "recurringReimbursementLabel": "{{description}} (reembolso recurrente)",
+  "recurringReimbursementTooltip": "Los reembolsos recurrentes se administran fuera de la nómina.",
+  "regularHoursTitle": "Horas regulares y horas extra",
+  "regularHoursTitleWithoutOvertime": "Horas regulares",
+  "reimbursementDescriptionPlaceholder": "p. ej., suministros de oficina",
+  "reimbursementEmptyTitle": "No hay reembolsos",
+  "reimbursementTitle": "Reembolsos",
+  "reimbursementTypeOneTime": "Único",
+  "reimbursementTypeRecurring": "Recurrente",
+  "reimbursementUnnamedFallback": "Reembolso",
+  "reimbursementsTableLabel": "Reembolsos",
+  "removeReimbursementLabel": "Eliminar reembolso de {{description}}",
+  "saveReimbursementCta": "Guardar reembolso",
+  "timeOffBalance": {
+    "remaining": "{{balance}} restante"
+  },
+  "timeOffTitle": "Tiempo libre",
+  "timeOffTitleDismissal": "Horas de tiempo libre utilizadas en este período de pago",
+  "validations": {
+    "maxHours": "Las horas deben ser menores o iguales a 99,999",
+    "maxReimbursementAmount": "El monto debe ser menor o igual a 1,000,000",
+    "negativeAmount": "El monto no puede ser negativo",
+    "reimbursementAmount": "El monto debe ser mayor que cero",
+    "requiredWorkweek": "Ingrese un monto para cada semana laboral"
+  }
+}

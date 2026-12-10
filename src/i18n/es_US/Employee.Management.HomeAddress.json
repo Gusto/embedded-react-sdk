@@ -1,6 +1,7 @@
 {
   "card": {
     "manageCta": "Administrar",
+    "manageCtaLabel": "Administrar dirección residencial",
     "noAddress": "No hay una dirección de domicilio en el archivo"
   },
   "changeCta": "Cambiar domicilio",
