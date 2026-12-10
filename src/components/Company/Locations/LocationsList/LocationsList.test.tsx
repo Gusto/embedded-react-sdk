@@ -64,3 +64,16 @@ describe('LocationsList', () => {
     })
   })
 })
+
+describe('LocationsList showContinueButton', () => {
+  it('keeps the add action and drops Continue when showContinueButton is false', async () => {
+    setupApiTestMocks()
+    server.use(getCompanyLocations)
+    renderWithProviders(
+      <LocationsList companyId="company-123" onEvent={vi.fn()} showContinueButton={false} />,
+    )
+
+    expect(await screen.findByRole('button', { name: '+ Add another address' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
+  })
+})

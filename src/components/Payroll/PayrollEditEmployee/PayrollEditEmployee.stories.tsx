@@ -79,7 +79,6 @@ const mockEmployeeCompensation: PayrollEmployeeCompensationsType = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'test-job-uuid',
       amount: '880.0',
-      compensationMultiplier: 1.0,
     },
   ],
   paidTimeOff: [

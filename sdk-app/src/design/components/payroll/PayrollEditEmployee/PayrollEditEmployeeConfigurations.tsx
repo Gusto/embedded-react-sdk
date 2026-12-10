@@ -73,7 +73,6 @@ function buildHourly(
     name: 'Regular Hours',
     hours: '40.0',
     jobUuid: PRIMARY_JOB_UUID,
-    compensationMultiplier: 1,
     ...overrides,
   } as PayrollEmployeeCompensationsTypeHourlyCompensations
 }

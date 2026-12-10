@@ -2,7 +2,11 @@
   "back": "Atrás",
   "card": {
     "selectAllRowsLabel": "Seleccionar todas las filas",
-    "selectRowLabel": "Seleccionar fila"
+    "selectRowLabel": "Seleccionar fila",
+    "sortAscendingOption": "{{column}} (A–Z)",
+    "sortByLabel": "Ordenar por",
+    "sortDefaultOption": "Orden predeterminado",
+    "sortDescendingOption": "{{column}} (Z–A)"
   },
   "compensationRateFormats": {
     "hourly": "{{amount}} por hora",
@@ -10,6 +14,9 @@
     "paycheck": "{{amount}} por cheque de pago",
     "weekly": "{{amount}} por semana",
     "yearly": "{{amount}} por año"
+  },
+  "documentEmbed": {
+    "defaultTitle": "Documento"
   },
   "errors": {
     "ensureRequired": "Falta una propiedad requerida",
@@ -47,10 +54,10 @@
     "workersCompensationRatePerHourAdornment": "\/hr"
   },
   "labels": {
-    "menuLabel": "Menú",
     "openMenu": "Abrir menú",
     "paginationControlCountLabel": "Elementos por página",
     "paginationFetchingLabel": "Obteniendo datos...",
+    "paginationNavLabel": "Paginación",
     "removeItem": "Eliminar {{label}}",
     "selectedItems": "Seleccionado {{label}}",
     "tabNavigation": "Navegación por pestañas"
@@ -78,7 +85,6 @@
       "undefined": "N\/A"
     }
   },
-  "optionalLabel": "(opcional)",
   "payRateFormats": {
     "hourly": "{{amount}}\/hr",
     "monthly": "{{amount}}\/yr",

@@ -8,10 +8,10 @@ import { usePaySchedulesGet } from '@gusto/embedded-api/react-query/paySchedules
 import { usePaySchedulesGetPreview } from '@gusto/embedded-api/react-query/paySchedulesGetPreview'
 import type { PayScheduleFrequency } from '@gusto/embedded-api/models/components/payschedulefrequency'
 import type { Frequency as PayScheduleCreateFrequency } from '@gusto/embedded-api/models/components/payschedulecreaterequest'
-import { RFCDate } from '@gusto/embedded-api/types/rfcdate'
 import type { PaySchedulePreviewPayPeriod } from '@gusto/embedded-api/models/components/payschedulepreviewpayperiod'
 import { ActionsLayout, Flex, Grid } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
+import { toRFCDate } from '@/helpers/dateFormatting'
 
 export interface PayScheduleFormProps {
   companyId: string
@@ -79,13 +79,6 @@ const schema = z
   })
 
 type FormData = z.infer<typeof schema>
-
-function toRfcDate(input: Date): RFCDate {
-  const year = input.getFullYear()
-  const month = String(input.getMonth() + 1).padStart(2, '0')
-  const day = String(input.getDate()).padStart(2, '0')
-  return new RFCDate(`${year}-${month}-${day}`)
-}
 
 function fromRfcDate(input: string | undefined): Date | null {
   if (!input) return null
@@ -186,13 +179,14 @@ export function PayScheduleForm({
     }
   }, [frequency, customTwicePerMonth, setValue])
 
-  const rfcAnchorPay = anchorPayDate instanceof Date ? toRfcDate(anchorPayDate) : null
-  const rfcAnchorEnd = anchorEndOfPayPeriod instanceof Date ? toRfcDate(anchorEndOfPayPeriod) : null
+  const rfcAnchorPay = anchorPayDate instanceof Date ? toRFCDate(anchorPayDate) : null
+  const rfcAnchorEnd = anchorEndOfPayPeriod instanceof Date ? toRFCDate(anchorEndOfPayPeriod) : null
   const previewEnabled = Boolean(rfcAnchorPay && rfcAnchorEnd)
 
   const previewQuery = usePaySchedulesGetPreview(
     {
       companyId,
+      payScheduleUuid: existing?.uuid,
       frequency: frequency as PayScheduleFrequency,
       ...(rfcAnchorPay && { anchorPayDate: rfcAnchorPay }),
       ...(rfcAnchorEnd && { anchorEndOfPayPeriod: rfcAnchorEnd }),
@@ -211,8 +205,8 @@ export function PayScheduleForm({
   const isPending = isCreating || isUpdating || isSubmitting
 
   const onSubmit = handleSubmit(async (data: FormData) => {
-    const anchorPayDate = toRfcDate(data.anchorPayDate)
-    const anchorEndOfPayPeriod = toRfcDate(data.anchorEndOfPayPeriod)
+    const anchorPayDate = toRFCDate(data.anchorPayDate)
+    const anchorEndOfPayPeriod = toRFCDate(data.anchorEndOfPayPeriod)
     const day1 = showDay1 ? (data.day1 ?? undefined) : undefined
     const day2 = showDay2 ? (data.day2 ?? undefined) : undefined
 
