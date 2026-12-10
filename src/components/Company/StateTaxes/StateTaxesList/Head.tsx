@@ -3,8 +3,7 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
 
 /**
- * @features
- * - `selfOnboarding`: When `false`, hides the warning that self-onboarding employees can change the company's state tax requirements.
+ * @feature employeeSelfOnboarding
  *
  * @internal
  */

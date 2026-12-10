@@ -51,8 +51,7 @@ function computeOptionalFieldsToRequire(
 }
 
 /**
- * @features
- * - `selfOnboarding`: When `false`, hides the self-onboarding invitation toggle, so onboarding always takes the admin path.
+ * @feature employeeSelfOnboarding
  *
  * @internal
  */
