@@ -7,7 +7,7 @@
  *   2. @remarks
  *   3. @events — the component's onEvent surface, its own block
  *   4. @components — the flow's composed components/hooks, its own block
- *   5. @features — the feature flags the component reads, its own block
+ *   5. @feature / @featureOn / @featureOff — the feature flags the component depends on, its own block
  *   6. All other tags (params, returns, throws, deprecated, release tags, etc.)
  *      sorted by TAG_ORDER; tags not in the list sort to the end (stable)
  *   7. @example — each one is its own group
@@ -18,7 +18,7 @@
 
 import { ESLintUtils } from '@typescript-eslint/utils'
 import type { TSESTree } from '@typescript-eslint/utils'
-import { getTagName, getTSDocComment, TAG_ORDER } from './utils'
+import { FEATURE_TAGS, getTagName, getTSDocComment, TAG_ORDER } from './utils'
 
 function tagRank(name: string | null): number {
   if (name === null) return TAG_ORDER.length
@@ -105,7 +105,7 @@ function buildGroups(chunks: string[][]): string[][] {
     if (tag === '@remarks') remarksChunks.push(chunk)
     else if (tag === '@events') eventsChunks.push(chunk)
     else if (tag === '@components') componentsChunks.push(chunk)
-    else if (tag === '@features') featuresChunks.push(chunk)
+    else if (tag !== null && FEATURE_TAGS.includes(tag)) featuresChunks.push(chunk)
     else if (tag === '@example') exampleChunks.push(chunk)
     else otherChunks.push(chunk)
   }
@@ -145,7 +145,7 @@ export default ESLintUtils.RuleCreator.withoutDocs({
     schema: [],
     messages: {
       incorrectGrouping:
-        'TSDoc tags are not correctly grouped. Expected: description, @remarks, @events, @components, @features, other tags, then each @example as its own group, each separated by a blank line.',
+        'TSDoc tags are not correctly grouped. Expected: description, @remarks, @events, @components, @feature tags, other tags, then each @example as its own group, each separated by a blank line.',
     },
   },
 
