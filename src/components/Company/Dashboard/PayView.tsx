@@ -30,7 +30,7 @@ export interface PayViewProps {
  *
  * The Pay schedules card is omitted unless the `managePaySchedules` unstable
  * feature flag is on, because the screen its Manage button routes to —
- * `CompanyManagement.PaySchedule` — throws without that flag. Omitting the card
+ * `CompanyManagement.PayScheduleFlow` — throws without that flag. Omitting the card
  * keeps the route unreachable rather than letting it lead somewhere that
  * throws, and leaves the tab rendering the Bank account card alone.
  *

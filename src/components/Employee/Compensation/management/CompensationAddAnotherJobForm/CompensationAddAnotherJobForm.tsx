@@ -33,7 +33,7 @@ export interface CompensationAddAnotherJobFormProps extends CommonComponentInter
  * Standalone form for adding a secondary job and compensation to an employee from the management surface.
  *
  * @remarks
- * Routed from {@link CompensationCard}'s `employee/management/compensation/card/addAnotherRequested` event. Emits its own scoped `submitted` and `cancelled` events — both are your cue to return to the card. {@link Compensation} bundles the card, this form, and the swap and alert wiring as a single drop-in; reach for this form directly only when that orchestration is the wrong fit.
+ * Routed from {@link CompensationCard}'s `employee/management/compensation/card/addAnotherRequested` event. Emits its own scoped `submitted` and `cancelled` events — both are your cue to return to the card. {@link DashboardFlow} wires this routing for you.
  *
  * @events
  * | Event | Description | Data |

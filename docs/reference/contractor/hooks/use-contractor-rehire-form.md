@@ -77,7 +77,7 @@ Props for [useContractorRehireForm](#usecontractorrehireform).
 | `contractorId` | `string` | The contractor being rehired. |
 | `defaultValues?` | `Partial`\<[`ContractorRehireFormData`](#contractorrehireformdata)\> | Pre-fill form values. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler`. Defaults to `true`. |
-| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 

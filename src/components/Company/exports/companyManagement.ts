@@ -1,14 +1,24 @@
 export {
-  PaySchedule,
-  type PayScheduleProps,
+  PayScheduleFlow,
+  type PayScheduleFlowProps,
   type PayScheduleDictionary,
+  PayScheduleOverview,
+  type PayScheduleOverviewProps,
+  PayScheduleEditForm,
+  type PayScheduleEditFormProps,
+  PayScheduleCreateForm,
+  type PayScheduleCreateFormProps,
   PaySchedulesCard,
   type PaySchedulesCardProps,
 } from '../PaySchedule/management'
 export {
-  PayScheduleAssignment,
-  type PayScheduleAssignmentProps,
-} from '../PaySchedule/management/PayScheduleAssignment'
+  PayScheduleAssignmentTypeSelect,
+  type PayScheduleAssignmentTypeSelectProps,
+  PayScheduleAssignmentForm,
+  type PayScheduleAssignmentFormProps,
+  type PayScheduleAssignmentDefaultValues,
+  type PayScheduleAssignmentMode,
+} from '../PaySchedule/management'
 export { TaxPaymentsFlow, TaxPaymentsList, TaxPaymentDetail } from '../TaxPayments'
 export type {
   TaxPaymentsFlowProps,
@@ -20,13 +30,10 @@ export {
   IndustryEditForm,
   type IndustryEditFormProps,
 } from '../Industry/management/IndustryEditForm'
-export {
-  Locations,
-  type LocationsProps,
-  type LocationsDictionary,
-  LocationsCard,
-  type LocationsCardProps,
-} from '../Locations/management'
+export { LocationsCard, type LocationsCardProps } from '../Locations/management/LocationsCard'
+export { LocationsFlow, type LocationsFlowProps } from '../Locations/LocationsFlow'
+export { LocationsList, type LocationsListProps } from '../Locations/LocationsList'
+export { LocationForm, type LocationFormProps } from '../Locations/LocationForm'
 export {
   FederalTaxesCard,
   type FederalTaxesCardProps,

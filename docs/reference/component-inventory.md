@@ -140,7 +140,7 @@ Renders a status message with an optional dismiss action; used for errors, warni
 | `disableScrollIntoView?` | `boolean` | | Whether to disable scrolling the alert into view and focusing it on mount. Set to true when using inside modals. |
 | `icon?` | `ReactNode` | | Optional custom icon component to override the default icon |
 | `onDismiss?` | () => `void` | | Optional callback function called when the dismiss button is clicked |
-| `status?` | `"warning"` \| `"error"` \| `"success"` \| `"info"` | `'info'` | The visual status that the alert should convey |
+| `status?` | `"error"` \| `"success"` \| `"warning"` \| `"info"` | `'info'` | The visual status that the alert should convey |
 
 ***
 
@@ -166,7 +166,7 @@ Renders a small inline label for status, counts, or tags; optionally dismissible
 | `id?` | `string` | | - |
 | `isDisabled?` | `boolean` | | Whether the badge interaction is disabled |
 | `onDismiss?` | () => `void` | | Optional callback when the dismiss button is clicked. When provided, a dismiss button is rendered inside the badge. |
-| `status?` | `"warning"` \| `"error"` \| `"success"` \| `"info"` | `'info'` | Visual style variant of the badge |
+| `status?` | `"error"` \| `"success"` \| `"warning"` \| `"info"` | `'info'` | Visual style variant of the badge |
 
 ***
 
@@ -190,7 +190,7 @@ Renders a full-width notification banner with a colored header and body content 
 | `aria-label?` | `string` | | Defines a string value that labels the current element. **See** aria-labelledby. |
 | `className?` | `string` | | - |
 | `id?` | `string` | | - |
-| `status?` | `"warning"` \| `"error"` | `'warning'` | Visual status variant of the banner |
+| `status?` | `"error"` \| `"warning"` | `'warning'` | Visual status variant of the banner |
 
 ***
 
@@ -299,7 +299,7 @@ Renders an icon-only `<button>`; requires `aria-label` since there is no visible
 | `onKeyUp?` | `KeyboardEventHandler`\<`HTMLButtonElement`\> | | - |
 | `tabIndex?` | `number` | | - |
 | `title?` | `string` | | - |
-| `type?` | `"submit"` \| `"button"` \| `"reset"` | `undefined` | - |
+| `type?` | `"button"` \| `"reset"` \| `"submit"` | `undefined` | - |
 | `variant?` | `"error"` \| `"primary"` \| `"secondary"` \| `"tertiary"` | `'primary'` | Visual style variant of the button |
 
 ***
@@ -342,7 +342,7 @@ Renders an HTML button (`<button>`) with primary, secondary, tertiary, and error
 | `onKeyUp?` | `KeyboardEventHandler`\<`HTMLButtonElement`\> | | - |
 | `tabIndex?` | `number` | | - |
 | `title?` | `string` | | - |
-| `type?` | `"submit"` \| `"button"` \| `"reset"` | `undefined` | - |
+| `type?` | `"button"` \| `"reset"` \| `"submit"` | `undefined` | - |
 | `variant?` | `"error"` \| `"primary"` \| `"secondary"` \| `"tertiary"` | `'primary'` | Visual style variant of the button |
 
 ***
@@ -616,7 +616,7 @@ Renders an HTML `<dl>` of term/description pairs in either a stacked or horizont
 | ------ | ------ | ------ | ------ |
 | `items` | [`DescriptionListItem`](#descriptionlistitem)[] | | Term/description pairs to render in order. |
 | `className?` | `string` | | Additional class name applied to the root `<dl>`. |
-| `layout?` | `"stacked"` \| `"horizontal"` | `'stacked'` | Visual arrangement of each term/description pair. Defaults to `'stacked'`. |
+| `layout?` | `"horizontal"` \| `"stacked"` | `'stacked'` | Visual arrangement of each term/description pair. Defaults to `'stacked'`. |
 | `showSeparators?` | `boolean` | `true` | Whether to render dividers between rows. Defaults to `true`. |
 
 <a id="descriptionlistitem"></a>
@@ -788,7 +788,7 @@ Renders an HTML heading (`<h1>`–`<h6>`) whose visual style level is controlled
 | `className?` | `string` | - |
 | `id?` | `string` | - |
 | `styledAs?` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` \| `"h5"` \| `"h6"` | Optional visual style to apply, independent of the semantic heading level |
-| `textAlign?` | `"start"` \| `"center"` \| `"end"` | Text alignment within the heading |
+| `textAlign?` | `"center"` \| `"end"` \| `"start"` | Text alignment within the heading |
 
 ***
 
@@ -883,7 +883,7 @@ Renders a spinner indicating that content is loading.
 | `className?` | `string` | | - |
 | `id?` | `string` | | - |
 | `size?` | `"sm"` \| `"lg"` | `'lg'` | Size of the spinner |
-| `style?` | `"inline"` \| `"block"` | `'block'` | Display style of the spinner |
+| `style?` | `"block"` \| `"inline"` | `'block'` | Display style of the spinner |
 
 ***
 
@@ -910,7 +910,7 @@ Renders a popover menu of actions anchored to a trigger element.
 | `isOpen?` | `boolean` | `false` | Controls whether the menu is currently open |
 | `items?` | [`MenuItem`](#menuitem)[] | | Array of menu items to display |
 | `onClose?` | () => `void` | | Callback when the menu is closed |
-| `placement?` | `"top"` \| `"top start"` \| `"top end"` \| `"bottom"` \| `"bottom start"` \| `"bottom end"` \| `"left"` \| `"right"` | `'bottom start'` | Controls the placement of the menu popover relative to the trigger |
+| `placement?` | `"left"` \| `"right"` \| `"bottom"` \| `"top"` \| `"top start"` \| `"top end"` \| `"bottom start"` \| `"bottom end"` | `'bottom start'` | Controls the placement of the menu popover relative to the trigger |
 | `portalContainer?` | `HTMLElement` | | Element to use as the portal container for the menu popover. Overrides the SDK's default portal root (a themed element appended to `document.body`). |
 | `triggerRef?` | `RefObject`\<`Element` \| `null`\> | `undefined` | Reference to the element that triggers the menu |
 
@@ -1427,7 +1427,7 @@ A sortable column should be activatable by both pointer and keyboard, and should
 | `onSort` | () => `void` | Advances this column to the next sort in the cycle: `'none'` to `'ascending'` to `'descending'` and back to `'none'` |
 | `onSortAscending` | () => `void` | Sorts this column in ascending order |
 | `onSortDescending` | () => `void` | Sorts this column in descending order |
-| `sortDirection` | [`TableSortDirection`](#tablesortdirection) \| `"none"` | Direction this column is currently sorted in, or `'none'` while the data is in its default order or is sorted by a different column |
+| `sortDirection` | `"none"` \| [`TableSortDirection`](#tablesortdirection) | Direction this column is currently sorted in, or `'none'` while the data is in its default order or is sorted by a different column |
 
 <a id="tablesortdirection"></a>
 
@@ -1574,14 +1574,14 @@ Renders body text as `<p>`, `<span>`, `<div>`, or `<pre>`, with size, weight, al
 
 | Property | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `as?` | `"p"` \| `"span"` \| `"div"` \| `"pre"` | `'p'` | HTML element to render the text as |
+| `as?` | `"div"` \| `"pre"` \| `"p"` \| `"span"` | `'p'` | HTML element to render the text as |
 | `children?` | `ReactNode` | | Content to be displayed |
 | `className?` | `string` | | - |
 | `id?` | `string` | | - |
 | `size?` | `"xs"` \| `"sm"` \| `"md"` \| `"lg"` | `'md'` | Size variant of the text |
-| `textAlign?` | `"start"` \| `"center"` \| `"end"` | `undefined` | Text alignment within the container |
+| `textAlign?` | `"center"` \| `"end"` \| `"start"` | `undefined` | Text alignment within the container |
 | `variant?` | `"supporting"` \| `"leading"` | `undefined` | Visual style variant of the text |
-| `weight?` | `"regular"` \| `"medium"` \| `"semibold"` \| `"bold"` | `undefined` | Font weight of the text |
+| `weight?` | `"bold"` \| `"medium"` \| `"regular"` \| `"semibold"` | `undefined` | Font weight of the text |
 
 ***
 
