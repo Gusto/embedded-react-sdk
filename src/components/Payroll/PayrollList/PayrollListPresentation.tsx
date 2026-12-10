@@ -236,6 +236,9 @@ export const PayrollListPresentation = ({
           onRunPayroll({ payrollUuid, payPeriod })
         }}
         title={t('runPayrollTitle')}
+        aria-label={t('runPayrollLabel', {
+          payPeriod: formatPayPeriod(payPeriod?.startDate, payPeriod?.endDate).fullPeriod,
+        })}
         variant="secondary"
       >
         {t('runPayrollTitle')}
