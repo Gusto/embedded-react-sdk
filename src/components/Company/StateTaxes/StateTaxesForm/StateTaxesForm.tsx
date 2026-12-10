@@ -189,22 +189,26 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
             state,
             key: requirementSetKey,
             effectiveFrom: requirementSet.effectiveFrom,
-            requirements: applicableRequirements.map(({ req, index }) => ({
-              key: req.key as string,
-              value: stringifyRequirementValue(
+            requirements: applicableRequirements.flatMap(({ req, index }) => {
+              const value = stringifyRequirementValue(
                 payloadSet[getUniqueRhfKey(req, index, preparedRequirements)],
-              ),
-            })),
+              )
+              const isUnanswered = value === '' && stringifyRequirementValue(req.value) === ''
+              return isUnanswered ? [] : [{ key: req.key as string, value }]
+            }),
           }
         })
+        .filter(({ requirements }) => requirements.length > 0)
       try {
-        await updateStateTax({
-          request: {
-            companyUuid: companyId,
-            requestBody: { requirementSets },
-            state,
-          },
-        })
+        if (requirementSets.length > 0) {
+          await updateStateTax({
+            request: {
+              companyUuid: companyId,
+              requestBody: { requirementSets },
+              state,
+            },
+          })
+        }
       } catch (error) {
         const requirementSetErrors = parseRequirementSetErrors(error)
         if (!requirementSetErrors) throw error
