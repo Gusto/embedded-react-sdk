@@ -94,7 +94,7 @@ describe('self-onboarding warning', () => {
   it('hides the self-onboarding warning when the selfOnboarding feature is off', async () => {
     setupApiTestMocks()
     render(
-      <GustoTestProvider features={{ selfOnboarding: false }}>
+      <GustoTestProvider features={{ employeeSelfOnboarding: false }}>
         <StateTaxesList companyId="company-123" onEvent={vi.fn()} />
       </GustoTestProvider>,
     )

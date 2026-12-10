@@ -267,7 +267,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -313,7 +313,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -636,7 +636,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -667,7 +667,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -685,7 +685,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -749,7 +749,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -929,7 +929,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -1021,7 +1021,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -1071,7 +1071,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -1103,7 +1103,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -1129,7 +1129,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -1177,7 +1177,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -1219,7 +1219,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()
@@ -1694,7 +1694,7 @@ describe('Employee Profile', () => {
 
       renderWithProviders(
         <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { selfOnboarding: false } },
+        { features: { employeeSelfOnboarding: false } },
       )
 
       await waitForProfileToLoad()

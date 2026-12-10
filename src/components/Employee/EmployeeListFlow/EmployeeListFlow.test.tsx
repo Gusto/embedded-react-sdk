@@ -62,7 +62,10 @@ describe('EmployeeListFlow', () => {
   it('hides the self-onboarding toggle on the Profile step when the selfOnboarding feature is off', async () => {
     const user = userEvent.setup()
     render(
-      <GustoProvider config={{ baseUrl: API_BASE_URL }} features={{ selfOnboarding: false }}>
+      <GustoProvider
+        config={{ baseUrl: API_BASE_URL }}
+        features={{ employeeSelfOnboarding: false }}
+      >
         <EmployeeListFlow companyId="123" onEvent={() => {}} />
       </GustoProvider>,
     )

@@ -3327,7 +3327,7 @@ export type ExtraWithholdingFieldProps = HookFieldProps<NumberInputHookFieldProp
 
 // @public
 export interface Features {
-    selfOnboarding?: boolean;
+    employeeSelfOnboarding?: boolean;
 }
 
 // @public

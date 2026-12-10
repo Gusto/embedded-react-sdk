@@ -242,7 +242,7 @@ export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {
 }
 
 export const FEATURES_VALUES: Required<Features> = {
-  selfOnboarding: true,
+  employeeSelfOnboarding: true,
 }
 
 export const INTERNAL_SETTINGS_VALUES: Required<InternalSettings> = {

@@ -63,7 +63,7 @@ export function AdminProfile({
   useI18n('Employee.Profile')
   useI18n('Employee.HomeAddress')
   useComponentDictionary('Employee.Profile', dictionary)
-  const isSelfOnboardingEnabled = useFeature('selfOnboarding')
+  const isSelfOnboardingEnabled = useFeature('employeeSelfOnboarding')
 
   const [resolvedEmployeeId, setResolvedEmployeeId] = useState(employeeId)
   const isCreateMode = !resolvedEmployeeId

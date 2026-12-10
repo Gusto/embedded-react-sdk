@@ -113,7 +113,7 @@ changes when you set it. Omitted flags use their default.
 
 | Property | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `selfOnboarding?` | `boolean` | `true` | Employee self-onboarding. When `false`, employee onboarding always takes the admin path: - The admin employee profile step hides the toggle that invites the employee to self-onboard. - The state tax list hides the warning that self-onboarding employees can change the company's state tax requirements. When `true`, the state tax warning shows wherever the state tax list renders. |
+| `employeeSelfOnboarding?` | `boolean` | `true` | Employee self-onboarding. When `false`, employee onboarding always takes the admin path: - The admin employee profile step hides the toggle that invites the employee to self-onboard. - The state tax list hides the warning that self-onboarding employees can change the company's state tax requirements. When `true`, the state tax warning shows wherever the state tax list renders. |
 
 ***
 
