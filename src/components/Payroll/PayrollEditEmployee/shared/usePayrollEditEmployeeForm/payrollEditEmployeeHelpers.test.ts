@@ -16,7 +16,11 @@ import {
   zeroFillClearedWorkweekCells,
   type NormalizedWorkweek,
 } from './payrollEditEmployeeHelpers'
-import type { PayrollEditEmployeeFormData } from './payrollEditEmployeeSchema'
+import {
+  createPayrollEditEmployeeSchema,
+  PayrollEditEmployeeErrorCodes,
+  type PayrollEditEmployeeFormData,
+} from './payrollEditEmployeeSchema'
 import { PayrollCategory } from '@/components/Payroll/payrollTypes'
 
 const WEEK_ONE: NormalizedWorkweek = { startDate: '2024-01-01', endDate: '2024-01-07' }
@@ -276,8 +280,8 @@ describe('derivePayrollEditEmployeeDefaults', () => {
     })
   })
 
-  it('seeds the workweeks a line has breakdowns for and leaves missing workweeks blank', () => {
-    const withPartialBreakdowns: PayrollEmployeeCompensationsType = {
+  it('seeds the workweeks an hourly line has breakdowns for and leaves missing workweeks blank', () => {
+    const withPartialHourlyBreakdowns: PayrollEmployeeCompensationsType = {
       ...compensation,
       hourlyCompensations: [
         {
@@ -310,6 +314,28 @@ describe('derivePayrollEditEmployeeDefaults', () => {
           ],
         },
       ],
+    }
+
+    const defaults = derivePayrollEditEmployeeDefaults(
+      withPartialHourlyBreakdowns,
+      [WEEK_ONE, WEEK_TWO, WEEK_THREE],
+      true,
+      new Set(['Bonus']),
+      true,
+      true,
+    )
+
+    expect(defaults.hours).toEqual({
+      'job-1': {
+        'Regular Hours': { '2024-01-01': '30', '2024-01-08': '30', '2024-01-15': '' },
+        Overtime: { '2024-01-01': '', '2024-01-08': '', '2024-01-15': '5' },
+      },
+    })
+  })
+
+  it('seeds the workweeks a fixed line has breakdowns for and leaves missing workweeks blank', () => {
+    const withPartialFixedBreakdowns: PayrollEmployeeCompensationsType = {
+      ...compensation,
       fixedCompensations: [
         {
           jobUuid: 'job-1',
@@ -332,7 +358,7 @@ describe('derivePayrollEditEmployeeDefaults', () => {
     }
 
     const defaults = derivePayrollEditEmployeeDefaults(
-      withPartialBreakdowns,
+      withPartialFixedBreakdowns,
       [WEEK_ONE, WEEK_TWO, WEEK_THREE],
       true,
       new Set(['Bonus']),
@@ -340,19 +366,51 @@ describe('derivePayrollEditEmployeeDefaults', () => {
       true,
     )
 
-    expect(defaults.hours).toMatchObject({
-      'job-1': {
-        'Regular Hours': { '2024-01-01': '30', '2024-01-08': '30', '2024-01-15': '' },
-        Overtime: { '2024-01-01': '', '2024-01-08': '', '2024-01-15': '5' },
-      },
-    })
-    expect(defaults.overtimeIncludedEarnings).toMatchObject({
+    expect(defaults.overtimeIncludedEarnings).toEqual({
       'job-1': { Bonus: { '2024-01-01': '100', '2024-01-08': '100', '2024-01-15': '' } },
     })
   })
 
-  it('seeds the total in the first workweek when a breakdown does not line up with any workweek', () => {
-    const withMisalignedBreakdowns: PayrollEmployeeCompensationsType = {
+  it('seeds a genuine zero breakdown as "0", not blank', () => {
+    const withZeroBreakdown: PayrollEmployeeCompensationsType = {
+      ...compensation,
+      hourlyCompensations: [
+        {
+          jobUuid: 'job-1',
+          name: 'Regular Hours',
+          hours: '40.000',
+          breakdowns: [
+            {
+              startDate: new RFCDate('2024-01-01'),
+              endDate: new RFCDate('2024-01-07'),
+              hours: '40.000',
+            },
+            {
+              startDate: new RFCDate('2024-01-08'),
+              endDate: new RFCDate('2024-01-14'),
+              hours: '0.000',
+            },
+          ],
+        },
+      ],
+    }
+
+    const defaults = derivePayrollEditEmployeeDefaults(
+      withZeroBreakdown,
+      [WEEK_ONE, WEEK_TWO],
+      true,
+      new Set(),
+      true,
+      true,
+    )
+
+    expect(defaults.hours).toEqual({
+      'job-1': { 'Regular Hours': { '2024-01-01': '40', '2024-01-08': '0' } },
+    })
+  })
+
+  it('requires the missing workweek when a reopened partial line is submitted unchanged', () => {
+    const withPartialBreakdowns: PayrollEmployeeCompensationsType = {
       ...compensation,
       hourlyCompensations: [
         {
@@ -362,12 +420,56 @@ describe('derivePayrollEditEmployeeDefaults', () => {
           breakdowns: [
             {
               startDate: new RFCDate('2024-01-01'),
-              endDate: new RFCDate('2024-01-05'),
-              hours: '40.000',
+              endDate: new RFCDate('2024-01-07'),
+              hours: '30.000',
             },
             {
               startDate: new RFCDate('2024-01-08'),
               endDate: new RFCDate('2024-01-14'),
+              hours: '30.000',
+            },
+          ],
+        },
+      ],
+      fixedCompensations: [],
+    }
+
+    const defaults = derivePayrollEditEmployeeDefaults(
+      withPartialBreakdowns,
+      [WEEK_ONE, WEEK_TWO, WEEK_THREE],
+      true,
+      new Set(),
+      true,
+      true,
+    )
+    const result = createPayrollEditEmployeeSchema().safeParse(defaults)
+
+    expect(result.success).toBe(false)
+    expect(result.error?.issues).toEqual([
+      expect.objectContaining({
+        path: ['hours', 'job-1', 'Regular Hours', '2024-01-15'],
+        message: PayrollEditEmployeeErrorCodes.REQUIRED_WORKWEEK,
+      }),
+    ])
+  })
+
+  it('seeds the total in the first workweek when any breakdown does not line up with a workweek', () => {
+    const withOneMisalignedBreakdown: PayrollEmployeeCompensationsType = {
+      ...compensation,
+      hourlyCompensations: [
+        {
+          jobUuid: 'job-1',
+          name: 'Regular Hours',
+          hours: '60.000',
+          breakdowns: [
+            {
+              startDate: new RFCDate('2024-01-01'),
+              endDate: new RFCDate('2024-01-07'),
+              hours: '40.000',
+            },
+            {
+              startDate: new RFCDate('2024-01-08'),
+              endDate: new RFCDate('2024-01-12'),
               hours: '20.000',
             },
           ],
@@ -376,7 +478,7 @@ describe('derivePayrollEditEmployeeDefaults', () => {
     }
 
     const defaults = derivePayrollEditEmployeeDefaults(
-      withMisalignedBreakdowns,
+      withOneMisalignedBreakdown,
       [WEEK_ONE, WEEK_TWO],
       true,
       new Set(),
@@ -384,7 +486,7 @@ describe('derivePayrollEditEmployeeDefaults', () => {
       true,
     )
 
-    expect(defaults.hours).toMatchObject({
+    expect(defaults.hours).toEqual({
       'job-1': { 'Regular Hours': { '2024-01-01': '60', '2024-01-08': '' } },
     })
   })
@@ -635,6 +737,12 @@ describe('hasBreakdownsMatchingWorkweeks', () => {
     expect(
       hasBreakdownsMatchingWorkweeks(
         [{ jobUuid: 'job-1', name: 'Regular Hours', hours: '60' }],
+        [WEEK_ONE, WEEK_TWO],
+      ),
+    ).toBe(false)
+    expect(
+      hasBreakdownsMatchingWorkweeks(
+        [{ jobUuid: 'job-1', name: 'Regular Hours', hours: '40.000', breakdowns: [] }],
         [WEEK_ONE, WEEK_TWO],
       ),
     ).toBe(false)
