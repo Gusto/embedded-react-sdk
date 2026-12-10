@@ -777,9 +777,9 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 
 Set these with the `features` prop on `GustoProvider`.
 
-| Flag | Behavior |
-| ------ | ------ |
-| [`selfOnboarding`](../../providers.md#features) | When `false`, hides the warning that self-onboarding employees can change the company's state tax requirements. |
+| Flag | Default | When on | When off |
+| ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | Shows the warning that self-onboarding employees can change the company's state tax requirements. | Hides that warning. |
 
 <br />
 
@@ -902,9 +902,9 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 
 Set these with the `features` prop on `GustoProvider`.
 
-| Flag | Behavior |
-| ------ | ------ |
-| [`selfOnboarding`](../../providers.md#features) | When `false`, hides the warning that self-onboarding employees can change the company's state tax requirements. |
+| Flag | Default | When on | When off |
+| ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | Shows the warning that self-onboarding employees can change the company's state tax requirements. | Hides that warning. |
 
 <br />
 

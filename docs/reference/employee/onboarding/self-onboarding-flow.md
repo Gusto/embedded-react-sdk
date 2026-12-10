@@ -74,9 +74,9 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 
 Set these with the `features` prop on `GustoProvider`.
 
-| Flag | Behavior |
-| ------ | ------ |
-| [`selfOnboarding`](../../providers.md#features) | In `Profile`: When `false`, the admin variant hides the self-onboarding invitation toggle, so onboarding always takes the admin path. |
+| Flag | Default | In | When on | When off |
+| ------ | ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | [`Profile`](blocks.md#profile) | The admin variant shows the toggle that invites the employee to complete onboarding themselves. | The admin variant hides that toggle, so onboarding always takes the admin path. |
 
 <!-- guide-source: src/components/Employee/SelfOnboardingFlow/GUIDE.md (slot: appendix) -->
 ## Step flow

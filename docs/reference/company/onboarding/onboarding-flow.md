@@ -93,10 +93,10 @@ for how to recompose these blocks into your own flow.
 
 Set these with the `features` prop on `GustoProvider`.
 
-| Flag | Behavior |
-| ------ | ------ |
-| [`selfOnboarding`](../../providers.md#features) | In `StateTaxes`: When `false`, hides the warning that self-onboarding employees can change the company's state tax requirements. |
-| [`selfOnboarding`](../../providers.md#features) | In `Profile`: When `false`, the admin variant hides the self-onboarding invitation toggle, so onboarding always takes the admin path. |
+| Flag | Default | In | When on | When off |
+| ------ | ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | [`Profile`](../../employee/onboarding/blocks.md#profile) | The admin variant shows the toggle that invites the employee to complete onboarding themselves. | The admin variant hides that toggle, so onboarding always takes the admin path. |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | [`StateTaxes`](blocks.md#statetaxes) | Shows the warning that self-onboarding employees can change the company's state tax requirements. | Hides that warning. |
 
 <!-- guide-source: src/components/Company/OnboardingFlow/GUIDE.md (slot: appendix) -->
 ## Step flow
