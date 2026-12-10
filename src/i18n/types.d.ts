@@ -1278,14 +1278,6 @@ export namespace Translations {
         description: string
       }
     }
-    header: {
-      /** @defaultValue `"Back to locations"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Locations updated."` */
-      locationsUpdated: string
-    }
   }
   /** Translation keys for the `Company.Management.PaySchedule` i18n namespace. */
   export interface CompanyManagementPaySchedule {
@@ -1463,12 +1455,6 @@ export namespace Translations {
       unnamedDepartment: string
       /** @defaultValue `"Add pay schedule"` */
       addPayScheduleCta: string
-    }
-    scheduleForm: {
-      /** @defaultValue `"The last date of the first pay period; can be the same as the first pay date."` */
-      anchorEndOfPayPeriodDescription: string
-      /** @defaultValue `"Run payroll by"` */
-      payrollDeadline: string
     }
     /** @defaultValue `"Department schedules are unavailable because access to departments is missing. You can choose another schedule type or contact your administrator."` */
     departmentAccessDenied: string
@@ -1682,14 +1668,80 @@ export namespace Translations {
       taxCodes: {
         /** @defaultValue `"Federal income tax"` */
         FIT: string
-        /** @defaultValue `"Federal unemployment tax"` */
-        FUTA: string
+        /** @defaultValue `"Social Security tax (employee)"` */
+        FICA: string
+        /** @defaultValue `"Social Security tax (employer)"` */
+        ER_FICA: string
+        /** @defaultValue `"Medicare tax (employee)"` */
+        MEDI: string
+        /** @defaultValue `"Additional Medicare tax (employee)"` */
+        MEDI2: string
+        /** @defaultValue `"Medicare tax (employer)"` */
+        ER_MEDI: string
+        /** @defaultValue `"Federal unemployment tax (FUTA)"` */
+        ER_FUTA: string
+        /** @defaultValue `"State unemployment tax (SUTA)"` */
+        ER_SUTA: string
+        /** @defaultValue `"State employment taxes and assessments"` */
+        ER_SUTA_SC: string
         /** @defaultValue `"State income tax"` */
         SIT: string
-        /** @defaultValue `"State unemployment insurance"` */
-        SUI: string
-        /** @defaultValue `"State disability insurance"` */
+        /** @defaultValue `"State income tax compensation deduction"` */
+        SITCD: string
+        /** @defaultValue `"State disability insurance (employee)"` */
         SDI: string
+        /** @defaultValue `"State disability insurance (employer)"` */
+        ER_SDI: string
+        /** @defaultValue `"State unemployment insurance (employee)"` */
+        SUI: string
+        /** @defaultValue `"Family leave insurance (employee)"` */
+        FLI: string
+        /** @defaultValue `"Family leave insurance (employer)"` */
+        ER_FLI: string
+        /** @defaultValue `"Medical leave insurance (employee)"` */
+        MLI: string
+        /** @defaultValue `"Medical leave insurance (employer)"` */
+        ER_MLI: string
+        /** @defaultValue `"County tax"` */
+        CNTY: string
+        /** @defaultValue `"School district tax"` */
+        SCHL: string
+        /** @defaultValue `"Joint economic development district tax"` */
+        JEDD: string
+        /** @defaultValue `"Occupational license fee"` */
+        OLF: string
+        /** @defaultValue `"Occupational license tax for schools"` */
+        OLTS: string
+        /** @defaultValue `"Transit tax (employee)"` */
+        TRANS: string
+        /** @defaultValue `"Transit tax (employer)"` */
+        ER_TRANS: string
+        /** @defaultValue `"Percentage of payroll tax (employer)"` */
+        ER_POP: string
+        /** @defaultValue `"Head tax (employer)"` */
+        ER_EHT: string
+        /** @defaultValue `"Workers' compensation (employee)"` */
+        WC: string
+        /** @defaultValue `"Workers' compensation (employer)"` */
+        ER_WC: string
+        /** @defaultValue `"Employer credit"` */
+        ER_CRED: string
+        /** @defaultValue `"Massachusetts medical assistance contributions (employer)"` */
+        ER_EMAC: string
+        /** @defaultValue `"Massachusetts medical assistance contributions, supplemental (employer)"` */
+        ER_EMACS: string
+        /** @defaultValue `"Child care contribution (employee)"` */
+        CCC: string
+        /** @defaultValue `"Child care contribution (employer)"` */
+        ER_CCC: string
+        /** @defaultValue `"Supportive services tax"` */
+        SST: string
+        /** @defaultValue `"Mental health tax"` */
+        MHT: string
+        /** @defaultValue `"Long term insurance tax"` */
+        LTI: string
+        /** @defaultValue `"Senior citizen tax"` */
+        SCT: string
       }
       /** @defaultValue `"Payroll"` */
       payrollColumn: string
@@ -1909,6 +1961,8 @@ export namespace Translations {
     payScheduleList: {
       /** @defaultValue `"Name"` */
       name: string
+      /** @defaultValue `"Untitled schedule"` */
+      unnamedSchedule: string
       /** @defaultValue `"Actions"` */
       actions: string
       /** @defaultValue `"Active"` */
@@ -6229,10 +6283,6 @@ export namespace Translations {
         }
       }
     }
-    alerts: {
-      /** @defaultValue `"Job successfully added."` */
-      jobAdded: string
-    }
     /** @defaultValue `"Job Title"` */
     jobTitle: string
     /** @defaultValue `"Start date"` */
@@ -6433,14 +6483,6 @@ export namespace Translations {
       confirmCta: string
       /** @defaultValue `"Cancel"` */
       cancelCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Deduction successfully added."` */
-      deductionAdded: string
-      /** @defaultValue `"Deduction successfully updated."` */
-      deductionUpdated: string
-      /** @defaultValue `"Deduction successfully deleted."` */
-      deductionDeleted: string
     }
     form: {
       /** @defaultValue `"Add Deduction"` */
@@ -6700,10 +6742,6 @@ export namespace Translations {
     saveCta: string
     /** @defaultValue `"Cancel"` */
     cancelCta: string
-    alerts: {
-      /** @defaultValue `"Federal tax settings successfully updated."` */
-      federalTaxesUpdated: string
-    }
   }
   /** Translation keys for the `Employee.Management.HomeAddress` i18n namespace. */
   export interface EmployeeManagementHomeAddress {
@@ -6860,14 +6898,6 @@ export namespace Translations {
     directDepositLabel: string
     /** @defaultValue `"Check"` */
     checkLabel: string
-    alerts: {
-      /** @defaultValue `"Bank account successfully added."` */
-      bankAccountAdded: string
-      /** @defaultValue `"Bank account successfully deleted."` */
-      bankAccountDeleted: string
-      /** @defaultValue `"Split payment successfully updated."` */
-      splitUpdated: string
-    }
   }
   /** Translation keys for the `Employee.Management.PaymentMethodBankForm` i18n namespace. */
   export interface EmployeeManagementPaymentMethodBankForm {
@@ -6984,10 +7014,6 @@ export namespace Translations {
     personalEmail: string
     /** @defaultValue `"No value"` */
     listEmptyPlaceholder: string
-    alerts: {
-      /** @defaultValue `"Profile updated"` */
-      profileUpdated: string
-    }
     form: {
       /** @defaultValue `"Basics"` */
       title: string
@@ -7047,10 +7073,6 @@ export namespace Translations {
     saveCta: string
     /** @defaultValue `"Cancel"` */
     cancelCta: string
-    alerts: {
-      /** @defaultValue `"Successfully updated state tax settings."` */
-      stateTaxesUpdated: string
-    }
     validations: {
       /** @defaultValue `"This field is a required field. Please enter a value."` */
       required: string

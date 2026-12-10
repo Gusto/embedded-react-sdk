@@ -17,6 +17,7 @@ type LocationsListContextType = {
   handleEditLocation: (uuid: string) => void
   handleAddLocation: () => void
   handleContinue: () => void
+  showContinueButton: boolean
 }
 
 const [useLocationsList, LocationsListProvider] = createCompoundContext<LocationsListContextType>(

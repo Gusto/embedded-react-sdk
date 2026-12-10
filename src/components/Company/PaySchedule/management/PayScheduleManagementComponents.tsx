@@ -1,10 +1,13 @@
 import { useTranslation } from 'react-i18next'
-import type { PayScheduleShow } from '@gusto/embedded-api/models/components/payschedulelistitem'
-import { PayScheduleForm } from '../PayScheduleForm'
-import type { PayScheduleDefaultValues } from '../onboarding'
 import { PayScheduleOverview } from './PayScheduleOverview'
-import { PayScheduleAssignment } from './PayScheduleAssignment'
-import { AutoPilotDialog } from './AutoPilotDialog'
+import { PayScheduleAssignmentTypeSelect } from './PayScheduleAssignmentTypeSelect'
+import { PayScheduleAssignmentForm } from './PayScheduleAssignmentForm'
+import type {
+  PayScheduleAssignmentDefaultValues,
+  PayScheduleAssignmentMode,
+} from './assignment/assignmentTypes'
+import { PayScheduleEditForm } from './PayScheduleEditForm'
+import { PayScheduleCreateForm } from './PayScheduleCreateForm'
 import { Flex } from '@/components/Common/Flex'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { useFlow, type FlowContextInterface } from '@/components/Flow/useFlow'
@@ -18,24 +21,18 @@ export type PayScheduleManagementSuccessAlertCode = 'assignmentUpdated'
 export interface PayScheduleManagementContextInterface extends FlowContextInterface {
   companyId: string
   payScheduleId?: string
-  defaultValues?: PayScheduleDefaultValues
   enableAutoPilot?: boolean
   enableMultipleSchedules?: boolean
   successAlert?: PayScheduleManagementSuccessAlertCode | null
-  autoPilotSchedule?: PayScheduleShow
+  assignmentType?: PayScheduleAssignmentMode
+  assignmentDraft?: PayScheduleAssignmentDefaultValues
   component: React.ComponentType | null
 }
 
 /** @internal */
 export function PayScheduleOverviewContextual() {
-  const {
-    companyId,
-    onEvent,
-    enableAutoPilot,
-    enableMultipleSchedules,
-    successAlert,
-    autoPilotSchedule,
-  } = useFlow<PayScheduleManagementContextInterface>()
+  const { companyId, onEvent, enableAutoPilot, enableMultipleSchedules, successAlert } =
+    useFlow<PayScheduleManagementContextInterface>()
   const { t } = useTranslation('Company.Management.PaySchedule')
   const Components = useComponentContext()
 
@@ -56,48 +53,56 @@ export function PayScheduleOverviewContextual() {
         enableAutoPilot={enableAutoPilot}
         enableMultipleSchedules={enableMultipleSchedules}
       />
-      {autoPilotSchedule ? (
-        <AutoPilotDialog
-          companyId={ensureRequired(companyId)}
-          schedule={autoPilotSchedule}
-          onEvent={onEvent}
-        />
-      ) : null}
     </Flex>
   )
 }
 
 /** @internal */
-export function PayScheduleAssignmentContextual() {
-  const { companyId, onEvent } = useFlow<PayScheduleManagementContextInterface>()
-
-  return <PayScheduleAssignment companyId={ensureRequired(companyId)} onEvent={onEvent} />
-}
-
-function PayScheduleFormContextual({ showCancel }: { showCancel: boolean }) {
-  const { t } = useTranslation('Company.Management.PaySchedule')
-  const { companyId, payScheduleId, defaultValues, onEvent } =
-    useFlow<PayScheduleManagementContextInterface>()
+export function PayScheduleAssignmentTypeSelectContextual() {
+  const { companyId, assignmentType, onEvent } = useFlow<PayScheduleManagementContextInterface>()
 
   return (
-    <PayScheduleForm
-      variant="management"
-      copy={{
-        anchorEndOfPayPeriodDescription: t('scheduleForm.anchorEndOfPayPeriodDescription'),
-        payrollDeadline: t('scheduleForm.payrollDeadline'),
-      }}
+    <PayScheduleAssignmentTypeSelect
       companyId={ensureRequired(companyId)}
-      payScheduleId={payScheduleId}
-      defaultValues={defaultValues}
-      showCancel={showCancel}
+      defaultType={assignmentType}
       onEvent={onEvent}
     />
   )
 }
 
 /** @internal */
+export function PayScheduleAssignmentFormContextual() {
+  const { companyId, assignmentType, assignmentDraft, onEvent } =
+    useFlow<PayScheduleManagementContextInterface>()
+
+  return (
+    <PayScheduleAssignmentForm
+      companyId={ensureRequired(companyId)}
+      assignmentType={assignmentType}
+      defaultValues={assignmentDraft}
+      onEvent={onEvent}
+    />
+  )
+}
+
+/** @internal */
+export function PayScheduleAssignmentCreateScheduleContextual() {
+  const { companyId, onEvent } = useFlow<PayScheduleManagementContextInterface>()
+
+  return <PayScheduleCreateForm companyId={ensureRequired(companyId)} onEvent={onEvent} />
+}
+
+/** @internal */
 export function PayScheduleEditFormContextual() {
-  return <PayScheduleFormContextual showCancel />
+  const { companyId, payScheduleId, onEvent } = useFlow<PayScheduleManagementContextInterface>()
+
+  return (
+    <PayScheduleEditForm
+      companyId={ensureRequired(companyId)}
+      payScheduleId={ensureRequired(payScheduleId)}
+      onEvent={onEvent}
+    />
+  )
 }
 
 /**
@@ -109,5 +114,13 @@ export function PayScheduleEditFormContextual() {
  * @internal
  */
 export function PayScheduleCreateFormContextual() {
-  return <PayScheduleFormContextual showCancel={false} />
+  const { companyId, onEvent } = useFlow<PayScheduleManagementContextInterface>()
+
+  return (
+    <PayScheduleCreateForm
+      companyId={ensureRequired(companyId)}
+      showCancelButton={false}
+      onEvent={onEvent}
+    />
+  )
 }

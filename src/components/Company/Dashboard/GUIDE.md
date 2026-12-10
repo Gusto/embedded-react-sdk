@@ -29,20 +29,22 @@ Signing a company form requires knowing who is looking at the dashboard. Pass `v
 
 The dashboard is a hub: the `Dashboard` cards view is the resting state. A card's Edit or Manage CTA opens that section's management surface, and a "Back to company settings" header returns to the cards. A successful save shows a dismissible success alert.
 
-Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens — for example `IndustryCard` with `IndustryEditForm`, `FederalTaxesCard` with `FederalTaxesEditForm`, and `SignatoryCard` with `SignatoryEditForm`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
+Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens — for example `IndustryCard` with `IndustryEditForm`, `FederalTaxesCard` with `FederalTaxesEditForm`, and `SignatoryCard` with `SignatoryEditForm`, and `LocationsCard` with `LocationsFlow`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
 
 ```mermaid
 flowchart LR
   start@{ shape: sm-circ } --> Dashboard
   Dashboard <--> IndustryEditForm
-  Dashboard <--> Locations
+  Dashboard <--> LocationsFlow
   Dashboard <--> BankAccount
-  Dashboard <--> PaySchedule
+  Dashboard <--> PayScheduleFlow
   Dashboard <--> FederalTaxesEditForm
   Dashboard <--> StateTaxes
-  Dashboard <--> TaxPayments
+  Dashboard <--> TaxPaymentsFlow
   Dashboard <--> SignatoryEditForm
   Dashboard <--> DocumentSigner
+
+  class PayScheduleFlow,TaxPaymentsFlow flow
   linkStyle 1,2,3,4,5,6,7,8,9 stroke-width:2.5px
 ```
 
@@ -56,7 +58,7 @@ The documents spoke is a hub too, and the one case where a spoke contains a scre
 
 `SignatoryEditForm` offers two routes to the same outcome — fill in the signatory's details directly, or invite them to supply their own — and `company/signatory/assignSignatory/done` fires for both, which is why the dashboard returns on that event rather than on the create and invite events behind it. The signatory card's `company/management/signatory/editRequested` carries the current `signatoryId` so the spoke amends that record; assigning someone new from the empty state carries no identifier and creates one.
 
-`PaySchedule` is a hub in its own right and has no completion event at all: its schedule form, employee assignment wizard, and AutoPilot dialog each return to its own overview, and it shows its own success alerts rather than the dashboard's. The back header is the only way from it to the dashboard.
+`PayScheduleFlow` is a hub in its own right and has no completion event at all: its schedule form, employee assignment wizard, and AutoPilot dialog each return to its own overview, and it shows its own success alerts rather than the dashboard's. The back header is the only way from it to the dashboard.
 
 `TaxPaymentsFlow` is likewise a hub with no completion event, and being read-only it has nothing to show a success alert about: `company/taxPayments/view` and `company/taxPayments/back` move between its list and a single payment's detail, both inside the spoke. The back header is the only way from it to the dashboard.
 
@@ -64,7 +66,7 @@ The "Back to company settings" header is the way out of every spoke, and for mos
 
 Cancelling inside a spoke is separate: it returns you to that spoke's own list — one address form, one state, or the micro-deposit screen — not to the cards.
 
-`PaySchedule` accepts two behaviors that `DashboardFlow` forwards: `enableAutoPilot` adds the AutoPilot row and its Edit action, and `enableMultipleSchedules` adds the Manage action that opens employee assignment. Both default to off, which leaves the pay schedule screen showing a single schedule's name and frequency with an Edit action.
+`PayScheduleFlow` accepts two behaviors that `DashboardFlow` forwards: `enableAutoPilot` adds the AutoPilot row and its Edit action, and `enableMultipleSchedules` adds the Manage action that opens employee assignment. Both default to off, which leaves the pay schedule screen showing a single schedule's name and frequency with an Edit action.
 
 Some actions stay on the cards view without a screen swap: switching tabs (`company/dashboard/tabChange`) and dismissing a success alert (`company/dashboard/alertDismissed`).
 
@@ -74,7 +76,7 @@ The tax rate history lists a state's past, current, and scheduled rates. A new r
 
 ## Empty states <!-- slot: appendix -->
 
-Each card handles missing data on its own: the Industry card shows "No industry selected" until a NAICS code is saved, the Locations card shows "No locations yet" until the first address is added, and the Bank account and Pay schedules cards swap their Manage CTA for "Add bank account" and "Add pay schedule" until a record exists. Opening a section from its empty state lands on the screen that creates the missing record — `PaySchedule` opens its create form directly when the company has no schedule.
+Each card handles missing data on its own: the Industry card shows "No industry selected" until a NAICS code is saved, the Locations card shows "No locations yet" until the first address is added, and the Bank account and Pay schedules cards swap their Manage CTA for "Add bank account" and "Add pay schedule" until a record exists. Opening a section from its empty state lands on the screen that creates the missing record — `PayScheduleFlow` opens its create form directly when the company has no schedule.
 
 The State taxes card is empty until the company has a work address in a state, since state tax requirements follow from where employees work. Adding the first address on the Company details tab is what populates it.
 

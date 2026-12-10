@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { PaymentMethodCard } from './PaymentMethodCard'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -182,5 +182,42 @@ describe('PaymentMethodCard (standalone)', () => {
         expect.anything(),
       )
     })
+  })
+
+  it('closes delete dialog without deleting when cancel is clicked', async () => {
+    const user = userEvent.setup()
+    const deleteBankAccountResolver = vi.fn<HttpResponseResolver>(
+      () => new HttpResponse(null, { status: 204 }),
+    )
+    server.use(
+      http.delete(
+        `${API_BASE_URL}/v1/employees/:employee_id/bank_accounts/:bank_account_id`,
+        deleteBankAccountResolver,
+      ),
+    )
+
+    renderWithProviders(<PaymentMethodCard employeeId="employee-123" onEvent={onEvent} />)
+
+    await waitFor(
+      () => {
+        expect(screen.getByText('Chase')).toBeInTheDocument()
+      },
+      { timeout: 5000 },
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Bank account actions' }))
+    await user.click(screen.getByRole('menuitem', { name: 'Delete' }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+    })
+
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
+    expect(deleteBankAccountResolver).not.toHaveBeenCalled()
+    expect(screen.getByText('Chase')).toBeInTheDocument()
   })
 })

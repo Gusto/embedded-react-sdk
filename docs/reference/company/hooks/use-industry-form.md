@@ -69,7 +69,7 @@ Configuration options for [useIndustryForm](#useindustryform).
 | `companyId` | `string` | UUID of the company whose industry classification is being set. |
 | `defaultValues?` | `Partial`\<[`IndustryFormData`](#industryformdata)\> | Pre-fill form values. Server data takes precedence when a classification is already on file. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler` so submit-time focus is coordinated across multiple forms. Defaults to `true`. |
-| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 

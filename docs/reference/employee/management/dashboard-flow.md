@@ -37,17 +37,11 @@ screens via an internal state machine, and surfaces success alerts at the
 top of the dashboard after each successful edit. Wraps the dashboard in
 error and suspense boundaries.
 
-Every tab section of the dashboard is also exported as a self-contained
-block that can be dropped into a custom layout without the surrounding
-dashboard chrome (see the blocks below).
-
-Each block wraps its read-only card, its edit form, and the card↔form
-transitions as a single drop-in. For cases where that built-in orchestration
-doesn't fit — rendering a form in a modal, driving navigation via a router,
-or showing a card read-only — each block's card and form are also exported
-individually (e.g. [CompensationCard](blocks.md#compensationcard), [CompensationEditForm](blocks.md#compensationeditform)).
-Using the individual pieces means owning the swap, any success alerts, and
-cross-component state yourself.
+Every card and edit screen on the dashboard is also exported on its own
+(e.g. [HomeAddressCard](blocks.md#homeaddresscard), [HomeAddressEditForm](blocks.md#homeaddresseditform)). Cards own no
+navigation: each emits a `*Requested` event, and you choose what to show in
+response. Using the individual pieces means owning the swap between card and
+edit screen, any success alerts, and cross-component state yourself.
 
 The dashboard composes self-fetching cards and their edit forms and forwards
 every event they emit to the partner via `onEvent`; its internal state
@@ -198,6 +192,9 @@ Each section handles missing data on its own: compensation shows an empty state 
 | Method | Path |
 | --- | --- |
 | POST | [`/v1/companies/:companyId/employees`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-employees) |
+| GET | [`/v1/companies/:companyId/federal_tax_details`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-federal_tax_details) |
+| PUT | [`/v1/compensations/:compensationId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-compensations-compensation_id) |
+| DELETE | [`/v1/compensations/:compensationId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-compensations-compensation_id) |
 | GET | [`/v1/employees/:employeeId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees) |
 | PUT | [`/v1/employees/:employeeId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-employees) |
 | GET | [`/v1/employees/:employeeId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-bank_accounts) |
@@ -206,8 +203,11 @@ Each section handles missing data on its own: compensation shows an empty state 
 | GET | [`/v1/employees/:employeeId/forms`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-forms) |
 | GET | [`/v1/employees/:employeeId/forms/:formId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-form) |
 | GET | [`/v1/employees/:employeeId/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-form-pdf) |
+| GET | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-garnishments) |
+| POST | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-employees-employee_id-garnishments) |
 | GET | [`/v1/employees/:employeeId/home_addresses`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-home_addresses) |
 | GET | [`/v1/employees/:employeeId/jobs`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-jobs) |
+| POST | [`/v1/employees/:employeeId/jobs`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-employees-employee_id-jobs) |
 | PUT | [`/v1/employees/:employeeId/onboarding_status`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-employees-employee_id-onboarding_status) |
 | GET | [`/v1/employees/:employeeId/pay_stubs`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_uuid-pay_stubs) |
 | GET | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-payment_method) |
@@ -217,7 +217,12 @@ Each section handles missing data on its own: compensation shows an empty state 
 | PUT | [`/v1/employees/:employeeUuid/federal_taxes`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-employees-employee_id-federal_taxes) |
 | GET | [`/v1/employees/:employeeUuid/state_taxes`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-state_taxes) |
 | PUT | [`/v1/employees/:employeeUuid/state_taxes`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-employees-employee_id-state_taxes) |
+| PUT | [`/v1/garnishments/:garnishmentId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-garnishments-garnishment_id) |
+| GET | [`/v1/garnishments/child_support`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-garnishments-child_support) |
 | DELETE | [`/v1/home_addresses/:homeAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-home_addresses-home_address_uuid) |
+| PUT | [`/v1/jobs/:jobId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-jobs-job_id) |
 | DELETE | [`/v1/jobs/:jobId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-jobs-job_id) |
+| POST | [`/v1/jobs/:jobId/compensations`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-compensations-compensation_id) |
+| GET | [`/v1/locations/:locationUuid/minimum_wages`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-locations-location_uuid-minimum_wages) |
 | GET | [`/v1/payrolls/:payrollId/employees/:employeeId/pay_stub`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-pay_stub) |
 | DELETE | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-work_addresses-work_address_uuid) |

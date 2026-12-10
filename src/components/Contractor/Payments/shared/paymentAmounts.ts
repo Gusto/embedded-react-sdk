@@ -1,3 +1,5 @@
+import type { Contractor } from '@gusto/embedded-api/models/components/contractor'
+
 /**
  * The subset of a contractor payment record needed to derive its wage and total amounts. Both
  * pre-creation (`ContractorPayments`, `ContractorPaymentForGroupPreview`) and post-creation
@@ -50,4 +52,23 @@ export function getContractorPaymentWageAmount(payment: ContractorPaymentAmountF
  */
 export function getContractorPaymentTotalAmount(payment: ContractorPaymentAmountFields): number {
   return Number(payment.wageTotal || '0') + Number(payment.reimbursement || '0')
+}
+
+/**
+ * The total for a payment that hasn't been created yet, so it has no `wageTotal`. The wage type
+ * and hourly rate come from the `Contractor` rather than the payment record:
+ * wage amount + bonus + reimbursement.
+ *
+ * @internal
+ */
+export function getPendingContractorPaymentTotalAmount(
+  payment: ContractorPaymentAmountFields,
+  contractor?: Pick<Contractor, 'wageType' | 'hourlyRate'>,
+): number {
+  const wageAmount = getContractorPaymentWageAmount({
+    ...payment,
+    wageType: contractor?.wageType,
+    hourlyRate: contractor?.hourlyRate,
+  })
+  return wageAmount + Number(payment.bonus || '0') + Number(payment.reimbursement || '0')
 }

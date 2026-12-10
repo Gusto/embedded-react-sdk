@@ -1,6 +1,6 @@
 import { renderHook, act, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { usePayScheduleForm } from './usePayScheduleForm'
 import type { UsePayScheduleFormResult } from './usePayScheduleForm'
 import { createPayScheduleSchema, PayScheduleErrorCodes } from './payScheduleSchema'
@@ -474,6 +474,210 @@ describe('usePayScheduleForm', () => {
 
       expect(updateRequestBody).not.toBeNull()
       expect(updateRequestBody?.workweek_start_day).toBeUndefined()
+    })
+  })
+
+  describe('pay period preview', () => {
+    const REJECTED_ANCHOR = '2026-05-01'
+    const UNCHANGED_PAST_ANCHOR = '2020-01-10'
+
+    const previewResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      const params = new URL(request.url).searchParams
+      const anchorPayDate = params.get('anchor_pay_date')
+      if (
+        anchorPayDate === REJECTED_ANCHOR ||
+        (anchorPayDate === UNCHANGED_PAST_ANCHOR && !params.get('pay_schedule_uuid'))
+      ) {
+        return HttpResponse.json(
+          {
+            errors: [
+              {
+                error_key: 'anchor_pay_date',
+                category: 'invalid_attribute_value',
+                message: 'anchor_pay_date cannot be used to generate pay periods',
+              },
+            ],
+          },
+          { status: 422 },
+        )
+      }
+      return HttpResponse.json(
+        await getFixture('get-v1-companies-company_id-pay_schedules-preview'),
+      )
+    })
+
+    function previewRequestParams(callIndex = 0) {
+      const call = previewResolver.mock.calls[callIndex]
+      if (!call) throw new Error(`No preview request at index ${callIndex}`)
+      return new URL(call[0].request.url).searchParams
+    }
+
+    beforeEach(() => {
+      previewResolver.mockClear()
+      server.use(
+        http.get(`${API_BASE_URL}/v1/companies/:company_uuid/payment_configs`, () =>
+          HttpResponse.json({ payment_speed: '2-day', fast_payment_limit: '5000' }),
+        ),
+        http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules/preview`, previewResolver),
+        http.get(
+          `${API_BASE_URL}/v1/companies/:company_id/pay_schedules/:pay_schedule_id`,
+          async () => {
+            const fixture = await getFixture('get-v1-companies-company_id-pay_schedules')
+            return HttpResponse.json({
+              ...fixture.paySchedules[0],
+              anchor_pay_date: UNCHANGED_PAST_ANCHOR,
+              anchor_end_of_pay_period: '2020-01-03',
+            })
+          },
+        ),
+      )
+    })
+
+    it('preserves an unchanged past anchor by sending the existing schedule uuid', async () => {
+      const { result } = renderHook(
+        () => usePayScheduleForm({ companyId: 'company-1', payScheduleId: 'schedule-1' }),
+        { wrapper: GustoTestProvider },
+      )
+
+      await waitFor(() => {
+        expect(previewResolver).toHaveBeenCalled()
+      })
+
+      assertReady(result.current)
+      expect(previewRequestParams().get('pay_schedule_uuid')).toBe(
+        result.current.data.paySchedule?.uuid,
+      )
+      expect(previewRequestParams().get('anchor_pay_date')).toBe(UNCHANGED_PAST_ANCHOR)
+      await waitFor(() => {
+        assertReady(result.current)
+        expect(result.current.data.payPeriodPreview).not.toBeNull()
+        expect(result.current.errorHandling.errors).toEqual([])
+      })
+    })
+
+    it('omits the schedule uuid from the preview request in create mode', async () => {
+      renderHook(
+        () =>
+          usePayScheduleForm({
+            companyId: 'company-1',
+            defaultValues: {
+              frequency: 'Every week',
+              anchorPayDate: '2026-05-08',
+              anchorEndOfPayPeriod: '2026-05-01',
+            },
+          }),
+        { wrapper: GustoTestProvider },
+      )
+
+      await waitFor(() => {
+        expect(previewResolver).toHaveBeenCalled()
+      })
+
+      expect(previewRequestParams().has('pay_schedule_uuid')).toBe(false)
+    })
+
+    it('surfaces a rejected preview and recovers once the anchor date is corrected', async () => {
+      const { result } = renderHook(
+        () =>
+          usePayScheduleForm({
+            companyId: 'company-1',
+            defaultValues: {
+              frequency: 'Every week',
+              anchorPayDate: REJECTED_ANCHOR,
+              anchorEndOfPayPeriod: '2026-04-24',
+            },
+          }),
+        { wrapper: GustoTestProvider },
+      )
+
+      await waitFor(() => {
+        assertReady(result.current)
+        expect(result.current.errorHandling.errors).toHaveLength(1)
+      })
+      assertReady(result.current)
+      expect(result.current.errorHandling.errors[0]).toMatchObject({
+        category: 'api_error',
+        httpStatus: 422,
+        fieldErrors: [
+          expect.objectContaining({
+            message: expect.stringContaining('cannot be used to generate pay periods'),
+          }),
+        ],
+      })
+
+      act(() => {
+        assertReady(result.current)
+        result.current.form.hookFormInternals.formMethods.setValue('anchorPayDate', '2026-05-08')
+      })
+
+      await waitFor(() => {
+        assertReady(result.current)
+        expect(result.current.data.payPeriodPreview).not.toBeNull()
+      })
+      expect(result.current.errorHandling.errors).toEqual([])
+    })
+
+    it('hides a rejected preview while a required monthly day is incomplete', async () => {
+      const { result } = renderHook(
+        () =>
+          usePayScheduleForm({
+            companyId: 'company-1',
+            defaultValues: {
+              frequency: 'Monthly',
+              anchorPayDate: REJECTED_ANCHOR,
+              anchorEndOfPayPeriod: '2026-04-24',
+              day1: 1,
+            },
+          }),
+        { wrapper: GustoTestProvider },
+      )
+
+      await waitFor(() => {
+        assertReady(result.current)
+        expect(result.current.errorHandling.errors).toHaveLength(1)
+      })
+      const requestCount = previewResolver.mock.calls.length
+      act(() => {
+        assertReady(result.current)
+        result.current.form.hookFormInternals.formMethods.setValue('day1', NaN)
+      })
+
+      await waitFor(() => {
+        assertReady(result.current)
+        expect(result.current.errorHandling.errors).toEqual([])
+      })
+      expect(previewResolver).toHaveBeenCalledTimes(requestCount)
+    })
+
+    it('waits for the day fields before previewing a monthly schedule', async () => {
+      const { result } = renderHook(
+        () =>
+          usePayScheduleForm({
+            companyId: 'company-1',
+            defaultValues: {
+              frequency: 'Monthly',
+              anchorPayDate: '2026-05-31',
+              anchorEndOfPayPeriod: '2026-05-31',
+            },
+          }),
+        { wrapper: GustoTestProvider },
+      )
+
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false)
+      })
+      assertReady(result.current)
+      expect(result.current.errorHandling.errors).toEqual([])
+      expect(previewResolver).not.toHaveBeenCalled()
+
+      act(() => {
+        assertReady(result.current)
+        result.current.form.hookFormInternals.formMethods.setValue('day1', 31)
+      })
+
+      await waitFor(() => {
+        expect(previewResolver).toHaveBeenCalledTimes(1)
+      })
     })
   })
 })
