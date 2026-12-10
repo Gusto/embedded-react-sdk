@@ -19,7 +19,7 @@ export interface Features {
    *
    * @defaultValue `true`
    */
-  selfOnboarding?: boolean
+  employeeSelfOnboarding?: boolean
 }
 
 /**

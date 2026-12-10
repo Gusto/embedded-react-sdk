@@ -113,7 +113,7 @@ changes when you set it. Omitted flags use their default.
 
 | Property | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `selfOnboarding?` | `boolean` | `true` | Employee self-onboarding. When `false`, SDK components hide the warning that self-onboarding employees can change the company's state tax requirements. |
+| `employeeSelfOnboarding?` | `boolean` | `true` | Employee self-onboarding. When `false`, SDK components hide the warning that self-onboarding employees can change the company's state tax requirements. |
 
 ***
 

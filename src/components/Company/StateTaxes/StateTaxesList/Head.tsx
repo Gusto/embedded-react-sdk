@@ -6,7 +6,7 @@ import { useFeature } from '@/contexts/FeaturesProvider/useFeature'
 export function Head() {
   const { t } = useTranslation('Company.StateTaxes')
   const Components = useComponentContext()
-  const isSelfOnboardingEnabled = useFeature('selfOnboarding')
+  const isSelfOnboardingEnabled = useFeature('employeeSelfOnboarding')
   if (!isSelfOnboardingEnabled) return null
   return (
     <div>

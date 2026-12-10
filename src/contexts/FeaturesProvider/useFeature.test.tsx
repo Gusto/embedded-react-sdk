@@ -13,7 +13,7 @@ describe('FeaturesProvider', () => {
   test('keeps a stable context value when the caller passes a new object with the same flags', () => {
     const { result, rerender } = renderHook(() => useContext(FeaturesContext), {
       wrapper: ({ children }) => (
-        <FeaturesProvider value={{ selfOnboarding: false }}>{children}</FeaturesProvider>
+        <FeaturesProvider value={{ employeeSelfOnboarding: false }}>{children}</FeaturesProvider>
       ),
     })
     const firstValue = result.current
@@ -25,38 +25,38 @@ describe('FeaturesProvider', () => {
 
   test('updates when a flag actually changes value', () => {
     const { rerender } = render(
-      <FeaturesProvider value={{ selfOnboarding: true }}>
+      <FeaturesProvider value={{ employeeSelfOnboarding: true }}>
         <FlagsProbe />
       </FeaturesProvider>,
     )
-    expect(screen.getByTestId('flags')).toHaveTextContent('{"selfOnboarding":true}')
+    expect(screen.getByTestId('flags')).toHaveTextContent('{"employeeSelfOnboarding":true}')
 
     rerender(
-      <FeaturesProvider value={{ selfOnboarding: false }}>
+      <FeaturesProvider value={{ employeeSelfOnboarding: false }}>
         <FlagsProbe />
       </FeaturesProvider>,
     )
-    expect(screen.getByTestId('flags')).toHaveTextContent('{"selfOnboarding":false}')
+    expect(screen.getByTestId('flags')).toHaveTextContent('{"employeeSelfOnboarding":false}')
   })
 })
 
 describe('useFeature', () => {
   test('returns true when no provider is present', () => {
-    const { result } = renderHook(() => useFeature('selfOnboarding'))
+    const { result } = renderHook(() => useFeature('employeeSelfOnboarding'))
     expect(result.current).toBe(true)
   })
 
   test('returns true when the provider omits the flag', () => {
-    const { result } = renderHook(() => useFeature('selfOnboarding'), {
+    const { result } = renderHook(() => useFeature('employeeSelfOnboarding'), {
       wrapper: ({ children }) => <FeaturesProvider value={{}}>{children}</FeaturesProvider>,
     })
     expect(result.current).toBe(true)
   })
 
   test('returns false when the flag is explicitly set to false', () => {
-    const { result } = renderHook(() => useFeature('selfOnboarding'), {
+    const { result } = renderHook(() => useFeature('employeeSelfOnboarding'), {
       wrapper: ({ children }) => (
-        <FeaturesProvider value={{ selfOnboarding: false }}>{children}</FeaturesProvider>
+        <FeaturesProvider value={{ employeeSelfOnboarding: false }}>{children}</FeaturesProvider>
       ),
     })
     expect(result.current).toBe(false)
