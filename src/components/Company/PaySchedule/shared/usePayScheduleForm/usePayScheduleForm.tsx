@@ -78,7 +78,10 @@ export interface UsePayScheduleFormProps {
   payScheduleId?: string
   /** Override fields that are optional on a given mode to be required. See `PayScheduleOptionalFieldsToRequire`. */
   optionalFieldsToRequire?: PayScheduleOptionalFieldsToRequire
-  /** Pre-fill form values. Server data takes precedence on update. */
+  /**
+   * Pre-fill form values, including separate pay days and flexible semimonthly
+   * period-end days. Server data takes precedence on update.
+   */
   defaultValues?: Partial<PayScheduleFormData>
   /** Passed through to react-hook-form. Defaults to `'onSubmit'`. */
   validationMode?: UseFormProps['mode']
@@ -236,16 +239,89 @@ function buildPayScheduleFieldsMetadata(base: Record<keyof PayScheduleFormData, 
  * the company's payment configuration and is useful for surfacing UI hints
  * about how far ahead the first pay date must be.
  *
- * Use `firstPayPeriodPayDay` and `secondPayPeriodPayDay` for monthly pay days.
- * The former `day1`/`day2` defaults and `Fields.Day1`/`Fields.Day2` are removed.
- * Separate `firstPayPeriodEndDay` and `secondPayPeriodEndDay` values preserve
- * existing flexible semimonthly period boundaries through preview and save.
+ * ### Upgrade to API 2026-12-01
+ *
+ * The following public names are removed without compatibility aliases:
+ *
+ * | Removed name | Replacement |
+ * | --- | --- |
+ * | `defaultValues.day1` | `defaultValues.firstPayPeriodPayDay` |
+ * | `defaultValues.day2` | `defaultValues.secondPayPeriodPayDay` |
+ * | `form.Fields.Day1` | `form.Fields.FirstPayPeriodPayDay` |
+ * | `form.Fields.Day2` | `form.Fields.SecondPayPeriodPayDay` |
+ * | `form.fieldsMetadata.day1` | `form.fieldsMetadata.firstPayPeriodPayDay` |
+ * | `form.fieldsMetadata.day2` | `form.fieldsMetadata.secondPayPeriodPayDay` |
+ * | `Day1FieldProps` | `FirstPayPeriodPayDayFieldProps` |
+ * | `Day2FieldProps` | `SecondPayPeriodPayDayFieldProps` |
+ *
+ * Apply these renames to `PayScheduleFormData`, `PayScheduleField`,
+ * `PayScheduleDefaultValues`, `optionalFieldsToRequire`, and saved form defaults.
+ * Monthly schedules expose the first pay-day Field; custom semimonthly schedules
+ * expose both. Check that a conditional Field exists before rendering it. The
+ * existing 15th-and-last-day preset remains available.
+ *
+ * ### Configure pay days and period-end days
+ *
+ * `firstPayPeriodPayDay` and `secondPayPeriodPayDay` specify when employees are
+ * paid. Newly supported `firstPayPeriodEndDay` and `secondPayPeriodEndDay` specify
+ * which work dates each flexible semimonthly payroll period covers. They are
+ * separate settings, not replacements for `day1` and `day2`. All four values are
+ * recurring days of the month from 1 to 31; 31 means the last day of the month.
+ * `anchorEndOfPayPeriod` remains a specific calendar date, not a recurring day.
+ *
+ * Supply both period-end days through public `defaultValues` to configure a
+ * flexible semimonthly schedule. For example, pay days 5/20 and period-end days
+ * 31/15 remain four independent values through preview and save. Existing saved
+ * values are loaded automatically and take precedence over defaults on update.
+ * Leave period-end days unspecified for a regular semimonthly schedule.
+ *
+ * Period-end days have no pre-bound Field components and cannot be promoted
+ * through `optionalFieldsToRequire`; this release adds configuration through the
+ * hook, without adding a period-end editor to the SDK components. Switching to
+ * Monthly omits both period-end days and the second pay day; weekly frequencies
+ * omit all four recurring day fields.
+ *
+ * ### Update direct API requests
+ *
+ * If you construct requests directly, replace `day_1` and `day_2` with
+ * `first_pay_period_pay_day` and `second_pay_period_pay_day`. Flexible schedules
+ * additionally use `first_pay_period_end_day` and `second_pay_period_end_day`.
+ * The generated client uses the corresponding camelCase names. December rejects
+ * legacy fields even when null. Omit unspecified values on partial updates;
+ * never copy pay-day values into saved period-end settings.
+ *
+ * After upgrading, verify monthly and semimonthly defaults, preview and save,
+ * and preservation of existing flexible period boundaries. Existing-schedule
+ * previews include the schedule UUID and expose failures in `errorHandling`.
  *
  * @param props - See {@link UsePayScheduleFormProps}.
  * @returns A {@link HookLoadingResult} while loading, or a {@link UsePayScheduleFormReady} once ready.
  * @public
  *
  * @example
+ * Configure separate semimonthly pay days and period-end days:
+ *
+ * ```tsx
+ * import { usePayScheduleForm } from '@gusto/embedded-react-sdk'
+ *
+ * export function useFlexibleSchedule(companyId: string) {
+ *   return usePayScheduleForm({
+ *     companyId,
+ *     defaultValues: {
+ *       frequency: 'Twice per month',
+ *       customTwicePerMonth: 'custom',
+ *       firstPayPeriodPayDay: 5,
+ *       secondPayPeriodPayDay: 20,
+ *       firstPayPeriodEndDay: 31,
+ *       secondPayPeriodEndDay: 15,
+ *     },
+ *   })
+ * }
+ * ```
+ *
+ * @example
+ * Render the available fields:
+ *
  * ```tsx
  * import {
  *   usePayScheduleForm,
@@ -253,7 +329,7 @@ function buildPayScheduleFieldsMetadata(base: Record<keyof PayScheduleFormData, 
  *   type UsePayScheduleFormReady,
  * } from '@gusto/embedded-react-sdk'
  *
- * function PaySchedulePage({ companyId }: { companyId: string }) {
+ * export function PaySchedulePage({ companyId }: { companyId: string }) {
  *   const paySchedule = usePayScheduleForm({ companyId })
  *
  *   if (paySchedule.isLoading) return <div>Loading...</div>
@@ -273,7 +349,11 @@ function buildPayScheduleFieldsMetadata(base: Record<keyof PayScheduleFormData, 
  *         }}
  *       >
  *         <Fields.CustomName label="Name" validationMessages={{ REQUIRED: 'Name is required' }} />
- *         <Fields.Frequency label="Frequency" validationMessages={{ REQUIRED: 'Frequency is required' }} />
+ *         <Fields.Frequency
+ *           label="Frequency"
+ *           placeholder="Select a frequency"
+ *           validationMessages={{ REQUIRED: 'Frequency is required' }}
+ *         />
  *         {Fields.CustomTwicePerMonth && <Fields.CustomTwicePerMonth label="Frequency Options" />}
  *         <Fields.AnchorPayDate label="First pay date" validationMessages={{ REQUIRED: 'Required' }} />
  *         <Fields.AnchorEndOfPayPeriod label="First pay period end" validationMessages={{ REQUIRED: 'Required' }} />
