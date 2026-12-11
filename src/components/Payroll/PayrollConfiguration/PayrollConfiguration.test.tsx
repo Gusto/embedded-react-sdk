@@ -20,6 +20,7 @@ import { getCompanyBankAccounts } from '@/test/mocks/apis/company_bank_accounts'
 import { getPaymentConfigs } from '@/test/mocks/apis/company'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { API_BASE_URL } from '@/test/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('PayrollConfiguration', () => {
   const onEvent = vi.fn()
@@ -1519,9 +1520,9 @@ describe('PayrollConfiguration', () => {
     })
 
     it('sends the toggled excluded flag in the update body', async () => {
-      let updateBody: {
+      let updateBody = null as {
         employee_compensations: Array<{ excluded: boolean }>
-      } | null = null
+      } | null
       const capturingResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
         updateBody = (await request.json()) as typeof updateBody
         return HttpResponse.json(currentPayrollData)
@@ -1547,7 +1548,9 @@ describe('PayrollConfiguration', () => {
         expect(capturingResolver).toHaveBeenCalledTimes(1)
       })
       // emp-1 starts unexcluded, so the toggle sends excluded: true.
-      expect(updateBody!.employee_compensations[0]!.excluded).toBe(true)
+      expect(requireDefined(requireDefined(updateBody).employee_compensations[0]).excluded).toBe(
+        true,
+      )
     })
   })
 
@@ -1686,7 +1689,7 @@ describe('PayrollConfiguration', () => {
         employeeCompensations: [createCompensation('emp-1'), createCompensation('emp-2')],
       })
 
-      let prepareBody: { employee_uuids?: string[] } | null = null
+      let prepareBody = null as { employee_uuids?: string[] } | null
       const prepareResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
         prepareBody = (await request.json()) as { employee_uuids?: string[] } | null
         return HttpResponse.json(currentPayrollData)
@@ -1720,7 +1723,7 @@ describe('PayrollConfiguration', () => {
       expect(prepareResolver).toHaveBeenCalled()
       // The API rejects employeeUuids for a transition payroll -- its roster is fixed by the
       // pay-schedule transition -- so the request must omit the field entirely.
-      expect(prepareBody!.employee_uuids).toBeUndefined()
+      expect(requireDefined(prepareBody).employee_uuids).toBeUndefined()
     })
   })
 })

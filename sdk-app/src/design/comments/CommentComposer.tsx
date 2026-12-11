@@ -5,6 +5,7 @@ import { useComments } from './CommentsContext'
 import { COMMENT_CATEGORIES } from './types'
 import type { CommentCategory } from './types'
 import type { Participant } from './mentions'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface CommentComposerProps {
   onSubmit: (body: string, category: CommentCategory | null) => Promise<void>
@@ -112,7 +113,7 @@ export function CommentComposer({
       }
       if (event.key === 'Enter' || event.key === 'Tab') {
         event.preventDefault()
-        insertMention(suggestions[activeIndex]!)
+        insertMention(ensureRequired(suggestions[activeIndex]))
         return
       }
       if (event.key === 'Escape') {

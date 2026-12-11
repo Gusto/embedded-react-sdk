@@ -5,6 +5,7 @@ import type { PayScheduleListItem } from '@gusto/embedded-api/models/components/
 import { createOffCyclePayPeriodDateFormSchema } from '../OffCyclePayPeriodDateForm/OffCyclePayPeriodDateFormTypes'
 import { OffCycleCreation } from './OffCycleCreation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockCreateOffCyclePayroll = vi.fn()
 let mockPaySchedules: PayScheduleListItem[] = []
@@ -647,7 +648,7 @@ describe('OffCycleCreation', () => {
         expect(mockCreateOffCyclePayroll).toHaveBeenCalled()
       })
 
-      const { requestBody } = mockCreateOffCyclePayroll.mock.calls[0]![0].request
+      const { requestBody } = requireDefined(mockCreateOffCyclePayroll.mock.calls[0])[0].request
       expect({
         startDate: String(requestBody.startDate),
         endDate: String(requestBody.endDate),

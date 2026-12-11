@@ -23,7 +23,7 @@ import { handleGetEmployeeStateTaxes } from '@/test/mocks/apis/employee_state_ta
 import { handleDeleteCompensation } from '@/test/mocks/apis/compensations'
 import { buildEmployeeWithJobs } from '@/test/factories/jobsAndCompensations'
 import { componentEvents } from '@/shared/constants'
-import { assertDefined } from '@/test-utils/assertions'
+import { assertDefined, requireDefined } from '@/test-utils/assertions'
 
 type GarnishmentFixture = {
   uuid: string
@@ -166,12 +166,12 @@ function getMultiJobFixture() {
 const ONE_YEAR_AHEAD = (() => {
   const d = new Date()
   d.setFullYear(d.getFullYear() + 1)
-  return d.toISOString().split('T')[0]!
+  return requireDefined(d.toISOString().split('T')[0])
 })()
 const TWO_YEARS_AHEAD = (() => {
   const d = new Date()
   d.setFullYear(d.getFullYear() + 2)
-  return d.toISOString().split('T')[0]!
+  return requireDefined(d.toISOString().split('T')[0])
 })()
 
 vi.mock('@/hooks/useContainerBreakpoints/useContainerBreakpoints', () => {
@@ -490,7 +490,7 @@ describe('Dashboard', () => {
     })
 
     const compensationHeading = screen.getByRole('heading', { name: 'Compensation' })
-    const compensationCard = compensationHeading.closest('[data-testid="data-box"]')!
+    const compensationCard = requireDefined(compensationHeading.closest('[data-testid="data-box"]'))
     await user.click(
       within(compensationCard as HTMLElement).getByRole('button', { name: /^Edit compensation/ }),
     )
@@ -519,9 +519,9 @@ describe('Dashboard', () => {
       expect(screen.getByRole('heading', { name: 'Compensation' })).toBeInTheDocument()
     })
 
-    const compensationCard = screen
-      .getByRole('heading', { name: 'Compensation' })
-      .closest('[data-testid="data-box"]')! as HTMLElement
+    const compensationCard = requireDefined(
+      screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+    ) as HTMLElement
 
     expect(
       within(compensationCard).getByRole('button', { name: /^Edit compensation/ }),
@@ -548,9 +548,9 @@ describe('Dashboard', () => {
       expect(screen.getByRole('heading', { name: 'Compensation' })).toBeInTheDocument()
     })
 
-    const compensationCard = screen
-      .getByRole('heading', { name: 'Compensation' })
-      .closest('[data-testid="data-box"]')! as HTMLElement
+    const compensationCard = requireDefined(
+      screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+    ) as HTMLElement
 
     expect(within(compensationCard).getByText('Office Admin')).toBeInTheDocument()
     expect(within(compensationCard).getByText('Wage')).toBeInTheDocument()
@@ -587,9 +587,9 @@ describe('Dashboard', () => {
       expect(screen.getByRole('heading', { name: 'Compensation' })).toBeInTheDocument()
     })
 
-    const compensationCard = screen
-      .getByRole('heading', { name: 'Compensation' })
-      .closest('[data-testid="data-box"]')! as HTMLElement
+    const compensationCard = requireDefined(
+      screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+    ) as HTMLElement
 
     expect(within(compensationCard).getByText('Administrator')).toBeInTheDocument()
     expect(within(compensationCard).getByText('Administrative Supervisor')).toBeInTheDocument()
@@ -619,7 +619,9 @@ describe('Dashboard', () => {
       expect(screen.getByText('Administrator')).toBeInTheDocument()
     })
 
-    const primaryRow = screen.getByText('Administrator').closest('[role="row"]')! as HTMLElement
+    const primaryRow = requireDefined(
+      screen.getByText('Administrator').closest('[role="row"]'),
+    ) as HTMLElement
     await user.click(within(primaryRow).getByRole('button', { name: 'Job actions' }))
 
     expect(screen.getByRole('menuitem', { name: 'Edit' })).toBeInTheDocument()
@@ -628,9 +630,9 @@ describe('Dashboard', () => {
     // Close the primary menu by clicking outside (Escape via Esc key keeps focus tidy)
     await user.keyboard('{Escape}')
 
-    const secondaryRow = screen
-      .getByText('Administrative Supervisor')
-      .closest('[role="row"]')! as HTMLElement
+    const secondaryRow = requireDefined(
+      screen.getByText('Administrative Supervisor').closest('[role="row"]'),
+    ) as HTMLElement
     await user.click(within(secondaryRow).getByRole('button', { name: 'Job actions' }))
 
     expect(screen.getByRole('menuitem', { name: 'Edit' })).toBeInTheDocument()
@@ -654,9 +656,9 @@ describe('Dashboard', () => {
       expect(screen.getByText('Administrative Supervisor')).toBeInTheDocument()
     })
 
-    const secondaryRow = screen
-      .getByText('Administrative Supervisor')
-      .closest('[role="row"]')! as HTMLElement
+    const secondaryRow = requireDefined(
+      screen.getByText('Administrative Supervisor').closest('[role="row"]'),
+    ) as HTMLElement
     await user.click(within(secondaryRow).getByRole('button', { name: 'Job actions' }))
     await user.click(screen.getByRole('menuitem', { name: 'Edit' }))
 
@@ -697,9 +699,9 @@ describe('Dashboard', () => {
       expect(screen.getByText('Administrative Supervisor')).toBeInTheDocument()
     })
 
-    const secondaryRow = screen
-      .getByText('Administrative Supervisor')
-      .closest('[role="row"]')! as HTMLElement
+    const secondaryRow = requireDefined(
+      screen.getByText('Administrative Supervisor').closest('[role="row"]'),
+    ) as HTMLElement
     await user.click(within(secondaryRow).getByRole('button', { name: 'Job actions' }))
     await user.click(screen.getByRole('menuitem', { name: 'Delete' }))
 
@@ -1058,8 +1060,8 @@ describe('Dashboard', () => {
       const dialog = await screen.findByRole('dialog')
       const cards = within(dialog).getAllByText(/Pay will change to/)
       expect(cards).toHaveLength(2)
-      expect(cards[0]!.textContent).toContain('$24.00')
-      expect(cards[1]!.textContent).toContain('$35.00')
+      expect(requireDefined(cards[0]).textContent).toContain('$24.00')
+      expect(requireDefined(cards[1]).textContent).toContain('$35.00')
     })
 
     it('confirms cancel from inside the review modal and only removes the cancelled change', async () => {
@@ -1147,7 +1149,7 @@ describe('Dashboard', () => {
 
       const modal = await screen.findByRole('dialog')
       const cancelButtons = within(modal).getAllByRole('button', { name: 'Cancel change' })
-      await user.click(cancelButtons[0]!)
+      await user.click(requireDefined(cancelButtons[0]))
 
       await waitFor(() => {
         expect(deleteResolver).toHaveBeenCalledTimes(1)
@@ -1273,7 +1275,7 @@ describe('Dashboard', () => {
 
       const modal = await screen.findByRole('dialog')
       const cancelButtons = within(modal).getAllByRole('button', { name: 'Cancel change' })
-      await user.click(cancelButtons[0]!)
+      await user.click(requireDefined(cancelButtons[0]))
 
       await waitFor(() => {
         expect(deleteResolver).toHaveBeenCalledTimes(1)
@@ -1287,7 +1289,7 @@ describe('Dashboard', () => {
       const remainingCancelButtons = within(screen.getByRole('dialog')).getAllByRole('button', {
         name: 'Cancel change',
       })
-      await user.click(remainingCancelButtons[0]!)
+      await user.click(requireDefined(remainingCancelButtons[0]))
 
       await waitFor(() => {
         expect(deleteResolver).toHaveBeenCalledTimes(2)
@@ -1424,9 +1426,9 @@ describe('Dashboard', () => {
         renderWithProviders(<Dashboard employeeId="employee-123" onEvent={onEvent} />)
         await goToJobAndPayTab(user)
 
-        const compensationCard = screen
-          .getByRole('heading', { name: 'Compensation' })
-          .closest('[data-testid="data-box"]')! as HTMLElement
+        const compensationCard = requireDefined(
+          screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+        ) as HTMLElement
 
         expect(
           within(compensationCard).queryByRole('button', { name: /^Edit compensation/ }),
@@ -1460,9 +1462,9 @@ describe('Dashboard', () => {
         renderWithProviders(<Dashboard employeeId="employee-123" onEvent={onEvent} />)
         await goToJobAndPayTab(user)
 
-        const compensationCard = screen
-          .getByRole('heading', { name: 'Compensation' })
-          .closest('[data-testid="data-box"]')! as HTMLElement
+        const compensationCard = requireDefined(
+          screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+        ) as HTMLElement
 
         expect(
           within(compensationCard).queryByRole('button', { name: /^Edit compensation/ }),
@@ -1515,16 +1517,16 @@ describe('Dashboard', () => {
         // to the jobs table to disambiguate.
         const jobsTable = screen.getByRole('grid', { name: 'List of jobs' })
 
-        const primaryRow = within(jobsTable)
-          .getByText('Cashier')
-          .closest('[role="row"]')! as HTMLElement
+        const primaryRow = requireDefined(
+          within(jobsTable).getByText('Cashier').closest('[role="row"]'),
+        ) as HTMLElement
         expect(
           within(primaryRow).queryByRole('button', { name: 'Job actions' }),
         ).not.toBeInTheDocument()
 
-        const secondaryRow = within(jobsTable)
-          .getByText('Stock Associate')
-          .closest('[role="row"]')! as HTMLElement
+        const secondaryRow = requireDefined(
+          within(jobsTable).getByText('Stock Associate').closest('[role="row"]'),
+        ) as HTMLElement
         await user.click(within(secondaryRow).getByRole('button', { name: 'Job actions' }))
 
         expect(screen.getByRole('menuitem', { name: 'Edit' })).toBeInTheDocument()
@@ -1566,9 +1568,9 @@ describe('Dashboard', () => {
         await goToJobAndPayTab(user)
 
         const jobsTable = screen.getByRole('grid', { name: 'List of jobs' })
-        const secondaryRow = within(jobsTable)
-          .getByText('Stock Associate')
-          .closest('[role="row"]')! as HTMLElement
+        const secondaryRow = requireDefined(
+          within(jobsTable).getByText('Stock Associate').closest('[role="row"]'),
+        ) as HTMLElement
         await user.click(within(secondaryRow).getByRole('button', { name: 'Job actions' }))
 
         expect(screen.queryByRole('menuitem', { name: 'Edit' })).not.toBeInTheDocument()
@@ -1611,9 +1613,9 @@ describe('Dashboard', () => {
       renderWithProviders(<Dashboard employeeId="employee-123" onEvent={onEvent} />)
       await goToJobAndPayTab(user)
 
-      const compensationCard = screen
-        .getByRole('heading', { name: 'Compensation' })
-        .closest('[data-testid="data-box"]')! as HTMLElement
+      const compensationCard = requireDefined(
+        screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+      ) as HTMLElement
 
       expect(within(compensationCard).getByText('Status')).toBeInTheDocument()
       expect(within(compensationCard).getByText('Pending')).toBeInTheDocument()
@@ -1644,9 +1646,9 @@ describe('Dashboard', () => {
       renderWithProviders(<Dashboard employeeId="employee-123" onEvent={onEvent} />)
       await goToJobAndPayTab(user)
 
-      const compensationCard = screen
-        .getByRole('heading', { name: 'Compensation' })
-        .closest('[data-testid="data-box"]')! as HTMLElement
+      const compensationCard = requireDefined(
+        screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+      ) as HTMLElement
 
       expect(within(compensationCard).getByText('Status')).toBeInTheDocument()
       expect(within(compensationCard).getByText('Pending')).toBeInTheDocument()
@@ -1696,9 +1698,9 @@ describe('Dashboard', () => {
       renderWithProviders(<Dashboard employeeId="employee-123" onEvent={onEvent} />)
       await goToJobAndPayTab(user)
 
-      const compensationCard = screen
-        .getByRole('heading', { name: 'Compensation' })
-        .closest('[data-testid="data-box"]')! as HTMLElement
+      const compensationCard = requireDefined(
+        screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+      ) as HTMLElement
 
       expect(within(compensationCard).queryByText('Pending')).toBeNull()
       expect(within(compensationCard).queryByText('Status')).toBeNull()
@@ -1765,16 +1767,20 @@ describe('Dashboard', () => {
       renderWithProviders(<Dashboard employeeId="employee-123" onEvent={onEvent} />)
       await goToJobAndPayTab(user)
 
-      const compensationCard = screen
-        .getByRole('heading', { name: 'Compensation' })
-        .closest('[data-testid="data-box"]')! as HTMLElement
+      const compensationCard = requireDefined(
+        screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+      ) as HTMLElement
 
       expect(within(compensationCard).getByText('Status')).toBeInTheDocument()
 
-      const pendingRow = screen.getByText('Stock Associate').closest('[role="row"]')! as HTMLElement
+      const pendingRow = requireDefined(
+        screen.getByText('Stock Associate').closest('[role="row"]'),
+      ) as HTMLElement
       expect(within(pendingRow).getByText('Pending')).toBeInTheDocument()
 
-      const currentRow = screen.getByText('Cashier').closest('[role="row"]')! as HTMLElement
+      const currentRow = requireDefined(
+        screen.getByText('Cashier').closest('[role="row"]'),
+      ) as HTMLElement
       expect(within(currentRow).queryByText('Pending')).toBeNull()
 
       expect(within(compensationCard).queryByRole('alert')).toBeNull()
@@ -1788,9 +1794,9 @@ describe('Dashboard', () => {
       renderWithProviders(<Dashboard employeeId="employee-123" onEvent={onEvent} />)
       await goToJobAndPayTab(user)
 
-      const compensationCard = screen
-        .getByRole('heading', { name: 'Compensation' })
-        .closest('[data-testid="data-box"]')! as HTMLElement
+      const compensationCard = requireDefined(
+        screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+      ) as HTMLElement
 
       expect(within(compensationCard).queryByText('Status')).toBeNull()
       expect(within(compensationCard).queryByText('Pending')).toBeNull()
@@ -1866,12 +1872,14 @@ describe('Dashboard', () => {
       renderWithProviders(<Dashboard employeeId="employee-123" onEvent={onEvent} />)
       await goToJobAndPayTab(user)
 
-      const compensationCard = screen
-        .getByRole('heading', { name: 'Compensation' })
-        .closest('[data-testid="data-box"]')! as HTMLElement
+      const compensationCard = requireDefined(
+        screen.getByRole('heading', { name: 'Compensation' }).closest('[data-testid="data-box"]'),
+      ) as HTMLElement
 
       expect(within(compensationCard).getByText('Status')).toBeInTheDocument()
-      const pendingRow = screen.getByText('Stock Associate').closest('[role="row"]')! as HTMLElement
+      const pendingRow = requireDefined(
+        screen.getByText('Stock Associate').closest('[role="row"]'),
+      ) as HTMLElement
       expect(within(pendingRow).getByText('Pending')).toBeInTheDocument()
 
       const alert = await screen.findByRole('alert')

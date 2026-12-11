@@ -19,6 +19,7 @@ import {
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('Employee.StateTaxes (onboarding)', () => {
   const mockOnEvent = vi.fn()
@@ -163,8 +164,8 @@ describe('Employee.StateTaxes (onboarding)', () => {
           states: Array<{ questions: Array<unknown> }>
         }
       ).states
-      expect(states[0]!.questions).toHaveLength(4)
-      expect(states[0]!.questions[3]).toEqual({
+      expect(requireDefined(states[0]).questions).toHaveLength(4)
+      expect(requireDefined(states[0]).questions[3]).toEqual({
         key: 'file_new_hire_report',
         answers: [{ value: false, valid_from: '2010-01-01', valid_up_to: null }],
       })
@@ -323,7 +324,7 @@ describe('Employee.StateTaxes (onboarding)', () => {
       const describedByIds = allowanceField.getAttribute('aria-describedby')?.split(' ') ?? []
       const errorMessageId = describedByIds.find(id => id.startsWith('error-message-'))
       expect(errorMessageId).toBeTruthy()
-      const inlineError = document.getElementById(errorMessageId!)
+      const inlineError = document.getElementById(requireDefined(errorMessageId))
       expect(inlineError).toHaveTextContent(/Total Exemptions must be less than or equal to 20/i)
     })
   })

@@ -1,6 +1,7 @@
 import type { Location } from '@gusto/embedded-api/models/components/location'
 import type { PrototypeConfiguration } from '../../../../prototypes/prototypeTypes'
 import { RehireEmployeeFormDemo } from './RehireEmployeeFormStates'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const workLocations: Location[] = [
   {
@@ -42,7 +43,7 @@ export const rehireEmployeeFormConfigurations: PrototypeConfiguration[] = [
     render: () => (
       <RehireEmployeeFormDemo
         employee={{ uuid: 'd-2', firstName: 'Taylor', lastName: 'Singh' }}
-        workLocations={[workLocations[0]!]}
+        workLocations={[ensureRequired(workLocations[0])]}
       />
     ),
   },

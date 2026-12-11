@@ -1,6 +1,7 @@
 import type { HttpResponseResolver } from 'msw'
 import { http, HttpResponse } from 'msw'
 import { API_BASE_URL } from '@/test/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export const mockEmployee = {
   uuid: 'employee-123',
@@ -20,13 +21,13 @@ export const mockTerminatedEmployee = {
 const getFutureDate = () => {
   const date = new Date()
   date.setDate(date.getDate() + 7)
-  return date.toISOString().split('T')[0]!
+  return ensureRequired(date.toISOString().split('T')[0])
 }
 
 const getPastDate = () => {
   const date = new Date()
   date.setDate(date.getDate() - 7)
-  return date.toISOString().split('T')[0]!
+  return ensureRequired(date.toISOString().split('T')[0])
 }
 
 export const mockTerminationCancelable = {

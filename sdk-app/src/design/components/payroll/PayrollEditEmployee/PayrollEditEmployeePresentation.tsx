@@ -47,6 +47,7 @@ import useContainerBreakpoints from '@/hooks/useContainerBreakpoints/useContaine
 import PlusCircleIcon from '@/assets/icons/plus-circle.svg?react'
 import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
 import InfoIcon from '@/assets/icons/info.svg?react'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export interface WorkweekRange {
   label: string
@@ -131,18 +132,18 @@ const buildCompensationFromFormData = (
 
     if (isDismissal) {
       const finalPayout =
-        formData.finalPayoutCompensations[timeOffEntry.name!] ??
+        formData.finalPayoutCompensations[ensureRequired(timeOffEntry.name)] ??
         timeOffEntry.finalPayoutUnusedHoursInput
       return {
         ...timeOffEntry,
-        hours: formData.timeOffCompensations[timeOffEntry.name!] || '0',
+        hours: formData.timeOffCompensations[ensureRequired(timeOffEntry.name)] || '0',
         ...(finalPayout != null ? { finalPayoutUnusedHoursInput: finalPayout || '0' } : {}),
       }
     }
 
     return {
       ...timeOffWithoutPayout,
-      hours: formData.timeOffCompensations[timeOffEntry.name!] || '0',
+      hours: formData.timeOffCompensations[ensureRequired(timeOffEntry.name)] || '0',
     }
   })
 
@@ -522,8 +523,9 @@ export const PayrollEditEmployeePresentation = ({
     ].map(n => n.toLowerCase()),
   )
   const toFixedAmountRow = (item: { name?: string | null }): FixedAmountRow => ({
-    name: item.name!,
-    label: getFixedCompensationLabel(item.name ?? undefined) ?? item.name!,
+    name: ensureRequired(item.name ?? undefined),
+    label:
+      getFixedCompensationLabel(item.name ?? undefined) ?? ensureRequired(item.name ?? undefined),
     fieldName: `fixedCompensations.${item.name}`,
   })
   const primaryEarningRows: FixedAmountRow[] = additionalEarnings
@@ -545,8 +547,9 @@ export const PayrollEditEmployeePresentation = ({
             if (!hourlyCompensations[hourlyJob.uuid]) {
               hourlyCompensations[hourlyJob.uuid] = {}
             }
-            hourlyCompensations[hourlyJob.uuid]![matchingCompensation.name!] =
-              matchingCompensation.hours ? parseFloat(matchingCompensation.hours).toString() : ''
+            ensureRequired(hourlyCompensations[hourlyJob.uuid])[
+              ensureRequired(matchingCompensation.name)
+            ] = matchingCompensation.hours ? parseFloat(matchingCompensation.hours).toString() : ''
           }
         })
       })
@@ -558,7 +561,7 @@ export const PayrollEditEmployeePresentation = ({
       const timeOffCompensations: PayrollEditEmployeeFormValues['timeOffCompensations'] = {}
 
       timeOff.forEach(timeOffCompensation => {
-        timeOffCompensations[timeOffCompensation.name!] = timeOffCompensation.hours
+        timeOffCompensations[ensureRequired(timeOffCompensation.name)] = timeOffCompensation.hours
           ? parseFloat(timeOffCompensation.hours).toString()
           : ''
       })
@@ -570,7 +573,7 @@ export const PayrollEditEmployeePresentation = ({
       const finalPayoutCompensations: PayrollEditEmployeeFormValues['finalPayoutCompensations'] = {}
 
       timeOff.forEach(timeOffCompensation => {
-        finalPayoutCompensations[timeOffCompensation.name!] =
+        finalPayoutCompensations[ensureRequired(timeOffCompensation.name)] =
           timeOffCompensation.finalPayoutUnusedHoursInput ?? '0'
       })
 
@@ -581,7 +584,7 @@ export const PayrollEditEmployeePresentation = ({
       const fixedCompensations: PayrollEditEmployeeFormValues['fixedCompensations'] = {}
 
       additionalEarnings.forEach(fixedComp => {
-        fixedCompensations[fixedComp.name!] = fixedComp.amount ?? ''
+        fixedCompensations[ensureRequired(fixedComp.name)] = fixedComp.amount ?? ''
       })
 
       if (showLegacyReimbursementField) {
@@ -821,7 +824,7 @@ export const PayrollEditEmployeePresentation = ({
                     {
                       compensationName,
                       label: getCompensationLabel(compensationName) ?? compensationName,
-                      fieldName: `hourlyCompensations.${hourlyJob.uuid}.${match.name!}`,
+                      fieldName: `hourlyCompensations.${hourlyJob.uuid}.${ensureRequired(match.name)}`,
                     },
                   ]
                 })

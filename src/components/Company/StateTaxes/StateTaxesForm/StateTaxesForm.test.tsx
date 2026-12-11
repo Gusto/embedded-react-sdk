@@ -11,6 +11,7 @@ import { API_BASE_URL } from '@/test/constants'
 import { GustoProvider } from '@/contexts'
 import { createSdkQueryClient } from '@/contexts/ApiProvider/createSdkQueryClient'
 import type { ButtonProps } from '@/components/Common/UI/Button/ButtonTypes'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('StateTaxesForm', () => {
   const onEvent = vi.fn()
@@ -323,8 +324,8 @@ describe('StateTaxesForm', () => {
       expect(fields).toHaveLength(2)
       const [januarySet, aprilSet] = fields
 
-      await user.clear(januarySet!)
-      await user.type(januarySet!, '3')
+      await user.clear(requireDefined(januarySet))
+      await user.type(requireDefined(januarySet), '3')
       await user.tab()
 
       expect(aprilSet).toHaveValue('2')
@@ -344,11 +345,11 @@ describe('StateTaxesForm', () => {
       )
 
       const [januarySet, aprilSet] = await screen.findAllByLabelText(/Unemployment tax rate/i)
-      await user.clear(januarySet!)
-      await user.type(januarySet!, '3')
+      await user.clear(requireDefined(januarySet))
+      await user.type(requireDefined(januarySet), '3')
       await user.tab()
-      await user.clear(aprilSet!)
-      await user.type(aprilSet!, '4')
+      await user.clear(requireDefined(aprilSet))
+      await user.type(requireDefined(aprilSet), '4')
       await user.tab()
 
       const submitButton = await screen.findByRole('button', { name: /Save/i })

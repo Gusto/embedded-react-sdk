@@ -10,6 +10,7 @@ import { API_BASE_URL } from '@/test/constants'
 import { componentEvents } from '@/shared/constants'
 import { handleGetContractorsList } from '@/test/mocks/apis/contractors'
 import { handlePreviewContractorPaymentGroup } from '@/test/mocks/apis/contractor_payment_groups'
+import { requireDefined } from '@/test-utils/assertions'
 
 const COMPANY_ID = 'company-123'
 
@@ -86,7 +87,7 @@ const openEditModal = async (user: ReturnType<typeof userEvent.setup>, rowIndex 
     ).toBeGreaterThan(rowIndex)
   })
   const triggers = screen.getAllByRole('button', { name: 'Edit contractor payment' })
-  await user.click(triggers[rowIndex]!)
+  await user.click(requireDefined(triggers[rowIndex]))
   const editItem = await screen.findByRole('menuitem', { name: 'Edit contractor payment' })
   await user.click(editItem)
   await screen.findByRole('heading', { name: 'Edit contractor pay' })
@@ -392,7 +393,7 @@ describe('CreatePayment', () => {
     it('previews only touched contractors and fires CONTRACTOR_PAYMENT_PREVIEW', async () => {
       const user = userEvent.setup()
 
-      let previewBody: { contractor_payments?: Array<Record<string, unknown>> } | null = null
+      let previewBody = null as { contractor_payments?: Array<Record<string, unknown>> } | null
       const previewResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
         previewBody = (await request.json()) as {
           contractor_payments?: Array<Record<string, unknown>>
@@ -429,8 +430,8 @@ describe('CreatePayment', () => {
       await waitFor(() => {
         expect(previewResolver).toHaveBeenCalledTimes(1)
       })
-      expect(previewBody!.contractor_payments).toHaveLength(1)
-      expect(previewBody!.contractor_payments![0]).toMatchObject({
+      expect(requireDefined(previewBody).contractor_payments).toHaveLength(1)
+      expect(requireDefined(requireDefined(previewBody).contractor_payments)[0]).toMatchObject({
         contractor_uuid: 'contractor-hourly',
       })
 

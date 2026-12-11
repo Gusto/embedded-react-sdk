@@ -3,6 +3,7 @@ import { I18nextProvider } from 'react-i18next'
 import { ReorderableList } from './ReorderableList'
 import { LocaleProvider } from '@/contexts/LocaleProvider/LocaleProvider'
 import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 // Centralized wrapper for all stories
 function GustoMockProvider({ children }: { children: React.ReactNode }) {
@@ -156,10 +157,10 @@ export const Basic = () => {
         >
           <ReorderableList
             items={[
-              { label: 'Item A (red)', content: coloredItems[0]! },
-              { label: 'Item B (green)', content: coloredItems[1]! },
-              { label: 'Item C (blue)', content: coloredItems[2]! },
-              { label: 'Item D (yellow)', content: coloredItems[3]! },
+              { label: 'Item A (red)', content: ensureRequired(coloredItems[0]) },
+              { label: 'Item B (green)', content: ensureRequired(coloredItems[1]) },
+              { label: 'Item C (blue)', content: ensureRequired(coloredItems[2]) },
+              { label: 'Item D (yellow)', content: ensureRequired(coloredItems[3]) },
             ]}
             label="Reorderable items"
             onReorder={setCurrentOrder}
@@ -222,10 +223,10 @@ export const KeyboardNavigation = () => {
         >
           <ReorderableList
             items={[
-              { label: 'Item 1', content: simpleItems[0]! },
-              { label: 'Item 2', content: simpleItems[1]! },
-              { label: 'Item 3', content: simpleItems[2]! },
-              { label: 'Item 4', content: simpleItems[3]! },
+              { label: 'Item 1', content: ensureRequired(simpleItems[0]) },
+              { label: 'Item 2', content: ensureRequired(simpleItems[1]) },
+              { label: 'Item 3', content: ensureRequired(simpleItems[2]) },
+              { label: 'Item 4', content: ensureRequired(simpleItems[3]) },
             ]}
             label="Keyboard navigation demo"
             onReorder={setOrder}

@@ -14,6 +14,7 @@ import {
   type BaseComponentInterface,
   type CommonComponentInterface,
 } from '@/components/Base'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface ContractorDocumentSignerProps extends CommonComponentInterface {
   contractorId: string
@@ -48,7 +49,7 @@ const Root = ({ contractorId, className }: ContractorDocumentSignerProps) => {
       uuid: doc.uuid,
       title: doc.title,
     })
-    setView({ type: 'sign', documentUuid: doc.uuid! })
+    setView({ type: 'sign', documentUuid: ensureRequired(doc.uuid) })
   }
 
   const handleSignComplete = () => {

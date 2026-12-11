@@ -15,6 +15,7 @@ import {
   handlePayrollsUpdate,
 } from '@/test/mocks/apis/payrolls'
 import { componentEvents } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const EMPLOYEE_RESPONSE = {
   uuid: 'emp-1',
@@ -198,7 +199,7 @@ describe('RropPayrollEditEmployee', () => {
 
   it('strips the leading zero from a zero-seeded field before submitting', async () => {
     server.use(handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepare('0'))))
-    let updateBody: Record<string, unknown> | null = null
+    let updateBody = null as Record<string, unknown> | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as Record<string, unknown>
       return HttpResponse.json(multiWorkweekPrepare('0'))
@@ -220,7 +221,9 @@ describe('RropPayrollEditEmployee', () => {
     await waitFor(() => {
       expect(updateResolver).toHaveBeenCalledTimes(1)
     })
-    const compensation = (updateBody!.employee_compensations as Array<Record<string, unknown>>)[0]!
+    const compensation = requireDefined(
+      (requireDefined(updateBody).employee_compensations as Array<Record<string, unknown>>)[0],
+    )
     const vacation = (compensation.paid_time_off as Array<{ name: string; hours: string }>).find(
       entry => entry.name === 'Vacation Hours',
     )
@@ -263,7 +266,7 @@ describe('RropPayrollEditEmployee', () => {
   it('saves and emits runPayroll/employee/saved with the updated prepared payroll', async () => {
     server.use(handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepare('0'))))
     const updated = multiWorkweekPrepare('0')
-    let updateBody: Record<string, unknown> | null = null
+    let updateBody = null as Record<string, unknown> | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as Record<string, unknown>
       return HttpResponse.json(updated)
@@ -311,7 +314,7 @@ describe('RropPayrollEditEmployee', () => {
 
   it('saves per-workweek breakdowns once every revealed cell is filled', async () => {
     server.use(handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepare('0'))))
-    let updateBody: Record<string, unknown> | null = null
+    let updateBody = null as Record<string, unknown> | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as Record<string, unknown>
       return HttpResponse.json(multiWorkweekPrepare('0'))
@@ -394,7 +397,7 @@ describe('preapproved time off', () => {
         { name: 'Holiday Hours', hours: '8' },
       ],
     }
-    let updateBody: Record<string, unknown> | null = null
+    let updateBody = null as Record<string, unknown> | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as Record<string, unknown>
       return HttpResponse.json({ ...prepare, employee_compensations: [preparedCompensation] })

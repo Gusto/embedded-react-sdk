@@ -10,6 +10,7 @@ import {
 } from './design/registry'
 import type { AppMode } from './useAppMode'
 import styles from './Sidebar.module.scss'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 function ChevronRightIcon({ className }: { className?: string }) {
   return (
@@ -175,11 +176,11 @@ function CategorySection({
                       const isActiveByPath = !!child.path && isUnder(pathname, child.path)
                       const isUnderDeeperSibling =
                         !!child.path &&
-                        item.children!.some(
+                        ensureRequired(item.children).some(
                           other =>
                             other !== child &&
                             !!other.path &&
-                            other.path.startsWith(`${child.path!}/`) &&
+                            other.path.startsWith(`${ensureRequired(child.path)}/`) &&
                             isUnder(pathname, other.path),
                         )
                       const isActive = isActiveByPath && !isUnderDeeperSibling
