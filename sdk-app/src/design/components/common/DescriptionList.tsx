@@ -2,6 +2,7 @@ import classNames from 'classnames'
 import type { ReactNode } from 'react'
 import styles from './DescriptionList.module.scss'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Prototype-local mirror of the SDK's DescriptionList with an optional per-row `action` slot
@@ -29,7 +30,7 @@ export function DescriptionList({ items, showSeparators = true, className }: Des
         <div
           key={index}
           className={classNames(styles.item, {
-            [styles.itemWithAction!]: item.action != null,
+            [ensureRequired(styles.itemWithAction)]: item.action != null,
           })}
         >
           <dt>

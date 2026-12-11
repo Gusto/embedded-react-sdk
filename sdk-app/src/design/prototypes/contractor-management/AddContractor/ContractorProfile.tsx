@@ -32,6 +32,7 @@ import {
   ContractorOnboardingStatus,
   ContractorSelfOnboardingStatuses,
 } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const ContractorProfileSchema = z.object({
   selfOnboarding: z.boolean(),
@@ -292,12 +293,12 @@ function Root({
       let newContractorId = existingContractor?.uuid
 
       if (existingContractor) {
-        const version = existingContractor.version!
+        const version = ensureRequired(existingContractor.version)
         const apiPayload = transformFormDataToUpdatePayload(payload, version)
 
         const updateResponse = await updateContractor({
           request: {
-            contractorUuid: newContractorId!,
+            contractorUuid: ensureRequired(newContractorId),
             contractorUpdateRequestBody: apiPayload,
           },
         })

@@ -16,6 +16,7 @@ import {
   mockTerminationRegularPayroll,
   mockTerminationPast,
 } from '@/test/mocks/apis/terminations'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('TerminationSummary', () => {
   const onEvent = vi.fn()
@@ -392,7 +393,7 @@ describe('TerminationSummary', () => {
       )
 
       expect(runPayrollCall).toBeDefined()
-      expect(runPayrollCall![1]).toEqual(
+      expect(requireDefined(runPayrollCall)[1]).toEqual(
         expect.objectContaining({
           payrollUuid: undefined,
         }),

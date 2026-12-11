@@ -17,6 +17,7 @@ import {
   handleCreateContractorBankAccount,
 } from '@/test/mocks/apis/contractor_payment_method'
 import { componentEvents } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const contractorFixture = {
   uuid: 'contractor-123',
@@ -123,7 +124,7 @@ describe('DashboardFlow', () => {
     await screen.findByRole('heading', { name: 'Ada Lovelace' })
     await screen.findByText('Address')
     const profileEditButton = screen.getByRole('button', { name: /^Edit basic details/ })
-    await user.click(profileEditButton!)
+    await user.click(requireDefined(profileEditButton))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
@@ -167,7 +168,7 @@ describe('DashboardFlow', () => {
 
     await screen.findByText('999 Kiera Stravenue')
     const addressEditButton = screen.getByRole('button', { name: 'Edit' })
-    await user.click(addressEditButton!)
+    await user.click(requireDefined(addressEditButton))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
@@ -304,7 +305,7 @@ describe('DashboardFlow', () => {
     await screen.findByRole('heading', { name: 'Ada Lovelace' })
     await screen.findByText('Address')
     const profileEditButton = screen.getByRole('button', { name: /^Edit basic details/ })
-    await user.click(profileEditButton!)
+    await user.click(requireDefined(profileEditButton))
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
     })

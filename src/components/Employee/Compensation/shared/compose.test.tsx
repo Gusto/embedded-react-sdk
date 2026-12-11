@@ -14,6 +14,7 @@ import {
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import { FlsaStatus, PAY_PERIODS } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('composeSubmitHandler([useJobForm, useCompensationForm])', () => {
   beforeEach(() => {
@@ -135,7 +136,7 @@ describe('composeSubmitHandler([useJobForm, useCompensationForm])', () => {
     expect(createJobResolver).toHaveBeenCalledTimes(1)
     expect(updateCompensationResolver).toHaveBeenCalledTimes(1)
     expect(createJobResolver.mock.invocationCallOrder[0]).toBeLessThan(
-      updateCompensationResolver.mock.invocationCallOrder[0]!,
+      requireDefined(updateCompensationResolver.mock.invocationCallOrder[0]),
     )
     expect(putCompensationBody).toMatchObject({
       version: 'comp-v1',

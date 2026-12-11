@@ -13,6 +13,7 @@ import {
   mockTaxPaymentWithLineItems,
 } from '@/test/mocks/apis/tax_payments'
 import { handleGetPayrolls, handleGetPayroll } from '@/test/mocks/apis/payrolls'
+import { requireDefined } from '@/test-utils/assertions'
 
 const enabledFlag = { unstableFeatures: { taxPayments: true } }
 
@@ -53,7 +54,7 @@ describe('TaxPaymentsFlow', () => {
   })
 
   it('requests a single sorted page of tax payments', async () => {
-    let listUrl: URL | null = null
+    let listUrl = null as URL | null
     const listResolver = vi.fn<HttpResponseResolver>(({ request }) => {
       listUrl = new URL(request.url)
       return HttpResponse.json([], { headers: { 'x-total-count': '0', 'x-total-pages': '1' } })
@@ -64,9 +65,9 @@ describe('TaxPaymentsFlow', () => {
 
     expect(await screen.findByText('No tax payments yet')).toBeInTheDocument()
     expect(listResolver).toHaveBeenCalledTimes(1)
-    expect(listUrl!.searchParams.get('per')).toBe('100')
-    expect(listUrl!.searchParams.get('sort_by')).toBe('due_date:desc')
-    expect(listUrl!.searchParams.get('page')).toBe('1')
+    expect(requireDefined(listUrl).searchParams.get('per')).toBe('100')
+    expect(requireDefined(listUrl).searchParams.get('sort_by')).toBe('due_date:desc')
+    expect(requireDefined(listUrl).searchParams.get('page')).toBe('1')
   })
 
   it('filters by search query', async () => {
@@ -180,7 +181,7 @@ describe('TaxPaymentsFlow', () => {
   // a 367-day maximum span and an end_date no more than 93 days out -- which produced a 422 that
   // took down the whole detail view.
   it('keeps the payroll lookup window inside the API limits for an annual tax period', async () => {
-    let payrollsUrl: URL | null = null
+    let payrollsUrl = null as URL | null
     server.use(
       handleGetTaxPayment(() =>
         HttpResponse.json({
@@ -204,8 +205,12 @@ describe('TaxPaymentsFlow', () => {
 
     expect(await screen.findByRole('heading', { name: 'Payment details' })).toBeInTheDocument()
 
-    const startDate = Date.parse(payrollsUrl!.searchParams.get('start_date')!)
-    const endDate = Date.parse(payrollsUrl!.searchParams.get('end_date')!)
+    const startDate = Date.parse(
+      requireDefined(requireDefined(payrollsUrl).searchParams.get('start_date')),
+    )
+    const endDate = Date.parse(
+      requireDefined(requireDefined(payrollsUrl).searchParams.get('end_date')),
+    )
     const dayMs = 86_400_000
 
     expect((endDate - startDate) / dayMs).toBeLessThanOrEqual(367)
@@ -213,7 +218,7 @@ describe('TaxPaymentsFlow', () => {
   })
 
   it('resolves every liability pay period from one windowed payroll lookup', async () => {
-    let payrollsUrl: URL | null = null
+    let payrollsUrl = null as URL | null
     const payrollsListResolver = vi.fn<HttpResponseResolver>(({ request }) => {
       payrollsUrl = new URL(request.url)
       return HttpResponse.json(payrollListResponse)
@@ -232,7 +237,7 @@ describe('TaxPaymentsFlow', () => {
     expect(payrollShowResolver).not.toHaveBeenCalled()
 
     // Window is the tax period (2026-09-01 – 2026-09-30) padded by 45 days on each end.
-    expect(payrollsUrl!.searchParams.get('start_date')).toBe('2026-07-18')
-    expect(payrollsUrl!.searchParams.get('end_date')).toBe('2026-11-14')
+    expect(requireDefined(payrollsUrl).searchParams.get('start_date')).toBe('2026-07-18')
+    expect(requireDefined(payrollsUrl).searchParams.get('end_date')).toBe('2026-11-14')
   })
 })

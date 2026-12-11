@@ -8,6 +8,7 @@ import { PayrollCategory } from '../payrollTypes'
 import { PayrollEditEmployee } from './PayrollEditEmployee'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { componentEvents } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockEmployee: Employee = {
   uuid: 'test-employee-uuid',
@@ -219,9 +220,8 @@ describe('PayrollEditEmployee', () => {
       expect(mockMutateAsync).toHaveBeenCalledTimes(1)
     })
 
-    const sentHourlyCompensation =
-      mockMutateAsync.mock.calls[0]![0].request.payrollUpdate.employeeCompensations[0]
-        .hourlyCompensations[0]
+    const sentHourlyCompensation = requireDefined(mockMutateAsync.mock.calls[0])[0].request
+      .payrollUpdate.employeeCompensations[0].hourlyCompensations[0]
     expect(sentHourlyCompensation).toMatchObject({
       name: 'Regular Hours',
       jobUuid: 'test-job-uuid',
@@ -278,8 +278,8 @@ describe('PayrollEditEmployee', () => {
       expect(mockMutateAsync).toHaveBeenCalledTimes(1)
     })
 
-    const sentCompensation =
-      mockMutateAsync.mock.calls[0]![0].request.payrollUpdate.employeeCompensations[0]
+    const sentCompensation = requireDefined(mockMutateAsync.mock.calls[0])[0].request.payrollUpdate
+      .employeeCompensations[0]
     expect(sentCompensation).toMatchObject({ employeeUuid: 'test-employee-uuid' })
   })
 })

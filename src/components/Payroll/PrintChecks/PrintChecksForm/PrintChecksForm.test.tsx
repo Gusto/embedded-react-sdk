@@ -13,6 +13,7 @@ import { server } from '@/test/mocks/server'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { printChecksEvents } from '@/shared/constants'
 import { FlowContext } from '@/components/Flow/useFlow'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('PrintChecksForm', () => {
   const onEvent = vi.fn()
@@ -130,8 +131,8 @@ describe('PrintChecksForm', () => {
     await waitFor(() => {
       expect(getDocumentResolver).toHaveBeenCalled()
     })
-    expect(generateResolver.mock.invocationCallOrder[0]!).toBeLessThan(
-      getDocumentResolver.mock.invocationCallOrder[0]!,
+    expect(requireDefined(generateResolver.mock.invocationCallOrder[0])).toBeLessThan(
+      requireDefined(getDocumentResolver.mock.invocationCallOrder[0]),
     )
   })
 

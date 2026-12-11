@@ -18,6 +18,7 @@ import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { getFixture } from '@/test/mocks/fixtures/getFixture'
 import { API_BASE_URL } from '@/test/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const companyPath = `${API_BASE_URL}/v1/companies/:company_id`
 const schedules = [
@@ -342,7 +343,7 @@ describe('employee pay schedule assignment', () => {
     ]) {
       const group = screen.getByRole('group', { name: label })
       await user.type(within(group).getByRole('spinbutton', { name: /month/i }), '01')
-      await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day!)
+      await user.type(within(group).getByRole('spinbutton', { name: /day/i }), requireDefined(day))
       await user.type(within(group).getByRole('spinbutton', { name: /year/i }), '2025')
     }
     await user.click(screen.getByRole('button', { name: /save/i }))

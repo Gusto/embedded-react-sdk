@@ -10,6 +10,7 @@ import { server } from '@/test/mocks/server'
 import { API_BASE_URL } from '@/test/constants'
 import { getFixture } from '@/test/mocks/fixtures/getFixture'
 import { handleGetWireInRequests, createWireInRequest } from '@/test/mocks/apis/wire_in_requests'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('PayrollLanding', () => {
   const defaultProps = {
@@ -173,7 +174,7 @@ describe('PayrollLanding', () => {
 
       // Click the menu button for the first payroll
       const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       // Click "View payroll receipt"
       await waitFor(() => {
@@ -203,7 +204,7 @@ describe('PayrollLanding', () => {
 
       // Click the menu button for the first payroll
       const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       // Click "View payroll summary"
       await waitFor(() => {
@@ -243,7 +244,7 @@ describe('PayrollLanding', () => {
 
       // Click menu and view receipt
       const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       await waitFor(() => {
         expect(screen.getByText('View payroll receipt')).toBeInTheDocument()

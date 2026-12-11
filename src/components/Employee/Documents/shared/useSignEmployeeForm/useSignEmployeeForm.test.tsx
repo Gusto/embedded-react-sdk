@@ -15,6 +15,7 @@ import {
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import { fieldsMetadataEntry } from '@/test/fieldsMetadata'
+import { requireDefined } from '@/test-utils/assertions'
 
 type ReadyResult = Extract<UseSignEmployeeFormResult, { isLoading: false }>
 
@@ -176,8 +177,8 @@ describe('useSignEmployeeForm', () => {
       expect(signRequestBody?.signature_text).toBe('John Doe')
       expect(signRequestBody?.agree).toBe(true)
       expect(signRequestBody).not.toHaveProperty('preparer')
-      expect(submitResult!).toBeDefined()
-      expect(submitResult!.mode).toBe('create')
+      expect(requireDefined(submitResult)).toBeDefined()
+      expect(requireDefined(submitResult).mode).toBe('create')
     })
 
     it('rejects submission when signature is empty', async () => {
@@ -305,9 +306,9 @@ describe('useSignEmployeeForm', () => {
       assertReady(readyResult)
 
       expect(readyResult.form.preparers).toBeDefined()
-      expect(readyResult.form.preparers!.count).toBe(0)
-      expect(readyResult.form.preparers!.canAdd).toBe(true)
-      expect(readyResult.form.preparers!.canRemove).toBe(false)
+      expect(requireDefined(readyResult.form.preparers).count).toBe(0)
+      expect(requireDefined(readyResult.form.preparers).canAdd).toBe(true)
+      expect(requireDefined(readyResult.form.preparers).canRemove).toBe(false)
     })
 
     it('does not expose preparer field groups when count is 0', async () => {
@@ -345,14 +346,14 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
 
       readyResult = result.current
       assertReady(readyResult)
 
-      expect(readyResult.form.preparers!.canAdd).toBe(true)
-      expect(readyResult.form.preparers!.canRemove).toBe(true)
+      expect(requireDefined(readyResult.form.preparers).canAdd).toBe(true)
+      expect(requireDefined(readyResult.form.preparers).canRemove).toBe(true)
       expect(readyResult.form.Fields.Preparer1).toBeDefined()
       const preparer1 = readyResult.form.Fields.Preparer1 as Record<string, unknown>
       expect(preparer1.FirstName).toBeDefined()
@@ -383,32 +384,36 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
 
       for (let i = 1; i < MAX_PREPARERS; i++) {
         readyResult = result.current as ReadyResult
-        readyResult.actions.addPreparer!()
+        requireDefined(readyResult.actions.addPreparer)()
       }
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(MAX_PREPARERS)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(
+          MAX_PREPARERS,
+        )
       })
 
       readyResult = result.current
       assertReady(readyResult)
 
-      expect(readyResult.form.preparers!.canAdd).toBe(false)
-      expect(readyResult.form.preparers!.canRemove).toBe(true)
+      expect(requireDefined(readyResult.form.preparers).canAdd).toBe(false)
+      expect(requireDefined(readyResult.form.preparers).canRemove).toBe(true)
       expect(readyResult.form.Fields.Preparer1).toBeDefined()
       expect(readyResult.form.Fields.Preparer2).toBeDefined()
       expect(readyResult.form.Fields.Preparer3).toBeDefined()
       expect(readyResult.form.Fields.Preparer4).toBeDefined()
 
-      readyResult.actions.addPreparer!()
+      requireDefined(readyResult.actions.addPreparer)()
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(MAX_PREPARERS)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(
+          MAX_PREPARERS,
+        )
       })
     })
 
@@ -428,12 +433,12 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
-      ;(result.current as ReadyResult).actions.addPreparer!()
+      requireDefined((result.current as ReadyResult).actions.addPreparer)()
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(2)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(2)
       })
 
       readyResult = result.current
@@ -441,10 +446,10 @@ describe('useSignEmployeeForm', () => {
 
       expect(readyResult.form.Fields.Preparer2).toBeDefined()
 
-      readyResult.actions.removePreparer!()
+      requireDefined(readyResult.actions.removePreparer)()
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
 
       readyResult = result.current
@@ -467,12 +472,12 @@ describe('useSignEmployeeForm', () => {
       const readyResult = result.current
       assertReady(readyResult)
 
-      expect(readyResult.form.preparers!.count).toBe(0)
+      expect(requireDefined(readyResult.form.preparers).count).toBe(0)
 
-      readyResult.actions.removePreparer!()
+      requireDefined(readyResult.actions.removePreparer)()
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(0)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(0)
       })
     })
 
@@ -517,7 +522,9 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBeGreaterThanOrEqual(1)
+        expect(
+          requireDefined((result.current as ReadyResult).form.preparers).count,
+        ).toBeGreaterThanOrEqual(1)
       })
 
       readyResult = result.current as ReadyResult
@@ -567,12 +574,12 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
-      ;(result.current as ReadyResult).actions.addPreparer!()
+      requireDefined((result.current as ReadyResult).actions.addPreparer)()
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(2)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(2)
       })
 
       readyResult = result.current as ReadyResult
@@ -629,7 +636,9 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBeGreaterThanOrEqual(1)
+        expect(
+          requireDefined((result.current as ReadyResult).form.preparers).count,
+        ).toBeGreaterThanOrEqual(1)
       })
 
       readyResult = result.current as ReadyResult
@@ -670,7 +679,9 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBeGreaterThanOrEqual(1)
+        expect(
+          requireDefined((result.current as ReadyResult).form.preparers).count,
+        ).toBeGreaterThanOrEqual(1)
       })
 
       readyResult = result.current as ReadyResult
@@ -712,7 +723,9 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBeGreaterThanOrEqual(1)
+        expect(
+          requireDefined((result.current as ReadyResult).form.preparers).count,
+        ).toBeGreaterThanOrEqual(1)
       })
 
       readyResult = result.current as ReadyResult
@@ -794,12 +807,12 @@ describe('useSignEmployeeForm', () => {
       const readyResult = result.current
       assertReady(readyResult)
 
-      expect(readyResult.form.preparers!.count).toBe(0)
+      expect(requireDefined(readyResult.form.preparers).count).toBe(0)
 
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
 
       expect((result.current as ReadyResult).form.Fields.Preparer1).toBeDefined()
@@ -821,19 +834,21 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
-      ;(result.current as ReadyResult).actions.addPreparer!()
+      requireDefined((result.current as ReadyResult).actions.addPreparer)()
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBeGreaterThanOrEqual(2)
+        expect(
+          requireDefined((result.current as ReadyResult).form.preparers).count,
+        ).toBeGreaterThanOrEqual(2)
       })
 
       readyResult = result.current as ReadyResult
       setFormValues(readyResult, { usedPreparer: 'no' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(0)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(0)
       })
 
       readyResult = result.current as ReadyResult
@@ -857,12 +872,12 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
-      ;(result.current as ReadyResult).actions.addPreparer!()
+      requireDefined((result.current as ReadyResult).actions.addPreparer)()
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(2)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(2)
       })
     })
 
@@ -882,7 +897,7 @@ describe('useSignEmployeeForm', () => {
       setFormValues(readyResult, { usedPreparer: 'yes' })
 
       await waitFor(() => {
-        expect((result.current as ReadyResult).form.preparers!.count).toBe(1)
+        expect(requireDefined((result.current as ReadyResult).form.preparers).count).toBe(1)
       })
 
       expect(

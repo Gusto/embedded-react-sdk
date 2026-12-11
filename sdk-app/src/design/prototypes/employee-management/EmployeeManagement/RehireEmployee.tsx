@@ -15,6 +15,7 @@ import {
 } from '../../../components/employee/management/RehireEmployeeForm/RehireEmployeeForm'
 import { BaseComponent } from '@/components/Base'
 import { Flex } from '@/components/Common'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 function flattenErrors(errors: EntityErrorObject[]): EntityErrorObject[] {
   const flat: EntityErrorObject[] = []
@@ -69,7 +70,7 @@ function RehireEmployeeContent() {
   const [generalError, setGeneralError] = useState<string | null>(null)
   const [effectiveDateError, setEffectiveDateError] = useState<string | null>(null)
 
-  const { data: employeeData } = useEmployeesGetSuspense({ employeeId: employeeId! })
+  const { data: employeeData } = useEmployeesGetSuspense({ employeeId: ensureRequired(employeeId) })
   const employee = employeeData.employeeShow
 
   const { data: locationsData } = useLocationsGetSuspense({ companyId: entities.companyId })
@@ -78,7 +79,7 @@ function RehireEmployeeContent() {
   )
 
   const { data: rehireData, isPending: isLoadingRehire } = useEmployeeEmploymentsGetRehire(
-    { employeeId: employeeId! },
+    { employeeId: ensureRequired(employeeId) },
     { throwOnError: () => false, retry: false },
   )
 
