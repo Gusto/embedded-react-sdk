@@ -11,7 +11,12 @@ import {
   handleDeletePayroll,
   handleSkipPayroll,
 } from './__fixtures__/payrollListMocks'
+import { handleGetPayroll } from '@/test/mocks/apis/payrolls'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
+import {
+  DEFAULT_POLL_DEADLINE_MS,
+  DEFAULT_POLL_INTERVAL_MS,
+} from '@/hooks/usePollingTask/usePollingTask'
 import { componentEvents } from '@/shared/constants'
 import { server } from '@/test/mocks/server'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
@@ -498,8 +503,11 @@ describe('PayrollList', () => {
       const user = userEvent.setup()
       const onEvent = vi.fn()
       let deletePath: string | null = null
+      let deleteAsync: string | null = null
       const deleteResolver = vi.fn<HttpResponseResolver>(({ request }) => {
-        deletePath = new URL(request.url).pathname
+        const url = new URL(request.url)
+        deletePath = url.pathname
+        deleteAsync = url.searchParams.get('async')
         return new HttpResponse(null, { status: 204 })
       })
       const bonusPayroll = createOffCyclePayroll('Bonus')
@@ -521,7 +529,114 @@ describe('PayrollList', () => {
       expect(deletePath).toBe(
         `/v1/companies/${defaultProps.companyId}/payrolls/${bonusPayroll.payroll_uuid}`,
       )
+      expect(deleteAsync).toBe('true')
       expect(await screen.findByText('Payroll cancelled')).toBeInTheDocument()
+    })
+
+    describe('when the delete is accepted for asynchronous processing', () => {
+      const notFound = () =>
+        HttpResponse.json(
+          { errors: [{ error_key: 'base', message: 'Not found' }] },
+          { status: 404 },
+        )
+
+      const setupAcceptedDelete = (
+        getPayrollResolver: HttpResponseResolver,
+        payrollsResolver?: HttpResponseResolver,
+      ) => {
+        const bonusPayroll = createOffCyclePayroll('Bonus')
+        const getPayrollSpy = vi.fn<HttpResponseResolver>(getPayrollResolver)
+        server.use(
+          ...buildPayrollListHandlers({ payrolls: [bonusPayroll], payrollsResolver }),
+          handleDeletePayroll(() => new HttpResponse(null, { status: 202 })),
+          handleGetPayroll(getPayrollSpy),
+        )
+        return { bonusPayroll, getPayrollSpy }
+      }
+
+      it('emits payroll/deleted only after the payroll can no longer be found', async () => {
+        const user = userEvent.setup()
+        const onEvent = vi.fn()
+        let payrollIsGone = false
+        const { bonusPayroll, getPayrollSpy } = setupAcceptedDelete(
+          () => {
+            payrollIsGone = true
+            return notFound()
+          },
+          () => HttpResponse.json(payrollIsGone ? [] : [createOffCyclePayroll('Bonus')]),
+        )
+
+        renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
+        await openDeleteDialog(user)
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
+            payrollId: bonusPayroll.payroll_uuid,
+            payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+          })
+        })
+        expect(getPayrollSpy).toHaveBeenCalledTimes(1)
+        expect(await screen.findByText('Payroll cancelled')).toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /payroll actions/i })).toBeNull()
+      })
+
+      it('reports the payroll as still processing, without a deleted event, when it never goes away', async () => {
+        vi.useFakeTimers({ shouldAdvanceTime: true })
+        try {
+          const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+          const onEvent = vi.fn()
+          const { getPayrollSpy } = setupAcceptedDelete(() =>
+            HttpResponse.json(createOffCyclePayroll('Bonus')),
+          )
+
+          renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
+          await openDeleteDialog(user)
+          await waitFor(() => {
+            expect(getPayrollSpy).toHaveBeenCalled()
+          })
+          expect(onEvent).not.toHaveBeenCalledWith(
+            componentEvents.PAYROLL_DELETED,
+            expect.anything(),
+          )
+
+          await vi.advanceTimersByTimeAsync(DEFAULT_POLL_DEADLINE_MS + DEFAULT_POLL_INTERVAL_MS)
+
+          expect(
+            await screen.findByText(
+              'This payroll is still being cancelled. Check back in a few minutes.',
+            ),
+          ).toBeInTheDocument()
+          expect(onEvent).not.toHaveBeenCalledWith(
+            componentEvents.PAYROLL_DELETED,
+            expect.anything(),
+          )
+        } finally {
+          vi.useRealTimers()
+        }
+      })
+
+      it('stops polling and surfaces an error when the session expires mid-poll', async () => {
+        const user = userEvent.setup()
+        const onEvent = vi.fn()
+        const { getPayrollSpy } = setupAcceptedDelete(() =>
+          HttpResponse.json(
+            { errors: [{ error_key: 'base', message: 'Unauthorized' }] },
+            { status: 401 },
+          ),
+        )
+
+        renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
+        await openDeleteDialog(user)
+
+        await waitFor(() => {
+          expect(getPayrollSpy).toHaveBeenCalledTimes(1)
+        })
+        expect(onEvent).not.toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, expect.anything())
+        expect(screen.queryByText('Payroll cancelled')).toBeNull()
+        expect(
+          await screen.findByText('There was a problem with your submission'),
+        ).toBeInTheDocument()
+      })
     })
 
     it('emits no deleted event when the delete request fails', async () => {

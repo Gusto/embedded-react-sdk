@@ -8962,6 +8962,8 @@ export namespace Translations {
     }
     /** @defaultValue `"Payroll cancelled"` */
     deleteSuccessAlert: string
+    /** @defaultValue `"This payroll is still being cancelled. Check back in a few minutes."` */
+    deleteTimedOutAlert: string
     type: {
       /** @defaultValue `"External"` */
       External: string
