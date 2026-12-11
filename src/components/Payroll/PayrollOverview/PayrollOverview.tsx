@@ -32,6 +32,7 @@ import { PayrollOverviewPresentation } from './PayrollOverviewPresentation'
 import { PayrollOverviewStatus } from './PayrollOverviewTypes'
 import styles from './PayrollOverview.module.scss'
 import { useSubmissionPoll, type PayrollShow } from './useSubmissionPoll'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { useCompanyPaymentSpeed } from '@/hooks/useCompanyPaymentSpeed'
 import {
   componentEvents,
@@ -203,14 +204,7 @@ const Root = ({
     () => ({
       companyId,
       payrollId,
-      include: [
-        'taxes',
-        'benefits',
-        'deductions',
-        'totals',
-        'payroll_taxes',
-        'payroll_status_meta',
-      ],
+      include: ['taxes', 'benefits', 'deductions', 'payroll_taxes', 'payroll_status_meta'],
       page: currentPage,
       per: itemsPerPage,
       sortBy: 'last_name',
@@ -433,7 +427,7 @@ const Root = ({
   const { data: bankAccountData } = useBankAccountsGetSuspense({
     companyId,
   })
-  const bankAccount = bankAccountData.companyBankAccounts?.[0]
+  const bankAccount = selectDefaultCompanyBankAccount(bankAccountData.companyBankAccounts)
 
   const { paymentSpeed } = useCompanyPaymentSpeed(companyId)
 
@@ -499,7 +493,7 @@ const Root = ({
     payrollData.payrollTaxes?.reduce(
       (acc, tax) => {
         if (!tax.name) return acc
-        const amount = tax.amount ?? 0
+        const amount = Number(tax.amount ?? 0)
         acc[tax.name] = {
           employee: (acc[tax.name]?.employee ?? 0) + (tax.employer ? 0 : amount),
           employer: (acc[tax.name]?.employer ?? 0) + (tax.employer ? amount : 0),

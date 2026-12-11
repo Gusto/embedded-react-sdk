@@ -3,6 +3,7 @@ import { Head } from './Head'
 import { AccountView } from './AccountView'
 import { BankAccountProvider } from './context'
 import { Actions } from './Actions'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import type { BaseComponentInterface } from '@/components/Base/Base'
 import { BaseComponent } from '@/components/Base/Base'
 import { useBase } from '@/components/Base/useBase'
@@ -32,9 +33,7 @@ function Root({
   useI18n('Company.BankAccount')
   const { onEvent } = useBase()
   const { data } = useBankAccountsGetSuspense({ companyId })
-  const companyBankAccountList = data.companyBankAccounts!
-  //Currently, we only support a single default bank account per company.
-  const bankAccount = companyBankAccountList.length > 0 ? companyBankAccountList[0]! : null
+  const bankAccount = selectDefaultCompanyBankAccount(data.companyBankAccounts) ?? null
   if (!bankAccount) {
     throw new Error('No bank account found for the company.')
   }

@@ -7,6 +7,7 @@ import {
 } from '../shared/bankAccountComponents'
 import { createBankAccountMachine } from '../shared/bankAccountMachine'
 import { BankAccountListContextual } from './BankAccountListContextual'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
 import { useComponentDictionary } from '@/i18n/I18n'
@@ -24,9 +25,7 @@ export interface BankAccountProps extends BaseComponentInterface<'Company.BankAc
 function BankAccountFlow({ companyId, onEvent, dictionary }: BankAccountProps) {
   useComponentDictionary('Company.BankAccount', dictionary)
   const { data } = useBankAccountsGetSuspense({ companyId })
-  const companyBankAccountList = data.companyBankAccounts!
-  //Currently, we only support a single default bank account per company.
-  const bankAccount = companyBankAccountList.length > 0 ? companyBankAccountList[0]! : null
+  const bankAccount = selectDefaultCompanyBankAccount(data.companyBankAccounts) ?? null
 
   const manageBankAccount = useMemo(
     () =>
@@ -50,7 +49,7 @@ function BankAccountFlow({ companyId, onEvent, dictionary }: BankAccountProps) {
  * Manages a company's bank account — adding, viewing, and verifying it.
  *
  * @remarks
- * Currently supports a single default bank account per company. When no bank account exists,
+ * Displays the company's default bank account. When no bank account exists,
  * the component renders the add-account form; once one is on file it renders the list view
  * with controls to change or verify the account via micro-deposits.
  *

@@ -5,6 +5,7 @@ import type { BankAccountContextInterface } from '../shared/bankAccountComponent
 import { BankAccountFormContextual } from '../shared/bankAccountComponents'
 import { createBankAccountMachine } from '../shared/bankAccountMachine'
 import { BankAccountManagementListContextual } from './BankAccountManagementComponents'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
@@ -22,10 +23,7 @@ export interface BankAccountEditScreenProps extends BaseComponentInterface<'Comp
 
 function BankAccountEditFlow({ companyId, onEvent }: BankAccountEditScreenProps) {
   const { data } = useBankAccountsGetSuspense({ companyId })
-  const companyBankAccountList = data.companyBankAccounts ?? []
-  // Gusto supports a single default company bank account, so this is one account rather
-  // than a list.
-  const bankAccount = companyBankAccountList.length > 0 ? companyBankAccountList[0] : null
+  const bankAccount = selectDefaultCompanyBankAccount(data.companyBankAccounts)
 
   const machine = useMemo(
     () =>

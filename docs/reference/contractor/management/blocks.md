@@ -913,7 +913,7 @@ Features:
 
 - **Success confirmation** — confirms the number of payments scheduled.
 - **Payment summary** — total amount, debit amount, debit account, debit date, and contractor pay date, plus a per-contractor breakdown.
-- **Debit account** — shows the company bank account used for the debit.
+- **Debit account** — shows the company's default bank account.
 - **Wire transfer confirmation** — when a wire is required, surfaces the wire-details confirmation workflow.
 
 <br />

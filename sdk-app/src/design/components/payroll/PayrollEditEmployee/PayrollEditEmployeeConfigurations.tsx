@@ -73,7 +73,6 @@ function buildHourly(
     name: 'Regular Hours',
     hours: '40.0',
     jobUuid: PRIMARY_JOB_UUID,
-    compensationMultiplier: 1,
     ...overrides,
   } as PayrollEmployeeCompensationsTypeHourlyCompensations
 }
@@ -113,8 +112,8 @@ const paySchedule = {
   frequency: 'Every other week',
   anchorPayDate: '2025-01-03',
   anchorEndOfPayPeriod: '2025-01-02',
-  day1: null,
-  day2: null,
+  firstPayPeriodPayDay: null,
+  secondPayPeriodPayDay: null,
   name: 'Bi-weekly',
 } as unknown as PayScheduleShow
 

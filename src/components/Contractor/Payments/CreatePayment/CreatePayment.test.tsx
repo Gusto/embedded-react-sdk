@@ -6,6 +6,8 @@ import { CreatePayment } from './CreatePayment'
 import { server } from '@/test/mocks/server'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { handleGetCompanyBankAccounts } from '@/test/mocks/apis/company_bank_accounts'
+import { getFixture } from '@/test/mocks/fixtures/getFixture'
 import { API_BASE_URL } from '@/test/constants'
 import { componentEvents } from '@/shared/constants'
 import { handleGetContractorsList } from '@/test/mocks/apis/contractors'
@@ -391,6 +393,20 @@ describe('CreatePayment', () => {
 
     it('previews only touched contractors and fires CONTRACTOR_PAYMENT_PREVIEW', async () => {
       const user = userEvent.setup()
+      const fixture = await getFixture('get-v1-companies-company_id-bank_accounts')
+      server.use(
+        handleGetCompanyBankAccounts(() =>
+          HttpResponse.json([
+            { ...fixture[0], default: false, hidden_account_number: 'XXXX1111' },
+            {
+              ...fixture[0],
+              uuid: 'default-bank',
+              default: true,
+              hidden_account_number: 'XXXX2222',
+            },
+          ]),
+        ),
+      )
 
       let previewBody: { contractor_payments?: Array<Record<string, unknown>> } | null = null
       const previewResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
@@ -429,6 +445,7 @@ describe('CreatePayment', () => {
       await waitFor(() => {
         expect(previewResolver).toHaveBeenCalledTimes(1)
       })
+      expect(await screen.findByText('XXXX2222')).toBeInTheDocument()
       expect(previewBody!.contractor_payments).toHaveLength(1)
       expect(previewBody!.contractor_payments![0]).toMatchObject({
         contractor_uuid: 'contractor-hourly',

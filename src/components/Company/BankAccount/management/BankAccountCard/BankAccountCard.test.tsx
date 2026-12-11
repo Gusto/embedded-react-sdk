@@ -17,6 +17,9 @@ const fixtureBankAccount = {
   hidden_account_number: 'XXXX4087',
   verification_status: 'verified',
   verification_type: 'bank_deposits',
+  reverse_wire_enabled: false,
+  funding_method_uuid: 'funding-method-1',
+  default: true,
   name: 'Employer Funding Account',
 }
 
@@ -58,6 +61,29 @@ describe('BankAccountCard', () => {
     expect(screen.getByText('Employer Funding Account')).toBeInTheDocument()
     expect(screen.getByText('XXXX4087')).toBeInTheDocument()
     expect(screen.getByText('851070439')).toBeInTheDocument()
+    expect(screen.getByText('Verified')).toBeInTheDocument()
+  })
+
+  it('displays the marked default account when it is second', async () => {
+    server.use(
+      handleGetCompanyBankAccounts(() =>
+        HttpResponse.json([
+          {
+            ...fixtureBankAccount,
+            default: false,
+            hidden_account_number: 'XXXX1111',
+            verification_status: 'awaiting_deposits',
+          },
+          { ...fixtureBankAccount, uuid: 'default-bank', hidden_account_number: 'XXXX2222' },
+        ]),
+      ),
+    )
+
+    renderWithProviders(<BankAccountCard companyId="company-123" onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    expect(await screen.findByText('XXXX2222')).toBeInTheDocument()
     expect(screen.getByText('Verified')).toBeInTheDocument()
   })
 
