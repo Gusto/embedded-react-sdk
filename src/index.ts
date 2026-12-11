@@ -614,8 +614,8 @@ export type {
   CustomTwicePerMonthFieldProps,
   AnchorPayDateFieldProps,
   AnchorEndOfPayPeriodFieldProps,
-  Day1FieldProps,
-  Day2FieldProps,
+  FirstPayPeriodPayDayFieldProps,
+  SecondPayPeriodPayDayFieldProps,
   WorkweekStartDayFieldProps,
 } from '@/components/Company/PaySchedule/shared/usePayScheduleForm'
 

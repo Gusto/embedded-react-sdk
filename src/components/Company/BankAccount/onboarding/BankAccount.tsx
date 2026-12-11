@@ -49,8 +49,7 @@ function BankAccountFlow({ companyId, onEvent, dictionary }: BankAccountProps) {
  * Manages a company's bank account — adding, viewing, and verifying it.
  *
  * @remarks
- * Displays the default bank account, falling back to the first account when no default is
- * marked. When no bank account exists,
+ * Displays the company's default bank account. When no bank account exists,
  * the component renders the add-account form; once one is on file it renders the list view
  * with controls to change or verify the account via micro-deposits.
  *

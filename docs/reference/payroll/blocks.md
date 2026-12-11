@@ -126,7 +126,6 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | --- | --- |
 | GET | [`/v1/companies/:companyId/pay_periods/unprocessed_termination_pay_periods`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-unprocessed_termination_pay_periods) |
 | POST | [`/v1/companies/:companyId/payrolls`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-companies-company_id-payrolls) |
-| GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls-payroll_id) |
 
 ***
 

@@ -80,7 +80,9 @@ const basePayrollData: PayrollShow = {
   employeeCompensations: [],
 }
 
-let mockPayrollData = { ...basePayrollData }
+let mockPayrollData: Omit<PayrollShow, 'payrollTaxes'> & {
+  payrollTaxes?: Array<{ name?: string; employer?: boolean; amount?: string | number }>
+} = { ...basePayrollData }
 let mockIsFetching = false
 let mockIsError = false
 let mockError: Error | null = null
@@ -588,14 +590,42 @@ describe('PayrollOverview tax totals', () => {
     mockRefetchError = null
   })
 
+  it.each([
+    { format: 'legacy numeric', first: 30, second: 5 },
+    { format: 'December decimal string', first: '30.00', second: '5.00' },
+  ])('sums multiple $format tax rows before formatting', async ({ first, second }) => {
+    const user = userEvent.setup()
+    mockPayrollData = {
+      ...basePayrollData,
+      payrollTaxes: [
+        { name: 'Social Security', employer: false, amount: first },
+        { name: 'Social Security', employer: false, amount: second },
+        { name: 'Social Security', employer: true, amount: first },
+        { name: 'Social Security', employer: true, amount: second },
+      ],
+    }
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+    await user.click(await screen.findByRole('tab', { name: /Taxed and debited/i }))
+
+    const table = screen.getByRole('grid', { name: 'Taxes breakdown' })
+    const row = within(table).getByRole('row', { name: 'Social Security' })
+    expect(
+      within(row)
+        .getAllByRole('gridcell')
+        .map(cell => cell.textContent),
+    ).toEqual(['$35.00', '$35.00'])
+  })
+
   it('derives the per-tax breakdown from the payrollTaxes aggregate, not the paginated compensations', async () => {
     const user = userEvent.setup()
     mockPayrollData = {
       ...basePayrollData,
       // Payroll-level aggregate (full payroll) — the source of truth.
       payrollTaxes: [
-        { name: 'Social Security', employer: false, amount: 100 },
-        { name: 'Social Security', employer: true, amount: 100 },
+        { name: 'Social Security', employer: false, amount: '100.00' },
+        { name: 'Social Security', employer: true, amount: '100.00' },
       ],
       // The single loaded page sums to a different (smaller) number; if the table read
       // from here instead of the aggregate, it would show $1.00 and be wrong.
@@ -1106,6 +1136,20 @@ describe('PayrollOverview cancel action', () => {
       expect.objectContaining({
         payrollId: 'payroll-uuid',
         include: expect.arrayContaining(['payroll_taxes', 'payroll_status_meta']),
+      }),
+    )
+  })
+
+  it('requests exactly the includes the payroll show operation supports', async () => {
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+
+    await screen.findByRole('button', { name: 'View payroll receipt' })
+
+    expect(mockPayrollsGetRequest).toHaveBeenCalledWith(
+      expect.objectContaining({
+        include: ['taxes', 'benefits', 'deductions', 'payroll_taxes', 'payroll_status_meta'],
       }),
     )
   })

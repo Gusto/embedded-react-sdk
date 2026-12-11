@@ -24,7 +24,6 @@ const mockEmployeeCompensations: PayrollEmployeeCompensationsType[] = [
         flsaStatus: 'Nonexempt',
         jobUuid: 'job-1',
         amount: '880.0',
-        compensationMultiplier: 1.0,
       },
     ],
     paidTimeOff: [
@@ -449,6 +448,36 @@ describe('PayrollConfigurationPresentation', () => {
       screen.queryByText(/To pay your employees with direct deposit by/),
     ).not.toBeInTheDocument()
   })
+
+  it.each([
+    { regularRateOfPay: true, expectedPay: '$999.99' },
+    { regularRateOfPay: false, expectedPay: '$1,100.00' },
+  ])(
+    'preserves the pay source with regularRateOfPay=$regularRateOfPay',
+    async ({ regularRateOfPay, expectedPay }) => {
+      const compensation: PayrollEmployeeCompensationsType = {
+        employeeUuid: 'emp-1',
+        grossPay: '999.99',
+        hourlyCompensations: [
+          { name: 'REGULAR HOURS', hours: '40', jobUuid: 'job-1' },
+          { name: 'overtime', hours: '4', jobUuid: 'job-1' },
+          { name: 'Double overtime', hours: '2', jobUuid: 'job-1' },
+        ],
+      }
+      renderWithProviders(
+        <PayrollConfigurationPresentation
+          {...defaultProps}
+          employeeCompensations={[compensation]}
+        />,
+        { features: { regularRateOfPay } },
+      )
+
+      const table = await screen.findByRole('grid', { name: 'Employee compensations' })
+      const row = within(table).getByRole('row', { name: /John Doe/i })
+      expect(getCellByColumnHeader(table, row, 'Hours')).toHaveTextContent('46.0')
+      expect(getCellByColumnHeader(table, row, 'Total pay')).toHaveTextContent(expectedPay)
+    },
+  )
 
   it('includes reimbursements in the estimated Total pay column when regularRateOfPay is opted out', async () => {
     const compensationWithReimbursement: PayrollEmployeeCompensationsType = {

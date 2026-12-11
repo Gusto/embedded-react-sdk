@@ -208,14 +208,7 @@ const Root = ({
     () => ({
       companyId,
       payrollId,
-      include: [
-        'taxes',
-        'benefits',
-        'deductions',
-        'totals',
-        'payroll_taxes',
-        'payroll_status_meta',
-      ],
+      include: ['taxes', 'benefits', 'deductions', 'payroll_taxes', 'payroll_status_meta'],
       page: currentPage,
       per: itemsPerPage,
       sortBy: 'last_name',
@@ -507,7 +500,7 @@ const Root = ({
     payrollData.payrollTaxes?.reduce(
       (acc, tax) => {
         if (!tax.name) return acc
-        const amount = tax.amount ?? 0
+        const amount = Number(tax.amount ?? 0)
         acc[tax.name] = {
           employee: (acc[tax.name]?.employee ?? 0) + (tax.employer ? 0 : amount),
           employer: (acc[tax.name]?.employer ?? 0) + (tax.employer ? amount : 0),

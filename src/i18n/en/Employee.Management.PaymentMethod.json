@@ -17,10 +17,5 @@
   "hamburgerTitle": "Bank account actions",
   "paymentMethodLabel": "Payment method",
   "directDepositLabel": "Direct Deposit",
-  "checkLabel": "Check",
-  "alerts": {
-    "bankAccountAdded": "Bank account successfully added.",
-    "bankAccountDeleted": "Bank account successfully deleted.",
-    "splitUpdated": "Split payment successfully updated."
-  }
+  "checkLabel": "Check"
 }

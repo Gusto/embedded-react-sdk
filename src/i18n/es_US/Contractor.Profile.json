@@ -38,6 +38,10 @@
       "label": "Fecha de inicio"
     },
     "wageType": {
+      "fixedDescription": "Pague un monto fijo en cada período de pago.",
+      "fixedLabel": "Fijo",
+      "hourlyDescription": "Pague según las horas trabajadas.",
+      "hourlyLabel": "Por hora",
       "label": "Tipo de salario"
     }
   },

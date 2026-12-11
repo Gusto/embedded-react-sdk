@@ -72,8 +72,7 @@ Manages a company's bank account — adding, viewing, and verifying it.
 
 ### Remarks
 
-Displays the default bank account, falling back to the first account when no default is
-marked. When no bank account exists,
+Displays the company's default bank account. When no bank account exists,
 the component renders the add-account form; once one is on file it renders the list view
 with controls to change or verify the account via micro-deposits.
 
@@ -543,11 +542,12 @@ Standalone building block used internally by the orchestrated `Locations` compon
 
 Props for the [LocationsList](#locationslist) component.
 
-| Property | Type | Description |
-| ------ | ------ | ------ |
-| `companyId` | `string` | The associated company identifier. |
-| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
-| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyLocations`](../../Translations/index.md#companylocations)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| Property | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `companyId` | `string` | | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyLocations`](../../Translations/index.md#companylocations)\>\> | | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| `showContinueButton?` | `boolean` | `true` | Controls visibility of the Continue button below the list. When `false`, hides the Continue button and leaves only the add action. Use this when the list is a resting screen with nothing to continue to, rather than one step in a setup flow. |
 
 _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
 
@@ -559,7 +559,7 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | ----- | ----------- | ---- |
 | `company/location/add` | A user chose to add a new location | — |
 | `company/location/edit` | A user chose to edit a specific location | `{ uuid: string }` |
-| `company/location/done` | The user chose to proceed to the next step | — |
+| `company/location/done` | The user chose to proceed to the next step. Not raised when `showContinueButton` is `false` | — |
 
 <br />
 
@@ -715,6 +715,16 @@ _Inherits `children`, `className`, `FallbackComponent`, `LoaderComponent` from [
 | `company/forms/sign/signForm` | Fired when a form is successfully signed | Response from the sign company form API request |
 | `company/forms/sign/back` | Fired when the user navigates back from the signature form | — |
 | `company/forms/sign/done` | Fired when the form signing process is complete | — |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/forms/:formId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-form) |
+| GET | [`/v1/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-form-pdf) |
+| PUT | [`/v1/forms/:formId/sign`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-company-form-sign) |
 
 ***
 
@@ -1026,7 +1036,7 @@ available via the API, the corresponding values are overwritten.
 
 ### PayScheduleDefaultFields
 
-> **PayScheduleDefaultFields** = \{ \[K in keyof Pick\<PayScheduleFormData, "anchorPayDate" \| "anchorEndOfPayPeriod" \| "day1" \| "day2" \| "customName" \| "frequency" \| "workweekStartDay"\>\]: NonNullable\<PayScheduleFormData\[K\]\> \}
+> **PayScheduleDefaultFields** = \{ \[K in keyof Pick\<PayScheduleFormData, "anchorPayDate" \| "anchorEndOfPayPeriod" \| "firstPayPeriodPayDay" \| "secondPayPeriodPayDay" \| "firstPayPeriodEndDay" \| "secondPayPeriodEndDay" \| "customName" \| "frequency" \| "workweekStartDay"\>\]: NonNullable\<PayScheduleFormData\[K\]\> \}
 
 The full set of fields that may be pre-filled on the [PaySchedule](#payschedule) create form.
 

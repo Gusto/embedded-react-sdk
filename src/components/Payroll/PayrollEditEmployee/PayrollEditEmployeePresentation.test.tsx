@@ -84,7 +84,6 @@ const mockEmployeeCompensation: PayrollEmployeeCompensationsType = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-1',
       amount: '1000.0',
-      compensationMultiplier: 1.0,
     },
     {
       name: 'Overtime',
@@ -92,7 +91,6 @@ const mockEmployeeCompensation: PayrollEmployeeCompensationsType = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-1',
       amount: '187.5',
-      compensationMultiplier: 1.5,
     },
     {
       name: 'Regular Hours',
@@ -100,7 +98,6 @@ const mockEmployeeCompensation: PayrollEmployeeCompensationsType = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-2',
       amount: '600.0',
-      compensationMultiplier: 1.0,
     },
   ],
   fixedCompensations: [
@@ -150,7 +147,6 @@ const expectedUpdatedCompensation = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-1',
       amount: '1000.0',
-      compensationMultiplier: 1.0,
     },
     {
       name: 'Overtime',
@@ -158,7 +154,6 @@ const expectedUpdatedCompensation = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-1',
       amount: '187.5',
-      compensationMultiplier: 1.5,
     },
     {
       name: 'Regular Hours',
@@ -166,7 +161,6 @@ const expectedUpdatedCompensation = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'job-2',
       amount: '600.0',
-      compensationMultiplier: 1.0,
     },
   ],
   fixedCompensations: [
@@ -484,7 +478,6 @@ describe('PayrollEditEmployeePresentation', () => {
             hours: '42',
             jobUuid: 'job-1',
             amount: '1000.0',
-            compensationMultiplier: 1.0,
           }),
         ]),
       }),
@@ -1871,89 +1864,70 @@ describe('PayrollEditEmployeePresentation', () => {
   })
 
   describe('Off-Cycle Reimbursements', () => {
-    const offCycleEmployeeCompensation: PayrollEmployeeCompensationsType = {
-      employeeUuid: 'emp-1',
-      hourlyCompensations: [],
-      fixedCompensations: [
-        { name: 'Bonus', amount: '0.00', jobUuid: 'job-1' },
-        { name: 'Reimbursement', amount: '75.50', jobUuid: 'job-1' },
-      ],
-      paidTimeOff: [],
-      paymentMethod: 'Direct Deposit',
-      version: 'v1',
-    }
-
     const offCycleProps = {
       ...defaultProps,
-      employeeCompensation: offCycleEmployeeCompensation,
       payrollCategory: PayrollCategory.Bonus,
-      fixedCompensationTypes: [{ name: 'Bonus' }, { name: 'Reimbursement' }],
+      fixedCompensationTypes: [{ name: 'Bonus' }],
+      employeeCompensation: {
+        ...mockEmployeeCompensation,
+        fixedCompensations: [{ name: 'Bonus', amount: '0.00', jobUuid: 'job-1' }],
+        reimbursements: [
+          { uuid: 'reimb-1', description: 'Travel expenses', amount: '75.50', recurring: false },
+        ],
+      },
     }
 
-    it('renders a single Reimbursement input pre-filled from fixed_compensations on off-cycle', async () => {
+    it('renders array-only reimbursements with the existing itemized controls', async () => {
       renderWithProviders(<PayrollEditEmployeePresentation {...offCycleProps} />)
-
-      const reimbursementInput = await screen.findByLabelText(/^Reimbursement\b/)
-      expect(reimbursementInput).toHaveValue(75.5)
+      expect(await screen.findByText('Travel expenses')).toBeInTheDocument()
+      expect(screen.getByText('$75.50')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Add one-time reimbursement' })).toBeInTheDocument()
     })
 
-    it('does not render the itemized Add link on off-cycle', async () => {
-      renderWithProviders(<PayrollEditEmployeePresentation {...offCycleProps} />)
-
-      await screen.findByLabelText(/^Reimbursement\b/)
-      expect(
-        screen.queryByRole('button', { name: 'Add one-time reimbursement' }),
-      ).not.toBeInTheDocument()
-    })
-
-    it('defaults the single field to 0.00 when no Reimbursement entry exists yet', async () => {
-      const propsWithoutReimbursement = {
-        ...offCycleProps,
-        employeeCompensation: {
-          ...offCycleEmployeeCompensation,
-          fixedCompensations: [{ name: 'Bonus', amount: '0.00', jobUuid: 'job-1' }],
-        },
-      }
-
-      renderWithProviders(<PayrollEditEmployeePresentation {...propsWithoutReimbursement} />)
-
-      const reimbursementInput = await screen.findByLabelText(/^Reimbursement\b/)
-      expect(reimbursementInput).toHaveValue(0)
-    })
-
-    it('submits the updated Reimbursement in fixed_compensations on off-cycle', async () => {
+    it('adds a reimbursement and zeroes an existing removed row without a legacy fixed entry', async () => {
       const onSave = vi.fn()
       const user = userEvent.setup()
       renderWithProviders(<PayrollEditEmployeePresentation {...offCycleProps} onSave={onSave} />)
-
-      const reimbursementInput = await screen.findByLabelText(/^Reimbursement\b/)
-      await user.clear(reimbursementInput)
-      await user.type(reimbursementInput, '125')
-
+      await user.click(await screen.findByRole('button', { name: /Remove Travel expenses/i }))
+      await user.click(screen.getByRole('button', { name: 'Add one-time reimbursement' }))
+      await user.type(await screen.findByLabelText(/Description/i), 'Office supplies')
+      await user.type(screen.getByLabelText('Amount'), '125')
+      await user.click(screen.getByRole('button', { name: 'Save reimbursement' }))
+      expect(await screen.findByText('$125.00')).toBeInTheDocument()
       await user.click(screen.getByRole('button', { name: 'Save' }))
-
-      const savedCompensation = onSave.mock.calls[0]![0] as PayrollEmployeeCompensationsType
-      expect(savedCompensation.fixedCompensations).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            name: 'Reimbursement',
-            amount: '125',
-            jobUuid: 'job-1',
-          }),
-        ]),
+      expect(onSave).toHaveBeenCalledWith(
+        expect.objectContaining({
+          fixedCompensations: [{ name: 'Bonus', amount: '0.00', jobUuid: 'job-1' }],
+          reimbursements: [
+            expect.objectContaining({
+              uuid: 'reimb-1',
+              description: 'Travel expenses',
+              amount: '0',
+            }),
+            expect.objectContaining({ description: 'Office supplies', amount: '125.00' }),
+          ],
+        }),
       )
-      expect(savedCompensation.reimbursements).toEqual([])
     })
 
-    it('hides the reimbursement section entirely when withReimbursements is false on off-cycle', async () => {
+    it('preserves array values when reimbursement controls are hidden', async () => {
+      const user = userEvent.setup()
+      const onSave = vi.fn()
       renderWithProviders(
-        <PayrollEditEmployeePresentation {...offCycleProps} withReimbursements={false} />,
+        <PayrollEditEmployeePresentation
+          {...offCycleProps}
+          withReimbursements={false}
+          onSave={onSave}
+        />,
       )
-
-      await waitFor(() => {
-        expect(screen.queryByRole('heading', { name: 'Reimbursements' })).not.toBeInTheDocument()
-      })
-      expect(screen.queryByLabelText('Reimbursement')).not.toBeInTheDocument()
+      await screen.findByRole('heading', { name: /Edit payroll/ })
+      expect(screen.queryByRole('heading', { name: 'Reimbursements' })).toBeNull()
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+      expect(onSave).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reimbursements: [expect.objectContaining({ uuid: 'reimb-1', amount: '75.50' })],
+        }),
+      )
     })
   })
 })
