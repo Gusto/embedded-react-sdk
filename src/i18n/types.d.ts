@@ -7335,6 +7335,8 @@ export namespace Translations {
   /** Translation keys for the `Employee.PaymentMethod` i18n namespace. */
   export interface EmployeePaymentMethod {
     /** @defaultValue `"Account number"` */
+    accountNumberColumn: string
+    /** @defaultValue `"Account number"` */
     accountNumberLabel: string
     /** @defaultValue `"Account type"` */
     accountTypeColumn: string

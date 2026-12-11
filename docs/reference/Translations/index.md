@@ -4811,6 +4811,7 @@ Translation keys for the `Employee.PaymentMethod` i18n namespace.
 
 | Property | Default value |
 | ------ | ------ |
+| <a id="property-employeepaymentmethodaccountnumbercolumn"></a> `accountNumberColumn` | `"Account number"` |
 | <a id="property-employeepaymentmethodaccountnumberlabel"></a> `accountNumberLabel` | `"Account number"` |
 | <a id="property-employeepaymentmethodaccounttypechecking"></a> `accountTypeChecking` | `"Checking"` |
 | <a id="property-employeepaymentmethodaccounttypecolumn"></a> `accountTypeColumn` | `"Account type"` |
