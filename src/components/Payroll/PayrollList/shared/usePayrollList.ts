@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { keepPreviousData } from '@tanstack/react-query'
 import { usePayrollsList } from '@gusto/embedded-api/react-query/payrollsList'
 import { usePaySchedulesGetAll } from '@gusto/embedded-api/react-query/paySchedulesGetAll'
@@ -73,6 +73,21 @@ export interface PayrollListActionResult {
 }
 
 /**
+ * Outcome of deleting a payroll with {@link UsePayrollListReady.actions | `actions.onDelete`}.
+ *
+ * @public
+ */
+export interface PayrollListDeleteResult extends PayrollListActionResult {
+  /**
+   * `'deleted'` once the payroll can no longer be read from the API. `'delete-requested'` when
+   * the API accepted the delete but the payroll was still readable when polling stopped, or the
+   * host unmounted first. A requested delete will still complete, but the payroll may appear in
+   * API responses for a short time.
+   */
+  status: 'deleted' | 'delete-requested'
+}
+
+/**
  * Ready state of {@link usePayrollList}.
  *
  * @public
@@ -117,13 +132,19 @@ export interface UsePayrollListReady extends BaseHookReady<
      */
     onSkip: (payrollId: string) => Promise<HookSubmitResult<PayrollListActionResult> | undefined>
     /**
-     * Deletes a cancellable off-cycle payroll. Resolves to the result once the payroll is
-     * confirmed deleted, or `undefined` when the payroll is not on the current page, another
-     * delete is in progress, the request or its follow-up check failed (read
-     * `errorHandling.errors`), or the payroll still existed after polling (see
-     * `status.deletionTimedOut`).
+     * Deletes a cancellable off-cycle payroll. The API deletes asynchronously: once it accepts the
+     * request, the payroll will be deleted.
+     *
+     * Resolves with `status: 'deleted'` once deletion is confirmed, meaning the payroll no longer
+     * appears in API responses. Resolves with `status: 'delete-requested'` if the API accepted the
+     * request but the payroll still existed when polling stopped (see `status.deletionTimedOut`)
+     * or the host unmounted first. The payroll will still be deleted, but may appear in API
+     * responses for a short time.
+     *
+     * Resolves to `undefined` when the payroll is not on the current page, another delete is in
+     * progress, or the request or its follow-up check failed (read `errorHandling.errors`).
      */
-    onDelete: (payrollId: string) => Promise<HookSubmitResult<PayrollListActionResult> | undefined>
+    onDelete: (payrollId: string) => Promise<HookSubmitResult<PayrollListDeleteResult> | undefined>
   }
 }
 
@@ -200,11 +221,18 @@ export function usePayrollList({ companyId }: UsePayrollListProps): UsePayrollLi
   // ANTI-PATTERN: awaiting a polling task through a Promise. Normally track whether the task is
   // running in state, and let the `usePollingTask` callbacks update that state or call functions.
   // This bridge exists only so `onDelete` keeps resolving once the payroll is gone, preserving this
-  // hook's public contract and its `baseSubmitHandler` error path.
+  // hook's public contract and its `baseSubmitHandler` error path. The unmount cleanup below settles
+  // it too, because `usePollingTask` stops calling back once unmounted.
   const deletionSettleRef = useRef<{
     resolve: (outcome: 'deleted' | 'timedOut') => void
     reject: (error: unknown) => void
   } | null>(null)
+
+  useEffect(() => {
+    return () => {
+      deletionSettleRef.current?.resolve('timedOut')
+    }
+  }, [])
 
   const dateRangeFilter = useDateRangeFilter({
     initialStartDate: getDefaultStartDate(),
@@ -292,11 +320,12 @@ export function usePayrollList({ companyId }: UsePayrollListProps): UsePayrollLi
     const payroll = payrolls.find(item => item.payrollUuid === payrollId)
     if (!payroll || deletingPayrollId !== null) return undefined
 
-    let result: HookSubmitResult<PayrollListActionResult> | undefined
+    let result: HookSubmitResult<PayrollListDeleteResult> | undefined
     setDeletingPayrollId(payrollId)
     setDeletionTimedOut(false)
     try {
       await baseSubmitHandler(payroll, async target => {
+        let status: PayrollListDeleteResult['status'] = 'deleted'
         const response = await deleteMutation.mutateAsync({
           request: { companyId, payrollId, async: true },
         })
@@ -307,12 +336,13 @@ export function usePayrollList({ companyId }: UsePayrollListProps): UsePayrollLi
           })
           if (outcome === 'timedOut') {
             setDeletionTimedOut(true)
-            return
+            status = 'delete-requested'
+          } else {
+            // The mutation's automatic invalidation ran at the 202, while the payroll still existed.
+            await payrollsQuery.refetch()
           }
-          // The mutation's automatic invalidation ran at the 202, while the payroll still existed.
-          await payrollsQuery.refetch()
         }
-        result = { mode: 'update', data: { payrollId, payroll: target } }
+        result = { mode: 'update', data: { payrollId, payroll: target, status } }
       })
     } finally {
       setDeletingPayrollId(null)

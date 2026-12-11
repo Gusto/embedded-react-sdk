@@ -524,6 +524,7 @@ describe('PayrollList', () => {
         expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
           payrollId: bonusPayroll.payroll_uuid,
           payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+          status: 'deleted',
         })
       })
       expect(deletePath).toBe(
@@ -573,6 +574,7 @@ describe('PayrollList', () => {
           expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
             payrollId: bonusPayroll.payroll_uuid,
             payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+            status: 'deleted',
           })
         })
         expect(getPayrollSpy).toHaveBeenCalledTimes(1)
@@ -580,12 +582,12 @@ describe('PayrollList', () => {
         expect(screen.queryByRole('button', { name: /payroll actions/i })).toBeNull()
       })
 
-      it('reports the payroll as still processing, without a deleted event, when it never goes away', async () => {
+      it('reports the payroll as still processing and emits payroll/deleted as delete-requested when it never goes away', async () => {
         vi.useFakeTimers({ shouldAdvanceTime: true })
         try {
           const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
           const onEvent = vi.fn()
-          const { getPayrollSpy } = setupAcceptedDelete(() =>
+          const { bonusPayroll, getPayrollSpy } = setupAcceptedDelete(() =>
             HttpResponse.json(createOffCyclePayroll('Bonus')),
           )
 
@@ -606,13 +608,40 @@ describe('PayrollList', () => {
               'This payroll is still being cancelled. Check back in a few minutes.',
             ),
           ).toBeInTheDocument()
-          expect(onEvent).not.toHaveBeenCalledWith(
-            componentEvents.PAYROLL_DELETED,
-            expect.anything(),
-          )
+          expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
+            payrollId: bonusPayroll.payroll_uuid,
+            payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+            status: 'delete-requested',
+          })
+          expect(screen.queryByText('Payroll cancelled')).toBeNull()
         } finally {
           vi.useRealTimers()
         }
+      })
+
+      it('emits payroll/deleted as delete-requested when the list unmounts before the payroll is gone', async () => {
+        const user = userEvent.setup()
+        const onEvent = vi.fn()
+        const { bonusPayroll, getPayrollSpy } = setupAcceptedDelete(() =>
+          HttpResponse.json(createOffCyclePayroll('Bonus')),
+        )
+
+        const { unmount } = renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
+        await openDeleteDialog(user)
+        await waitFor(() => {
+          expect(getPayrollSpy).toHaveBeenCalled()
+        })
+        expect(onEvent).not.toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, expect.anything())
+
+        unmount()
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
+            payrollId: bonusPayroll.payroll_uuid,
+            payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+            status: 'delete-requested',
+          })
+        })
       })
 
       it('stops polling and surfaces an error when the session expires mid-poll', async () => {

@@ -780,6 +780,7 @@ export type {
   UsePayrollListResult,
   UsePayrollListReady,
   PayrollListActionResult,
+  PayrollListDeleteResult,
 } from '@/components/Payroll/PayrollList/shared/usePayrollList'
 export type {
   UseDateRangeFilterResult,

@@ -210,7 +210,7 @@ describe('usePayrollList headless contract', () => {
     expect(deletePath).toBe(`/v1/companies/${companyId}/payrolls/payroll-off-cycle-bonus`)
     expect(deleteResult).toMatchObject({
       mode: 'update',
-      data: { payrollId: 'payroll-off-cycle-bonus' },
+      data: { payrollId: 'payroll-off-cycle-bonus', status: 'deleted' },
     })
     expect((result.current as UsePayrollListReady).status.deletingPayrollId).toBeNull()
   })

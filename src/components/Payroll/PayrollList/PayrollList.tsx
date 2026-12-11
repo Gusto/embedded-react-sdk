@@ -151,7 +151,7 @@ function Root({
     const result = await payrollList.actions.onDelete(payrollUuid)
     if (!result) return
 
-    setShowDeleteSuccessAlert(true)
+    if (result.data.status === 'deleted') setShowDeleteSuccessAlert(true)
     onEvent(componentEvents.PAYROLL_DELETED, result.data)
   }
 
