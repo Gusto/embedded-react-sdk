@@ -35,7 +35,7 @@ export type UseCompanyPaySchedulesSummaryResult =
  * Read-only data hook for the company Pay schedules management card. Wraps
  * `usePaySchedulesGetAll` and `usePaySchedulesGetAssignments`, returning the
  * company's active schedules alongside the assignment mode that determines how
- * employees map onto them. Mutations live in `CompanyManagement.PaySchedule`.
+ * employees map onto them. Mutations live in `CompanyManagement.PayScheduleFlow`.
  *
  * @remarks
  * Inactive schedules (those with no employees assigned) are left out, so the

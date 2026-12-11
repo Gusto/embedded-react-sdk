@@ -116,22 +116,13 @@ export const W9_FIELD_API_KEYS = {
 /** A pass-through W-9 field name (one with a single backing API key). */
 type PassThroughFieldName = keyof typeof W9_FIELD_API_KEYS
 
-/** API field keys whose values are sensitive and arrive masked when on file. */
-const SENSITIVE_FIELD_KEYS = new Set(['ssn', 'ein'])
-
-/** Whether a value is a server-side mask (e.g. `XXX-XX-1111`) rather than real input. */
-function isMaskedValue(value: string | null | undefined): boolean {
-  return typeof value === 'string' && /[X•*]/.test(value)
+/** Whether an SSN/EIN field has an on-file ID rather than the inapplicable sentinel. */
+function hasRedactedValue(field: DocumentField | undefined): boolean {
+  return Boolean(field?.maskedValue)
 }
 
-/** Whether a document field carries a redacted (masked) sensitive value. */
-function hasRedactedValue(field: DocumentField | undefined): boolean {
-  if (!field) return false
-  const isSensitive =
-    SENSITIVE_FIELD_KEYS.has(field.key ?? '') ||
-    field.dataType === 'ssn' ||
-    field.dataType === 'ein'
-  return isSensitive && isMaskedValue(field.value)
+function maskedPlaceholder(field: DocumentField | undefined): string | undefined {
+  return field?.maskedValue ?? undefined
 }
 
 function indexFields(document: Document): Map<string, DocumentField> {
@@ -162,9 +153,9 @@ export function isW9Document(document: Document): boolean {
  * @internal
  */
 export interface W9RedactionState {
-  /** Whether the API returned a masked SSN value. */
+  /** Whether a sensitive SSN is already on file. */
   ssnRedacted: boolean
-  /** Whether the API returned a masked EIN value. */
+  /** Whether a sensitive EIN is already on file. */
   einRedacted: boolean
   /** The masked SSN to surface as a placeholder, when redacted. */
   ssnPlaceholder?: string
@@ -188,8 +179,8 @@ export function getRedactionState(document: Document): W9RedactionState {
   return {
     ssnRedacted,
     einRedacted,
-    ssnPlaceholder: ssnRedacted ? (ssnField?.value ?? undefined) : undefined,
-    einPlaceholder: einRedacted ? (einField?.value ?? undefined) : undefined,
+    ssnPlaceholder: ssnRedacted ? maskedPlaceholder(ssnField) : undefined,
+    einPlaceholder: einRedacted ? maskedPlaceholder(einField) : undefined,
   }
 }
 

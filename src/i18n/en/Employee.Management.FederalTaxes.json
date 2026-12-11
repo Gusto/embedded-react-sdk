@@ -37,8 +37,5 @@
     "federalTwoJobs": "Please select an option"
   },
   "saveCta": "Save",
-  "cancelCta": "Cancel",
-  "alerts": {
-    "federalTaxesUpdated": "Federal tax settings successfully updated."
-  }
+  "cancelCta": "Cancel"
 }
