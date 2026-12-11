@@ -72,7 +72,7 @@ Manages a company's bank account — adding, viewing, and verifying it.
 
 ### Remarks
 
-Currently supports a single default bank account per company. When no bank account exists,
+Displays the company's default bank account. When no bank account exists,
 the component renders the add-account form; once one is on file it renders the list view
 with controls to change or verify the account via micro-deposits.
 

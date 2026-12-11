@@ -32,6 +32,7 @@ import { PayrollOverviewPresentation } from './PayrollOverviewPresentation'
 import { PayrollOverviewStatus } from './PayrollOverviewTypes'
 import styles from './PayrollOverview.module.scss'
 import { useSubmissionPoll, type PayrollShow } from './useSubmissionPoll'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { useCompanyPaymentSpeed } from '@/hooks/useCompanyPaymentSpeed'
 import {
   componentEvents,
@@ -426,7 +427,7 @@ const Root = ({
   const { data: bankAccountData } = useBankAccountsGetSuspense({
     companyId,
   })
-  const bankAccount = bankAccountData.companyBankAccounts?.[0]
+  const bankAccount = selectDefaultCompanyBankAccount(bankAccountData.companyBankAccounts)
 
   const { paymentSpeed } = useCompanyPaymentSpeed(companyId)
 

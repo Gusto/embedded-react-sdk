@@ -153,7 +153,12 @@ vi.mock('@gusto/embedded-api/react-query/payrollsCancel', () => ({
 
 vi.mock('@gusto/embedded-api/react-query/bankAccountsGet', () => ({
   useBankAccountsGetSuspense: () => ({
-    data: { companyBankAccounts: [{ hiddenAccountNumber: '****1234' }] },
+    data: {
+      companyBankAccounts: [
+        { uuid: 'other-bank', hiddenAccountNumber: '****9999', default: false },
+        { uuid: 'default-bank', hiddenAccountNumber: '****1234', default: true },
+      ],
+    },
   }),
 }))
 
@@ -221,6 +226,13 @@ describe('PayrollOverview polling', () => {
   afterEach(() => {
     mockWireInRequestStatus = undefined
     vi.useRealTimers()
+  })
+
+  it('displays the default debit account when it is second in the response', async () => {
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+    expect(await screen.findByText('****1234')).toBeInTheDocument()
   })
 
   it('uses the expected off-cycle pay date in the wire confirmation', async () => {
