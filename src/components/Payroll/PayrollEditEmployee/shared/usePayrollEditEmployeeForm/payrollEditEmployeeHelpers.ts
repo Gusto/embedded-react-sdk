@@ -168,17 +168,20 @@ export function hasExistingOvertimeHours(
 }
 
 /**
- * Whether a line's `breakdowns` exactly cover every workweek in `workweeks`
- * (each workweek has a breakdown entry matching both its start and end date).
+ * Whether a line carries `breakdowns` and every one of them lines up with a
+ * workweek in `workweeks` (matching both its start and end date). Workweeks
+ * without a breakdown are allowed: the API omits zero-value workweeks from a
+ * calculated payroll, so a line split as 30/30/0 comes back with only two
+ * breakdowns.
  */
 function lineBreakdownsMatchWorkweeks(
   breakdowns: Array<{ startDate?: RFCDate; endDate?: RFCDate }> | undefined,
   workweeks: NormalizedWorkweek[],
 ): boolean {
   if (!breakdowns || breakdowns.length === 0) return false
-  return workweeks.every(workweek =>
-    breakdowns.some(
-      breakdown =>
+  return breakdowns.every(breakdown =>
+    workweeks.some(
+      workweek =>
         breakdown.startDate?.toString() === workweek.startDate &&
         breakdown.endDate?.toString() === workweek.endDate,
     ),
@@ -187,8 +190,8 @@ function lineBreakdownsMatchWorkweeks(
 
 /**
  * Whether any of the employee's hourly-compensation lines already carries a
- * real, per-workweek `breakdowns` array that exactly tiles the current pay
- * period's workweeks.
+ * real, per-workweek `breakdowns` array that lines up with the current pay
+ * period's workweeks (some workweeks may be missing, never misaligned).
  *
  * @remarks
  * Used alongside {@link hasExistingOvertimeHours} to default the single
@@ -200,7 +203,7 @@ function lineBreakdownsMatchWorkweeks(
  *
  * @param hourlyCompensations - The prepared compensation's hourly lines.
  * @param workweeks - Normalized workweeks for the pay period.
- * @returns `true` when at least one hourly line's breakdowns cover every workweek.
+ * @returns `true` when at least one hourly line's breakdowns all line up with workweeks.
  * @internal
  */
 export function hasBreakdownsMatchingWorkweeks(
@@ -230,8 +233,7 @@ function formatAmountInput(value: string | null | undefined): string {
  * fill in, not a pre-filled `0` — and a pre-filled `0` would also count as a
  * filled cell, tripping the per-row "fill every workweek" check for a line the
  * user never actually touched. Only used for total-seeded cells, never for real
- * per-week breakdown values (a genuine `0` breakdown must survive to keep a
- * matched split's tiling intact).
+ * per-week breakdown values (a genuine `0` breakdown must survive as `0`).
  */
 function formatSeededTotal(value: string | null | undefined): string {
   const formatted = formatAmountInput(value)
@@ -248,6 +250,8 @@ function formatSeededTotal(value: string | null | undefined): string {
  *   {@link createPayrollEditEmployeeSchema}).
  * - Split, breakdowns match ({@link hasBreakdownsMatchingWorkweeks} true for
  *   this line): one key per workweek, each seeded from its real breakdown value.
+ *   A workweek with no breakdown is left blank rather than assumed to be zero,
+ *   so the user must fill it in (enforced by the schema's per-row check).
  * - Split, no matching breakdowns: one key per workweek, with only the first
  *   seeded (from the total) and the rest left blank — never auto-distributed,
  *   so the user must fill them in (enforced by the schema's per-row check).
