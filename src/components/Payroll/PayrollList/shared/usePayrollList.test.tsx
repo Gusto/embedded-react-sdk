@@ -58,6 +58,7 @@ describe('usePayrollList headless contract', () => {
       hasUnprocessedTransitions: false,
       skippingPayrollId: null,
       deletingPayrollId: null,
+      deletionTimedOut: false,
     })
     expect(ready.pagination.currentPage).toBe(1)
   })
