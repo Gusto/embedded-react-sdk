@@ -188,6 +188,17 @@ describe('OffCycleCreation', () => {
     const cellFor = (cells: HTMLElement[], day: string) =>
       cells.find(cell => cell.textContent.trim() === day)
 
+    const typeDate = async (
+      user: ReturnType<typeof userEvent.setup>,
+      groupName: string,
+      [month, day, year]: [string, string, string],
+    ) => {
+      const group = screen.getByRole('group', { name: groupName })
+      await user.type(within(group).getByRole('spinbutton', { name: /month/i }), month)
+      await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day)
+      await user.type(within(group).getByRole('spinbutton', { name: /year/i }), year)
+    }
+
     it('disables dates before the ACH lead time', async () => {
       const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
       renderComponent()
@@ -235,16 +246,9 @@ describe('OffCycleCreation', () => {
       )
       await user.click(includeAll)
 
-      const typeDate = async (groupName: string, month: string, day: string, year: string) => {
-        const group = screen.getByRole('group', { name: groupName })
-        await user.type(within(group).getByRole('spinbutton', { name: /month/i }), month)
-        await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day)
-        await user.type(within(group).getByRole('spinbutton', { name: /year/i }), year)
-      }
-
-      await typeDate('Start date', '11', '09', '2026')
-      await typeDate('End date', '11', '22', '2026')
-      await typeDate('Payment date', '11', '26', '2026')
+      await typeDate(user, 'Start date', ['11', '09', '2026'])
+      await typeDate(user, 'End date', ['11', '22', '2026'])
+      await typeDate(user, 'Payment date', ['11', '26', '2026'])
 
       await user.click(screen.getByRole('button', { name: /continue/i }))
 
@@ -256,6 +260,82 @@ describe('OffCycleCreation', () => {
         ).toBeInTheDocument()
       })
       expect(mockCreateOffCyclePayroll).not.toHaveBeenCalled()
+    })
+
+    it('disables weekends and bank holidays for a check-only payroll', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const checkOnly = await waitFor(() =>
+        screen.getByRole('checkbox', { name: /check-only payroll/i }),
+      )
+      await user.click(checkOnly)
+
+      const cells = await openPaymentDateCalendar(user)
+
+      // Sat Sep 5, Labor Day Mon Sep 7, then Tue Sep 8.
+      expect(cellFor(cells, '5')).toHaveAttribute('aria-disabled', 'true')
+      expect(cellFor(cells, '7')).toHaveAttribute('aria-disabled', 'true')
+      expect(cellFor(cells, '8')).not.toHaveAttribute('aria-disabled')
+    })
+
+    it('keeps weekends selectable for a direct deposit payroll', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const cells = await openPaymentDateCalendar(user)
+
+      expect(cellFor(cells, '5')).not.toHaveAttribute('aria-disabled')
+    })
+
+    it('does not submit a typed check-only payment date that falls on a bank holiday', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const includeAll = await waitFor(() =>
+        screen.getByRole('switch', { name: /include all employees/i }),
+      )
+      await user.click(includeAll)
+      await user.click(screen.getByRole('checkbox', { name: /check-only payroll/i }))
+
+      await typeDate(user, 'Start date', ['08', '17', '2026'])
+      await typeDate(user, 'End date', ['08', '30', '2026'])
+      await typeDate(user, 'Payment date', ['09', '07', '2026'])
+
+      await user.click(screen.getByRole('button', { name: /continue/i }))
+
+      await waitFor(() => {
+        expect(
+          screen.getByText(
+            "Payment date for a check-only payroll can't be on a weekend or bank holiday",
+          ),
+        ).toBeInTheDocument()
+      })
+      expect(mockCreateOffCyclePayroll).not.toHaveBeenCalled()
+    })
+
+    it('clears the business day error when check-only is turned off', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const checkOnly = await waitFor(() =>
+        screen.getByRole('checkbox', { name: /check-only payroll/i }),
+      )
+      await user.click(checkOnly)
+      await typeDate(user, 'Payment date', ['09', '07', '2026'])
+      await user.click(screen.getByRole('button', { name: /continue/i }))
+
+      const businessDayError =
+        "Payment date for a check-only payroll can't be on a weekend or bank holiday"
+      await waitFor(() => {
+        expect(screen.getByText(businessDayError)).toBeInTheDocument()
+      })
+
+      await user.click(checkOnly)
+
+      await waitFor(() => {
+        expect(screen.queryByText(businessDayError)).toBeNull()
+      })
     })
   })
 

@@ -268,7 +268,8 @@
       color: var(--g-colorPrimaryContent);
     }
 
-    &[data-disabled] {
+    &[data-disabled],
+    &[data-unavailable] {
       cursor: default;
       display: block;
       opacity: 0.5;
