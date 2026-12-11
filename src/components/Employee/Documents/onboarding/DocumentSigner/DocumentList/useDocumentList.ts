@@ -6,6 +6,10 @@ type DocumentListContextType = {
   hasSignedAllForms: boolean
   handleContinue: () => void
   handleRequestFormToSign: (form: Form) => void
+  handleViewForm: (formUuid: string) => void
+  viewingFormUuid: string | null
+  viewFormError: boolean
+  dismissViewFormError: () => void
   documentListError: Error | null
   formToSign?: Form
 }

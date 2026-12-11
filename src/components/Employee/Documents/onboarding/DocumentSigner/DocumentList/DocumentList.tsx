@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import { useEmployeeFormsListSuspense } from '@gusto/embedded-api/react-query/employeeFormsList'
+import { useGustoEmbeddedContext } from '@gusto/embedded-api/react-query/_context'
+import { employeeFormsGetPdf } from '@gusto/embedded-api/funcs/employeeFormsGetPdf'
 import { type Form } from '@gusto/embedded-api/models/components/form'
 import { Head } from './Head'
 import { List } from './List'
@@ -9,6 +12,9 @@ import { useBase } from '@/components/Base/useBase'
 import { useI18n, useComponentDictionary } from '@/i18n'
 import { componentEvents } from '@/shared/constants'
 import { Flex } from '@/components/Common'
+import { useObservability } from '@/contexts/ObservabilityProvider/useObservability'
+import { normalizeToSDKError } from '@/types/sdkError'
+import { openLinkInNewTab } from '@/helpers/openLinkInNewTab'
 
 /**
  * Props for {@link DocumentList}.
@@ -52,7 +58,11 @@ export function DocumentList(props: DocumentListProps) {
 function Root({ employeeId, className, children, dictionary }: DocumentListProps) {
   useComponentDictionary('Employee.DocumentSigner', dictionary)
   useI18n('Employee.DocumentSigner')
-  const { onEvent } = useBase()
+  const { onEvent, componentName } = useBase()
+  const gustoEmbedded = useGustoEmbeddedContext()
+  const { observability } = useObservability()
+  const [viewingFormUuid, setViewingFormUuid] = useState<string | null>(null)
+  const [viewFormError, setViewFormError] = useState(false)
 
   const { data, error: documentListError } = useEmployeeFormsListSuspense({ employeeId })
   const employeeForms = data.forms!
@@ -68,6 +78,41 @@ function Root({ employeeId, className, children, dictionary }: DocumentListProps
     onEvent(componentEvents.EMPLOYEE_FORMS_DONE)
   }
 
+  const handleViewForm = async (formUuid: string) => {
+    setViewFormError(false)
+    setViewingFormUuid(formUuid)
+    try {
+      const result = await employeeFormsGetPdf(gustoEmbedded, { employeeId, formId: formUuid })
+      if (!result.ok) {
+        reportUnlessApiError(result.error)
+        setViewFormError(true)
+        return
+      }
+      const documentUrl = result.value.formPdf?.documentUrl
+      if (!documentUrl || !openLinkInNewTab(documentUrl)) {
+        setViewFormError(true)
+      }
+    } catch (err) {
+      reportUnlessApiError(err)
+      setViewFormError(true)
+    } finally {
+      setViewingFormUuid(null)
+    }
+  }
+
+  function reportUnlessApiError(err: unknown) {
+    const sdkError = normalizeToSDKError(err)
+    // An `api_error` reached the server and is already visible via request logs; anything
+    // else (network failure, client-side validation, unexpected exception) never did.
+    if (sdkError.category !== 'api_error') {
+      observability?.onError?.({ ...sdkError, timestamp: Date.now(), componentName })
+    }
+  }
+
+  const dismissViewFormError = () => {
+    setViewFormError(false)
+  }
+
   return (
     <section className={className}>
       <DocumentListProvider
@@ -76,6 +121,10 @@ function Root({ employeeId, className, children, dictionary }: DocumentListProps
           hasSignedAllForms,
           handleContinue,
           handleRequestFormToSign,
+          handleViewForm: formUuid => void handleViewForm(formUuid),
+          viewingFormUuid,
+          viewFormError,
+          dismissViewFormError,
           documentListError,
         }}
       >
