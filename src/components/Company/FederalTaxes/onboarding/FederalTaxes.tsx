@@ -23,6 +23,7 @@ import { useBase } from '@/components/Base/useBase'
 import { Flex } from '@/components/Common'
 import { companyEvents } from '@/shared/constants'
 import { useComponentDictionary } from '@/i18n'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for the {@link FederalTaxes} component.
@@ -66,7 +67,7 @@ function Root({ companyId, children, className, defaultValues, dictionary }: Fed
   const { onEvent, baseSubmitHandler } = useBase()
 
   const { data } = useFederalTaxDetailsGetSuspense({ companyId })
-  const federalTaxDetails = data.federalTaxDetails!
+  const federalTaxDetails = ensureRequired(data.federalTaxDetails)
 
   const { mutateAsync: updateFederalTaxDetails, isPending } = useFederalTaxDetailsUpdateMutation()
 

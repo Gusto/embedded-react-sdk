@@ -127,10 +127,19 @@ const PayrollEditEmployeeFormSchema = z.object({
 /** @internal */
 export type PayrollEditEmployeeFormValues = z.infer<typeof PayrollEditEmployeeFormSchema>
 
+type NamedPaidTimeOff = PayrollEmployeeCompensationsTypePaidTimeOff & { name: string }
+
+const getNamedPaidTimeOff = (
+  employeeCompensation: PayrollEmployeeCompensationsType | undefined,
+): NamedPaidTimeOff[] =>
+  (employeeCompensation?.paidTimeOff || []).flatMap(entry =>
+    entry.name ? [{ ...entry, name: entry.name }] : [],
+  )
+
 const buildCompensationFromFormData = (
   formData: PayrollEditEmployeeFormValues,
   employeeCompensation: PayrollEmployeeCompensationsType | undefined,
-  timeOff: PayrollEmployeeCompensationsTypePaidTimeOff[],
+  timeOff: NamedPaidTimeOff[],
   primaryJobUuid?: string,
   payrollCategory: PayrollCategory = PayrollCategory.Regular,
 ): PayrollEmployeeCompensationsType => {
@@ -160,18 +169,18 @@ const buildCompensationFromFormData = (
 
     if (isDismissal) {
       const finalPayout =
-        formData.finalPayoutCompensations[timeOffEntry.name!] ??
+        formData.finalPayoutCompensations[timeOffEntry.name] ??
         timeOffEntry.finalPayoutUnusedHoursInput
       return {
         ...timeOffEntry,
-        hours: formData.timeOffCompensations[timeOffEntry.name!] || '0',
+        hours: formData.timeOffCompensations[timeOffEntry.name] || '0',
         ...(finalPayout != null ? { finalPayoutUnusedHoursInput: finalPayout || '0' } : {}),
       }
     }
 
     return {
       ...timeOffWithoutPayout,
-      hours: formData.timeOffCompensations[timeOffEntry.name!] || '0',
+      hours: formData.timeOffCompensations[timeOffEntry.name] || '0',
     }
   })
 
@@ -279,7 +288,7 @@ export const PayrollEditEmployeePresentation = ({
     }
   })
 
-  const timeOff = (employeeCompensation?.paidTimeOff || []).filter(entry => entry.name)
+  const timeOff = getNamedPaidTimeOff(employeeCompensation)
 
   const additionalEarnings = getAdditionalEarningsCompensations({
     flsaStatus: primaryJob?.compensations?.[0]?.flsaStatus,
@@ -380,12 +389,12 @@ export const PayrollEditEmployeePresentation = ({
       hourlyJobs.forEach(hourlyJob => {
         HOURS_COMPENSATION_NAMES.forEach(compensationName => {
           const matchingCompensation = findMatchingCompensation(hourlyJob.uuid, compensationName)
-          if (matchingCompensation) {
-            if (!hourlyCompensations[hourlyJob.uuid]) {
-              hourlyCompensations[hourlyJob.uuid] = {}
-            }
-            hourlyCompensations[hourlyJob.uuid]![matchingCompensation.name!] =
-              matchingCompensation.hours ? parseFloat(matchingCompensation.hours).toString() : ''
+          if (matchingCompensation?.name) {
+            const jobCompensations = hourlyCompensations[hourlyJob.uuid] ?? {}
+            jobCompensations[matchingCompensation.name] = matchingCompensation.hours
+              ? parseFloat(matchingCompensation.hours).toString()
+              : ''
+            hourlyCompensations[hourlyJob.uuid] = jobCompensations
           }
         })
       })
@@ -397,7 +406,7 @@ export const PayrollEditEmployeePresentation = ({
       const timeOffCompensations: PayrollEditEmployeeFormValues['timeOffCompensations'] = {}
 
       timeOff.forEach(timeOffCompensation => {
-        timeOffCompensations[timeOffCompensation.name!] = timeOffCompensation.hours
+        timeOffCompensations[timeOffCompensation.name] = timeOffCompensation.hours
           ? parseFloat(timeOffCompensation.hours).toString()
           : ''
       })
@@ -409,7 +418,7 @@ export const PayrollEditEmployeePresentation = ({
       const finalPayoutCompensations: PayrollEditEmployeeFormValues['finalPayoutCompensations'] = {}
 
       timeOff.forEach(timeOffCompensation => {
-        finalPayoutCompensations[timeOffCompensation.name!] =
+        finalPayoutCompensations[timeOffCompensation.name] =
           timeOffCompensation.finalPayoutUnusedHoursInput ?? '0'
       })
 
@@ -420,7 +429,9 @@ export const PayrollEditEmployeePresentation = ({
       const fixedCompensations: PayrollEditEmployeeFormValues['fixedCompensations'] = {}
 
       additionalEarnings.forEach(fixedComp => {
-        fixedCompensations[fixedComp.name!] = fixedComp.amount ?? ''
+        if (fixedComp.name) {
+          fixedCompensations[fixedComp.name] = fixedComp.amount ?? ''
+        }
       })
 
       if (showLegacyReimbursementField) {
@@ -587,7 +598,7 @@ export const PayrollEditEmployeePresentation = ({
       const updatedCompensation = buildCompensationFromFormData(
         formDataWithDefaults,
         employeeCompensation,
-        (employeeCompensation?.paidTimeOff || []).filter(entry => entry.name),
+        getNamedPaidTimeOff(employeeCompensation),
         primaryJob?.uuid,
         payrollCategory,
       )

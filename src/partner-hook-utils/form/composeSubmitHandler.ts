@@ -119,13 +119,13 @@ function focusFirstInvalidAcrossForms(results: FormValidationResult[]): void {
     }
   }
 
-  if (candidates.length > 0) {
-    candidates.sort((a, b) => {
-      const ar = a.element.getBoundingClientRect()
-      const br = b.element.getBoundingClientRect()
-      return ar.top - br.top || ar.left - br.left
-    })
-    const winner = candidates[0]!
+  candidates.sort((a, b) => {
+    const ar = a.element.getBoundingClientRect()
+    const br = b.element.getBoundingClientRect()
+    return ar.top - br.top || ar.left - br.left
+  })
+  const winner = candidates[0]
+  if (winner) {
     // Focus the DOM element directly. Bypasses react-hook-form's `setFocus`,
     // which depends on `_fields[name]._f.ref` and isn't reliably populated
     // when fields are rendered through libraries like react-aria-components.

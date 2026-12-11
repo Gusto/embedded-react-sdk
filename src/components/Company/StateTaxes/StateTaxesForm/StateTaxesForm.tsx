@@ -23,6 +23,7 @@ import { Form as HtmlForm } from '@/components/Common/Form'
 import { componentEvents } from '@/shared/constants'
 import { useBase } from '@/components/Base'
 import { SDKInternalError } from '@/types/sdkError'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link StateTaxesForm}.
@@ -81,7 +82,7 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
   const { onEvent, baseSubmitHandler } = useBase()
   const { t } = useTranslation('Company.StateTaxes', { keyPrefix: 'form' })
   const { data } = useTaxRequirementsGetSuspense({ companyUuid: companyId, state })
-  const stateTaxRequirements = data.taxRequirementsState!
+  const stateTaxRequirements = ensureRequired(data.taxRequirementsState)
 
   const { mutateAsync: updateStateTax, isPending: isPendingUpdate } =
     useTaxRequirementsUpdateStateMutation()
@@ -152,12 +153,9 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
     let applied = false
     valueErrors.forEach(({ requirementKey, message }) => {
       const requirementIndex = preparedRequirements.findIndex(req => req.key === requirementKey)
-      if (requirementIndex === -1) return
-      const fieldKey = getUniqueRhfKey(
-        preparedRequirements[requirementIndex]!,
-        requirementIndex,
-        preparedRequirements,
-      )
+      const requirement = preparedRequirements[requirementIndex]
+      if (!requirement) return
+      const fieldKey = getUniqueRhfKey(requirement, requirementIndex, preparedRequirements)
       methods.setError(`${requirementSetPath}.${fieldKey}`, { type: 'server', message })
       applied = true
     })
@@ -230,7 +228,7 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
             invalidSetErrors.length > 0
               ? 'errors.invalidRequirementSet'
               : 'errors.incompleteRequirementSet',
-            { section: sections, state: reportedSetErrors[0]!.state ?? state },
+            { section: sections, state: reportedSetErrors[0]?.state ?? state },
           ),
           'api_error',
         )

@@ -560,13 +560,15 @@ export function createPayrollEditEmployeeFields({
       ),
     }))
 
-  const timeOffRows = (employeeCompensation?.paidTimeOff ?? []).filter(entry => entry.name)
+  const timeOffRows = (employeeCompensation?.paidTimeOff ?? []).flatMap(entry =>
+    entry.name ? [{ ...entry, name: entry.name }] : [],
+  )
   const timeOff: TimeOffEntry[] = timeOffRows.map(entry => ({
-    key: `timeOff:${entry.name!}`,
-    name: entry.name!,
-    Field: createNumberField(`timeOff.${entry.name!}`, errorMessages),
+    key: `timeOff:${entry.name}`,
+    name: entry.name,
+    Field: createNumberField(`timeOff.${entry.name}`, errorMessages),
     // Seeded from the initial entered hours; the hook recomputes it live.
-    remaining: computeTimeOffRemaining(timeOffAccrualByName.get(entry.name!), entry.hours),
+    remaining: computeTimeOffRemaining(timeOffAccrualByName.get(entry.name), entry.hours),
     approvedRequestHours: Number(entry.approvedRequestHours || 0),
   }))
 
@@ -574,9 +576,9 @@ export function createPayrollEditEmployeeFields({
   const finalPayout =
     payrollCategory === PayrollCategory.Dismissal
       ? timeOffRows.map(entry => ({
-          key: `finalPayout:${entry.name!}`,
-          name: entry.name!,
-          Field: createNumberField(`finalPayout.${entry.name!}`, errorMessages),
+          key: `finalPayout:${entry.name}`,
+          name: entry.name,
+          Field: createNumberField(`finalPayout.${entry.name}`, errorMessages),
           remaining: null,
         }))
       : undefined

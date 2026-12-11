@@ -18,6 +18,7 @@ import {
   EXCLUDED_ADDITIONAL_EARNINGS,
   FlsaStatus,
 } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /** One fixed-compensation line off the prepared compensation. */
 type FixedCompensationEntry = NonNullable<
@@ -587,7 +588,9 @@ export function buildPayrollUpdateEmployeeCompensation(
     originals: Map<string, string>,
   ) => {
     const single = weekMap[workweeks[0]?.startDate ?? '']
-    return hasValue(single) ? single! : (originals.get(`${jobUuid}|${name}`) ?? '0')
+    return single !== undefined && hasValue(single)
+      ? single
+      : (originals.get(`${jobUuid}|${name}`) ?? '0')
   }
 
   const hourlyCompensations = Object.entries(formData.hours).flatMap(([jobUuid, names]) =>
@@ -604,7 +607,7 @@ export function buildPayrollUpdateEmployeeCompensation(
           breakdowns: workweeks.map(workweek => ({
             startDate: new RFCDate(workweek.startDate),
             endDate: new RFCDate(workweek.endDate),
-            hours: weekMap[workweek.startDate]!,
+            hours: ensureRequired(weekMap[workweek.startDate]),
           })),
         },
       ]
@@ -628,7 +631,7 @@ export function buildPayrollUpdateEmployeeCompensation(
             breakdowns: workweeks.map(workweek => ({
               startDate: new RFCDate(workweek.startDate),
               endDate: new RFCDate(workweek.endDate),
-              amount: weekMap[workweek.startDate]!,
+              amount: ensureRequired(weekMap[workweek.startDate]),
             })),
           },
         ]

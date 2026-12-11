@@ -23,6 +23,7 @@ import { componentEvents } from '@/shared/constants'
 import { useComponentDictionary, useI18n } from '@/i18n'
 import { firstLastName } from '@/helpers/formattedStrings'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link TerminateEmployee}.
@@ -125,11 +126,13 @@ const Root = ({ employeeId, companyId, dictionary, className }: TerminateEmploye
 
   // If employee is already terminated, redirect to summary with existing termination data
   // Don't pass payrollOption to avoid showing the success alert
-  if (employee?.terminated && terminationsData.terminations?.[0]) {
+  const existingTermination = terminationsData.terminations?.[0]
+
+  if (employee?.terminated && existingTermination) {
     onEvent(componentEvents.EMPLOYEE_TERMINATION_VIEW_SUMMARY, {
       employeeId,
-      effectiveDate: terminationsData.terminations[0].effectiveDate!,
-      termination: terminationsData.terminations[0],
+      effectiveDate: ensureRequired(existingTermination.effectiveDate),
+      termination: existingTermination,
     })
     return null
   }
@@ -139,11 +142,9 @@ const Root = ({ employeeId, companyId, dictionary, className }: TerminateEmploye
     last_name: employee?.lastName,
   })
 
-  const existingTermination = terminationsData.terminations?.[0]
-
   const handleSubmit = async (formData: TerminateEmployeeFormData) => {
     const { lastDayOfWork, payrollOption } = formData
-    const effectiveDate = formatDateToStringDate(lastDayOfWork)!
+    const effectiveDate = ensureRequired(formatDateToStringDate(lastDayOfWork) ?? undefined)
 
     await baseSubmitHandler({ effectiveDate, payrollOption }, async () => {
       const runTerminationPayroll = payrollOption === 'dismissalPayroll'
@@ -153,7 +154,7 @@ const Root = ({ employeeId, companyId, dictionary, className }: TerminateEmploye
             request: {
               employeeId,
               requestBody: {
-                version: existingTermination.version!,
+                version: ensureRequired(existingTermination.version),
                 effectiveDate,
                 runTerminationPayroll,
               },
