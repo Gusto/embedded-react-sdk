@@ -190,11 +190,12 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
             key: requirementSetKey,
             effectiveFrom: requirementSet.effectiveFrom,
             requirements: applicableRequirements.flatMap(({ req, index }) => {
+              if (!req.key) return []
               const value = stringifyRequirementValue(
                 payloadSet[getUniqueRhfKey(req, index, preparedRequirements)],
               )
               const isUnanswered = value === '' && stringifyRequirementValue(req.value) === ''
-              return isUnanswered ? [] : [{ key: req.key as string, value }]
+              return isUnanswered ? [] : [{ key: req.key, value }]
             }),
           }
         })
