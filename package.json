@@ -100,7 +100,7 @@
     "@playwright/test": "^1.65.2",
     "@release-it/conventional-changelog": "^12.0.2",
     "@storybook/addon-a11y": "^11.0.2",
-    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.3",
     "@storybook/addon-onboarding": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
     "@testing-library/dom": "^10.4.2",
