@@ -4,6 +4,7 @@ import type { OffCyclePayPeriodDateFormData } from './OffCyclePayPeriodDateFormT
 import styles from './OffCyclePayPeriodDateFormPresentation.module.scss'
 import { useI18n } from '@/i18n'
 import { CheckboxField, DatePickerField } from '@/components/Common'
+import { isBankBusinessDay } from '@/helpers/bankBusinessDays'
 
 /** @internal */
 export interface OffCyclePayPeriodDateFormPresentationProps {
@@ -35,6 +36,7 @@ export function OffCyclePayPeriodDateFormPresentation({
   // legacy gws-flows disables invalid dates in the picker (SDK-1274). Checking "check-only"
   // has to widen the bound back to today, live.
   const checkDateMinimum = isCheckOnly ? minCheckOnlyDate : minCheckDate
+  const isCheckDateDisabled = isCheckOnly ? (date: Date) => !isBankBusinessDay(date) : undefined
 
   return (
     <div className={styles.root}>
@@ -63,6 +65,7 @@ export function OffCyclePayPeriodDateFormPresentation({
           isRequired
           minDate={checkDateMinimum}
           maxDate={maxDate}
+          isDateDisabled={isCheckDateDisabled}
         />
       </div>
 
@@ -70,6 +73,7 @@ export function OffCyclePayPeriodDateFormPresentation({
         name="isCheckOnly"
         label={t('checkOnlyLabel')}
         description={t('checkOnlyDescription')}
+        rules={{ deps: ['checkDate'] }}
       />
     </div>
   )
