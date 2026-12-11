@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { keepPreviousData } from '@tanstack/react-query'
 import { usePayrollsList } from '@gusto/embedded-api/react-query/payrollsList'
 import { usePaySchedulesGetAll } from '@gusto/embedded-api/react-query/paySchedulesGetAll'
@@ -21,6 +21,7 @@ import type { PayScheduleShow } from '@gusto/embedded-api/models/components/pays
 import type { PayPeriod } from '@gusto/embedded-api/models/components/payperiod'
 import type { WireInRequest } from '@gusto/embedded-api/models/components/wireinrequest'
 import type { ApiPayrollBlocker } from '../../PayrollBlocker/payrollHelpers'
+import { useDeletionPoll } from './useDeletionPoll'
 import type { BaseHookReady, HookLoadingResult, HookSubmitResult } from '@/partner-hook-utils/types'
 import { composeErrorHandler } from '@/partner-hook-utils/composeErrorHandler'
 import { useBaseSubmit } from '@/components/Base/useBaseSubmit'
@@ -34,6 +35,7 @@ import { addDays, toRFCDate } from '@/helpers/dateFormatting'
 
 const FUTURE_LOOKAHEAD_MONTHS = 3
 const TRANSITION_LOOK_AHEAD_DAYS = 90
+const HTTP_ACCEPTED = 202
 
 const getDefaultStartDate = (): Date => new Date()
 
@@ -57,8 +59,8 @@ export interface UsePayrollListProps {
  * Outcome of {@link UsePayrollListReady.actions | a skip or delete action} on a payroll.
  *
  * @remarks
- * Both endpoints reply with an empty body — `202 Accepted` for skip, `204 No Content` for
- * delete — so there is no server-returned entity to hand back. `payroll` is the record as it
+ * Neither endpoint returns an entity — skip replies `202 Accepted` and delete replies with an
+ * empty body — so there is nothing server-returned to hand back. `payroll` is the record as it
  * appeared in the list when the action ran, which identifies what changed.
  *
  * @public
@@ -68,6 +70,21 @@ export interface PayrollListActionResult {
   payrollId: string
   /** The payroll record the action applied to, as it appeared in the list beforehand. */
   payroll: Payroll
+}
+
+/**
+ * Outcome of deleting a payroll with {@link UsePayrollListReady.actions | `actions.onDelete`}.
+ *
+ * @public
+ */
+export interface PayrollListDeleteResult extends PayrollListActionResult {
+  /**
+   * `'deleted'` once the payroll can no longer be read from the API. `'delete-requested'` when
+   * the API accepted the delete but the payroll was still readable when polling stopped, or the
+   * host unmounted first. A requested delete will still complete, but the payroll may appear in
+   * API responses for a short time.
+   */
+  status: 'deleted' | 'delete-requested'
 }
 
 /**
@@ -91,8 +108,16 @@ export interface UsePayrollListReady extends BaseHookReady<
     hasUnprocessedTransitions: boolean
     /** Identifier of the payroll currently being skipped, or `null` when no skip is in flight. */
     skippingPayrollId: string | null
-    /** Identifier of the payroll currently being deleted, or `null` when no delete is in flight. */
+    /**
+     * Identifier of the payroll currently being deleted, or `null` when no delete is in flight.
+     * Stays set after the API accepts the delete, until the payroll is confirmed gone.
+     */
     deletingPayrollId: string | null
+    /**
+     * Whether the most recent delete was accepted but the payroll still existed when polling
+     * stopped. The delete may still complete; the API has no deletion-failure signal.
+     */
+    deletionTimedOut: boolean
   }
 > {
   /** Pagination controls for the current page of payrolls. */
@@ -107,10 +132,19 @@ export interface UsePayrollListReady extends BaseHookReady<
      */
     onSkip: (payrollId: string) => Promise<HookSubmitResult<PayrollListActionResult> | undefined>
     /**
-     * Deletes a cancellable off-cycle payroll. Resolves to the result, or `undefined` when the
-     * payroll is not on the current page or the request failed — read `errorHandling.errors`.
+     * Deletes a cancellable off-cycle payroll. The API deletes asynchronously: once it accepts the
+     * request, the payroll will be deleted.
+     *
+     * Resolves with `status: 'deleted'` once deletion is confirmed, meaning the payroll no longer
+     * appears in API responses. Resolves with `status: 'delete-requested'` if the API accepted the
+     * request but the payroll still existed when polling stopped (see `status.deletionTimedOut`)
+     * or the host unmounted first. The payroll will still be deleted, but may appear in API
+     * responses for a short time.
+     *
+     * Resolves to `undefined` when the payroll is not on the current page, another delete is in
+     * progress, or the request or its follow-up check failed (read `errorHandling.errors`).
      */
-    onDelete: (payrollId: string) => Promise<HookSubmitResult<PayrollListActionResult> | undefined>
+    onDelete: (payrollId: string) => Promise<HookSubmitResult<PayrollListDeleteResult> | undefined>
   }
 }
 
@@ -183,6 +217,22 @@ export function usePayrollList({ companyId }: UsePayrollListProps): UsePayrollLi
   const { currentPage, itemsPerPage, getPaginationProps, resetPage } = usePagination()
   const [skippingPayrollId, setSkippingPayrollId] = useState<string | null>(null)
   const [deletingPayrollId, setDeletingPayrollId] = useState<string | null>(null)
+  const [deletionTimedOut, setDeletionTimedOut] = useState(false)
+  // ANTI-PATTERN: awaiting a polling task through a Promise. Normally track whether the task is
+  // running in state, and let the `usePollingTask` callbacks update that state or call functions.
+  // This bridge exists only so `onDelete` keeps resolving once the payroll is gone, preserving this
+  // hook's public contract and its `baseSubmitHandler` error path. The unmount cleanup below settles
+  // it too, because `usePollingTask` stops calling back once unmounted.
+  const deletionSettleRef = useRef<{
+    resolve: (outcome: 'deleted' | 'timedOut') => void
+    reject: (error: unknown) => void
+  } | null>(null)
+
+  useEffect(() => {
+    return () => {
+      deletionSettleRef.current?.resolve('timedOut')
+    }
+  }, [])
 
   const dateRangeFilter = useDateRangeFilter({
     initialStartDate: getDefaultStartDate(),
@@ -219,6 +269,13 @@ export function usePayrollList({ companyId }: UsePayrollListProps): UsePayrollLi
 
   const skipMutation = usePayrollsSkipMutation()
   const deleteMutation = usePayrollsDeleteMutation()
+
+  const deletionPoll = useDeletionPoll({
+    companyId,
+    onDeleted: () => deletionSettleRef.current?.resolve('deleted'),
+    onTimeout: () => deletionSettleRef.current?.resolve('timedOut'),
+    onError: error => deletionSettleRef.current?.reject(error),
+  })
 
   const errorHandling = composeErrorHandler(
     [payrollsQuery, paySchedulesQuery, blockersQuery, wiresQuery, transitionPayPeriodsQuery],
@@ -261,14 +318,31 @@ export function usePayrollList({ companyId }: UsePayrollListProps): UsePayrollLi
 
   const onDelete = async (payrollId: string) => {
     const payroll = payrolls.find(item => item.payrollUuid === payrollId)
-    if (!payroll) return undefined
+    if (!payroll || deletingPayrollId !== null) return undefined
 
-    let result: HookSubmitResult<PayrollListActionResult> | undefined
+    let result: HookSubmitResult<PayrollListDeleteResult> | undefined
     setDeletingPayrollId(payrollId)
+    setDeletionTimedOut(false)
     try {
       await baseSubmitHandler(payroll, async target => {
-        await deleteMutation.mutateAsync({ request: { companyId, payrollId } })
-        result = { mode: 'update', data: { payrollId, payroll: target } }
+        let status: PayrollListDeleteResult['status'] = 'deleted'
+        const response = await deleteMutation.mutateAsync({
+          request: { companyId, payrollId, async: true },
+        })
+        if (response.httpMeta.response.status === HTTP_ACCEPTED) {
+          const outcome = await new Promise<'deleted' | 'timedOut'>((resolve, reject) => {
+            deletionSettleRef.current = { resolve, reject }
+            deletionPoll.start(payrollId)
+          })
+          if (outcome === 'timedOut') {
+            setDeletionTimedOut(true)
+            status = 'delete-requested'
+          } else {
+            // The mutation's automatic invalidation ran at the 202, while the payroll still existed.
+            await payrollsQuery.refetch()
+          }
+        }
+        result = { mode: 'update', data: { payrollId, payroll: target, status } }
       })
     } finally {
       setDeletingPayrollId(null)
@@ -304,7 +378,7 @@ export function usePayrollList({ companyId }: UsePayrollListProps): UsePayrollLi
       blockers,
       wireInRequests: wiresQuery.data.wireInRequestList ?? [],
     },
-    status: { hasUnprocessedTransitions, skippingPayrollId, deletingPayrollId },
+    status: { hasUnprocessedTransitions, skippingPayrollId, deletingPayrollId, deletionTimedOut },
     pagination: getPaginationProps(
       payrollsQuery.data.httpMeta.response.headers,
       payrollsQuery.isFetching,

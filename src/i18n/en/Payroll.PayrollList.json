@@ -39,6 +39,7 @@
     "cancelCta": "No, go back"
   },
   "deleteSuccessAlert": "Payroll cancelled",
+  "deleteTimedOutAlert": "This payroll is still being cancelled. Check back in a few minutes.",
   "type": {
     "External": "External",
     "Off-Cycle": "Off-Cycle",

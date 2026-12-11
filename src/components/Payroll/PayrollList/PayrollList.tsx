@@ -151,7 +151,7 @@ function Root({
     const result = await payrollList.actions.onDelete(payrollUuid)
     if (!result) return
 
-    setShowDeleteSuccessAlert(true)
+    if (result.data.status === 'deleted') setShowDeleteSuccessAlert(true)
     onEvent(componentEvents.PAYROLL_DELETED, result.data)
   }
 
@@ -181,6 +181,7 @@ function Root({
         }}
         skippingPayrollId={payrollList.status.skippingPayrollId}
         deletingPayrollId={payrollList.status.deletingPayrollId}
+        showDeleteTimedOutAlert={payrollList.status.deletionTimedOut}
         blockers={payrollList.data.blockers}
         wireInRequests={payrollList.data.wireInRequests}
         dateRangeFilter={payrollList.dateRangeFilter}
