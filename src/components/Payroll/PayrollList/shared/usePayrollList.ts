@@ -197,6 +197,10 @@ export function usePayrollList({ companyId }: UsePayrollListProps): UsePayrollLi
   const [skippingPayrollId, setSkippingPayrollId] = useState<string | null>(null)
   const [deletingPayrollId, setDeletingPayrollId] = useState<string | null>(null)
   const [deletionTimedOut, setDeletionTimedOut] = useState(false)
+  // ANTI-PATTERN: awaiting a polling task through a Promise. Normally track whether the task is
+  // running in state, and let the `usePollingTask` callbacks update that state or call functions.
+  // This bridge exists only so `onDelete` keeps resolving once the payroll is gone, preserving this
+  // hook's public contract and its `baseSubmitHandler` error path.
   const deletionSettleRef = useRef<{
     resolve: (outcome: 'deleted' | 'timedOut') => void
     reject: (error: unknown) => void
