@@ -143,7 +143,7 @@ function StateTaxesCardContent({ employeeId, onEvent, LoaderComponent }: StateTa
 
                     {hasQuestions ? (
                       <Components.DescriptionList
-                        items={stateTax.questions!.map(question => {
+                        items={(stateTax.questions ?? []).map(question => {
                           const answer = question.answers[0]?.value
                           return {
                             term: question.label,

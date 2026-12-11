@@ -39,6 +39,7 @@ import {
 } from '@/shared/constants'
 import type { PaginationControlProps } from '@/components/Common/PaginationControl/PaginationControlTypes'
 import DownloadIcon from '@/assets/icons/download-cloud.svg?react'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface PayrollOverviewProps {
   className?: string
@@ -170,7 +171,7 @@ export const PayrollOverviewPresentation = ({
   }
   const getCompanyCost = (employeeCompensation: EmployeeCompensations) => {
     return (
-      Number(employeeCompensation.grossPay!) +
+      Number(employeeCompensation.grossPay) +
       getReimbursements(employeeCompensation) +
       getCompanyTaxes(employeeCompensation) +
       getCompanyBenefits(employeeCompensation)
@@ -242,7 +243,7 @@ export const PayrollOverviewPresentation = ({
       title: t('tableHeaders.grossPay'),
       justify: 'end',
       render: (employeeCompensations: EmployeeCompensations) =>
-        formatCurrency(Number(employeeCompensations.grossPay!)),
+        formatCurrency(Number(employeeCompensations.grossPay)),
     },
     ...(withReimbursements
       ? [
@@ -313,7 +314,7 @@ export const PayrollOverviewPresentation = ({
         <DataView
           label={t('dataViews.companyPaysTable')}
           columns={companyPaysColumns}
-          data={payrollData.employeeCompensations!}
+          data={ensureRequired(payrollData.employeeCompensations)}
           pagination={pagination}
           itemMenu={
             isProcessed && !isDesktop
@@ -442,7 +443,7 @@ export const PayrollOverviewPresentation = ({
                 (isDismissal ? getTotalOutstandingPtoHours(employeeCompensations) : 0),
             },
           ]}
-          data={payrollData.employeeCompensations!}
+          data={ensureRequired(payrollData.employeeCompensations)}
           pagination={pagination}
         />
       ),
@@ -526,7 +527,7 @@ export const PayrollOverviewPresentation = ({
                 ),
             },
           ]}
-          data={payrollData.employeeCompensations!}
+          data={ensureRequired(payrollData.employeeCompensations)}
           pagination={pagination}
         />
       ),

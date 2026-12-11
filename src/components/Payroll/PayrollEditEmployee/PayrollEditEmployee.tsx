@@ -21,6 +21,7 @@ import { useComponentDictionary, useI18n } from '@/i18n'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { EmptyData } from '@/components/Common'
 import { useBase } from '@/components/Base/useBase'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link PayrollEditEmployee}.
@@ -119,7 +120,7 @@ const Root = ({
 
   const { mutateAsync: updatePayroll, isPending } = usePayrollsUpdateMutation()
 
-  const employee = employeeData.employeeShow!
+  const employee = ensureRequired(employeeData.employeeShow)
   const employeeCompensation = preparedPayroll?.employeeCompensations?.find(
     comp => comp.employeeUuid === employeeId,
   )

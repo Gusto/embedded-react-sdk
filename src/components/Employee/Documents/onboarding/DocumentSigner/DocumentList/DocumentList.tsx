@@ -15,6 +15,7 @@ import { Flex } from '@/components/Common'
 import { useObservability } from '@/contexts/ObservabilityProvider/useObservability'
 import { normalizeToSDKError } from '@/types/sdkError'
 import { openLinkInNewTab } from '@/helpers/openLinkInNewTab'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link DocumentList}.
@@ -65,7 +66,7 @@ function Root({ employeeId, className, children, dictionary }: DocumentListProps
   const [viewFormError, setViewFormError] = useState(false)
 
   const { data, error: documentListError } = useEmployeeFormsListSuspense({ employeeId })
-  const employeeForms = data.forms!
+  const employeeForms = ensureRequired(data.forms)
 
   const hasSignedAllForms = employeeForms.every(employeeForm => !employeeForm.requiresSigning)
 

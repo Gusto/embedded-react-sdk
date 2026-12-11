@@ -16,6 +16,7 @@ import {
 } from '@/shared/constants'
 import { useFlow } from '@/components/Flow/useFlow'
 import { useComponentDictionary } from '@/i18n/I18n'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const KNOWN_STEP_IDS = [
   'personal_details',
@@ -71,10 +72,10 @@ const Root = ({ employeeId, className, isAdmin = false, dictionary }: Onboarding
   const {
     data: { employeeShow: employee },
   } = useEmployeesGetSuspense({ employeeId })
-  const { firstName, lastName } = employee!
+  const { firstName, lastName } = ensureRequired(employee)
 
   const { data } = useEmployeesGetOnboardingStatusSuspense({ employeeId })
-  const { onboardingStatus, onboardingSteps } = data.employeeOnboardingStatus!
+  const { onboardingStatus, onboardingSteps } = ensureRequired(data.employeeOnboardingStatus)
 
   const hasMissingRequirements =
     onboardingSteps?.length &&

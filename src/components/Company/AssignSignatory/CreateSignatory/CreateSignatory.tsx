@@ -21,6 +21,7 @@ import { Flex } from '@/components/Common'
 import { companyEvents } from '@/shared/constants'
 import { formatDateToStringDate, normalizeToDate } from '@/helpers/dateFormatting'
 import { commonMasks, useMaskedTransform } from '@/helpers/mask'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link CreateSignatory}.
@@ -74,7 +75,7 @@ function Root({
   } = useSignatoriesListSuspense({
     companyUuid: companyId,
   })
-  const signatories = signatoryList!
+  const signatories = ensureRequired(signatoryList)
 
   const currentSignatory = signatories.find(signatory => signatory.uuid === signatoryId)
 
@@ -127,7 +128,7 @@ function Root({
             companyUuid: companyId,
             signatoryUuid: currentSignatory.uuid,
             signatoryUpdateRequest: {
-              version: currentSignatory.version!,
+              version: ensureRequired(currentSignatory.version),
               ...(ssn ? { ssn } : {}),
               ...commonData,
             },

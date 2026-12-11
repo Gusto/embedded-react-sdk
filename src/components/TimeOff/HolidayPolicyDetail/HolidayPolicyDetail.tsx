@@ -22,6 +22,7 @@ import { firstLastName } from '@/helpers/formattedStrings'
 import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
 import EditIcon from '@/assets/icons/edit-02.svg?react'
 import PlusCircleIcon from '@/assets/icons/plus-circle.svg?react'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /** @internal */
 export interface HolidayPolicyDetailProps extends BaseComponentInterface<
@@ -62,7 +63,7 @@ function Root({ companyId, defaultTab = 'holidays', className }: HolidayPolicyDe
   const [removeDialogTarget, setRemoveDialogTarget] = useState<RemoveDialogTarget | null>(null)
 
   const holidayQuery = useHolidayPayPoliciesGetSuspense({ companyUuid: companyId })
-  const holidayPayPolicy = holidayQuery.data.holidayPayPolicy!
+  const holidayPayPolicy = ensureRequired(holidayQuery.data.holidayPayPolicy)
 
   const { data: employeesData } = useEmployeesListSuspense({
     companyId,
@@ -120,7 +121,7 @@ function Root({ companyId, defaultTab = 'holidays', className }: HolidayPolicyDe
         request: {
           companyUuid: companyId,
           requestBody: {
-            version: holidayPayPolicy.version!,
+            version: ensureRequired(holidayPayPolicy.version),
             employees: [{ uuid: targetUuid }],
           },
         },

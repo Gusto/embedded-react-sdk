@@ -8,6 +8,7 @@ import { DocumentListContextual } from './DocumentListContextual'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
 import { useComponentDictionary } from '@/i18n/I18n'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link DocumentSigner}.
@@ -42,7 +43,7 @@ function DocumentSignerFlow({
   } = useSignatoriesListSuspense({
     companyUuid: companyId,
   })
-  const signatories = signatoryList!
+  const signatories = ensureRequired(signatoryList)
   const doesSignatoryExist = signatories.length > 0
 
   const documentSigner = useMemo(

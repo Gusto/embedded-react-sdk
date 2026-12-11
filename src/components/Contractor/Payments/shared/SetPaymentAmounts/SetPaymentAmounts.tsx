@@ -16,6 +16,7 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 import { HamburgerMenu } from '@/components/Common/HamburgerMenu'
 import { formatHoursDisplay } from '@/components/Payroll/helpers'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Every string `SetPaymentAmounts` and its edit modal render. There is no default copy or
@@ -164,7 +165,7 @@ export const SetPaymentAmounts = ({
               {
                 label: dictionary.editContractor,
                 onClick: () => {
-                  editModal.open(paymentData.contractorUuid!)
+                  editModal.open(ensureRequired(paymentData.contractorUuid))
                 },
               },
             ]}

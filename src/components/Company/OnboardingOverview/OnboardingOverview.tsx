@@ -7,6 +7,7 @@ import { useI18n } from '@/i18n'
 import { Flex } from '@/components/Common'
 import { componentEvents } from '@/shared/constants'
 import { useComponentDictionary } from '@/i18n/I18n'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for the {@link OnboardingOverview} component.
@@ -51,7 +52,7 @@ const Root = ({ companyId, className, children, dictionary }: OnboardingOverview
   const { onEvent } = useBase()
 
   const { data } = useCompaniesGetOnboardingStatusSuspense({ companyUuid: companyId })
-  const { onboardingCompleted, onboardingSteps } = data.companyOnboardingStatus!
+  const { onboardingCompleted, onboardingSteps } = ensureRequired(data.companyOnboardingStatus)
 
   const handleDone = () => {
     onEvent(componentEvents.COMPANY_OVERVIEW_DONE)

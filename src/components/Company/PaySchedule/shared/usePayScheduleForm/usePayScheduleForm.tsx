@@ -56,6 +56,7 @@ import { useBaseSubmit } from '@/components/Base/useBaseSubmit'
 import { parsePaymentSpeedDays } from '@/hooks/useCompanyPaymentSpeed'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
 import { useInternalSetting } from '@/contexts/InternalSettingsProvider/useInternalSetting'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export type { PayScheduleOptionalFieldsToRequire } from './payScheduleSchema'
 
@@ -442,7 +443,7 @@ export function usePayScheduleForm({
                 },
               })
 
-              submitResult = { mode: 'create', data: result.payScheduleShow! }
+              submitResult = { mode: 'create', data: ensureRequired(result.payScheduleShow) }
             } else {
               const result = await updatePayScheduleMutation.mutateAsync({
                 request: {
@@ -458,12 +459,12 @@ export function usePayScheduleForm({
                     workweekStartDay: isWorkweekStartDayEnabled
                       ? (payload.workweekStartDay ?? undefined)
                       : undefined,
-                    version: currentPaySchedule.version!,
+                    version: ensureRequired(currentPaySchedule.version),
                   },
                 },
               })
 
-              submitResult = { mode: 'update', data: result.payScheduleShow! }
+              submitResult = { mode: 'update', data: ensureRequired(result.payScheduleShow) }
             }
           })
           resolve()

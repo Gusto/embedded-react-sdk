@@ -52,7 +52,10 @@ const Root = ({ employeeId, className, dictionary }: LandingProps) => {
     employeeId,
     include: [GetV1EmployeesQueryParamInclude.CompanyName],
   })
-  const sanitizedFirstName = useMemo(() => DOMPurify.sanitize(employee!.firstName), [employee])
+  const sanitizedFirstName = useMemo(
+    () => DOMPurify.sanitize(employee?.firstName ?? ''),
+    [employee],
+  )
   const sanitizedCompanyName = useMemo(
     () => DOMPurify.sanitize(employee?.companyName ?? ''),
     [employee],

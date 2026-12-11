@@ -9,6 +9,7 @@ import { composeErrorHandler } from '@/partner-hook-utils/composeErrorHandler'
 import { useBaseSubmit } from '@/components/Base/useBaseSubmit'
 import type { BaseHookReady, HookLoadingResult, HookSubmitResult } from '@/partner-hook-utils/types'
 import { SPLIT_BY } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /** @internal */
 export interface UsePaymentMethodListParams {
@@ -71,7 +72,7 @@ export function usePaymentMethodList({
               employeeId,
               requestBody: {
                 splitBy: SPLIT_BY.percentage,
-                splits: paymentMethod.splits!.map(split => ({
+                splits: ensureRequired(paymentMethod.splits ?? undefined).map(split => ({
                   ...split,
                   splitAmount: 100,
                   priority: 1,
