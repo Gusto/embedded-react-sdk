@@ -9,12 +9,13 @@ import type {
   PayrollEditEmployeeFormData,
   PayrollEditEmployeeFormOutputs,
 } from './payrollEditEmployeeSchema'
-import { PayrollCategory, isOffCyclePayroll } from '@/components/Payroll/payrollTypes'
-import { cleanupReimbursements } from '@/components/Payroll/helpers'
+import { PayrollCategory } from '@/components/Payroll/payrollTypes'
+import { cleanupReimbursements, normalizeCompensationName } from '@/components/Payroll/helpers'
 import { SDKInternalError } from '@/types/sdkError'
 import {
   COMPENSATION_NAME_DOUBLE_OVERTIME,
   COMPENSATION_NAME_OVERTIME,
+  COMPENSATION_NAME_REIMBURSEMENT,
   EXCLUDED_ADDITIONAL_EARNINGS,
   FlsaStatus,
 } from '@/shared/constants'
@@ -550,7 +551,7 @@ export function zeroFillClearedWorkweekCells(
  * @param formData - Current parsed form values.
  * @param employeeCompensation - The prepared compensation, for identifying metadata (`version`, `employeeUuid`).
  * @param workweeks - Normalized workweeks for the pay period.
- * @param payrollCategory - The payroll category, gating itemized vs. off-cycle reimbursements.
+ * @param payrollCategory - The payroll category, controlling payroll-specific fields.
  * @param isOvertimeEligible - Whether the employee is overtime-eligible (nonexempt family).
  * @param withOvertime - The single, form-wide overtime-mode flag. Gates splitting alongside `isOvertimeEligible` and `workweeks.length > 1`; when `false`, every line submits its flat (collapsed) value regardless of eligibility.
  * @returns The employee-compensation entry for the `PayrollUpdate` request body.
@@ -645,7 +646,11 @@ export function buildPayrollUpdateEmployeeCompensation(
       })),
   )
 
-  const fixedCompensations = [...breakdownEarnings, ...flatEarnings]
+  const fixedCompensations = [...breakdownEarnings, ...flatEarnings].filter(
+    entry =>
+      normalizeCompensationName(entry.name) !==
+      normalizeCompensationName(COMPENSATION_NAME_REIMBURSEMENT),
+  )
 
   const isDismissal = payrollCategory === PayrollCategory.Dismissal
   const paidTimeOff = Object.entries(formData.timeOff).map(([name, value]) => ({
@@ -656,8 +661,6 @@ export function buildPayrollUpdateEmployeeCompensation(
       : {}),
   }))
 
-  const usesItemizedReimbursements = !isOffCyclePayroll(payrollCategory)
-
   return {
     employeeUuid: employeeCompensation?.employeeUuid,
     version: employeeCompensation?.version as string | undefined,
@@ -667,8 +670,6 @@ export function buildPayrollUpdateEmployeeCompensation(
     hourlyCompensations,
     fixedCompensations,
     paidTimeOff,
-    ...(usesItemizedReimbursements
-      ? { reimbursements: cleanupReimbursements(formData.reimbursements) }
-      : {}),
+    reimbursements: cleanupReimbursements(formData.reimbursements),
   }
 }

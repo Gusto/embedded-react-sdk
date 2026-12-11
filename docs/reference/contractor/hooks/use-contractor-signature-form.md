@@ -28,8 +28,11 @@ returns them (otherwise `undefined`) — a presence-based safety check, so a
 field the API drops is skipped rather than rendered as an orphan. The seven
 federal tax-classification checkboxes are collapsed into a single required
 radio group with conditional LLC-code and "Other" sub-fields, and on submit
-the selection is mapped back to the W-9 wire format. Pre-filled values (name,
-address, TIN, etc.) are editable inputs; the signing `date` is omitted so the
+the selection is mapped back to the W-9 wire format. Pre-filled values (name
+and address) are editable inputs. On-file SSN/EIN values remain valid without
+re-entry, even when the API supplies no mask text. Empty sensitive inputs
+preserve the on-file value and are omitted from writes; entered replacements
+are submitted as identifiers. The signing `date` is omitted so the
 API auto-fills it. A document that returns no recognized W-9 fields renders
 as acknowledge-only (`data.hasFields` is `false`). Consult
 `form.fieldsMetadata` for per-field required flags and select/radio options.
@@ -86,7 +89,7 @@ Props for [useContractorSignatureForm](#usecontractorsignatureform).
 | `documentUuid` | `string` | UUID of the contractor document to sign. |
 | `optionalFieldsToRequire?` | [`ContractorSignatureOptionalFieldsToRequire`](#contractorsignatureoptionalfieldstorequire) | Promote optional W-9 fields to required (e.g. `{ create: ['businessName'] }`). |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Defaults to `true`; set to `false` when using `composeSubmitHandler`. |
-| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | When validation runs. Passed through to react-hook-form; defaults to `'onSubmit'`. |
+| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | When validation runs. Passed through to react-hook-form; defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -842,7 +845,7 @@ Use as a key in `validationMessages` on `Fields.Ssn`. See
 | `otherText` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `signatureText` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `ssn` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
-| `taxClassification` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"individual_proprietor"` \| `"c_corporation"` \| `"s_corporation"` \| `"partnership"` \| `"trust_estate"` \| `"limited_liability_company"` \| `"other"`\> |
+| `taxClassification` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"other"` \| `"individual_proprietor"` \| `"c_corporation"` \| `"s_corporation"` \| `"partnership"` \| `"trust_estate"` \| `"limited_liability_company"`\> |
 
 Per-field metadata exposed by [useContractorSignatureForm](#usecontractorsignatureform) as `form.fieldsMetadata`.
 

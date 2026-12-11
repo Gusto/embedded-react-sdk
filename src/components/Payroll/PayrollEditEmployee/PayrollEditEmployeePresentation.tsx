@@ -6,7 +6,6 @@ import type {
   FixedCompensations,
   PayrollEmployeeCompensationsType,
   PayrollEmployeeCompensationsTypePaidTimeOff,
-  Reimbursements as Reimbursement,
 } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
 import { PayrollEmployeeCompensationsTypePaymentMethod } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
 import type { PayrollFixedCompensationTypesType } from '@gusto/embedded-api/models/components/payrollfixedcompensationtypestype'
@@ -34,7 +33,7 @@ import {
   stripLeadingZeros,
 } from '@/helpers/formattedStrings'
 import { getAdditionalEarningsCompensations, calculateGrossPay } from '@/components/Payroll/helpers'
-import { PayrollCategory, isOffCyclePayroll } from '@/components/Payroll/payrollTypes'
+import { PayrollCategory } from '@/components/Payroll/payrollTypes'
 import {
   COMPENSATION_NAME_DOUBLE_OVERTIME,
   COMPENSATION_NAME_OVERTIME,
@@ -175,21 +174,13 @@ const buildCompensationFromFormData = (
     }
   })
 
-  // Off-cycle payrolls today use the legacy single Reimbursement field in fixed_compensations
-  // because the backend feature flag `emb_off_cycle_disable_named_reimbursements` (default: true,
-  // expected removal 2026-09-01) rejects named entries in the itemized `reimbursements[]` array.
-  // TODO(post-2026-09-01): once that flag is removed, unify on the itemized path for all categories.
-  const usesItemizedReimbursements = !isOffCyclePayroll(payrollCategory)
-
   const updatedFixedCompensations: FixedCompensations[] = []
 
   Object.entries(formData.fixedCompensations).forEach(([fixedCompensationName, formAmount]) => {
     const isReimbursementEntry =
       fixedCompensationName.toLowerCase() === COMPENSATION_NAME_REIMBURSEMENT.toLowerCase()
 
-    // Regular payrolls write reimbursements via the itemized array; never let the legacy
-    // fixed_compensations entry slip through (the backend rejects it on v2025-11-15+).
-    if (isReimbursementEntry && usesItemizedReimbursements) {
+    if (isReimbursementEntry) {
       return
     }
 
@@ -224,18 +215,12 @@ const buildCompensationFromFormData = (
 
   updatedCompensation.fixedCompensations = updatedFixedCompensations
 
-  if (usesItemizedReimbursements) {
-    updatedCompensation.reimbursements = formData.reimbursements.map(reimbursement => ({
-      amount: reimbursement.amount,
-      description:
-        reimbursement.description.trim() === '' ? null : reimbursement.description.trim(),
-      uuid: reimbursement.uuid ?? null,
-      recurring: reimbursement.recurring,
-    }))
-  } else {
-    // Off-cycle: ensure no itemized array leaks through. The container also strips this defensively.
-    updatedCompensation.reimbursements = []
-  }
+  updatedCompensation.reimbursements = formData.reimbursements.map(reimbursement => ({
+    amount: reimbursement.amount,
+    description: reimbursement.description.trim() === '' ? null : reimbursement.description.trim(),
+    uuid: reimbursement.uuid ?? null,
+    recurring: reimbursement.recurring,
+  }))
 
   return updatedCompensation
 }
@@ -289,30 +274,7 @@ export const PayrollEditEmployeePresentation = ({
     excludedTypes: EXCLUDED_ADDITIONAL_EARNINGS,
   })
 
-  // Off-cycle payrolls use the legacy single Reimbursement field in fixed_compensations because
-  // the backend `emb_off_cycle_disable_named_reimbursements` flag (default: true, expected
-  // removal 2026-09-01) rejects named entries in the itemized `reimbursements[]` array.
-  // TODO(post-2026-09-01): unify on the itemized path once that flag is removed.
-  const usesItemizedReimbursements = !isOffCyclePayroll(payrollCategory)
-
-  const initialReimbursements: Reimbursement[] = useMemo(
-    () =>
-      withReimbursements && usesItemizedReimbursements
-        ? (employeeCompensation?.reimbursements ?? [])
-        : [],
-    [withReimbursements, usesItemizedReimbursements, employeeCompensation?.reimbursements],
-  )
-
-  const existingReimbursementFixedCompensation = useMemo(
-    () =>
-      employeeCompensation?.fixedCompensations?.find(
-        comp => comp.name?.toLowerCase() === COMPENSATION_NAME_REIMBURSEMENT.toLowerCase(),
-      ),
-    [employeeCompensation?.fixedCompensations],
-  )
-
-  const showLegacyReimbursementField =
-    withReimbursements && !usesItemizedReimbursements && Boolean(primaryJob?.uuid)
+  const initialReimbursements = employeeCompensation?.reimbursements ?? []
 
   const findMatchingCompensation = (jobUuid: string, compensationName: string) => {
     return employeeCompensation?.hourlyCompensations?.find(
@@ -422,11 +384,6 @@ export const PayrollEditEmployeePresentation = ({
       additionalEarnings.forEach(fixedComp => {
         fixedCompensations[fixedComp.name!] = fixedComp.amount ?? ''
       })
-
-      if (showLegacyReimbursementField) {
-        fixedCompensations[COMPENSATION_NAME_REIMBURSEMENT] =
-          existingReimbursementFixedCompensation?.amount ?? '0.00'
-      }
 
       return fixedCompensations
     })(),
@@ -803,25 +760,7 @@ export const PayrollEditEmployeePresentation = ({
               </Grid>
             </div>
           )}
-          {showLegacyReimbursementField && (
-            <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
-                {t('reimbursementTitle')}
-              </Heading>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
-                <TextInputField
-                  type="number"
-                  min={0}
-                  transform={stripLeadingZeros}
-                  adornmentStart="$"
-                  label={getFixedCompensationLabel(COMPENSATION_NAME_REIMBURSEMENT)}
-                  name={`fixedCompensations.${COMPENSATION_NAME_REIMBURSEMENT}`}
-                  errorMessage={t('validations.negativeAmount')}
-                />
-              </Grid>
-            </div>
-          )}
-          {withReimbursements && usesItemizedReimbursements && (
+          {withReimbursements && (
             <div className={styles.fieldGroup}>
               <Heading as="h3" styledAs="h4">
                 {t('reimbursementTitle')}

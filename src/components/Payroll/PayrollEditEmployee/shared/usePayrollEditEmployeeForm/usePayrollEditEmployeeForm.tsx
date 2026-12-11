@@ -48,11 +48,7 @@ import {
   type ReimbursementRow,
 } from './fields'
 import { withOptions } from '@/partner-hook-utils/form/withOptions'
-import {
-  derivePayrollCategory,
-  isOffCyclePayroll,
-  PayrollCategory,
-} from '@/components/Payroll/payrollTypes'
+import { derivePayrollCategory, PayrollCategory } from '@/components/Payroll/payrollTypes'
 import { PREPARE_QUERY_KEY } from '@/components/Payroll/PayrollConfiguration/usePayrollConfigurationData'
 import {
   createPayrollAlreadySubmittedError,
@@ -96,10 +92,9 @@ export interface UsePayrollEditEmployeeFormProps {
   /** The associated payroll identifier. */
   payrollId: string
   /**
-   * Whether to expose reimbursement controls (`form.Fields.reimbursements`,
-   * `actions.addReimbursement`/`removeReimbursement`, `form.reimbursements`).
-   * Defaults to `true`. Controls are omitted for off-cycle payrolls regardless,
-   * since those write reimbursements via the legacy fixed-compensation path.
+   * Whether to expose reimbursement controls (`form.Fields.reimbursementDraft`,
+   * `actions.beginAddReimbursement`/`removeReimbursement`, `data.reimbursements`).
+   * Defaults to `true` for both regular and off-cycle payrolls.
    */
   withReimbursements?: boolean
   /** When validation runs. Passed through to react-hook-form. Defaults to `'onSubmit'`. */
@@ -475,12 +470,6 @@ export function usePayrollEditEmployeeForm({
   // subcomponent.
   const watchedTimeOff = useWatch({ control: formMethods.control, name: 'timeOff' })
 
-  // Off-cycle payrolls write reimbursements via the legacy fixed-compensation path
-  // (the itemized array is rejected server-side), so itemized reimbursement controls
-  // are exposed only for regular payrolls and only when the partner opts in.
-  const usesItemizedReimbursements = !isOffCyclePayroll(payrollCategory)
-  const showReimbursements = withReimbursements && usesItemizedReimbursements
-
   const {
     fields: reimbursementArrayFields,
     append: appendReimbursement,
@@ -771,13 +760,13 @@ export function usePayrollEditEmployeeForm({
       isOvertimeEligible,
       withOvertime,
       hasDirectDepositSetup,
-      ...(showReimbursements ? { reimbursements: reimbursementRows } : {}),
+      ...(withReimbursements ? { reimbursements: reimbursementRows } : {}),
     },
     status: { isPending, mode: 'update' as const },
     actions: {
       onSubmit,
       addOvertime,
-      ...(showReimbursements
+      ...(withReimbursements
         ? {
             beginAddReimbursement,
             saveReimbursement,
@@ -791,12 +780,12 @@ export function usePayrollEditEmployeeForm({
       Fields: {
         ...fields,
         timeOff: timeOffFields,
-        reimbursementDraft: showReimbursements ? reimbursementDraftFields : undefined,
+        reimbursementDraft: withReimbursements ? reimbursementDraftFields : undefined,
       },
       fieldsMetadata,
       hookFormInternals,
       getFormSubmissionValues: createGetFormSubmissionValues(formMethods, schema),
-      ...(showReimbursements ? { reimbursementDraft: { isAdding: isAddingReimbursement } } : {}),
+      ...(withReimbursements ? { reimbursementDraft: { isAdding: isAddingReimbursement } } : {}),
     },
   }
 }

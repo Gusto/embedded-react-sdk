@@ -22,8 +22,9 @@ While this flow is in alpha, note the following:
 - **Requires the `tax_payments:read` OAuth scope.** Without it every request returns an authorization
   error.
 - **The table cannot be sorted by column.** Payments are always ordered by due date, newest first.
-- **Tax liabilities are labeled with a tax code**, not a human-readable tax name. The API exposes
-  only the code.
+- **Tax liabilities are labeled by tax code.** The API exposes only the code, so the SDK maps the
+  codes it knows to names such as "Federal income tax". A code the SDK does not recognize shows the
+  raw tax ID.
 - **Status is derived, not reported.** The API has no status field, so `Paid`, `Scheduled`,
   `Overdue`, and `Refund / Credit` are computed from each payment's amounts and dates. A payment that
   was sent and then returned or cancelled is indistinguishable from one that was never sent, and both

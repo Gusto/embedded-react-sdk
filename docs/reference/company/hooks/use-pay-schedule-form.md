@@ -26,57 +26,60 @@ preview exposed on `data.payPeriodPreview`. `data.paymentSpeedDays` reflects
 the company's payment configuration and is useful for surfacing UI hints
 about how far ahead the first pay date must be.
 
-## Example
+### Upgrade to API 2026-12-01
 
-```tsx title="Example"
-import {
-  usePayScheduleForm,
-  SDKFormProvider,
-  type UsePayScheduleFormReady,
-} from '@gusto/embedded-react-sdk'
+The following public names are removed without compatibility aliases:
 
-function PaySchedulePage({ companyId }: { companyId: string }) {
-  const paySchedule = usePayScheduleForm({ companyId })
+| Removed name | Replacement |
+| --- | --- |
+| `defaultValues.day1` | `defaultValues.firstPayPeriodPayDay` |
+| `defaultValues.day2` | `defaultValues.secondPayPeriodPayDay` |
+| `form.Fields.Day1` | `form.Fields.FirstPayPeriodPayDay` |
+| `form.Fields.Day2` | `form.Fields.SecondPayPeriodPayDay` |
+| `form.fieldsMetadata.day1` | `form.fieldsMetadata.firstPayPeriodPayDay` |
+| `form.fieldsMetadata.day2` | `form.fieldsMetadata.secondPayPeriodPayDay` |
+| `Day1FieldProps` | `FirstPayPeriodPayDayFieldProps` |
+| `Day2FieldProps` | `SecondPayPeriodPayDayFieldProps` |
 
-  if (paySchedule.isLoading) return <div>Loading...</div>
+Apply these renames to `PayScheduleFormData`, `PayScheduleField`,
+`PayScheduleDefaultValues`, `optionalFieldsToRequire`, and saved form defaults.
+Monthly schedules expose the first pay-day Field; custom semimonthly schedules
+expose both. Check that a conditional Field exists before rendering it. The
+existing 15th-and-last-day preset remains available.
 
-  return <PayScheduleFormReady paySchedule={paySchedule} />
-}
+### Configure pay days and period-end days
 
-function PayScheduleFormReady({ paySchedule }: { paySchedule: UsePayScheduleFormReady }) {
-  const { Fields } = paySchedule.form
+`firstPayPeriodPayDay` and `secondPayPeriodPayDay` specify when employees are
+paid. Newly supported `firstPayPeriodEndDay` and `secondPayPeriodEndDay` specify
+which work dates each flexible semimonthly payroll period covers. They are
+separate settings, not replacements for `day1` and `day2`. All four values are
+recurring days of the month from 1 to 31; 31 means the last day of the month.
+`anchorEndOfPayPeriod` remains a specific calendar date, not a recurring day.
 
-  return (
-    <SDKFormProvider formHookResult={paySchedule}>
-      <form
-        onSubmit={e => {
-          e.preventDefault()
-          void paySchedule.actions.onSubmit()
-        }}
-      >
-        <Fields.CustomName label="Name" validationMessages={{ REQUIRED: 'Name is required' }} />
-        <Fields.Frequency label="Frequency" validationMessages={{ REQUIRED: 'Frequency is required' }} />
-        {Fields.CustomTwicePerMonth && <Fields.CustomTwicePerMonth label="Frequency Options" />}
-        <Fields.AnchorPayDate label="First pay date" validationMessages={{ REQUIRED: 'Required' }} />
-        <Fields.AnchorEndOfPayPeriod label="First pay period end" validationMessages={{ REQUIRED: 'Required' }} />
-        {Fields.Day1 && (
-          <Fields.Day1
-            label="First pay day of the month"
-            validationMessages={{ REQUIRED: 'Required', DAY_RANGE: 'Must be 1–31' }}
-          />
-        )}
-        {Fields.Day2 && (
-          <Fields.Day2
-            label="Last pay day of the month"
-            validationMessages={{ REQUIRED: 'Required', DAY_RANGE: 'Must be 1–31' }}
-          />
-        )}
-        <button type="submit" disabled={paySchedule.status.isPending}>Save</button>
-      </form>
-    </SDKFormProvider>
-  )
-}
-```
+Supply both period-end days through public `defaultValues` to configure a
+flexible semimonthly schedule. For example, pay days 5/20 and period-end days
+31/15 remain four independent values through preview and save. Existing saved
+values are loaded automatically and take precedence over defaults on update.
+Leave period-end days unspecified for a regular semimonthly schedule.
+
+Period-end days have no pre-bound Field components and cannot be promoted
+through `optionalFieldsToRequire`; this release adds configuration through the
+hook, without adding a period-end editor to the SDK components. Switching to
+Monthly omits both period-end days and the second pay day; weekly frequencies
+omit all four recurring day fields.
+
+### Update direct API requests
+
+If you construct requests directly, replace `day_1` and `day_2` with
+`first_pay_period_pay_day` and `second_pay_period_pay_day`. Flexible schedules
+additionally use `first_pay_period_end_day` and `second_pay_period_end_day`.
+The generated client uses the corresponding camelCase names. December rejects
+legacy fields even when null. Omit unspecified values on partial updates;
+never copy pay-day values into saved period-end settings.
+
+After upgrading, verify monthly and semimonthly defaults, preview and save,
+and preservation of existing flexible period boundaries. Existing-schedule
+previews include the schedule UUID and expose failures in `errorHandling`.
 
 ## Props
 
@@ -93,11 +96,11 @@ Presence or absence of `payScheduleId` selects between update and create mode.
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | `companyId` | `string` | UUID of the company that owns the pay schedule. |
-| `defaultValues?` | `Partial`\<[`PayScheduleFormData`](#payscheduleformdata)\> | Pre-fill form values. Server data takes precedence on update. |
+| `defaultValues?` | `Partial`\<[`PayScheduleFormData`](#payscheduleformdata)\> | Pre-fill form values, including separate pay days and flexible semimonthly period-end days. Server data takes precedence on update. |
 | `optionalFieldsToRequire?` | [`PayScheduleOptionalFieldsToRequire`](#payscheduleoptionalfieldstorequire) | Override fields that are optional on a given mode to be required. See `PayScheduleOptionalFieldsToRequire`. |
 | `payScheduleId?` | `string` | When set, loads that pay schedule and updates it on submit. When omitted, the form is in create mode and creates a new schedule on submit. |
 | `shouldFocusError?` | `boolean` | Auto-focus the first invalid field on submit. Set to `false` when using `composeSubmitHandler` so submit-time focus is coordinated across multiple forms. Defaults to `true`. |
-| `validationMode?` | `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` \| `"all"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
+| `validationMode?` | `"all"` \| `"onChange"` \| `"onBlur"` \| `"onSubmit"` \| `"onTouched"` | Passed through to react-hook-form. Defaults to `'onSubmit'`. |
 
 ## Returns
 
@@ -156,7 +159,7 @@ Pre-bound field components exposed on `usePayScheduleForm().form.Fields`.
 
 **Remarks**
 
-`CustomTwicePerMonth`, `Day1`, and `Day2` are conditionally `undefined` based
+`CustomTwicePerMonth`, `FirstPayPeriodPayDay`, and `SecondPayPeriodPayDay` are conditionally `undefined` based
 on the selected frequency and twice-per-month strategy — always null-check them
 before rendering.
 
@@ -167,8 +170,8 @@ before rendering.
 | `CustomName` | `ComponentType`\<[`CustomNameFieldProps`](#customnamefieldprops)\> | Bound to `customName`. Display name text input. Always available. |
 | `Frequency` | `ComponentType`\<[`FrequencyFieldProps`](#frequencyfieldprops)\> | Bound to `frequency`. Frequency selector. Always available. |
 | `CustomTwicePerMonth` | `ComponentType`\<[`CustomTwicePerMonthFieldProps`](#customtwicepermonthfieldprops)\> \| `undefined` | Bound to `customTwicePerMonth`. Twice-per-month strategy radio group. Only available when frequency is `'Twice per month'`. |
-| `Day1` | `ComponentType`\<[`Day1FieldProps`](#day1fieldprops)\> \| `undefined` | Bound to `day1`. First-pay-day-of-month number input. Available when frequency is `'Monthly'`, or `'Twice per month'` with `'custom'` strategy. |
-| `Day2` | `ComponentType`\<[`Day2FieldProps`](#day2fieldprops)\> \| `undefined` | Bound to `day2`. Last-pay-day-of-month number input. Available when frequency is `'Twice per month'` with `'custom'` strategy. |
+| `FirstPayPeriodPayDay` | `ComponentType`\<[`FirstPayPeriodPayDayFieldProps`](#firstpayperiodpaydayfieldprops)\> \| `undefined` | Bound to `firstPayPeriodPayDay`. First-pay-day-of-month number input. Available when frequency is `'Monthly'`, or `'Twice per month'` with `'custom'` strategy. |
+| `SecondPayPeriodPayDay` | `ComponentType`\<[`SecondPayPeriodPayDayFieldProps`](#secondpayperiodpaydayfieldprops)\> \| `undefined` | Bound to `secondPayPeriodPayDay`. Last-pay-day-of-month number input. Available when frequency is `'Twice per month'` with `'custom'` strategy. |
 | `WorkweekStartDay` | `ComponentType`\<[`WorkweekStartDayFieldProps`](#workweekstartdayfieldprops)\> \| `undefined` | Bound to `workweekStartDay`. Workweek start day selector, used for overtime calculations. |
 
 ***
@@ -293,57 +296,26 @@ _Also accepts `description`, `formHookResult` from [RadioGroupHookFieldProps](..
 
 ***
 
-### Day1
+### FirstPayPeriodPayDay
 
-Bound to `day1`. First-pay-day-of-month number input. Available when frequency is `'Monthly'`, or `'Twice per month'` with `'custom'` strategy.
+Bound to `firstPayPeriodPayDay`. First-pay-day-of-month number input. Available when frequency is `'Monthly'`, or `'Twice per month'` with `'custom'` strategy.
 
 ```tsx
-{form.Fields.Day1 && (
-  <form.Fields.Day1
-    label="Day1"
+{form.Fields.FirstPayPeriodPayDay && (
+  <form.Fields.FirstPayPeriodPayDay
+    label="First pay period pay day"
     validationMessages={{ REQUIRED: '…', DAY_RANGE: '…' }}
   />
 )}
 ```
 
-<a id="day1fieldprops"></a>
+<a id="firstpayperiodpaydayfieldprops"></a>
 
-#### Day1FieldProps
-
-> [`HookFieldProps`](../../hooks.md#hookfieldprops)\<[`NumberInputHookFieldProps`](../../hooks.md#numberinputhookfieldprops)\<[`DayValidation`](#dayvalidation)\>\>
-
-Props accepted by [usePayScheduleForm](#usepayscheduleform)'s `Fields.Day1` component.
-
-| Property | Type | Description |
-| ------ | ------ | ------ |
-| `label` | `string` | Visible label rendered above the field. |
-| `FieldComponent?` | `ComponentType`\<[`NumberInputProps`](../../component-inventory.md#numberinputprops)\> | Replaces the default number input UI component; must accept the same props as `NumberInputProps`. |
-| `validationMessages?` | [`ValidationMessages`](../../hooks.md#validationmessages)\<[`DayValidation`](#dayvalidation)\> | Custom error text keyed by validation error code. |
-
-_Also accepts `description`, `format`, `formHookResult`, `max`, `min`, `placeholder` from [NumberInputHookFieldProps](../../hooks.md#numberinputhookfieldprops)._
-
-***
-
-### Day2
-
-Bound to `day2`. Last-pay-day-of-month number input. Available when frequency is `'Twice per month'` with `'custom'` strategy.
-
-```tsx
-{form.Fields.Day2 && (
-  <form.Fields.Day2
-    label="Day2"
-    validationMessages={{ REQUIRED: '…', DAY_RANGE: '…' }}
-  />
-)}
-```
-
-<a id="day2fieldprops"></a>
-
-#### Day2FieldProps
+#### FirstPayPeriodPayDayFieldProps
 
 > [`HookFieldProps`](../../hooks.md#hookfieldprops)\<[`NumberInputHookFieldProps`](../../hooks.md#numberinputhookfieldprops)\<[`DayValidation`](#dayvalidation)\>\>
 
-Props accepted by [usePayScheduleForm](#usepayscheduleform)'s `Fields.Day2` component.
+Props accepted by [usePayScheduleForm](#usepayscheduleform)'s `Fields.FirstPayPeriodPayDay` component.
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
@@ -386,6 +358,37 @@ _Also accepts `description`, `formHookResult`, `portalContainer` from [SelectHoo
 
 ***
 
+### SecondPayPeriodPayDay
+
+Bound to `secondPayPeriodPayDay`. Last-pay-day-of-month number input. Available when frequency is `'Twice per month'` with `'custom'` strategy.
+
+```tsx
+{form.Fields.SecondPayPeriodPayDay && (
+  <form.Fields.SecondPayPeriodPayDay
+    label="Second pay period pay day"
+    validationMessages={{ REQUIRED: '…', DAY_RANGE: '…' }}
+  />
+)}
+```
+
+<a id="secondpayperiodpaydayfieldprops"></a>
+
+#### SecondPayPeriodPayDayFieldProps
+
+> [`HookFieldProps`](../../hooks.md#hookfieldprops)\<[`NumberInputHookFieldProps`](../../hooks.md#numberinputhookfieldprops)\<[`DayValidation`](#dayvalidation)\>\>
+
+Props accepted by [usePayScheduleForm](#usepayscheduleform)'s `Fields.SecondPayPeriodPayDay` component.
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `label` | `string` | Visible label rendered above the field. |
+| `FieldComponent?` | `ComponentType`\<[`NumberInputProps`](../../component-inventory.md#numberinputprops)\> | Replaces the default number input UI component; must accept the same props as `NumberInputProps`. |
+| `validationMessages?` | [`ValidationMessages`](../../hooks.md#validationmessages)\<[`DayValidation`](#dayvalidation)\> | Custom error text keyed by validation error code. |
+
+_Also accepts `description`, `format`, `formHookResult`, `max`, `min`, `placeholder` from [NumberInputHookFieldProps](../../hooks.md#numberinputhookfieldprops)._
+
+***
+
 ### WorkweekStartDay
 
 Bound to `workweekStartDay`. Workweek start day selector, used for overtime calculations.
@@ -413,6 +416,84 @@ Props accepted by [usePayScheduleForm](#usepayscheduleform)'s `Fields.WorkweekSt
 
 _Also accepts `description`, `formHookResult`, `portalContainer` from [SelectHookFieldProps](../../hooks.md#selecthookfieldprops)._
 
+## Examples
+
+Configure separate semimonthly pay days and period-end days:
+
+```tsx
+import { usePayScheduleForm } from '@gusto/embedded-react-sdk'
+
+export function useFlexibleSchedule(companyId: string) {
+  return usePayScheduleForm({
+    companyId,
+    defaultValues: {
+      frequency: 'Twice per month',
+      customTwicePerMonth: 'custom',
+      firstPayPeriodPayDay: 5,
+      secondPayPeriodPayDay: 20,
+      firstPayPeriodEndDay: 31,
+      secondPayPeriodEndDay: 15,
+    },
+  })
+}
+```
+
+Render the available fields:
+
+```tsx
+import {
+  usePayScheduleForm,
+  SDKFormProvider,
+  type UsePayScheduleFormReady,
+} from '@gusto/embedded-react-sdk'
+
+export function PaySchedulePage({ companyId }: { companyId: string }) {
+  const paySchedule = usePayScheduleForm({ companyId })
+
+  if (paySchedule.isLoading) return <div>Loading...</div>
+
+  return <PayScheduleFormReady paySchedule={paySchedule} />
+}
+
+function PayScheduleFormReady({ paySchedule }: { paySchedule: UsePayScheduleFormReady }) {
+  const { Fields } = paySchedule.form
+
+  return (
+    <SDKFormProvider formHookResult={paySchedule}>
+      <form
+        onSubmit={e => {
+          e.preventDefault()
+          void paySchedule.actions.onSubmit()
+        }}
+      >
+        <Fields.CustomName label="Name" validationMessages={{ REQUIRED: 'Name is required' }} />
+        <Fields.Frequency
+          label="Frequency"
+          placeholder="Select a frequency"
+          validationMessages={{ REQUIRED: 'Frequency is required' }}
+        />
+        {Fields.CustomTwicePerMonth && <Fields.CustomTwicePerMonth label="Frequency Options" />}
+        <Fields.AnchorPayDate label="First pay date" validationMessages={{ REQUIRED: 'Required' }} />
+        <Fields.AnchorEndOfPayPeriod label="First pay period end" validationMessages={{ REQUIRED: 'Required' }} />
+        {Fields.FirstPayPeriodPayDay && (
+          <Fields.FirstPayPeriodPayDay
+            label="First pay day of the month"
+            validationMessages={{ REQUIRED: 'Required', DAY_RANGE: 'Must be 1–31' }}
+          />
+        )}
+        {Fields.SecondPayPeriodPayDay && (
+          <Fields.SecondPayPeriodPayDay
+            label="Last pay day of the month"
+            validationMessages={{ REQUIRED: 'Required', DAY_RANGE: 'Must be 1–31' }}
+          />
+        )}
+        <button type="submit" disabled={paySchedule.status.isPending}>Save</button>
+      </form>
+    </SDKFormProvider>
+  )
+}
+```
+
 ## Validations
 
 <a id="dayvalidation"></a>
@@ -421,11 +502,11 @@ _Also accepts `description`, `formHookResult`, `portalContainer` from [SelectHoo
 
 > **DayValidation** = `"REQUIRED"` \| `"DAY_RANGE"`
 
-Validation error codes emitted by the `day1` and `day2` fields of [usePayScheduleForm](#usepayscheduleform).
+Validation error codes emitted by the `firstPayPeriodPayDay` and `secondPayPeriodPayDay` fields of [usePayScheduleForm](#usepayscheduleform).
 
 #### Remarks
 
-Use these as keys in `validationMessages` on `Fields.Day1` and `Fields.Day2`.
+Use these as keys in `validationMessages` on `Fields.FirstPayPeriodPayDay` and `Fields.SecondPayPeriodPayDay`.
 See [PayScheduleErrorCodes](#payscheduleerrorcodes).
 
 ***
@@ -479,7 +560,7 @@ Use these as `validationMessages` keys on the corresponding `Fields.*` component
 
 ### PayScheduleField
 
-> **PayScheduleField** = `"customName"` \| `"frequency"` \| `"customTwicePerMonth"` \| `"anchorPayDate"` \| `"anchorEndOfPayPeriod"` \| `"day1"` \| `"day2"` \| `"workweekStartDay"`
+> **PayScheduleField** = `"customName"` \| `"frequency"` \| `"customTwicePerMonth"` \| `"anchorPayDate"` \| `"anchorEndOfPayPeriod"` \| `"firstPayPeriodPayDay"` \| `"secondPayPeriodPayDay"` \| `"firstPayPeriodEndDay"` \| `"secondPayPeriodEndDay"` \| `"workweekStartDay"`
 
 Union of field names managed by the pay schedule form.
 
@@ -495,9 +576,11 @@ Union of field names managed by the pay schedule form.
 | `anchorPayDate` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `customName` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `customTwicePerMonth` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`string`\> |
-| `day1` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
-| `day2` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
+| `firstPayPeriodEndDay` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
+| `firstPayPeriodPayDay` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `frequency` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<`"Every week"` \| `"Every other week"` \| `"Twice per month"` \| `"Monthly"`\> |
+| `secondPayPeriodEndDay` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
+| `secondPayPeriodPayDay` | [`FieldMetadata`](../../hooks.md#fieldmetadata) |
 | `workweekStartDay` | [`FieldMetadataWithOptions`](../../hooks.md#fieldmetadatawithoptions)\<[`WorkweekStartDay`](../../APIModels/index.md#workweekstartday-1)\> |
 
 Type of `form.fieldsMetadata` returned by [usePayScheduleForm](#usepayscheduleform).
@@ -518,9 +601,11 @@ Shape of the values managed by the pay schedule form.
 | `anchorPayDate` | `string` \| `null` |
 | `customName` | `string` |
 | `customTwicePerMonth` | `string` |
-| `day1` | `number` |
-| `day2` | `number` |
+| `firstPayPeriodEndDay` | `number` |
+| `firstPayPeriodPayDay` | `number` |
 | `frequency` | `"Every week"` \| `"Every other week"` \| `"Twice per month"` \| `"Monthly"` |
+| `secondPayPeriodEndDay` | `number` |
+| `secondPayPeriodPayDay` | `number` |
 | `workweekStartDay` | `"Sunday"` \| `"Monday"` \| `"Tuesday"` \| `"Wednesday"` \| `"Thursday"` \| `"Friday"` \| `"Saturday"` \| `null` |
 
 ***
@@ -539,14 +624,15 @@ Pay schedule frequency values accepted by [usePayScheduleForm](#usepayschedulefo
 
 ### PayScheduleOptionalFieldsToRequire
 
-> **PayScheduleOptionalFieldsToRequire** = `OptionalFieldsToRequire`\<*typeof* `requiredFieldsConfig`\>
+> **PayScheduleOptionalFieldsToRequire** = `OptionalFieldsToRequire`\<`Omit`\<*typeof* `requiredFieldsConfig`, `"firstPayPeriodEndDay"` \| `"secondPayPeriodEndDay"`\>\>
 
 Configuration for promoting optional pay schedule fields to required in a given mode.
 
 #### Remarks
 
 Only fields that are optional by default can be promoted:
-`customTwicePerMonth`, `day1`, `day2`, and `workweekStartDay`.
+`customTwicePerMonth`, the pay-day fields, anchor dates, and `workweekStartDay`.
+Period-end days are optional pass-through values without Field components and cannot be promoted.
 
 ***
 

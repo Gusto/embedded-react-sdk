@@ -1,5 +1,3 @@
-export { Compensation } from './Compensation'
-export type { CompensationProps } from './Compensation'
 export { CompensationCard } from './CompensationCard'
 export type { CompensationCardProps } from './CompensationCard/CompensationCard'
 export { CompensationEditForm } from './CompensationEditForm'

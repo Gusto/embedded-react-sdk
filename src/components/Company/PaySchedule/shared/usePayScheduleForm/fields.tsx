@@ -29,10 +29,10 @@ import type { HookFieldProps } from '@/partner-hook-utils/types'
 export type RequiredValidation = typeof PayScheduleErrorCodes.REQUIRED
 
 /**
- * Validation error codes emitted by the `day1` and `day2` fields of {@link usePayScheduleForm}.
+ * Validation error codes emitted by the `firstPayPeriodPayDay` and `secondPayPeriodPayDay` fields of {@link usePayScheduleForm}.
  *
  * @remarks
- * Use these as keys in `validationMessages` on `Fields.Day1` and `Fields.Day2`.
+ * Use these as keys in `validationMessages` on `Fields.FirstPayPeriodPayDay` and `Fields.SecondPayPeriodPayDay`.
  * See {@link PayScheduleErrorCodes}.
  *
  * @public
@@ -106,27 +106,31 @@ export function AnchorEndOfPayPeriodField(props: AnchorEndOfPayPeriodFieldProps)
 }
 
 /**
- * Props accepted by {@link usePayScheduleForm}'s `Fields.Day1` component.
+ * Props accepted by {@link usePayScheduleForm}'s `Fields.FirstPayPeriodPayDay` component.
  *
  * @public
  */
-export type Day1FieldProps = HookFieldProps<NumberInputHookFieldProps<DayValidation>>
+export type FirstPayPeriodPayDayFieldProps = HookFieldProps<
+  NumberInputHookFieldProps<DayValidation>
+>
 
 /** @internal */
-export function Day1Field(props: Day1FieldProps) {
-  return <NumberInputHookField {...props} name="day1" min={1} max={31} />
+export function FirstPayPeriodPayDayField(props: FirstPayPeriodPayDayFieldProps) {
+  return <NumberInputHookField {...props} name="firstPayPeriodPayDay" min={1} max={31} />
 }
 
 /**
- * Props accepted by {@link usePayScheduleForm}'s `Fields.Day2` component.
+ * Props accepted by {@link usePayScheduleForm}'s `Fields.SecondPayPeriodPayDay` component.
  *
  * @public
  */
-export type Day2FieldProps = HookFieldProps<NumberInputHookFieldProps<DayValidation>>
+export type SecondPayPeriodPayDayFieldProps = HookFieldProps<
+  NumberInputHookFieldProps<DayValidation>
+>
 
 /** @internal */
-export function Day2Field(props: Day2FieldProps) {
-  return <NumberInputHookField {...props} name="day2" min={1} max={31} />
+export function SecondPayPeriodPayDayField(props: SecondPayPeriodPayDayFieldProps) {
+  return <NumberInputHookField {...props} name="secondPayPeriodPayDay" min={1} max={31} />
 }
 
 /**

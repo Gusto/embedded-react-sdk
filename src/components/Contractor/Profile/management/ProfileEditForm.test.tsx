@@ -38,7 +38,7 @@ const baseBusiness = {
   last_name: null,
   has_ssn: false,
   has_ein: true,
-  ein: 'XX-XXX4879',
+  masked_ein: 'XX-XXX4879',
 }
 
 function mockContractor(overrides: Record<string, unknown> = {}) {
@@ -210,5 +210,32 @@ describe('ProfileEditForm — business contractor', () => {
     expect(screen.getByDisplayValue('XX-XXX4879')).toBeDisabled()
     expect(screen.getAllByText('Employer Identification Number (EIN)').length).toBeGreaterThan(0)
     expect(screen.queryByLabelText('First name')).not.toBeInTheDocument()
+  })
+})
+
+describe('ProfileEditForm December EIN writes', () => {
+  it.each([false, true])('omits an on-file EIN unless replaced: %s', async replace => {
+    setupApiTestMocks()
+    mockContractor(baseBusiness)
+    let body: unknown
+    const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      body = await request.json()
+      return HttpResponse.json(baseBusiness)
+    })
+    server.use(handleUpdateContractor(updateResolver))
+    const user = userEvent.setup()
+    renderWithProviders(<ProfileEditForm contractorId="contractor-123" onEvent={vi.fn()} />)
+    await screen.findByDisplayValue('Pacific Design Co.')
+    if (replace) {
+      await user.click(screen.getByRole('button', { name: 'Change' }))
+      await user.type(screen.getByLabelText(/Employer Identification Number/), '123456789')
+    }
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => {
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+    })
+    if (replace) expect(body).toMatchObject({ ein: '123456789' })
+    else expect(body).not.toHaveProperty('ein')
+    expect(body).not.toHaveProperty('masked_ein')
   })
 })

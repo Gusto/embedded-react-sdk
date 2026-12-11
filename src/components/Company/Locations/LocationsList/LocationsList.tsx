@@ -19,6 +19,15 @@ import { usePagination } from '@/hooks/usePagination/usePagination'
 export interface LocationsListProps extends BaseComponentInterface<'Company.Locations'> {
   /** The associated company identifier. */
   companyId: string
+  /**
+   * Controls visibility of the Continue button below the list.
+   *
+   * When `false`, hides the Continue button and leaves only the add action. Use this when the
+   * list is a resting screen with nothing to continue to, rather than one step in a setup flow.
+   *
+   * @defaultValue `true`
+   */
+  showContinueButton?: boolean
 }
 
 /**
@@ -32,7 +41,7 @@ export interface LocationsListProps extends BaseComponentInterface<'Company.Loca
  * | ----- | ----------- | ---- |
  * | `company/location/add` | A user chose to add a new location | — |
  * | `company/location/edit` | A user chose to edit a specific location | `{ uuid: string }` |
- * | `company/location/done` | The user chose to proceed to the next step | — |
+ * | `company/location/done` | The user chose to proceed to the next step. Not raised when `showContinueButton` is `false` | — |
  *
  * @param props - Component props including the `companyId` whose locations should be listed.
  * @returns The rendered locations list section.
@@ -46,7 +55,13 @@ export function LocationsList(props: LocationsListProps) {
   )
 }
 
-function Root({ companyId, className, children, LoaderComponent }: LocationsListProps) {
+function Root({
+  companyId,
+  className,
+  children,
+  LoaderComponent,
+  showContinueButton = true,
+}: LocationsListProps) {
   useI18n('Company.Locations')
   const { onEvent } = useBase()
 
@@ -82,6 +97,7 @@ function Root({ companyId, className, children, LoaderComponent }: LocationsList
           handleAddLocation,
           handleEditLocation,
           handleContinue,
+          showContinueButton,
         }}
       >
         <Flex flexDirection="column" gap={32} alignItems="stretch">

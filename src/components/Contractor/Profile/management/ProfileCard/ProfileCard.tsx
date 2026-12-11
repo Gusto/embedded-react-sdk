@@ -74,7 +74,7 @@ function ProfileCardContent({ contractorId, onEvent, LoaderComponent }: ProfileC
     : undefined
   const startDate = contractor ? formatDateLongWithYear(contractor.startDate) : undefined
   const maskedSsn = contractor?.hasSsn ? 'XXX-XX-XXXX' : undefined
-  const maskedEin = contractor?.hasEin ? (contractor.ein ?? undefined) : undefined
+  const maskedEin = contractor?.hasEin ? (contractor.maskedEin ?? undefined) : undefined
 
   const emptyPlaceholder = <span aria-label={t('listEmptyPlaceholder')}>–</span>
   const profileItems = contractor

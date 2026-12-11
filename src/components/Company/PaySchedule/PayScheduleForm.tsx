@@ -165,8 +165,8 @@ function PayScheduleFormRoot({
                       }
                       validationMessages={{ REQUIRED: t('validations.firstPayPeriodEndDate') }}
                     />
-                    {Fields.Day1 && (
-                      <Fields.Day1
+                    {Fields.FirstPayPeriodPayDay && (
+                      <Fields.FirstPayPeriodPayDay
                         label={t('labels.firstPayDayOfTheMonth')}
                         validationMessages={{
                           REQUIRED: t('validations.firstPayDayOfTheMonth'),
@@ -174,8 +174,8 @@ function PayScheduleFormRoot({
                         }}
                       />
                     )}
-                    {Fields.Day2 && (
-                      <Fields.Day2
+                    {Fields.SecondPayPeriodPayDay && (
+                      <Fields.SecondPayPeriodPayDay
                         label={t('labels.lastPayDayOfTheMonth')}
                         validationMessages={{
                           REQUIRED: t('validations.lastPayDayOfTheMonth'),
