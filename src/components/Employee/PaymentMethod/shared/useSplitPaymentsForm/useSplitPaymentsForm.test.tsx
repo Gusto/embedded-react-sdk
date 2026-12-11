@@ -185,10 +185,11 @@ describe('createSplitPaymentsFormSchema', () => {
   })
 
   it.each([
-    { amount: 2 ** 46 - 0.01, valid: true },
-    { amount: 2 ** 46, valid: false },
+    { amount: 21_474_836.46, valid: true },
+    { amount: 21_474_836.47, valid: true },
+    { amount: 21_474_836.48, valid: false },
     { amount: 123456789012345.67, valid: false },
-  ])('guards cent precision for Amount allocation $amount', ({ amount, valid }) => {
+  ])('enforces the inclusive API maximum for Amount allocation $amount', ({ amount, valid }) => {
     const [schema] = createSplitPaymentsFormSchema()
     const result = schema.safeParse({
       splitBy: 'Amount',
@@ -533,61 +534,67 @@ describe('useSplitPaymentsForm', () => {
     expect(result.current.status.percentageTotal).toBe(60)
   })
 
-  it('round-trips $125.50 through generated update and reloaded get operations', async () => {
-    const paymentMethod = {
-      ...PERCENTAGE_60_40,
-      split_by: 'Amount',
-      splits: [
-        { ...PERCENTAGE_60_40.splits[0], split_amount: '125.500' },
-        { ...PERCENTAGE_60_40.splits[1], split_amount: null },
-      ],
-    }
-    let putBody: unknown
-    let savedSplits: unknown = paymentMethod.splits
-    const putResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
-      const body: unknown = await request.json()
-      putBody = body
-      if (body && typeof body === 'object' && 'splits' in body) savedSplits = body.splits
-      return HttpResponse.json({ ...paymentMethod, version: 'v2', splits: savedSplits })
-    })
-    const getResolver = vi.fn<HttpResponseResolver>(() =>
-      HttpResponse.json({ ...paymentMethod, splits: savedSplits }),
-    )
-    mockTwoBankAccounts(paymentMethod)
-    server.use(
-      http.get(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, getResolver),
-      http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, putResolver),
-    )
-    const { result, unmount } = renderHook(
-      () => useSplitPaymentsForm({ employeeId: 'employee-123' }),
-      { wrapper: GustoTestProvider },
-    )
-    await waitFor(() => {
-      assertReady(result.current)
-      expect(result.current.data.splits[0]?.splitAmount).toBe(125.5)
-    })
-    await act(async () => {
-      assertReady(result.current)
-      const saved = await result.current.actions.onSubmit()
-      expect(saved?.data.splits?.[0]?.splitAmount).toBe('125.50')
-    })
-    expect(putResolver).toHaveBeenCalledTimes(1)
-    expect(putBody).toMatchObject({
-      split_by: 'Amount',
-      splits: [
-        { uuid: 'bank-1', split_amount: '125.50', priority: 1 },
-        { uuid: 'bank-2', split_amount: null, priority: 2 },
-      ],
-    })
-    unmount()
-    const reloaded = renderHook(() => useSplitPaymentsForm({ employeeId: 'employee-123' }), {
-      wrapper: GustoTestProvider,
-    })
-    await waitFor(() => {
-      assertReady(reloaded.result.current)
-      expect(reloaded.result.current.data.splits[0]?.splitAmount).toBe(125.5)
-    })
-  })
+  it.each([
+    { responseAmount: '125.500', amount: 125.5, expectedAmount: '125.50' },
+    { responseAmount: '21474836.47', amount: 21_474_836.47, expectedAmount: '21474836.47' },
+  ])(
+    'round-trips $expectedAmount through generated update and reloaded get operations',
+    async ({ responseAmount, amount, expectedAmount }) => {
+      const paymentMethod = {
+        ...PERCENTAGE_60_40,
+        split_by: 'Amount',
+        splits: [
+          { ...PERCENTAGE_60_40.splits[0], split_amount: responseAmount },
+          { ...PERCENTAGE_60_40.splits[1], split_amount: null },
+        ],
+      }
+      let putBody: unknown
+      let savedSplits: unknown = paymentMethod.splits
+      const putResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        const body: unknown = await request.json()
+        putBody = body
+        if (body && typeof body === 'object' && 'splits' in body) savedSplits = body.splits
+        return HttpResponse.json({ ...paymentMethod, version: 'v2', splits: savedSplits })
+      })
+      const getResolver = vi.fn<HttpResponseResolver>(() =>
+        HttpResponse.json({ ...paymentMethod, splits: savedSplits }),
+      )
+      mockTwoBankAccounts(paymentMethod)
+      server.use(
+        http.get(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, getResolver),
+        http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, putResolver),
+      )
+      const { result, unmount } = renderHook(
+        () => useSplitPaymentsForm({ employeeId: 'employee-123' }),
+        { wrapper: GustoTestProvider },
+      )
+      await waitFor(() => {
+        assertReady(result.current)
+        expect(result.current.data.splits[0]?.splitAmount).toBe(amount)
+      })
+      await act(async () => {
+        assertReady(result.current)
+        const saved = await result.current.actions.onSubmit()
+        expect(saved?.data.splits?.[0]?.splitAmount).toBe(expectedAmount)
+      })
+      expect(putResolver).toHaveBeenCalledTimes(1)
+      expect(putBody).toMatchObject({
+        split_by: 'Amount',
+        splits: [
+          { uuid: 'bank-1', split_amount: expectedAmount, priority: 1 },
+          { uuid: 'bank-2', split_amount: null, priority: 2 },
+        ],
+      })
+      unmount()
+      const reloaded = renderHook(() => useSplitPaymentsForm({ employeeId: 'employee-123' }), {
+        wrapper: GustoTestProvider,
+      })
+      await waitFor(() => {
+        assertReady(reloaded.result.current)
+        expect(reloaded.result.current.data.splits[0]?.splitAmount).toBe(amount)
+      })
+    },
+  )
 
   async function renderSplitForm() {
     const queryClient = createSdkQueryClient()

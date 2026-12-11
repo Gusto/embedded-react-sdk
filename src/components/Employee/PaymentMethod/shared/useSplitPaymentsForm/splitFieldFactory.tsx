@@ -13,8 +13,9 @@ import { SPLIT_BY } from '@/shared/constants'
 /**
  * Validation codes a bound split-amount Field can emit at submit time:
  * `REQUIRED` (every non-remainder split must have a value), `INVALID_AMOUNT`
- * (Amount mode, negative values or fractional cents), `INVALID_PERCENTAGE` (Percentage mode, non-integer
- * or out of `0..100`). Supply translations for all three via `validationMessages`.
+ * (Amount mode, values outside $0–$21,474,836.47 or fractional cents),
+ * `INVALID_PERCENTAGE` (Percentage mode, non-integer or out of `0..100`).
+ * Supply translations for all three via `validationMessages`.
  * The sum-to-100 invariant is surfaced separately via `status.hasPercentageImbalance`.
  *
  * @public

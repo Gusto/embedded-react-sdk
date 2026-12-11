@@ -147,31 +147,37 @@ describe('SplitPaymentsFormBody', () => {
 
   it.each([
     { mode: 'Fixed amount', value: '125.501' },
-    { mode: 'Fixed amount', value: '-1' },
+    { mode: 'Fixed amount', value: '-1', displayValue: '-1.00' },
+    { mode: 'Fixed amount', value: '21474836.48', displayValue: '21,474,836.48' },
     { mode: 'Percentage', value: '60.5' },
     { mode: 'Percentage', value: '-1' },
-  ])('rejects $value in $mode without rounding or saving', async ({ mode, value }) => {
-    mockTwoBankAccounts()
-    const updateResolver = vi.fn<HttpResponseResolver>(() =>
-      HttpResponse.json(PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS),
-    )
-    server.use(http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, updateResolver))
-    const user = userEvent.setup()
-    renderWithProviders(
-      <SplitPaymentsFormBody employeeId="employee-123" onSaved={vi.fn()} onCancel={vi.fn()} />,
-    )
-    await user.click(await screen.findByRole('radio', { name: mode }))
-    const input = screen.getByLabelText(/Chase \(XXXX0000\)/)
-    await user.clear(input)
-    await user.type(input, value)
-    await user.tab()
-    expect(Number((input as HTMLInputElement).value)).toBe(Number(value))
-    await user.click(screen.getByRole('button', { name: 'Save' }))
-    await waitFor(() => {
-      expect(input).toHaveAttribute('aria-invalid', 'true')
-    })
-    expect(updateResolver).not.toHaveBeenCalled()
-  })
+  ])(
+    'rejects $value in $mode without rounding or saving',
+    async ({ mode, value, displayValue = value }) => {
+      mockTwoBankAccounts()
+      const updateResolver = vi.fn<HttpResponseResolver>(() =>
+        HttpResponse.json(PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS),
+      )
+      server.use(
+        http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, updateResolver),
+      )
+      const user = userEvent.setup()
+      renderWithProviders(
+        <SplitPaymentsFormBody employeeId="employee-123" onSaved={vi.fn()} onCancel={vi.fn()} />,
+      )
+      await user.click(await screen.findByRole('radio', { name: mode }))
+      const input = screen.getByLabelText(/Chase \(XXXX0000\)/)
+      await user.clear(input)
+      await user.type(input, value)
+      await user.tab()
+      expect(input).toHaveDisplayValue(displayValue)
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+      await waitFor(() => {
+        expect(input).toHaveAttribute('aria-invalid', 'true')
+      })
+      expect(updateResolver).not.toHaveBeenCalled()
+    },
+  )
 
   it.each([
     {
@@ -181,7 +187,16 @@ describe('SplitPaymentsFormBody', () => {
       corrected: '125.50',
       firstAmount: '125.50',
       remainderAmount: null,
-      error: 'Please enter valid amount',
+      error: 'Enter an amount from $0 to $21,474,836.47 with up to 2 decimal places.',
+    },
+    {
+      mode: 'Fixed amount',
+      format: 'decimal',
+      invalid: '21474836.48',
+      corrected: '21474836.47',
+      firstAmount: '21474836.47',
+      remainderAmount: null,
+      error: 'Enter an amount from $0 to $21,474,836.47 with up to 2 decimal places.',
     },
     {
       mode: 'Percentage',

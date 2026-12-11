@@ -62,8 +62,7 @@ const splitAmountValueSchema = z.preprocess(
   z.number().nullable(),
 )
 
-/** Exclusive numeric-input limit below which every cent remains distinguishable. */
-const MAX_EXCLUSIVE_DOLLAR_AMOUNT = 2 ** 46
+const MAX_DOLLAR_SPLIT_AMOUNT = 21_474_836.47
 
 const fieldValidators = {
   splitBy: z.enum(SPLIT_BY_VALUES),
@@ -87,7 +86,7 @@ export type SplitPaymentsFormField = keyof typeof fieldValidators
 export type SplitPaymentsFormData = {
   /** Selected split mode — by percentage or by fixed amount. */
   splitBy: SplitByValue
-  /** Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). Amount allocations must be below `2 ** 46` dollars to preserve cent precision. */
+  /** Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). Amount allocations accept $0 through $21,474,836.47 inclusive, with at most two decimal places. The API stores at most 2,147,483,647 cents. */
   splitAmount: Record<string, number | null>
   /** Per-account priority values keyed by bank account uuid; the highest priority receives the remainder. */
   priority: Record<string, number>
@@ -188,10 +187,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
             })
             continue
           }
-          if (
-            value >= MAX_EXCLUSIVE_DOLLAR_AMOUNT ||
-            !DOLLAR_SPLIT_AMOUNT_PATTERN.test(String(value))
-          ) {
+          if (value > MAX_DOLLAR_SPLIT_AMOUNT || !DOLLAR_SPLIT_AMOUNT_PATTERN.test(String(value))) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               path: ['splitAmount', uuid],

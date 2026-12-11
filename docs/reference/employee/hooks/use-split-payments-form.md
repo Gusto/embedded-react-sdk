@@ -279,8 +279,9 @@ Union of split-by mode values that the form accepts.
 
 Validation codes a bound split-amount Field can emit at submit time:
 `REQUIRED` (every non-remainder split must have a value), `INVALID_AMOUNT`
-(Amount mode, negative values or fractional cents), `INVALID_PERCENTAGE` (Percentage mode, non-integer
-or out of `0..100`). Supply translations for all three via `validationMessages`.
+(Amount mode, values outside $0–$21,474,836.47 or fractional cents),
+`INVALID_PERCENTAGE` (Percentage mode, non-integer or out of `0..100`).
+Supply translations for all three via `validationMessages`.
 The sum-to-100 invariant is surfaced separately via `status.hasPercentageImbalance`.
 
 ***
@@ -299,7 +300,7 @@ Shape of the values managed by the split payments form. `splitAmount` and
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | `priority` | `Record`\<`string`, `number`\> | Per-account priority values keyed by bank account uuid; the highest priority receives the remainder. |
-| `splitAmount` | `Record`\<`string`, `number` \| `null`\> | Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). Amount allocations must be below `2 ** 46` dollars to preserve cent precision. |
+| `splitAmount` | `Record`\<`string`, `number` \| `null`\> | Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). Amount allocations accept $0 through $21,474,836.47 inclusive, with at most two decimal places. The API stores at most 2,147,483,647 cents. |
 | `splitBy` | [`SplitByValue`](#splitbyvalue) | Selected split mode — by percentage or by fixed amount. |
 
 ***
