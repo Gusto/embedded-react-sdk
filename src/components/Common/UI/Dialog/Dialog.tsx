@@ -40,7 +40,7 @@ export function Dialog(rawProps: DialogProps) {
     ref: modalContainerRef,
   })
 
-  const gridColumns = breakpoints.includes('small') ? ['1fr', '1fr'] : '1fr'
+  const gridColumns = breakpoints.includes('sm') ? ['1fr', '1fr'] : '1fr'
 
   const handleClose = () => {
     if (onClose) {

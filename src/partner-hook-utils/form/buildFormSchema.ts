@@ -254,7 +254,7 @@ export function buildFormSchema<
           if (excludedNow?.has(name)) continue
           if (predicate(data, mode) && isEmpty(data[name])) {
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               path: [name],
               message: requiredErrorCode,
             })

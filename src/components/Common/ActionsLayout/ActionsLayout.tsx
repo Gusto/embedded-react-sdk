@@ -13,7 +13,7 @@ export const ActionsLayout = ({ children, justifyContent = 'end' }: ActionsLayou
     <Grid
       gridTemplateColumns={{
         base: '1fr',
-        small: `repeat(${childrenArray.length}, max-content)`,
+        sm: `repeat(${childrenArray.length}, max-content)`,
       }}
       justifyContent={justifyContent}
       gap={12}

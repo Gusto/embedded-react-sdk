@@ -686,7 +686,7 @@ describe('buildFormSchema', () => {
         superRefine: (data: Record<string, unknown>, ctx: z.RefinementCtx) => {
           if (data.flsaStatus === 'owner' && (data.rate as number) < 1) {
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               path: ['rate'],
               message: 'RATE_MINIMUM',
             })
@@ -718,7 +718,7 @@ describe('buildFormSchema', () => {
         superRefine: (data: Record<string, unknown>, ctx: z.RefinementCtx) => {
           if ((data.rate as number) < 0) {
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               path: ['rate'],
               message: 'RATE_NEGATIVE',
             })

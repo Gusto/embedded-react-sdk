@@ -34,7 +34,7 @@ export const PayrollReceiptsPresentation = ({
 
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isMobile = !breakpoints.includes('small')
+  const isMobile = !breakpoints.includes('sm')
 
   // Helper to get employee full name
   const getEmployeeFullName = (emp: EmployeeBreakdownItem) =>

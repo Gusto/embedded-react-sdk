@@ -283,8 +283,14 @@ function AdminProfileReady({
               </Components.Box>
             )}
             <Grid
-              gap={{ base: 20, small: 8 }}
-              gridTemplateColumns={{ base: '1fr', small: ['1fr', 200] }}
+              gap={{
+                base: 20,
+                sm: 8,
+              }}
+              gridTemplateColumns={{
+                base: '1fr',
+                sm: ['1fr', 200],
+              }}
             >
               <EmployeeFields.FirstName
                 label={t('firstName')}
@@ -365,7 +371,7 @@ function AdminProfileReady({
                 <Grid
                   gridTemplateColumns={{
                     base: '1fr',
-                    small: ['1fr', '1fr'],
+                    sm: ['1fr', '1fr'],
                   }}
                   gap={20}
                 >

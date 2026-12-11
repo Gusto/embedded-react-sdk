@@ -175,7 +175,7 @@ const TWO_YEARS_AHEAD = (() => {
 })()
 
 vi.mock('@/hooks/useContainerBreakpoints/useContainerBreakpoints', () => {
-  const useContainerBreakpoints = () => ['small', 'medium', 'large']
+  const useContainerBreakpoints = () => ['sm', 'md', 'lg']
   return {
     useContainerBreakpoints,
     default: useContainerBreakpoints,

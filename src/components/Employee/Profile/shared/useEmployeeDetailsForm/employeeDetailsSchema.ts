@@ -37,20 +37,20 @@ const fieldValidators = {
   firstName: z
     .string()
     .trim()
-    .min(1, { message: EmployeeDetailsErrorCodes.REQUIRED })
-    .regex(NAME_REGEX, { message: EmployeeDetailsErrorCodes.INVALID_NAME }),
+    .min(1, { error: EmployeeDetailsErrorCodes.REQUIRED })
+    .regex(NAME_REGEX, { error: EmployeeDetailsErrorCodes.INVALID_NAME }),
   middleInitial: z.string(),
   lastName: z
     .string()
     .trim()
-    .min(1, { message: EmployeeDetailsErrorCodes.REQUIRED })
-    .regex(NAME_REGEX, { message: EmployeeDetailsErrorCodes.INVALID_NAME }),
+    .min(1, { error: EmployeeDetailsErrorCodes.REQUIRED })
+    .regex(NAME_REGEX, { error: EmployeeDetailsErrorCodes.INVALID_NAME }),
   email: z.email({ error: () => EmployeeDetailsErrorCodes.INVALID_EMAIL }),
   dateOfBirth: z.iso.date({ error: () => EmployeeDetailsErrorCodes.REQUIRED }),
   ssn: z
     .string({ error: () => EmployeeDetailsErrorCodes.REQUIRED })
     .refine((v: string) => SSN_REGEX.test(v.replace(/\D/g, '')), {
-      message: EmployeeDetailsErrorCodes.INVALID_SSN,
+      error: EmployeeDetailsErrorCodes.INVALID_SSN,
     }),
   selfOnboarding: z.boolean(),
 }

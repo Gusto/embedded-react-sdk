@@ -13,12 +13,12 @@ export const InviteSignatorySchema = z
   .object({
     firstName: nameValidation,
     lastName: nameValidation,
-    email: z.string().min(1).email(),
-    confirmEmail: z.string().min(1).email(),
+    email: z.string().min(1).pipe(z.email()),
+    confirmEmail: z.string().min(1).pipe(z.email()),
     title: z.string().min(1),
   })
   .refine(data => data.email === data.confirmEmail, {
-    message: emailMismatchError,
+    error: emailMismatchError,
     path: ['confirmEmail'],
   })
 
@@ -62,7 +62,13 @@ export const InviteSignatoryForm = () => {
         </Flex>
       </header>
 
-      <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
+      <Grid
+        gridTemplateColumns={{
+          base: '1fr',
+          sm: ['1fr', '1fr'],
+        }}
+        gap={20}
+      >
         <TextInputField
           name="email"
           autoComplete="email"

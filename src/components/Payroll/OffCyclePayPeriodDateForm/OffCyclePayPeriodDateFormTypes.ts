@@ -44,7 +44,7 @@ export const createOffCyclePayPeriodDateFormSchema = (
     .superRefine((data, ctx) => {
       if (!data.startDate) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['startDate'],
           message: t('validations.startDateRequired'),
         })
@@ -52,7 +52,7 @@ export const createOffCyclePayPeriodDateFormSchema = (
 
       if (!data.endDate) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['endDate'],
           message: t('validations.endDateRequired'),
         })
@@ -60,7 +60,7 @@ export const createOffCyclePayPeriodDateFormSchema = (
 
       if (data.startDate && data.endDate && data.endDate < data.startDate) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['endDate'],
           message: t('validations.endDateAfterStart'),
         })
@@ -68,7 +68,7 @@ export const createOffCyclePayPeriodDateFormSchema = (
 
       if (!data.checkDate) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['checkDate'],
           message: t('validations.checkDateRequired'),
         })
@@ -80,7 +80,7 @@ export const createOffCyclePayPeriodDateFormSchema = (
 
         if (checkDateNormalized < minCheckDateNormalized) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['checkDate'],
             message: data.isCheckOnly
               ? t('validations.checkDateNotPast')

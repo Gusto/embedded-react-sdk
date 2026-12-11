@@ -34,7 +34,7 @@ export type DataViewProps<T> = {
 export const DataView = <T,>({
   pagination,
   isFetching,
-  breakAt = 'small',
+  breakAt = 'sm',
   breakpoints: customBreakpoints,
   footer,
   isWithinBox,

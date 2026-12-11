@@ -12,13 +12,13 @@ import {
 } from 'react-aria-components'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
+import { OverlayPortalProvider } from '../hooks/OverlayPortalProvider'
 import { useFieldIds } from '../hooks/useFieldIds'
 import styles from './MultiSelectComboBox.module.scss'
 import type { MultiSelectComboBoxProps } from './MultiSelectComboBoxTypes'
 import { FieldLayout } from '@/components/Common/FieldLayout'
 import { FieldDescription } from '@/components/Common/FieldDescription'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useTheme } from '@/contexts/ThemeProvider'
 import { useForkRef } from '@/hooks/useForkRef/useForkRef'
 import AlertCircle from '@/assets/icons/alert-circle.svg?react'
 import CaretDown from '@/assets/icons/caret-down.svg?react'
@@ -52,7 +52,6 @@ export function MultiSelectComboBox({
 }: MultiSelectComboBoxProps) {
   const Components = useComponentContext()
   const { t } = useTranslation('common')
-  const { container } = useTheme()
   const [inputValue, setInputValue] = useState('')
   const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const internalInputRef = useRef<HTMLInputElement>(null)
@@ -128,87 +127,89 @@ export function MultiSelectComboBox({
   })
 
   return (
-    <div className={classNames(styles.root, className)}>
-      <FieldLayout
-        label={label}
-        htmlFor={inputId}
-        errorMessage={errorMessage}
-        errorMessageId={errorMessageId}
-        descriptionId={descriptionId}
-        isRequired={isRequired}
-        description={displayDescription}
-        shouldVisuallyHideLabel={shouldVisuallyHideLabel}
-        className={styles.comboBoxField}
-        withErrorIcon={false}
-      >
-        <AriaComboBox
-          aria-label={label}
-          aria-describedby={ariaDescribedBy}
-          className={'react-aria-ComboBox-root'}
-          isDisabled={isDisabled}
-          isInvalid={isInvalid}
-          menuTrigger="focus"
-          inputValue={inputValue}
-          onInputChange={setInputValue}
-          selectedKey={null}
-          onSelectionChange={handleSelectionChange}
-          id={inputId}
-          name={name}
+    <OverlayPortalProvider portalContainer={portalContainer}>
+      <div className={classNames(styles.root, className)}>
+        <FieldLayout
+          label={label}
+          htmlFor={inputId}
+          errorMessage={errorMessage}
+          errorMessageId={errorMessageId}
+          descriptionId={descriptionId}
+          isRequired={isRequired}
+          description={displayDescription}
+          shouldVisuallyHideLabel={shouldVisuallyHideLabel}
+          className={styles.comboBoxField}
+          withErrorIcon={false}
         >
-          <Input
-            ref={inputRef}
-            placeholder={placeholder}
-            onBlur={handleInputBlur}
-            onFocus={handleInputFocus}
-          />
-          <Button>
-            <div aria-hidden="true" className={styles.icons}>
-              {isInvalid && <AlertCircle fontSize={16} />}
-              <CaretDown title={t('icons.selectArrow')} />
-            </div>
-          </Button>
-
-          <Popover
-            className={classNames(styles.popover, 'react-aria-Popover')}
-            UNSTABLE_portalContainer={portalContainer ?? container.current ?? undefined}
-            maxHeight={320}
+          <AriaComboBox
+            aria-label={label}
+            aria-describedby={ariaDescribedBy}
+            className={'react-aria-ComboBox-root'}
+            isDisabled={isDisabled}
+            isInvalid={isInvalid}
+            menuTrigger="focus"
+            inputValue={inputValue}
+            onInputChange={setInputValue}
+            value={null}
+            onChange={handleSelectionChange}
+            id={inputId}
+            name={name}
           >
-            <Virtualizer layout={ListLayout}>
-              <ListBox items={items}>
-                {item => (
-                  <ListBoxItem key={item.id} textValue={item.name}>
-                    <div className={styles.optionLabel}>{item.name}</div>
-                    {item.description && (
-                      <FieldDescription className={styles.optionDescription}>
-                        {item.description}
-                      </FieldDescription>
-                    )}
-                  </ListBoxItem>
-                )}
-              </ListBox>
-            </Virtualizer>
-          </Popover>
-        </AriaComboBox>
-      </FieldLayout>
+            <Input
+              ref={inputRef}
+              placeholder={placeholder}
+              onBlur={handleInputBlur}
+              onFocus={handleInputFocus}
+            />
+            <Button>
+              <div aria-hidden="true" className={styles.icons}>
+                {isInvalid && <AlertCircle fontSize={16} />}
+                <CaretDown title={t('icons.selectArrow')} />
+              </div>
+            </Button>
 
-      {selectedOptions.length > 0 && (
-        <div className={styles.chips} role="list" aria-label={t('labels.selectedItems', { label })}>
-          {selectedOptions.map(option => (
-            <span key={option.value} role="listitem">
-              <Components.Badge
-                status="info"
-                onDismiss={() => {
-                  handleDismiss(option.value)
-                }}
-                dismissAriaLabel={t('labels.removeItem', { label: option.label })}
-                isDisabled={isDisabled}
-              >
-                {option.label}
-              </Components.Badge>
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
+            <Popover className={classNames(styles.popover, 'react-aria-Popover')} maxHeight={320}>
+              <Virtualizer layout={ListLayout}>
+                <ListBox items={items}>
+                  {item => (
+                    <ListBoxItem key={item.id} textValue={item.name}>
+                      <div className={styles.optionLabel}>{item.name}</div>
+                      {item.description && (
+                        <FieldDescription className={styles.optionDescription}>
+                          {item.description}
+                        </FieldDescription>
+                      )}
+                    </ListBoxItem>
+                  )}
+                </ListBox>
+              </Virtualizer>
+            </Popover>
+          </AriaComboBox>
+        </FieldLayout>
+
+        {selectedOptions.length > 0 && (
+          <div
+            className={styles.chips}
+            role="list"
+            aria-label={t('labels.selectedItems', { label })}
+          >
+            {selectedOptions.map(option => (
+              <span key={option.value} role="listitem">
+                <Components.Badge
+                  status="info"
+                  onDismiss={() => {
+                    handleDismiss(option.value)
+                  }}
+                  dismissAriaLabel={t('labels.removeItem', { label: option.label })}
+                  isDisabled={isDisabled}
+                >
+                  {option.label}
+                </Components.Badge>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </OverlayPortalProvider>
   )
 }

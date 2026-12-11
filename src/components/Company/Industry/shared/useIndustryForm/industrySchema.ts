@@ -30,7 +30,7 @@ const fieldValidators = {
   // digits and the set of acceptable values is defined by the options the hook
   // supplies plus whatever classification is already on file — a client-side
   // length rule here would reject saved codes the API accepts.
-  naicsCode: z.string().min(1, { message: IndustryErrorCodes.REQUIRED }),
+  naicsCode: z.string().min(1, { error: IndustryErrorCodes.REQUIRED }),
 }
 
 /**

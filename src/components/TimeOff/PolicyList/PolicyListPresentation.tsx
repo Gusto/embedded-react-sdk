@@ -133,10 +133,10 @@ export function PolicyListPresentation({
       )}
 
       <Flex
-        flexDirection={{ base: 'column', medium: 'row' }}
+        flexDirection={{ base: 'column', md: 'row' }}
         justifyContent="space-between"
         alignItems="flex-start"
-        gap={{ base: 12, medium: 24 }}
+        gap={{ base: 12, md: 24 }}
       >
         <Heading as="h2">{t('pageTitle')}</Heading>
         <Button variant="primary" onClick={onCreatePolicy}>

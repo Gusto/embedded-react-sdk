@@ -163,7 +163,13 @@ function AddressRoot({
                 </Flex>
               </header>
 
-              <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
+              <Grid
+                gridTemplateColumns={{
+                  base: '1fr',
+                  sm: ['1fr', '1fr'],
+                }}
+                gap={20}
+              >
                 <Fields.Street1
                   label={t('street1')}
                   validationMessages={{ REQUIRED: t('validations.street1') }}

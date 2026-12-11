@@ -83,7 +83,13 @@ export const AllFieldsDemo = () => {
     <LocaleProvider locale="en-US" currency="USD">
       <FormWrapper defaultValues={defaultValues}>
         {/* Personal Information Section */}
-        <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={16}>
+        <Grid
+          gridTemplateColumns={{
+            base: '1fr',
+            sm: ['1fr', '1fr'],
+          }}
+          gap={16}
+        >
           <TextInputField
             label="First Name"
             name="firstName"
@@ -102,7 +108,13 @@ export const AllFieldsDemo = () => {
           />
         </Grid>
 
-        <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={16}>
+        <Grid
+          gridTemplateColumns={{
+            base: '1fr',
+            sm: ['1fr', '1fr'],
+          }}
+          gap={16}
+        >
           <TextInputField
             label="Email"
             name="email"
@@ -135,7 +147,13 @@ export const AllFieldsDemo = () => {
           />
         </Grid>
 
-        <Grid gridTemplateColumns={{ base: '1fr', small: ['2fr', '1fr'] }} gap={16}>
+        <Grid
+          gridTemplateColumns={{
+            base: '1fr',
+            sm: ['2fr', '1fr'],
+          }}
+          gap={16}
+        >
           <TextInputField
             label="City"
             name="city"
@@ -155,7 +173,13 @@ export const AllFieldsDemo = () => {
         </Grid>
 
         {/* Product Information Section */}
-        <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={16}>
+        <Grid
+          gridTemplateColumns={{
+            base: '1fr',
+            sm: ['1fr', '1fr'],
+          }}
+          gap={16}
+        >
           <SelectField
             label="Product Category"
             name="productCategory"
@@ -214,7 +238,13 @@ export const AllFieldsDemo = () => {
         </Grid>
 
         {/* Pricing Section */}
-        <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr', '1fr'] }} gap={16}>
+        <Grid
+          gridTemplateColumns={{
+            base: '1fr',
+            sm: ['1fr', '1fr', '1fr'],
+          }}
+          gap={16}
+        >
           <NumberInputField
             label="Price"
             name="price"

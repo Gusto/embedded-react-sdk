@@ -141,12 +141,12 @@ export const PaymentsListPresentation = ({
       <Flex
         flexDirection={{
           base: 'column',
-          small: 'row',
+          sm: 'row',
         }}
         gap={16}
         alignItems={{
           base: 'stretch',
-          small: 'center',
+          sm: 'center',
         }}
         justifyContent="space-between"
       >
