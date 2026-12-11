@@ -3718,7 +3718,9 @@ Translation keys for the `Employee.DocumentSigner` i18n namespace.
 | <a id="property-employeedocumentsignersigndocumentcomplete"></a> `signDocumentComplete` | `"Complete"` |
 | <a id="property-employeedocumentsignersigndocumentcta"></a> `signDocumentCta` | `"Sign document"` |
 | <a id="property-employeedocumentsignersignformcta"></a> `signFormCta` | `"Sign form"` |
+| <a id="property-employeedocumentsignerviewcta"></a> `viewCta` | `"View"` |
 | <a id="property-employeedocumentsignerviewdocumentcta"></a> `viewDocumentCta` | `"View document"` |
+| <a id="property-employeedocumentsignerviewdocumenterror"></a> `viewDocumentError` | `"Could not open this document, try again later."` |
 
 ***
 

@@ -5638,6 +5638,10 @@ export namespace Translations {
     signFormCta: string
     /** @defaultValue `"View document"` */
     viewDocumentCta: string
+    /** @defaultValue `"View"` */
+    viewCta: string
+    /** @defaultValue `"Could not open this document, try again later."` */
+    viewDocumentError: string
     /** @defaultValue `"Please review the document. When you're finished, sign below."` */
     downloadAndReviewInstructions: string
     forms: {

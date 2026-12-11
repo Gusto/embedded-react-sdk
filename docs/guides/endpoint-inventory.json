@@ -908,10 +908,16 @@
           "method": "GET",
           "path": "/v1/employees/:employeeId/forms",
           "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employee-forms"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/employees/:employeeId/forms/:formId/pdf",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employee-form-pdf"
         }
       ],
       "variables": [
-        "employeeId"
+        "employeeId",
+        "formId"
       ]
     },
     "EmployeeOnboarding.SignatureForm": {
