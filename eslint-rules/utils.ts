@@ -3,6 +3,7 @@ import type { TSESTree } from '@typescript-eslint/utils'
 
 export const FUNCTION_TAGS = ['@typeParam', '@param', '@returns', '@throws']
 export const RELEASE_TAGS = ['@public', '@beta', '@alpha', '@internal']
+export const FEATURE_TAGS = ['@feature', '@featureOn', '@featureOff']
 export const TAG_ORDER = [...FUNCTION_TAGS, '@deprecated', ...RELEASE_TAGS]
 
 interface SourceCodeLike {

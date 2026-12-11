@@ -71,6 +71,14 @@ Props for OnboardingExecutionFlow.
 | [EmployeeDocuments](blocks.md#employeedocuments) | Onboarding step for selecting which documents the employee must complete. |
 | [OnboardingSummary](blocks.md#onboardingsummary) | Displays a summary of an employee's onboarding status, listing completed and outstanding steps. Rendered as a standalone step inside `OnboardingFlow`. |
 
+## Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Default | In | When on | When off |
+| ------ | ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | [`Profile`](blocks.md#profile) | The admin variant shows the toggle that invites the employee to complete onboarding themselves. | The admin variant hides that toggle, so onboarding always takes the admin path. |
+
 <!-- guide-source: src/components/Employee/OnboardingExecutionFlow/GUIDE.md (slot: appendix) -->
 ## Step flow
 

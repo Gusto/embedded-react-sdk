@@ -773,6 +773,16 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 
 <br />
 
+### Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Default | When on | When off |
+| ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | Shows the warning that self-onboarding employees can change the company's state tax requirements. | Hides that warning. |
+
+<br />
+
 ### Endpoints
 
 | Method | Path |
@@ -885,6 +895,16 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | `company/stateTaxes/edit` | A user chose to edit requirements for a specific state | `{ state: string }` |
 | `company/stateTaxes/manageRates` | A user chose to view rate history/scheduling for a specific state | `{ state: string }` |
 | `company/stateTaxes/done` | The user chose to proceed to the next step | — |
+
+<br />
+
+### Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Default | When on | When off |
+| ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | Shows the warning that self-onboarding employees can change the company's state tax requirements. | Hides that warning. |
 
 <br />
 

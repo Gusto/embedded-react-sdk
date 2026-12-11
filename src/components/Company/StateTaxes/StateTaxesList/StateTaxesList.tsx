@@ -42,6 +42,10 @@ export interface StateTaxesListProps extends BaseComponentInterface<'Company.Sta
  * | `company/stateTaxes/manageRates` | A user chose to view rate history/scheduling for a specific state | `{ state: string }` |
  * | `company/stateTaxes/done` | The user chose to proceed to the next step | — |
  *
+ * @feature employeeSelfOnboarding
+ * @featureOn employeeSelfOnboarding Shows the warning that self-onboarding employees can change the company's state tax requirements.
+ * @featureOff employeeSelfOnboarding Hides that warning.
+ *
  * @param props - Component props including the `companyId` whose state tax requirements should be listed.
  * @returns The rendered state taxes list section.
  * @public
@@ -54,6 +58,9 @@ export function StateTaxesList(props: StateTaxesListProps) {
   )
 }
 
+/**
+ * @feature employeeSelfOnboarding
+ */
 function Root({ className, children, companyId, showContinueButton = true }: StateTaxesListProps) {
   useI18n('Company.StateTaxes')
   const { onEvent } = useBase()

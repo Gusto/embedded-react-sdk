@@ -65,6 +65,14 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | [TerminationFlow](termination-flow.md) | Guided flow to terminate an employee and arrange their final paycheck. |
 | [EmployeeOnboarding.OnboardingExecutionFlow](../onboarding/onboarding-execution-flow.md) | Guided flow to onboard an employee. |
 
+## Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Default | In | When on | When off |
+| ------ | ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | [`Profile`](../onboarding/blocks.md#profile) | The admin variant shows the toggle that invites the employee to complete onboarding themselves. | The admin variant hides that toggle, so onboarding always takes the admin path. |
+
 <!-- guide-source: src/components/Employee/EmployeeListFlow/GUIDE.md (slot: appendix) -->
 ## Step flow
 

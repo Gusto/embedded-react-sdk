@@ -209,6 +209,18 @@
       "syntaxKind": "block"
     },
     {
+      "tagName": "@feature",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@featureOn",
+      "syntaxKind": "block"
+    },
+    {
+      "tagName": "@featureOff",
+      "syntaxKind": "block"
+    },
+    {
       "tagName": "@events",
       "syntaxKind": "block"
     }

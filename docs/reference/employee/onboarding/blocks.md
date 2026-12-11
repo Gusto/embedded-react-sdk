@@ -834,6 +834,16 @@ _Inherits `children`, `className`, `FallbackComponent`, `LoaderComponent` from [
 
 <br />
 
+### Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Default | When on | When off |
+| ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | The admin variant shows the toggle that invites the employee to complete onboarding themselves. | The admin variant hides that toggle, so onboarding always takes the admin path. |
+
+<br />
+
 ### Endpoints
 
 | Method | Path |
