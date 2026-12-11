@@ -21,6 +21,7 @@ import { API_BASE_URL } from '@/test/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import type { OnEventType } from '@/components/Base/useBase'
 import type { EventType } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const paymentConfigsMock = http.get(
   `${API_BASE_URL}/v1/companies/:company_uuid/payment_configs`,
@@ -382,7 +383,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.PAY_SCHEDULE_AUTO_PILOT_EDIT,
@@ -413,7 +414,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await waitFor(() => {
       expect(screen.getByText(/some employees aren't on direct deposit/i)).toBeInTheDocument()
@@ -448,7 +449,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await waitFor(() => {
       expect(screen.getByText(/some employees aren't on direct deposit/i)).toBeInTheDocument()
@@ -489,7 +490,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await waitFor(() => {
       expect(screen.getByText(/autopilot can't be enabled right now/i)).toBeInTheDocument()
@@ -538,7 +539,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     const toggle = await screen.findByLabelText(/enable autopilot/i)
     expect(toggle).not.toBeDisabled()
@@ -570,7 +571,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await screen.findByLabelText(/enable autopilot/i)
     await user.click(screen.getByRole('button', { name: /save/i }))
@@ -590,7 +591,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     const toggle = await screen.findByLabelText(/enable autopilot/i)
     await user.click(toggle)
@@ -611,7 +612,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await screen.findByLabelText(/enable autopilot/i)
     await user.click(screen.getByRole('button', { name: /cancel/i }))
@@ -644,7 +645,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     const toggle = await screen.findByLabelText(/enable autopilot/i)
     await user.click(toggle)
@@ -681,7 +682,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     const toggle = await screen.findByLabelText(/enable autopilot/i)
     await user.click(toggle)
@@ -703,7 +704,7 @@ describe('PayScheduleFlow', () => {
       expect(screen.getByText('Weekly Schedule')).toBeInTheDocument()
     })
 
-    await user.click(screen.getAllByRole('button', { name: /edit/i })[0]!)
+    await user.click(requireDefined(screen.getAllByRole('button', { name: /edit/i })[0]))
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /edit pay schedule/i })).toBeInTheDocument()
@@ -719,7 +720,7 @@ describe('PayScheduleFlow', () => {
       expect(screen.getByText('Weekly Schedule')).toBeInTheDocument()
     })
 
-    await user.click(screen.getAllByRole('button', { name: /edit/i })[0]!)
+    await user.click(requireDefined(screen.getAllByRole('button', { name: /edit/i })[0]))
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /edit pay schedule/i })).toBeInTheDocument()
     })
@@ -739,7 +740,7 @@ describe('PayScheduleFlow', () => {
       expect(screen.getByText('Weekly Schedule')).toBeInTheDocument()
     })
 
-    await user.click(screen.getAllByRole('button', { name: /edit/i })[0]!)
+    await user.click(requireDefined(screen.getAllByRole('button', { name: /edit/i })[0]))
     await waitFor(() => {
       expect(screen.getByDisplayValue('Weekly Schedule')).toBeInTheDocument()
     })

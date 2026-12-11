@@ -6,6 +6,7 @@ import type { UnprocessedTerminationPayPeriod } from '@gusto/embedded-api/models
 import { DismissalPayPeriodSelection } from './DismissalPayPeriodSelection'
 import { componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockCreateOffCyclePayroll = vi.fn()
 
@@ -193,7 +194,7 @@ describe('DismissalPayPeriodSelection', () => {
 
       const options = await screen.findAllByRole('option')
       expect(options.length).toBeGreaterThan(0)
-      await user.click(options[0]!)
+      await user.click(requireDefined(options[0]))
 
       await user.click(screen.getByRole('button', { name: /continue/i }))
 
@@ -235,7 +236,7 @@ describe('DismissalPayPeriodSelection', () => {
       const selectTrigger = screen.getByLabelText(/pay period/i)
       await user.click(selectTrigger)
       const options = await screen.findAllByRole('option')
-      await user.click(options[0]!)
+      await user.click(requireDefined(options[0]))
 
       await user.click(screen.getByRole('button', { name: /continue/i }))
 
@@ -243,7 +244,7 @@ describe('DismissalPayPeriodSelection', () => {
         expect(mockCreateOffCyclePayroll).toHaveBeenCalled()
       })
 
-      const call = mockCreateOffCyclePayroll.mock.calls[0]![0]
+      const call = requireDefined(mockCreateOffCyclePayroll.mock.calls[0])[0]
       expect(call.request.requestBody.checkDate).toBeUndefined()
     })
   })
@@ -317,7 +318,7 @@ describe('DismissalPayPeriodSelection', () => {
         expect(mockCreateOffCyclePayroll).toHaveBeenCalled()
       })
 
-      const call = mockCreateOffCyclePayroll.mock.calls[0]![0]
+      const call = requireDefined(mockCreateOffCyclePayroll.mock.calls[0])[0]
       expect(call.request.requestBody.checkDate).toBeUndefined()
     })
   })

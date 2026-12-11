@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event'
 import type { PayPeriod } from '@gusto/embedded-api/models/components/payperiod'
 import { TransitionPayrollAlertPresentation } from './TransitionPayrollAlertPresentation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockPayPeriod: PayPeriod = {
   startDate: '2024-12-01',
@@ -213,10 +214,14 @@ describe('TransitionPayrollAlertPresentation', () => {
       )
 
       await screen.findByText(/transition payrolls to run or skip/)
-      await user.click(screen.getAllByRole('button', { name: /run transition payroll/i })[1]!)
+      await user.click(
+        requireDefined(screen.getAllByRole('button', { name: /run transition payroll/i })[1]),
+      )
       expect(onRunPayroll).toHaveBeenCalledWith(mockPayPeriod2)
 
-      await user.click(screen.getAllByRole('button', { name: /skip this payroll/i })[1]!)
+      await user.click(
+        requireDefined(screen.getAllByRole('button', { name: /skip this payroll/i })[1]),
+      )
       const dialog = await screen.findByRole('dialog')
       expect(
         within(dialog).getByText('Skip Dec 16–Dec 31, 2024 transition payroll?'),

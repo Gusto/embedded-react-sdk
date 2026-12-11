@@ -9,6 +9,7 @@ import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { API_BASE_URL } from '@/test/constants'
 import { getFixture } from '@/test/mocks/fixtures/getFixture'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockEmptyPayrollData: never[] = []
 
@@ -119,7 +120,7 @@ describe('PayrollHistory', () => {
 
       // Find and click the first hamburger menu
       const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       // Click the view summary option
       await waitFor(() => {
@@ -144,7 +145,7 @@ describe('PayrollHistory', () => {
       })
 
       const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       await waitFor(() => {
         expect(screen.getByText('View payroll receipt')).toBeInTheDocument()
@@ -181,7 +182,7 @@ describe('PayrollHistory', () => {
       })
 
       const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       // Should show cancel option for processed payroll before cutoff
       await waitFor(() => {
@@ -214,7 +215,7 @@ describe('PayrollHistory', () => {
       })
 
       const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       await waitFor(() => {
         expect(screen.getByText('Cancel payroll')).toBeInTheDocument()
@@ -266,7 +267,7 @@ describe('PayrollHistory', () => {
       })
 
       const menuButtons = screen.getAllByRole('button', { name: /payroll actions/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       await waitFor(() => {
         expect(screen.getByText('Cancel payroll')).toBeInTheDocument()
@@ -728,14 +729,14 @@ describe('PayrollHistory', () => {
         expect(capturedPayrollListUrl).not.toBeNull()
       })
 
-      const startDateParam = capturedPayrollListUrl!.searchParams.get('start_date')
-      const endDateParam = capturedPayrollListUrl!.searchParams.get('end_date')
+      const startDateParam = requireDefined(capturedPayrollListUrl).searchParams.get('start_date')
+      const endDateParam = requireDefined(capturedPayrollListUrl).searchParams.get('end_date')
       expect(startDateParam).toBeTruthy()
       expect(endDateParam).toBeTruthy()
-      expect(capturedPayrollListUrl!.searchParams.get('date_filter_by')).toBeNull()
+      expect(requireDefined(capturedPayrollListUrl).searchParams.get('date_filter_by')).toBeNull()
 
-      const startDate = new Date(startDateParam!)
-      const endDate = new Date(endDateParam!)
+      const startDate = new Date(requireDefined(startDateParam))
+      const endDate = new Date(requireDefined(endDateParam))
       const sevenMonthsAgo = new Date()
       sevenMonthsAgo.setMonth(sevenMonthsAgo.getMonth() - 7)
       const fiveMonthsAgo = new Date()
@@ -760,9 +761,9 @@ describe('PayrollHistory', () => {
         expect(capturedPayrollListUrl).not.toBeNull()
       })
 
-      expect(capturedPayrollListUrl!.searchParams.get('page')).toBeTruthy()
-      expect(capturedPayrollListUrl!.searchParams.get('per')).toBeTruthy()
-      expect(capturedPayrollListUrl!.searchParams.get('sort_order')).toBe('desc')
+      expect(requireDefined(capturedPayrollListUrl).searchParams.get('page')).toBeTruthy()
+      expect(requireDefined(capturedPayrollListUrl).searchParams.get('per')).toBeTruthy()
+      expect(requireDefined(capturedPayrollListUrl).searchParams.get('sort_order')).toBe('desc')
     })
 
     it('renders pagination controls when totalCount exceeds page size', async () => {

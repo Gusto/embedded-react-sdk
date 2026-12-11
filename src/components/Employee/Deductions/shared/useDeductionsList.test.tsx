@@ -119,16 +119,15 @@ describe('useDeductionsList', () => {
     // Hook needs to be fully loaded so we can target the same Garnishment object
     // it received from the SDK (camelCase, transformed). Calling onDelete with
     // the raw snake_case fixture would not match the in-memory list.
-    let ready: ReadyResult
-    await waitFor(() => {
+    const ready = await waitFor(() => {
       assertReady(result.current)
-      ready = result.current
+      return result.current
     })
-    const target = findDeduction(ready!.data.deductions, 'garn-1')
+    const target = findDeduction(ready.data.deductions, 'garn-1')
 
     let submitResult
     await act(async () => {
-      submitResult = await ready!.actions.onDelete(target)
+      submitResult = await ready.actions.onDelete(target)
     })
 
     expect(updateResolver).toHaveBeenCalledTimes(1)
@@ -153,16 +152,15 @@ describe('useDeductionsList', () => {
       wrapper: GustoTestProvider,
     })
 
-    let ready: ReadyResult
-    await waitFor(() => {
+    const ready = await waitFor(() => {
       assertReady(result.current)
-      ready = result.current
+      return result.current
     })
-    const target = findDeduction(ready!.data.deductions, 'sole')
+    const target = findDeduction(ready.data.deductions, 'sole')
 
     let submitResult
     await act(async () => {
-      submitResult = await ready!.actions.onDelete(target)
+      submitResult = await ready.actions.onDelete(target)
     })
 
     expect(submitResult).toMatchObject({
@@ -190,16 +188,15 @@ describe('useDeductionsList', () => {
       wrapper: GustoTestProvider,
     })
 
-    let ready: ReadyResult
-    await waitFor(() => {
+    const ready = await waitFor(() => {
       assertReady(result.current)
-      ready = result.current
+      return result.current
     })
-    const target = findDeduction(ready!.data.deductions, 'garn-a')
+    const target = findDeduction(ready.data.deductions, 'garn-a')
 
     let submitResult
     await act(async () => {
-      submitResult = await ready!.actions.onDelete(target)
+      submitResult = await ready.actions.onDelete(target)
     })
 
     expect(submitResult).toMatchObject({
@@ -224,15 +221,14 @@ describe('useDeductionsList', () => {
       wrapper: GustoTestProvider,
     })
 
-    let ready: ReadyResult
-    await waitFor(() => {
+    const ready = await waitFor(() => {
       assertReady(result.current)
-      ready = result.current
+      return result.current
     })
-    const target = findDeduction(ready!.data.deductions, 'garn-fail')
+    const target = findDeduction(ready.data.deductions, 'garn-fail')
 
     await act(async () => {
-      await ready!.actions.onDelete(target)
+      await ready.actions.onDelete(target)
     })
 
     await waitFor(() => {

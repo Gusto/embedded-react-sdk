@@ -27,6 +27,7 @@ import { PayrollOverview } from '@/components/Payroll/PayrollOverview/PayrollOve
 import { PayrollReceipts } from '@/components/Payroll/PayrollReceipts/PayrollReceipts'
 import { componentEvents } from '@/shared/constants'
 import { useDateFormatter } from '@/hooks/useDateFormatter'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 // Retryable conflicts surfaced by the payroll update endpoint:
 //  - 409 / 422 "being processed by another request" (category: invalid_operation)
@@ -61,7 +62,7 @@ const UNPROCESSED_LOOKAHEAD_MONTHS = 3
 function shiftDate(months: number): string {
   const date = new Date()
   date.setMonth(date.getMonth() + months)
-  return date.toISOString().split('T')[0]!
+  return ensureRequired(date.toISOString().split('T')[0])
 }
 
 function Root({ companyId, preferredPayrollId }: RegularRateOfPayProps) {

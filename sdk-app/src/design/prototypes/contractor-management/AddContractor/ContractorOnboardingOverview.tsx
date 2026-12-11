@@ -6,6 +6,7 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 import ArrowRightIcon from '@/assets/icons/icon-arrow-right.svg?react'
 import SuccessCheck from '@/assets/icons/checkbox.svg?react'
 import styles from '@/components/Common/RequirementsList/RequirementsList.module.scss'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface OverviewStep {
   id: string
@@ -59,10 +60,10 @@ function buildOverviewSteps(
     if (step.id === 'basic_details' || step.id === 'compensation_details') continue
     const wizardStep = step.id ? API_STEP_TO_WIZARD_STEP[step.id] : undefined
     if (!wizardStep) continue
-    const meta = STEP_META[step.id!]
+    const meta = STEP_META[ensureRequired(step.id)]
     if (!meta) continue
     steps.push({
-      id: step.id!,
+      id: ensureRequired(step.id),
       title: meta.title,
       description: meta.description,
       completed: step.id === 'payment_details' ? true : (step.completed ?? false),

@@ -1,4 +1,5 @@
 import type { SandboxComment } from './types'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export interface Participant {
   id: number
@@ -10,7 +11,7 @@ export interface Participant {
 
 /** A mention handle is the email local-part (stable, space-free, unambiguous). */
 export function handleFor(email: string, name: string): string {
-  const local = email.includes('@') ? email.split('@')[0]! : name
+  const local = email.includes('@') ? ensureRequired(email.split('@')[0]) : name
   return local.replace(/\s+/g, '.').toLowerCase()
 }
 

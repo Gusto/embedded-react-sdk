@@ -8,6 +8,7 @@ import { componentEvents } from '@/shared/constants'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { API_BASE_URL } from '@/test/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockHolidayPayPolicy = {
   version: '1b37938b017c7fd7116bada007072290',
@@ -212,7 +213,7 @@ describe('HolidayPolicyDetail', () => {
       })
 
       const menuButtons = screen.getAllByRole('button', { name: /Actions for/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       const menuRemoveButton = await screen.findByRole('menuitem', { name: 'Remove' })
       await user.click(menuRemoveButton)
@@ -225,7 +226,7 @@ describe('HolidayPolicyDetail', () => {
       const dialogConfirm = dialogConfirmButtons.find(btn =>
         screen.getByRole('dialog').contains(btn),
       )
-      await user.click(dialogConfirm!)
+      await user.click(requireDefined(dialogConfirm))
 
       await waitFor(() => {
         expect(removeCalled).toBe(true)
@@ -241,7 +242,7 @@ describe('HolidayPolicyDetail', () => {
       })
 
       const menuButtons = screen.getAllByRole('button', { name: /Actions for/i })
-      await user.click(menuButtons[0]!)
+      await user.click(requireDefined(menuButtons[0]))
 
       const menuRemoveButton = await screen.findByRole('menuitem', { name: 'Remove' })
       await user.click(menuRemoveButton)

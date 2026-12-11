@@ -12,6 +12,7 @@ import { RFCDate } from '@gusto/embedded-api/types/rfcdate'
 import type { PaySchedulePreviewPayPeriod } from '@gusto/embedded-api/models/components/payschedulepreviewpayperiod'
 import { ActionsLayout, Flex, Grid } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export interface PayScheduleFormProps {
   companyId: string
@@ -96,7 +97,7 @@ function fromRfcDate(input: string | undefined): Date | null {
 
 function toLocalDate(rfc: { toString(): string }): Date {
   const [year, month, day] = rfc.toString().split('-').map(Number)
-  return new Date(year!, month! - 1, day!)
+  return new Date(ensureRequired(year), ensureRequired(month) - 1, ensureRequired(day))
 }
 
 function deriveCustomTwicePerMonth(

@@ -8,6 +8,7 @@ import { Skeleton } from '../../components/common/Skeleton'
 import { Flex } from '@/components/Common'
 import { BaseComponent } from '@/components/Base'
 import { API_QUERY_NAMESPACE } from '@/contexts/ApiProvider/apiVersion'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 function RehireSkeleton() {
   return (
@@ -25,7 +26,7 @@ function ContractorRehireContent() {
   const queryClient = useQueryClient()
   const [isPending, setIsPending] = useState(false)
 
-  const { data } = useContractorsGetSuspense({ contractorUuid: contractorId! })
+  const { data } = useContractorsGetSuspense({ contractorUuid: ensureRequired(contractorId) })
   const contractor = data.contractorShow
 
   if (!contractor) return null

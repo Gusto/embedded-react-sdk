@@ -3,6 +3,7 @@ import { fn } from 'storybook/test'
 import { AssignmentDepartmentStepPresentation } from './AssignmentDepartmentStepPresentation'
 import { useI18n } from '@/i18n'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export default { title: 'Domain/Company/PaySchedule/Management/AssignmentDepartmentStep' }
 
@@ -30,7 +31,7 @@ function StoryWrapper({
           longName
             ? [
                 { ...departments[0], title: 'Research, development, and international operations' },
-                departments[1]!,
+                ensureRequired(departments[1]),
               ]
             : departments
         }
