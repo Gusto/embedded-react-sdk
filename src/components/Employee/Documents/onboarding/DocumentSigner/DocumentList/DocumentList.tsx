@@ -9,6 +9,7 @@ import { useBase } from '@/components/Base/useBase'
 import { useI18n, useComponentDictionary } from '@/i18n'
 import { componentEvents } from '@/shared/constants'
 import { Flex } from '@/components/Common'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link DocumentList}.
@@ -55,7 +56,7 @@ function Root({ employeeId, className, children, dictionary }: DocumentListProps
   const { onEvent } = useBase()
 
   const { data, error: documentListError } = useEmployeeFormsListSuspense({ employeeId })
-  const employeeForms = data.forms!
+  const employeeForms = ensureRequired(data.forms)
 
   const hasSignedAllForms = employeeForms.every(employeeForm => !employeeForm.requiresSigning)
 

@@ -9,6 +9,7 @@ import { useBase } from '@/components/Base/useBase'
 import { useI18n } from '@/i18n/I18n'
 import { Flex } from '@/components/Common/Flex/Flex'
 import { componentEvents } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link BankAccountDetail}.
@@ -69,9 +70,9 @@ function Root({
   useI18n('Company.BankAccount')
   const { onEvent } = useBase()
   const { data } = useBankAccountsGetSuspense({ companyId })
-  const companyBankAccountList = data.companyBankAccounts!
+  const companyBankAccountList = ensureRequired(data.companyBankAccounts)
   //Currently, we only support a single default bank account per company.
-  const bankAccount = companyBankAccountList.length > 0 ? companyBankAccountList[0]! : null
+  const bankAccount = companyBankAccountList[0] ?? null
   if (!bankAccount) {
     throw new Error('No bank account found for the company.')
   }

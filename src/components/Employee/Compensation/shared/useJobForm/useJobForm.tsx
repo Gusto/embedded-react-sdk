@@ -422,12 +422,18 @@ export function useJobForm({
               resolvedHireDate !== currentJob.hireDate
             const secondariesNeedingRestore = shouldCorrectSecondaries
               ? (employeeJobs ?? [])
-                  .filter(j => !j.primary && j.currentCompensationUuid)
-                  .map(j => ({
-                    compId: j.currentCompensationUuid!,
-                    effectiveDate: j.compensations?.find(c => c.uuid === j.currentCompensationUuid)
-                      ?.effectiveDate,
-                  }))
+                  .flatMap(j =>
+                    !j.primary && j.currentCompensationUuid
+                      ? [
+                          {
+                            compId: j.currentCompensationUuid,
+                            effectiveDate: j.compensations?.find(
+                              c => c.uuid === j.currentCompensationUuid,
+                            )?.effectiveDate,
+                          },
+                        ]
+                      : [],
+                  )
                   .filter(
                     (entry): entry is { compId: string; effectiveDate: string } =>
                       !!entry.effectiveDate && entry.effectiveDate > resolvedHireDate,

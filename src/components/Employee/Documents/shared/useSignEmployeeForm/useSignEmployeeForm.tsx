@@ -75,6 +75,7 @@ import type {
 } from '@/partner-hook-utils/types'
 import { useBaseSubmit } from '@/components/Base/useBaseSubmit'
 import { I9_FORM_NAME, STATES_ABBR, type StateAbbreviation } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const stateOptions = STATES_ABBR.map(abbr => ({ label: abbr, value: abbr }))
 
@@ -504,7 +505,7 @@ export function useSignEmployeeForm({
             const result = await signForm({
               request: {
                 employeeId,
-                formId: form!.uuid,
+                formId: ensureRequired(form).uuid,
                 requestBody: requestBody as {
                   signatureText: string
                   agree: boolean

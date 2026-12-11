@@ -6,6 +6,7 @@ import { PaymentHistoryPresentation } from './PaymentHistoryPresentation'
 import { useComponentDictionary } from '@/i18n'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import { componentEvents } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link PaymentHistory}.
@@ -67,7 +68,7 @@ const Root = ({ paymentId, dictionary, onEvent, className }: PaymentHistoryProps
     throw new Error(t('errors.paymentGroupNotFound'))
   }
 
-  const companyId = paymentGroupResponse.contractorPaymentGroup.companyUuid!
+  const companyId = ensureRequired(paymentGroupResponse.contractorPaymentGroup.companyUuid)
 
   const { data: contractorList } = useContractorsListSuspense({ companyUuid: companyId })
   const contractors = contractorList.showContractors || []

@@ -195,7 +195,7 @@ export function PolicyConfigurationFormPresentation({
             {accrualMethodOptions.length === 1 ? (
               <Flex flexDirection="column" gap={4}>
                 <Text weight="medium">{t('policyDetails.accrualMethodLabel')}</Text>
-                <Text>{accrualMethodOptions[0]!.label}</Text>
+                <Text>{accrualMethodOptions[0]?.label}</Text>
               </Flex>
             ) : (
               <RadioGroupField<AccrualMethod>

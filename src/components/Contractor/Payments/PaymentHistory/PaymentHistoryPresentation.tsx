@@ -14,6 +14,7 @@ import useNumberFormatter from '@/hooks/useNumberFormatter'
 import { useDateFormatter } from '@/hooks/useDateFormatter'
 import EyeIcon from '@/assets/icons/eye.svg?react'
 import CancelIcon from '@/assets/icons/slash-circle.svg?react'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface PaymentHistoryPresentationProps {
   /** CSS class name applied to the root element. */
@@ -130,7 +131,7 @@ export const PaymentHistoryPresentation = ({
                   {
                     label: t('actions.view'),
                     onClick: () => {
-                      onViewPayment(contractorUuid!)
+                      onViewPayment(ensureRequired(contractorUuid))
                     },
                     icon: (
                       <span className={styles.icon}>
@@ -143,7 +144,7 @@ export const PaymentHistoryPresentation = ({
                   items.push({
                     label: t('actions.cancel'),
                     onClick: () => {
-                      onCancelPayment(uuid!)
+                      onCancelPayment(ensureRequired(uuid))
                     },
                     icon: (
                       <span className={styles.icon}>

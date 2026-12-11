@@ -7,6 +7,7 @@ import { composeErrorHandler } from '@/partner-hook-utils/composeErrorHandler'
 import type { BaseHookReady, HookLoadingResult, HookSubmitResult } from '@/partner-hook-utils/types'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
 import { GENERIC_API_ERROR_MESSAGE } from '@/types/sdkError'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link useDismissal}.
@@ -92,7 +93,9 @@ export function useDismissal({ contractorId }: UseDismissalProps): UseDismissalR
       await dismissMutation.mutateAsync({
         request: {
           contractorUuid: contractorId,
-          requestBody: { endDate: new RFCDate(formatDateToStringDate(date)!) },
+          requestBody: {
+            endDate: new RFCDate(ensureRequired(formatDateToStringDate(date) ?? undefined)),
+          },
         },
       })
       submitResult = { mode: 'create', data: undefined }

@@ -47,9 +47,8 @@ export function DismissalPresentation({
   })
 
   const name = getContractorDisplayName(contractor)
-  const minDate = contractor.startDate
-    ? addDays(normalizeToDate(contractor.startDate)!, 1)
-    : undefined
+  const contractorStartDate = normalizeToDate(contractor.startDate)
+  const minDate = contractorStartDate ? addDays(contractorStartDate, 1) : undefined
 
   return (
     <FormProvider {...formMethods}>

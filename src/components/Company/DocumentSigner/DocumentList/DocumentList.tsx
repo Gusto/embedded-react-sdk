@@ -17,6 +17,7 @@ import { companyEvents } from '@/shared/constants'
 import { useObservability } from '@/contexts/ObservabilityProvider/useObservability'
 import { normalizeToSDKError } from '@/types/sdkError'
 import { openLinkInNewTab } from '@/helpers/openLinkInNewTab'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link DocumentList}.
@@ -99,14 +100,14 @@ function Root({
   } = useCompanyFormsGetAllSuspense({
     companyId,
   })
-  const companyForms = forms!
+  const companyForms = ensureRequired(forms)
 
   const {
     data: { signatories: signatoryList },
   } = useSignatoriesListSuspense({
     companyUuid: companyId,
   })
-  const signatories = signatoryList!
+  const signatories = ensureRequired(signatoryList)
 
   // For now, this will only ever have one entry for the current signatory since companies can
   // only have one signatory. If that changes in the future, this UX will need to be revisited.
