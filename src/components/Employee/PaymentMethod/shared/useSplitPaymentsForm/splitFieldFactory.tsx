@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import { useWatch, type Control } from 'react-hook-form'
+import { SplitNumberInput } from './SplitNumberInput'
 import type {
   SplitPaymentsFormErrorCodes,
   SplitPaymentsFormData,
@@ -12,8 +13,9 @@ import { SPLIT_BY } from '@/shared/constants'
 /**
  * Validation codes a bound split-amount Field can emit at submit time:
  * `REQUIRED` (every non-remainder split must have a value), `INVALID_AMOUNT`
- * (Amount mode, `value < 0`), `INVALID_PERCENTAGE` (Percentage mode, non-integer
- * or out of `0..100`). Supply translations for all three via `validationMessages`.
+ * (Amount mode, values outside $0–$21,474,836.47 or fractional cents),
+ * `INVALID_PERCENTAGE` (Percentage mode, non-integer or out of `0..100`).
+ * Supply translations for all three via `validationMessages`.
  * The sum-to-100 invariant is surfaced separately via `status.hasPercentageImbalance`.
  *
  * @public
@@ -27,8 +29,9 @@ export type SplitFieldValidation =
  * Props accepted by a bound split-amount Field exposed on
  * `form.Fields.splits[i].Field`. The Field is pre-bound to its split; it
  * formats values as currency in Amount mode and as a percentage in
- * Percentage mode. The remainder split is auto-disabled and treated as not
- * required by the hook; the rest are required.
+ * Percentage mode. In Amount mode, the remainder split is auto-disabled and
+ * submitted as `null`; all other splits require an allocation. In Percentage
+ * mode, every split submits an integer percentage.
  *
  * @public
  */
@@ -47,7 +50,11 @@ export interface SplitFieldProps {
   max?: NumberInputProps['max']
   /** Forwarded to the underlying number input. */
   placeholder?: NumberInputProps['placeholder']
-  /** Override the rendered number input component. */
+  /**
+   * Override the rendered number input component. Custom components must preserve
+   * input precision without rounding; validation rejects fractional cents in
+   * Amount mode and fractional percentages in Percentage mode.
+   */
   FieldComponent?: ComponentType<NumberInputProps>
 }
 
@@ -102,7 +109,7 @@ function createBoundSplitField(uuid: string): ComponentType<SplitFieldProps> {
         min={min}
         max={max}
         placeholder={placeholder}
-        FieldComponent={FieldComponent}
+        FieldComponent={FieldComponent ?? SplitNumberInput}
       />
     )
   }

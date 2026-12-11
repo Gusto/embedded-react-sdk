@@ -22,7 +22,8 @@ Headless React Hook Form hook for splitting an employee's Direct Deposit across 
 Supports two split modes: Percentage (whole-number shares that sum to 100)
 and Amount (dollar amounts, with the last-priority split absorbing the
 remainder). Always operates in update mode against the employee's existing
-payment method.
+payment method. Amount inputs use numeric dollars; requests serialize them as
+decimal dollar strings, while Percentage allocations remain numeric integers.
 
 The Percentage sum-to-100 invariant is surfaced via
 `status.hasPercentageImbalance` (not as a per-field error). With the default
@@ -223,14 +224,15 @@ Field component for its split amount.
 Props accepted by a bound split-amount Field exposed on
 `form.Fields.splits[i].Field`. The Field is pre-bound to its split; it
 formats values as currency in Amount mode and as a percentage in
-Percentage mode. The remainder split is auto-disabled and treated as not
-required by the hook; the rest are required.
+Percentage mode. In Amount mode, the remainder split is auto-disabled and
+submitted as `null`; all other splits require an allocation. In Percentage
+mode, every split submits an integer percentage.
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | `label` | `string` | Label shown above the input. |
 | `description?` | `ReactNode` | Optional descriptive text rendered below the label. |
-| `FieldComponent?` | `ComponentType`\<[`NumberInputProps`](../../component-inventory.md#numberinputprops)\> | Override the rendered number input component. |
+| `FieldComponent?` | `ComponentType`\<[`NumberInputProps`](../../component-inventory.md#numberinputprops)\> | Override the rendered number input component. Custom components must preserve input precision without rounding; validation rejects fractional cents in Amount mode and fractional percentages in Percentage mode. |
 | `formHookResult?` | [`FormHookResult`](../../hooks.md#formhookresult) | Pass-through of the parent form hook result for cross-field validation context. |
 | `max?` | `string` \| `number` | Forwarded to the underlying number input. |
 | `min?` | `string` \| `number` | Forwarded to the underlying number input. |
@@ -277,8 +279,9 @@ Union of split-by mode values that the form accepts.
 
 Validation codes a bound split-amount Field can emit at submit time:
 `REQUIRED` (every non-remainder split must have a value), `INVALID_AMOUNT`
-(Amount mode, `value < 0`), `INVALID_PERCENTAGE` (Percentage mode, non-integer
-or out of `0..100`). Supply translations for all three via `validationMessages`.
+(Amount mode, values outside $0–$21,474,836.47 or fractional cents),
+`INVALID_PERCENTAGE` (Percentage mode, non-integer or out of `0..100`).
+Supply translations for all three via `validationMessages`.
 The sum-to-100 invariant is surfaced separately via `status.hasPercentageImbalance`.
 
 ***
@@ -297,7 +300,7 @@ Shape of the values managed by the split payments form. `splitAmount` and
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | `priority` | `Record`\<`string`, `number`\> | Per-account priority values keyed by bank account uuid; the highest priority receives the remainder. |
-| `splitAmount` | `Record`\<`string`, `number` \| `null`\> | Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). |
+| `splitAmount` | `Record`\<`string`, `number` \| `null`\> | Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). Amount allocations accept $0 through $21,474,836.47 inclusive, with at most two decimal places. The API stores at most 2,147,483,647 cents. |
 | `splitBy` | [`SplitByValue`](#splitbyvalue) | Selected split mode — by percentage or by fixed amount. |
 
 ***
@@ -392,8 +395,8 @@ A single split entry — pairs a bank account identifier with its current split 
 
 Surfaced on `data.splits` from [useSplitPaymentsForm](#usesplitpaymentsform). Derived from
 `paymentMethod.splits` when present, otherwise from the employee's bank
-accounts (one entry per account, no allocated amount). Carries the raw
-domain data — use it for label construction or lookups by uuid.
+accounts (one entry per account, no allocated amount). Carries normalized
+allocation data — use it for label construction or lookups by uuid.
 
 #### Properties
 
@@ -402,7 +405,7 @@ domain data — use it for label construction or lookups by uuid.
 | `hiddenAccountNumber` | `string` \| `null` | Masked account number suffix, when available. |
 | `name` | `string` \| `null` | Account nickname, when available. |
 | `priority` | `number` | Ordering value — splits are processed in ascending priority; the highest priority is the remainder. |
-| `splitAmount` | `number` \| `null` | Allocation amount — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. |
+| `splitAmount` | `number` \| `null` | Allocation in dollars for Amount mode (previously cents) or whole-number percent for Percentage mode — `null` for the remainder split in Amount mode and for splits that haven't been allocated yet. |
 | `uuid` | `string` | UUID of the underlying bank account. |
 
 ## Endpoints

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { DOLLAR_SPLIT_AMOUNT_PATTERN } from '../parseSplitAmount'
 import {
   buildFormSchema,
   type OptionalFieldsToRequire,
@@ -61,6 +62,8 @@ const splitAmountValueSchema = z.preprocess(
   z.number().nullable(),
 )
 
+const MAX_DOLLAR_SPLIT_AMOUNT = 21_474_836.47
+
 const fieldValidators = {
   splitBy: z.enum(SPLIT_BY_VALUES),
   splitAmount: z.record(z.string(), splitAmountValueSchema),
@@ -83,7 +86,7 @@ export type SplitPaymentsFormField = keyof typeof fieldValidators
 export type SplitPaymentsFormData = {
   /** Selected split mode — by percentage or by fixed amount. */
   splitBy: SplitByValue
-  /** Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). */
+  /** Per-account split values keyed by bank account uuid (percent or dollars depending on `splitBy`). Amount allocations accept $0 through $21,474,836.47 inclusive, with at most two decimal places. The API stores at most 2,147,483,647 cents. */
   splitAmount: Record<string, number | null>
   /** Per-account priority values keyed by bank account uuid; the highest priority receives the remainder. */
   priority: Record<string, number>
@@ -114,10 +117,12 @@ interface SplitPaymentsFormSchemaOptions {
 
 /**
  * Resolves the remainder uuid (highest priority value) from a priority map.
- * Exported so the hook can mirror the same selection rule when deriving
- * dynamic field metadata.
+ *
+ * @param priority - Per-account priority values.
+ * @returns The UUID with the highest priority, or an empty string for no splits.
+ * @internal
  */
-function resolveRemainderUuid(priority: Record<string, number>): string {
+export function resolveRemainderUuid(priority: Record<string, number>): string {
   return Object.entries(priority).reduce<string>((maxId, [uuid, value]) => {
     if (!maxId) return uuid
     const currentMax = priority[maxId] ?? 0
@@ -173,8 +178,8 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
       } else {
         const remainderUuid = resolveRemainderUuid(data.priority)
         for (const [uuid, value] of Object.entries(data.splitAmount)) {
+          if (uuid === remainderUuid) continue
           if (value === null) {
-            if (uuid === remainderUuid) continue
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               path: ['splitAmount', uuid],
@@ -182,7 +187,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
             })
             continue
           }
-          if (value < 0) {
+          if (value > MAX_DOLLAR_SPLIT_AMOUNT || !DOLLAR_SPLIT_AMOUNT_PATTERN.test(String(value))) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               path: ['splitAmount', uuid],
