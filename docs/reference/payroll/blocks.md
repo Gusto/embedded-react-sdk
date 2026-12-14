@@ -1022,7 +1022,7 @@ Form values collected by the [OffCycleCreation](#offcyclecreation) component.
 | `checkDate` | `Date` \| `null` | Date employees will be paid; must be at least the company's ACH lead time of business days from today for direct deposit, unless `isCheckOnly` is true. |
 | `endDate` | `Date` \| `null` | End of the pay period; required unless `isCheckOnly` is true, and must be on or after `startDate`. |
 | `includeAllEmployees` | `boolean` | When `true`, every onboarded active employee is included in the payroll. |
-| `isCheckOnly` | `boolean` | When true, all employees are paid by check rather than direct deposit; start and end dates become optional and the check date may be today or any future date. |
+| `isCheckOnly` | `boolean` | When true, all employees are paid by check rather than direct deposit; start and end dates become optional and the check date may be today or any future bank business day. |
 | `reason` | [`OffCycleReason`](#offcyclereason) | The off-cycle reason — `'bonus'` or `'correction'`. |
 | `selectedEmployeeUuids` | `string`[] | Employee UUIDs to include. Only consulted when `includeAllEmployees` is `false`. |
 | `skipRegularDeductions` | `boolean` | When `true`, regular deductions are skipped for this payroll. |
@@ -1060,7 +1060,7 @@ Pay-period date selections collected for an off-cycle payroll.
 | ------ | ------ | ------ |
 | `checkDate` | `Date` \| `null` | Date employees will be paid; must be at least the company's ACH lead time of business days from today for direct deposit, unless `isCheckOnly` is true. |
 | `endDate` | `Date` \| `null` | End of the pay period; required unless `isCheckOnly` is true, and must be on or after `startDate`. |
-| `isCheckOnly` | `boolean` | When true, all employees are paid by check rather than direct deposit; start and end dates become optional and the check date may be today or any future date. |
+| `isCheckOnly` | `boolean` | When true, all employees are paid by check rather than direct deposit; start and end dates become optional and the check date may be today or any future bank business day. |
 | `startDate` | `Date` \| `null` | Beginning of the pay period; required unless `isCheckOnly` is true, and must be on or before `endDate`. |
 
 ***

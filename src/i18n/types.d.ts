@@ -8129,7 +8129,7 @@ export namespace Translations {
   export interface PayrollOffCyclePayPeriodDateForm {
     /** @defaultValue `"Check-only payroll"` */
     checkOnlyLabel: string
-    /** @defaultValue `"Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future date."` */
+    /** @defaultValue `"Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future business day."` */
     checkOnlyDescription: string
     /** @defaultValue `"Start date"` */
     startDateLabel: string
@@ -8154,6 +8154,8 @@ export namespace Translations {
       checkDateAchLeadTime_other: string
       /** @defaultValue `"Payment date must be today or a future date"` */
       checkDateNotPast: string
+      /** @defaultValue `"Payment date for a check-only payroll can't be on a weekend or bank holiday"` */
+      checkDateBusinessDay: string
     }
   }
   /** Translation keys for the `Payroll.OffCycleReasonSelection` i18n namespace. */

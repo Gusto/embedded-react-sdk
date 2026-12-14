@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isBankBusinessDay } from '@/helpers/bankBusinessDays'
 
 /**
  * Off-cycle payroll reason, used to pick default withholding/deduction settings.
@@ -18,7 +19,7 @@ export type OffCyclePayrollDateType = 'bonus' | 'correction'
  * @public
  */
 export interface OffCyclePayPeriodDateFormData {
-  /** When true, all employees are paid by check rather than direct deposit; start and end dates become optional and the check date may be today or any future date. */
+  /** When true, all employees are paid by check rather than direct deposit; start and end dates become optional and the check date may be today or any future bank business day. */
   isCheckOnly: boolean
   /** Beginning of the pay period; required unless `isCheckOnly` is true, and must be on or before `endDate`. */
   startDate: Date | null
@@ -85,6 +86,12 @@ export const createOffCyclePayPeriodDateFormSchema = (
             message: data.isCheckOnly
               ? t('validations.checkDateNotPast')
               : t('validations.checkDateAchLeadTime', { count: paymentSpeedDays ?? 2 }),
+          })
+        } else if (data.isCheckOnly && !isBankBusinessDay(data.checkDate)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['checkDate'],
+            message: t('validations.checkDateBusinessDay'),
           })
         }
       }
