@@ -269,16 +269,16 @@ describe('DataView Component', () => {
   test('should accept custom breakpoints', async () => {
     const customBreakpoints = {
       base: '0rem',
-      small: '30rem', // Custom smaller breakpoint
-      medium: '50rem',
-      large: '70rem',
+      sm: '30rem', // Custom smaller breakpoint
+      md: '50rem',
+      lg: '70rem',
     }
 
     renderDataView({
       data: testData,
       columns: [...testColumns],
       label: 'Test View',
-      breakAt: 'small',
+      breakAt: 'sm',
       breakpoints: customBreakpoints,
     })
 

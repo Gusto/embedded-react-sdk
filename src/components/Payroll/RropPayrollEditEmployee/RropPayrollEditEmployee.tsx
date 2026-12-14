@@ -157,7 +157,13 @@ const ReimbursementsSection = ({
       )}
       {isAdding ? (
         <Flex flexDirection="column" gap={12}>
-          <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+          <Grid
+            gridTemplateColumns={{
+              base: '1fr',
+              sm: [320, 320],
+            }}
+            gap={20}
+          >
             <Description
               label={t('reimbursementDescriptionLabel')}
               placeholder={t('reimbursementDescriptionPlaceholder')}
@@ -209,7 +215,7 @@ const Root = ({
 
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isSmallOrGreater = breakpoints.includes('small')
+  const isSmallOrGreater = breakpoints.includes('sm')
 
   // Error copy keyed by code, supplied to the hook once. Every bound field
   // resolves and renders its own message from this — the consumer never

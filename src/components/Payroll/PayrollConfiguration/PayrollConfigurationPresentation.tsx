@@ -104,7 +104,7 @@ export const PayrollConfigurationPresentation = ({
   const isLegacyPayrollCompensation = useInternalSetting('legacyPayrollCompensation')
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isDesktop = breakpoints.includes('small')
+  const isDesktop = breakpoints.includes('sm')
 
   const employeeMap = new Map(employeeDetails.map(employee => [employee.uuid, employee]))
 

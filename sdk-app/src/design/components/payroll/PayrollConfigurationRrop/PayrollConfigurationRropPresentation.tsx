@@ -79,7 +79,7 @@ export const PayrollConfigurationRropPresentation = ({
   const dateFormatter = useDateFormatter()
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isDesktop = breakpoints.includes('small')
+  const isDesktop = breakpoints.includes('sm')
 
   return (
     <div ref={containerRef} className={styles.container}>

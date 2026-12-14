@@ -35,7 +35,7 @@ import {
 
 const ContractorProfileSchema = z.object({
   selfOnboarding: z.boolean(),
-  email: z.string().email().optional(),
+  email: z.email().optional(),
   contractorType: z.enum([ContractorType.Individual, ContractorType.Business]),
   wageType: z.enum([WageType.Hourly, WageType.Fixed]),
   startDate: z.date(),
@@ -54,7 +54,7 @@ function createValidationSchema(hasSsn: boolean, hasEin: boolean) {
   return ContractorProfileSchema.superRefine((data, ctx) => {
     if (data.selfOnboarding && !data.email) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['email'],
         message: 'Email is required when inviting a contractor',
       })
@@ -63,14 +63,14 @@ function createValidationSchema(hasSsn: boolean, hasEin: boolean) {
     if (data.contractorType === ContractorType.Individual) {
       if (!data.firstName) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['firstName'],
           message: 'First name is required',
         })
       }
       if (!data.lastName) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['lastName'],
           message: 'Last name is required',
         })
@@ -78,7 +78,7 @@ function createValidationSchema(hasSsn: boolean, hasEin: boolean) {
       if (!data.ssn) {
         if (!hasSsn && !data.selfOnboarding) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['ssn'],
             message: 'Social security number is required',
           })
@@ -87,7 +87,7 @@ function createValidationSchema(hasSsn: boolean, hasEin: boolean) {
         const cleanSSN = removeNonDigits(data.ssn)
         if (!SSN_REGEX.test(cleanSSN)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['ssn'],
             message: 'SSN must be 9 digits',
           })
@@ -98,7 +98,7 @@ function createValidationSchema(hasSsn: boolean, hasEin: boolean) {
     if (data.contractorType === ContractorType.Business) {
       if (!data.businessName) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['businessName'],
           message: 'Business name is required',
         })
@@ -106,7 +106,7 @@ function createValidationSchema(hasSsn: boolean, hasEin: boolean) {
       if (!data.ein) {
         if (!hasEin && !data.selfOnboarding) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['ein'],
             message: 'EIN is required',
           })
@@ -115,7 +115,7 @@ function createValidationSchema(hasSsn: boolean, hasEin: boolean) {
         const normalizedEin = normalizeEin(data.ein)
         if (!/^\d{2}-\d{7}$/.test(normalizedEin)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['ein'],
             message: 'EIN must be 9 digits',
           })
@@ -126,7 +126,7 @@ function createValidationSchema(hasSsn: boolean, hasEin: boolean) {
     if (data.wageType === WageType.Hourly) {
       if (data.hourlyRate === undefined || data.hourlyRate < 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['hourlyRate'],
           message: 'Hourly rate is required',
         })
@@ -370,7 +370,7 @@ function Root({
 
             {shouldShowIndividualFields && (
               <>
-                <Grid gridTemplateColumns={{ base: '1fr', medium: '1fr 1fr' }} gap={16}>
+                <Grid gridTemplateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={16}>
                   <TextInputField name="firstName" label="First name" isRequired />
                   <TextInputField name="middleInitial" label="Middle initial" />
                 </Grid>

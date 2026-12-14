@@ -1,7 +1,7 @@
 $global-breakpoints: (
-  'small': 40em,
-  'medium': 48em,
-  'large': 64em,
+  'sm': 40em,
+  'md': 48em,
+  'lg': 64em,
 );
 
 @function custom-property($name, $fallback) {

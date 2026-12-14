@@ -64,7 +64,7 @@ export function createContractorPaySchema() {
     superRefine: (data, ctx) => {
       if (data.wageType === WageType.Hourly && !(data.hourlyRate > 0)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['hourlyRate'],
           message: ContractorPayErrorCodes.REQUIRED,
         })

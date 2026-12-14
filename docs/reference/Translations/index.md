@@ -3718,7 +3718,9 @@ Translation keys for the `Employee.DocumentSigner` i18n namespace.
 | <a id="property-employeedocumentsignersigndocumentcomplete"></a> `signDocumentComplete` | `"Complete"` |
 | <a id="property-employeedocumentsignersigndocumentcta"></a> `signDocumentCta` | `"Sign document"` |
 | <a id="property-employeedocumentsignersignformcta"></a> `signFormCta` | `"Sign form"` |
+| <a id="property-employeedocumentsignerviewcta"></a> `viewCta` | `"View"` |
 | <a id="property-employeedocumentsignerviewdocumentcta"></a> `viewDocumentCta` | `"View document"` |
+| <a id="property-employeedocumentsignerviewdocumenterror"></a> `viewDocumentError` | `"Could not open this document, try again later."` |
 
 ***
 
@@ -4811,6 +4813,7 @@ Translation keys for the `Employee.PaymentMethod` i18n namespace.
 
 | Property | Default value |
 | ------ | ------ |
+| <a id="property-employeepaymentmethodaccountnumbercolumn"></a> `accountNumberColumn` | `"Account number"` |
 | <a id="property-employeepaymentmethodaccountnumberlabel"></a> `accountNumberLabel` | `"Account number"` |
 | <a id="property-employeepaymentmethodaccounttypechecking"></a> `accountTypeChecking` | `"Checking"` |
 | <a id="property-employeepaymentmethodaccounttypecolumn"></a> `accountTypeColumn` | `"Account type"` |
@@ -5468,13 +5471,14 @@ Translation keys for the `Payroll.OffCyclePayPeriodDateForm` i18n namespace.
 | ------ | ------ |
 | <a id="property-payrolloffcyclepayperioddateformcheckdatedescription"></a> `checkDateDescription` | `"Enter the date you'd like your employees to receive payment."` |
 | <a id="property-payrolloffcyclepayperioddateformcheckdatelabel"></a> `checkDateLabel` | `"Payment date"` |
-| <a id="property-payrolloffcyclepayperioddateformcheckonlydescription"></a> `checkOnlyDescription` | `"Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future date."` |
+| <a id="property-payrolloffcyclepayperioddateformcheckonlydescription"></a> `checkOnlyDescription` | `"Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future business day."` |
 | <a id="property-payrolloffcyclepayperioddateformcheckonlylabel"></a> `checkOnlyLabel` | `"Check-only payroll"` |
 | <a id="property-payrolloffcyclepayperioddateformenddatelabel"></a> `endDateLabel` | `"End date"` |
 | <a id="property-payrolloffcyclepayperioddateformstartdatelabel"></a> `startDateLabel` | `"Start date"` |
 | <a id="property-payrolloffcyclepayperioddateformvalidations"></a> `validations` | |
 | `validations.checkDateAchLeadTime_one` | `"Payment date must be at least {{count}} business day from today for direct deposit"` |
 | `validations.checkDateAchLeadTime_other` | `"Payment date must be at least {{count}} business days from today for direct deposit"` |
+| `validations.checkDateBusinessDay` | `"Payment date for a check-only payroll can't be on a weekend or bank holiday"` |
 | `validations.checkDateNotPast` | `"Payment date must be today or a future date"` |
 | `validations.checkDateRequired` | `"Payment date is required"` |
 | `validations.endDateAfterStart` | `"End date must be on or after start date"` |

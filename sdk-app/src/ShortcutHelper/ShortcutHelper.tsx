@@ -6,7 +6,7 @@ interface Shortcut {
   label: string
 }
 
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform)
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.userAgent)
 const MOD = isMac ? '⌘' : 'Ctrl'
 
 const SHORTCUTS: Shortcut[] = [

@@ -1,6 +1,6 @@
 {
   "checkOnlyLabel": "Check-only payroll",
-  "checkOnlyDescription": "Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future date.",
+  "checkOnlyDescription": "Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future business day.",
   "startDateLabel": "Start date",
   "endDateLabel": "End date",
   "checkDateLabel": "Payment date",
@@ -12,6 +12,7 @@
     "endDateAfterStart": "End date must be on or after start date",
     "checkDateAchLeadTime_one": "Payment date must be at least {{count}} business day from today for direct deposit",
     "checkDateAchLeadTime_other": "Payment date must be at least {{count}} business days from today for direct deposit",
-    "checkDateNotPast": "Payment date must be today or a future date"
+    "checkDateNotPast": "Payment date must be today or a future date",
+    "checkDateBusinessDay": "Payment date for a check-only payroll can't be on a weekend or bank holiday"
   }
 }

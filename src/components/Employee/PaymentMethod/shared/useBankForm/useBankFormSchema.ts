@@ -43,10 +43,10 @@ const fieldValidators = {
   name: z.string(),
   routingNumber: z
     .string()
-    .regex(ROUTING_NUMBER_REGEX, { message: BankFormErrorCodes.INVALID_ROUTING_NUMBER }),
+    .regex(ROUTING_NUMBER_REGEX, { error: BankFormErrorCodes.INVALID_ROUTING_NUMBER }),
   accountNumber: z
     .string()
-    .regex(ACCOUNT_NUMBER_REGEX, { message: BankFormErrorCodes.INVALID_ACCOUNT_NUMBER }),
+    .regex(ACCOUNT_NUMBER_REGEX, { error: BankFormErrorCodes.INVALID_ACCOUNT_NUMBER }),
   accountType: z.enum(ACCOUNT_TYPES),
 }
 

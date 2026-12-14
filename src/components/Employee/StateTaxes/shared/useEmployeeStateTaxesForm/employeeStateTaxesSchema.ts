@@ -194,7 +194,7 @@ export function createEmployeeStateTaxesSchema(
         const value = (stateValues as Record<string, unknown>)[entry.formKey]
         if (isEmpty(value)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['states', group.state, entry.formKey],
             message: EmployeeStateTaxesErrorCodes.REQUIRED,
           })

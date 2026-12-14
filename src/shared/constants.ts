@@ -900,9 +900,9 @@ export const PAY_PERIODS = {
 /** @internal */
 export const BREAKPOINTS = {
   BASE: 'base',
-  SMALL: 'small',
-  MEDIUM: 'medium',
-  LARGE: 'large',
+  SMALL: 'sm',
+  MEDIUM: 'md',
+  LARGE: 'lg',
 } as const
 
 /** @internal */

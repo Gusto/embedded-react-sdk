@@ -114,7 +114,6 @@ export default [
       '@typescript-eslint/restrict-template-expressions': 'off',
       '@typescript-eslint/no-unnecessary-condition': ['error', { checkTypePredicates: true }],
       '@typescript-eslint/no-unnecessary-type-assertion': 'off', // TODO SDK-486: 117 hits; `--fix` strips `as` casts tsc still requires (union narrowing, literal widening in object-literal arrays) and leaves unused imports. Fix by hand, using tsc as the oracle.
-      '@typescript-eslint/no-deprecated': 'off', // TODO: fix instances
       '@typescript-eslint/no-misused-promises': [
         'error',
         { checksVoidReturn: { attributes: false } },

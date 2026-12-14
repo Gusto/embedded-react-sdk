@@ -20,7 +20,7 @@ import './mockVirtualizers'
 // Mock useContainerBreakpoints hook to return all breakpoints (desktop) by default
 // so DataView/table-based components render their table layout without per-test setup.
 // Tests that need the mobile/card layout opt in via mockUseContainerBreakpoints.mockReturnValue(['base']).
-const mockUseContainerBreakpoints = vi.fn(() => ['base', 'small', 'medium', 'large'])
+const mockUseContainerBreakpoints = vi.fn(() => ['base', 'sm', 'md', 'lg'])
 
 vi.mock('@/hooks/useContainerBreakpoints/useContainerBreakpoints', () => ({
   useContainerBreakpoints: mockUseContainerBreakpoints,
@@ -38,7 +38,7 @@ const isBrowserEnv = typeof window !== 'undefined'
 beforeEach(() => {
   if (isBrowserEnv) {
     mockUseContainerBreakpoints.mockClear()
-    mockUseContainerBreakpoints.mockReturnValue(['base', 'small', 'medium', 'large'])
+    mockUseContainerBreakpoints.mockReturnValue(['base', 'sm', 'md', 'lg'])
     mockResizeObserver()
     resetPayrollPhase()
   }
