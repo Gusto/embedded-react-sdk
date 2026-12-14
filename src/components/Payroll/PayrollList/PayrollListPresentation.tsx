@@ -77,6 +77,7 @@ interface PayrollListPresentationProps {
   onDismissDeleteSuccessAlert: () => void
   skippingPayrollId: string | null
   deletingPayrollId: string | null
+  showDeleteTimedOutAlert?: boolean
   blockers: ApiPayrollBlocker[]
   wireInRequests: WireInRequest[]
   dateRangeFilter: UseDateRangeFilterResult
@@ -101,6 +102,7 @@ export const PayrollListPresentation = ({
   onDismissDeleteSuccessAlert,
   skippingPayrollId,
   deletingPayrollId,
+  showDeleteTimedOutAlert,
   blockers,
   wireInRequests,
   dateRangeFilter,
@@ -262,6 +264,11 @@ export const PayrollListPresentation = ({
               label={t('deleteSuccessAlert')}
               onDismiss={onDismissDeleteSuccessAlert}
             />
+          </div>
+        )}
+        {showDeleteTimedOutAlert && (
+          <div className={styles.alertContainer}>
+            <Alert status="info" label={t('deleteTimedOutAlert')} />
           </div>
         )}
         <Flex justifyContent="space-between" alignItems="center">
