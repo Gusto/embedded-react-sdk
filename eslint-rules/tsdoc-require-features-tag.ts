@@ -413,6 +413,21 @@ export default ESLintUtils.RuleCreator.withoutDocs<Options, MessageId>({
       }
     }
 
+    function checkDeclaredFlags(statement: TSESTree.Node): void {
+      const owner = topLevelDeclaration(statement)
+      const comment = owner ? getTSDocComment(sourceCode, owner) : null
+      if (!owner || !comment) return
+      const alreadyReported = usages.get(owner)?.own ?? new Set<string>()
+      const declared = new Set(
+        parseFeatureTags(parseCommentValue(comment.value).body).map(t => t.flag),
+      )
+      for (const flag of declared) {
+        if (!knownFlags.includes(flag) && !alreadyReported.has(flag)) {
+          context.report({ node: owner, messageId: 'unknownFeature', data: { flag } })
+        }
+      }
+    }
+
     return {
       CallExpression(call) {
         if (call.callee.type !== AST_NODE_TYPES.Identifier || call.callee.name !== 'useFeature') {
@@ -427,6 +442,7 @@ export default ESLintUtils.RuleCreator.withoutDocs<Options, MessageId>({
       JSXIdentifier: trackReference,
       'Program:exit'() {
         for (const [node, usage] of usages) checkUsage(node, usage)
+        for (const statement of sourceCode.ast.body) checkDeclaredFlags(statement)
       },
     }
   },

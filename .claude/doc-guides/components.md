@@ -26,11 +26,11 @@ A function that depends on a `Features` flag (see `useFeature`) documents it wit
 @featureOff employeeSelfOnboarding What changes when the flag is off.
 ```
 
-The `tsdoc-coverage/require-features-tag` rule keeps these in sync. Run `npm run lint` and it autofixes missing, stale, and unsorted tags; a flag passed to `useFeature` that isn't a key of `Features` is reported but not fixable.
+The `tsdoc-coverage/require-features-tag` rule keeps these in sync. Run `npm run lint` and it autofixes missing, stale, and unsorted tags; a flag name (in `useFeature` or a hand-written tag) that isn't a key of `Features` is reported but not fixable.
 
 - **Internal components and hooks** (not `@public`/`@beta`/`@alpha`) only need `@feature <flag>`. It marks them as carrying the flag so public symbols that render or call them are traced with one hop.
 - **Public, beta, and alpha components and hooks** also need `@featureOn` and `@featureOff`. The autofix scaffolds both with `TODO: describe`. That placeholder is **not** reported by lint and ships verbatim to the generated docs, so replace it with the observable behavior difference before finishing.
-- **Tag a public wrapper by hand when the rule can't trace it.** The rule finds flags through `useFeature` calls and by following references to internal tagged declarations. A public component that reaches a tagged internal one some other way (for example through a state machine) gets no autofix. Add the tags yourself; they are kept as long as the flag is a key of `Features`. The rule does not report a misspelled flag name in a hand-written tag, so check the spelling against `Features` yourself.
+- **Tag a public wrapper by hand when the rule can't trace it.** The rule finds flags through `useFeature` calls and by following references to internal tagged declarations. A public component that reaches a tagged internal one some other way (for example through a state machine) gets no autofix. Add the tags yourself; they are kept as long as the flag is a key of `Features`. A hand-written flag name that isn't a key of `Features` is reported.
 - **Flows don't need their own tags.** Entries roll up through `@components`, so a flow's Feature flags table is built from the blocks it lists. Keep `@components` accurate (see the flows guide) and the flag table follows.
 - **Alpha / unstable-feature-gated blocks** follow the same omission rule as `@events`: don't surface their flags on the `@public` parent.
 

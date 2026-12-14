@@ -168,6 +168,16 @@ ruleTester.run('tsdoc-require-features-tag', rule, {
       output: null,
       errors: [{ messageId: 'unknownFeature' }],
     },
+    {
+      options,
+      name: 'hand-written tag with a misspelled flag and no useFeature call',
+      code: publicThing(
+        ' * @feature alhpa\n * @featureOn alhpa On.\n * @featureOff alhpa Off.',
+        [],
+      ),
+      output: null,
+      errors: [{ messageId: 'unknownFeature' }],
+    },
   ],
 })
 
