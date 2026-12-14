@@ -51,9 +51,10 @@ export interface SplitFieldProps {
   /** Forwarded to the underlying number input. */
   placeholder?: NumberInputProps['placeholder']
   /**
-   * Override the rendered number input component. Custom components must preserve
-   * input precision without rounding; validation rejects fractional cents in
-   * Amount mode and fractional percentages in Percentage mode.
+   * Override the rendered number input component. The default Amount input rounds
+   * to two decimal places on blur. Custom components may follow that currency
+   * behavior; unrounded fractional cents are rejected by schema validation.
+   * Percentage inputs must preserve fractional values so validation can reject them.
    */
   FieldComponent?: ComponentType<NumberInputProps>
 }

@@ -62,7 +62,8 @@ const splitAmountValueSchema = z.preprocess(
   z.number().nullable(),
 )
 
-const MAX_DOLLAR_SPLIT_AMOUNT = 21_474_836.47
+const MAX_API_SPLIT_AMOUNT_IN_CENTS = 2 ** 31 - 1
+const MAX_DOLLAR_SPLIT_AMOUNT = MAX_API_SPLIT_AMOUNT_IN_CENTS / 100
 
 const fieldValidators = {
   splitBy: z.enum(SPLIT_BY_VALUES),

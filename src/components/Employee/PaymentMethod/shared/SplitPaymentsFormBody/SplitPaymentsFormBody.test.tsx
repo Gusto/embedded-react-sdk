@@ -146,7 +146,6 @@ describe('SplitPaymentsFormBody', () => {
   })
 
   it.each([
-    { mode: 'Fixed amount', value: '125.501' },
     { mode: 'Fixed amount', value: '-1', displayValue: '-1.00' },
     { mode: 'Fixed amount', value: '21474836.48', displayValue: '21,474,836.48' },
     { mode: 'Percentage', value: '60.5' },
@@ -182,21 +181,12 @@ describe('SplitPaymentsFormBody', () => {
   it.each([
     {
       mode: 'Fixed amount',
-      format: 'decimal',
-      invalid: '125.501',
-      corrected: '125.50',
-      firstAmount: '125.50',
-      remainderAmount: null,
-      error: 'Enter an amount from $0 to $21,474,836.47 with up to 2 decimal places.',
-    },
-    {
-      mode: 'Fixed amount',
-      format: 'decimal',
+      format: 'currency',
       invalid: '21474836.48',
       corrected: '21474836.47',
       firstAmount: '21474836.47',
       remainderAmount: null,
-      error: 'Enter an amount from $0 to $21,474,836.47 with up to 2 decimal places.',
+      error: 'Enter an amount of $0 or more with up to 2 decimal places.',
     },
     {
       mode: 'Percentage',
@@ -208,7 +198,7 @@ describe('SplitPaymentsFormBody', () => {
       error: 'Percentage should be a whole number between 0 and 100',
     },
   ])(
-    'preserves and validates fractional input through a custom NumberInput adapter in $mode mode',
+    'validates and recovers invalid input through a custom NumberInput adapter in $mode mode',
     async ({ mode, format, invalid, corrected, firstAmount, remainderAmount, error }) => {
       mockTwoBankAccounts()
       let body: unknown
@@ -230,9 +220,11 @@ describe('SplitPaymentsFormBody', () => {
       const adaptedField = screen.getByTestId('custom-number-splitAmount.bank-1')
       const input = within(adaptedField).getByRole('textbox', { name: /Chase/ })
       expect(adaptedField).toHaveAttribute('data-format', format)
-      expect(adaptedField).toHaveAttribute('data-maximum-fraction-digits', '20')
+      expect(adaptedField).toHaveAttribute(
+        'data-maximum-fraction-digits',
+        mode === 'Fixed amount' ? '2' : '20',
+      )
       if (mode === 'Fixed amount') {
-        expect(within(adaptedField).getByText('$')).toBeInTheDocument()
         expect(
           within(screen.getByTestId('custom-number-splitAmount.bank-2')).getByRole('textbox'),
         ).toBeDisabled()
@@ -260,6 +252,53 @@ describe('SplitPaymentsFormBody', () => {
         splits: [
           { uuid: 'bank-1', split_amount: firstAmount },
           { uuid: 'bank-2', split_amount: remainderAmount },
+        ],
+      })
+    },
+  )
+
+  it.each(['default', 'custom'] as const)(
+    'rounds fractional cents on blur and saves dollar strings with the %s NumberInput adapter',
+    async adapter => {
+      mockTwoBankAccounts()
+      let body: unknown
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json(PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS)
+      })
+      server.use(
+        http.put(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, updateResolver),
+      )
+      const user = userEvent.setup()
+      const onSaved = vi.fn()
+      const form = (
+        <SplitPaymentsFormBody employeeId="employee-123" onSaved={onSaved} onCancel={vi.fn()} />
+      )
+      renderWithProviders(
+        adapter === 'custom' ? (
+          <ComponentsProvider value={{ ...defaultComponents, NumberInput: CustomNumberInput }}>
+            {form}
+          </ComponentsProvider>
+        ) : (
+          form
+        ),
+      )
+      await user.click(await screen.findByRole('radio', { name: 'Fixed amount' }))
+      const input = screen.getByLabelText(/Chase \(XXXX0000\)/)
+      await user.clear(input)
+      await user.type(input, '125.506')
+      await user.tab()
+      expect(input).toHaveDisplayValue('125.51')
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+      await waitFor(() => {
+        expect(onSaved).toHaveBeenCalledTimes(1)
+      })
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+      expect(body).toMatchObject({
+        split_by: 'Amount',
+        splits: [
+          { uuid: 'bank-1', split_amount: '125.51' },
+          { uuid: 'bank-2', split_amount: null },
         ],
       })
     },
