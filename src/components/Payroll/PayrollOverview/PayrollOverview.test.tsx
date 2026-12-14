@@ -155,8 +155,18 @@ vi.mock('@gusto/embedded-api/react-query/bankAccountsGet', () => ({
   useBankAccountsGetSuspense: () => ({
     data: {
       companyBankAccounts: [
-        { uuid: 'other-bank', hiddenAccountNumber: '****9999', default: false },
-        { uuid: 'default-bank', hiddenAccountNumber: '****1234', default: true },
+        {
+          uuid: 'other-bank',
+          fundingMethodUuid: 'funding-other',
+          hiddenAccountNumber: '****9999',
+          default: false,
+        },
+        {
+          uuid: 'default-bank',
+          fundingMethodUuid: 'funding-default',
+          hiddenAccountNumber: '****1234',
+          default: true,
+        },
       ],
     },
   }),
@@ -226,6 +236,26 @@ describe('PayrollOverview polling', () => {
   afterEach(() => {
     mockWireInRequestStatus = undefined
     vi.useRealTimers()
+  })
+
+  it('displays the explicitly selected non-default funding account without eligible funding methods', async () => {
+    mockPayrollData = { ...basePayrollData, selectedFundingMethodUuid: 'funding-other' }
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+    expect(await screen.findByText('****9999')).toBeInTheDocument()
+  })
+
+  it('leaves the debit account cell blank for an unmatched explicit funding identity', async () => {
+    mockPayrollData = { ...basePayrollData, selectedFundingMethodUuid: 'missing-funding' }
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+    const table = await screen.findByRole('grid', { name: 'Payroll summary' })
+    const rows = within(table).getAllByRole('row')
+    const summaryRow = rows[1]
+    if (!summaryRow) throw new Error('Missing payroll summary row')
+    expect(within(summaryRow).getAllByRole('gridcell')[1]).toHaveTextContent(/^$/)
   })
 
   it('displays the default debit account when it is second in the response', async () => {

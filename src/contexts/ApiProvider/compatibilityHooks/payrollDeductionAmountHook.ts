@@ -1,4 +1,4 @@
-import { createResponseBodyHook, isRecord } from './createResponseBodyHook'
+import { createResponseBodyHook, isRecord, isUnknownArray } from './createResponseBodyHook'
 
 const PAYROLL_OPERATIONS = [
   'put-v1-companies-company_id-payrolls-payroll_id-prepare',
@@ -20,7 +20,7 @@ const hasNormalizableDeduction = (
   compensation: unknown,
 ): compensation is Record<string, unknown> & { deductions: unknown[] } =>
   isRecord(compensation) &&
-  Array.isArray(compensation.deductions) &&
+  isUnknownArray(compensation.deductions) &&
   compensation.deductions.some(hasNormalizableAmount)
 
 const normalizeDeductions = (
@@ -45,7 +45,7 @@ const normalizeDeductions = (
  * @internal
  */
 export const payrollDeductionAmountHook = createResponseBodyHook(PAYROLL_OPERATIONS, body => {
-  if (!isRecord(body) || !Array.isArray(body.employee_compensations)) return undefined
+  if (!isRecord(body) || !isUnknownArray(body.employee_compensations)) return undefined
   if (!body.employee_compensations.some(hasNormalizableDeduction)) return undefined
 
   return {

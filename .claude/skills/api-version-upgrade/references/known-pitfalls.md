@@ -11,7 +11,7 @@ Today:
 - Imports route through the `@gusto/embedded-api` alias; the `sdk-conventions/use-embedded-api-alias` lint rule enforces it. **No import-path sweep.**
 - Hand-written `queryKey` literals use `API_QUERY_NAMESPACE`. **No scattered cache-key sweep.**
 - `apiVersionHook.ts` imports `API_VERSION` from `apiVersion.ts` — there is **no** `CURRENT_API_VERSION`. The bare-date value lives in exactly one place (`API_VERSION`), plus a few test assertions.
-- `src/models/external.ts` is regenerated (`npm run models:derive`), not swept.
+- `src/models/external.ts` is regenerated (`npm run derive:models`), not swept.
 
 So the whole failure class of "missed a file / missed a literal / forgot the header constant" collapses to one invariant: **`API_VERSION` and the `package.json` alias target must name the same date.** See `codemod-commands.md`.
 

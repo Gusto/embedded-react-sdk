@@ -29,9 +29,9 @@ export type SignCompanyFormErrorCode =
 // ── Field validators ───────────────────────────────────────────────────
 
 const fieldValidators = {
-  signature: z.string().min(1, { message: SignCompanyFormErrorCodes.REQUIRED }),
+  signature: z.string().min(1, { error: SignCompanyFormErrorCodes.REQUIRED }),
   confirmSignature: z.boolean().refine(val => val, {
-    message: SignCompanyFormErrorCodes.REQUIRED,
+    error: SignCompanyFormErrorCodes.REQUIRED,
   }),
 }
 

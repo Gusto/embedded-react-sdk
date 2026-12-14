@@ -11,7 +11,12 @@ import {
   handleDeletePayroll,
   handleSkipPayroll,
 } from './__fixtures__/payrollListMocks'
+import { handleGetPayroll } from '@/test/mocks/apis/payrolls'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
+import {
+  DEFAULT_POLL_DEADLINE_MS,
+  DEFAULT_POLL_INTERVAL_MS,
+} from '@/hooks/usePollingTask/usePollingTask'
 import { componentEvents } from '@/shared/constants'
 import { server } from '@/test/mocks/server'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
@@ -166,7 +171,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      const runPayrollButton = await screen.findByRole('button', { name: 'Run Payroll' })
+      const runPayrollButton = await screen.findByRole('button', { name: /^Run Payroll/ })
       expect(runPayrollButton).toBeDisabled()
     })
 
@@ -180,7 +185,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      const runPayrollButton = await screen.findByRole('button', { name: 'Run Payroll' })
+      const runPayrollButton = await screen.findByRole('button', { name: /^Run Payroll/ })
       expect(runPayrollButton).not.toBeDisabled()
     })
   })
@@ -243,7 +248,7 @@ describe('PayrollList', () => {
 
     renderWithProviders(<PayrollList {...defaultProps} />)
 
-    const runPayrollButton = await screen.findByRole('button', { name: 'Run Payroll' })
+    const runPayrollButton = await screen.findByRole('button', { name: /^Run Payroll/ })
 
     await user.click(screen.getByTestId('pagination-next'))
 
@@ -264,7 +269,7 @@ describe('PayrollList', () => {
     resolveSecondPage?.()
 
     await waitFor(() => {
-      expect(screen.queryByRole('button', { name: 'Run Payroll' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /^Run Payroll/ })).not.toBeInTheDocument()
     })
   })
 
@@ -308,7 +313,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      expect(await screen.findAllByRole('button', { name: 'Run Payroll' })).toHaveLength(2)
+      expect(await screen.findAllByRole('button', { name: /^Run Payroll/ })).toHaveLength(2)
       expect(screen.getByRole('button', { name: 'Review and submit' })).toBeInTheDocument()
       expect(screen.getByText('Bonus')).toBeInTheDocument()
       expect(screen.getAllByText('Regular')).toHaveLength(2)
@@ -329,7 +334,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
 
-      await user.click(await screen.findByRole('button', { name: 'Run Payroll' }))
+      await user.click(await screen.findByRole('button', { name: /^Run Payroll/ }))
 
       expect(onEvent).toHaveBeenCalledWith(componentEvents.RUN_PAYROLL_SELECTED, {
         payrollUuid: 'payroll-regular-1',
@@ -348,7 +353,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
 
-      await user.click(await screen.findByRole('button', { name: 'Run Payroll' }))
+      await user.click(await screen.findByRole('button', { name: /^Run Payroll/ }))
 
       expect(onEvent).toHaveBeenCalledWith(componentEvents.TRANSITION_PAYROLL_SELECTED, {
         payrollUuid: 'payroll-off-cycle-transition-from-old-pay-schedule',
@@ -392,7 +397,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} withOffcyclePayroll={false} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       expect(screen.queryByRole('button', { name: 'Run off-cycle payroll' })).toBeNull()
     })
   })
@@ -498,8 +503,11 @@ describe('PayrollList', () => {
       const user = userEvent.setup()
       const onEvent = vi.fn()
       let deletePath: string | null = null
+      let deleteAsync: string | null = null
       const deleteResolver = vi.fn<HttpResponseResolver>(({ request }) => {
-        deletePath = new URL(request.url).pathname
+        const url = new URL(request.url)
+        deletePath = url.pathname
+        deleteAsync = url.searchParams.get('async')
         return new HttpResponse(null, { status: 204 })
       })
       const bonusPayroll = createOffCyclePayroll('Bonus')
@@ -516,12 +524,148 @@ describe('PayrollList', () => {
         expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
           payrollId: bonusPayroll.payroll_uuid,
           payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+          status: 'deleted',
         })
       })
       expect(deletePath).toBe(
         `/v1/companies/${defaultProps.companyId}/payrolls/${bonusPayroll.payroll_uuid}`,
       )
+      expect(deleteAsync).toBe('true')
       expect(await screen.findByText('Payroll cancelled')).toBeInTheDocument()
+    })
+
+    describe('when the delete is accepted for asynchronous processing', () => {
+      const notFound = () =>
+        HttpResponse.json(
+          { errors: [{ error_key: 'base', message: 'Not found' }] },
+          { status: 404 },
+        )
+
+      const setupAcceptedDelete = (
+        getPayrollResolver: HttpResponseResolver,
+        payrollsResolver?: HttpResponseResolver,
+      ) => {
+        const bonusPayroll = createOffCyclePayroll('Bonus')
+        const getPayrollSpy = vi.fn<HttpResponseResolver>(getPayrollResolver)
+        server.use(
+          ...buildPayrollListHandlers({ payrolls: [bonusPayroll], payrollsResolver }),
+          handleDeletePayroll(() => new HttpResponse(null, { status: 202 })),
+          handleGetPayroll(getPayrollSpy),
+        )
+        return { bonusPayroll, getPayrollSpy }
+      }
+
+      it('emits payroll/deleted only after the payroll can no longer be found', async () => {
+        const user = userEvent.setup()
+        const onEvent = vi.fn()
+        let payrollIsGone = false
+        const { bonusPayroll, getPayrollSpy } = setupAcceptedDelete(
+          () => {
+            payrollIsGone = true
+            return notFound()
+          },
+          () => HttpResponse.json(payrollIsGone ? [] : [createOffCyclePayroll('Bonus')]),
+        )
+
+        renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
+        await openDeleteDialog(user)
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
+            payrollId: bonusPayroll.payroll_uuid,
+            payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+            status: 'deleted',
+          })
+        })
+        expect(getPayrollSpy).toHaveBeenCalledTimes(1)
+        expect(await screen.findByText('Payroll cancelled')).toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /payroll actions/i })).toBeNull()
+      })
+
+      it('reports the payroll as still processing and emits payroll/deleted as delete-requested when it never goes away', async () => {
+        vi.useFakeTimers({ shouldAdvanceTime: true })
+        try {
+          const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+          const onEvent = vi.fn()
+          const { bonusPayroll, getPayrollSpy } = setupAcceptedDelete(() =>
+            HttpResponse.json(createOffCyclePayroll('Bonus')),
+          )
+
+          renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
+          await openDeleteDialog(user)
+          await waitFor(() => {
+            expect(getPayrollSpy).toHaveBeenCalled()
+          })
+          expect(onEvent).not.toHaveBeenCalledWith(
+            componentEvents.PAYROLL_DELETED,
+            expect.anything(),
+          )
+
+          await vi.advanceTimersByTimeAsync(DEFAULT_POLL_DEADLINE_MS + DEFAULT_POLL_INTERVAL_MS)
+
+          expect(
+            await screen.findByText(
+              'This payroll is still being cancelled. Check back in a few minutes.',
+            ),
+          ).toBeInTheDocument()
+          expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
+            payrollId: bonusPayroll.payroll_uuid,
+            payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+            status: 'delete-requested',
+          })
+          expect(screen.queryByText('Payroll cancelled')).toBeNull()
+        } finally {
+          vi.useRealTimers()
+        }
+      })
+
+      it('emits payroll/deleted as delete-requested when the list unmounts before the payroll is gone', async () => {
+        const user = userEvent.setup()
+        const onEvent = vi.fn()
+        const { bonusPayroll, getPayrollSpy } = setupAcceptedDelete(() =>
+          HttpResponse.json(createOffCyclePayroll('Bonus')),
+        )
+
+        const { unmount } = renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
+        await openDeleteDialog(user)
+        await waitFor(() => {
+          expect(getPayrollSpy).toHaveBeenCalled()
+        })
+        expect(onEvent).not.toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, expect.anything())
+
+        unmount()
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, {
+            payrollId: bonusPayroll.payroll_uuid,
+            payroll: expect.objectContaining({ payrollUuid: bonusPayroll.payroll_uuid }),
+            status: 'delete-requested',
+          })
+        })
+      })
+
+      it('stops polling and surfaces an error when the session expires mid-poll', async () => {
+        const user = userEvent.setup()
+        const onEvent = vi.fn()
+        const { getPayrollSpy } = setupAcceptedDelete(() =>
+          HttpResponse.json(
+            { errors: [{ error_key: 'base', message: 'Unauthorized' }] },
+            { status: 401 },
+          ),
+        )
+
+        renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
+        await openDeleteDialog(user)
+
+        await waitFor(() => {
+          expect(getPayrollSpy).toHaveBeenCalledTimes(1)
+        })
+        expect(onEvent).not.toHaveBeenCalledWith(componentEvents.PAYROLL_DELETED, expect.anything())
+        expect(screen.queryByText('Payroll cancelled')).toBeNull()
+        expect(
+          await screen.findByText('There was a problem with your submission'),
+        ).toBeInTheDocument()
+      })
     })
 
     it('emits no deleted event when the delete request fails', async () => {
@@ -561,7 +705,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       expect(screen.queryByRole('button', { name: /payroll actions/i })).toBeNull()
     })
   })
@@ -580,7 +724,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       await user.click(screen.getByTestId('pagination-next'))
 
       await waitFor(() => {
@@ -619,7 +763,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       await user.click(screen.getByTestId('pagination-next'))
       await waitFor(() => {
         expect(requests.at(-1)!.searchParams.get('page')).toBe('2')
@@ -651,7 +795,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       const defaultStartDate = requests[0]!.searchParams.get('start_date')
       const defaultEndDate = requests[0]!.searchParams.get('end_date')
 
@@ -684,7 +828,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
       await enterDate(user, 'Start Date', '02012030')
       await user.click(screen.getByRole('button', { name: 'Apply' }))

@@ -25,10 +25,10 @@ import { Flex } from '@/components/Common/Flex'
  */
 export const CalendarPreview = ({ dateRange, highlightDates }: CalendarPreviewProps) => {
   const highlightMap = useMemo(() => {
-    if (!highlightDates) return new Map()
+    if (!highlightDates) return new Map<string | null, string>()
 
     return new Map(
-      highlightDates.map(highlight => [
+      highlightDates.map((highlight): [string | null, string] => [
         formatDateToStringDate(highlight.date),
         highlight.highlightColor,
       ]),

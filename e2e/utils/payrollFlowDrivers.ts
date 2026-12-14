@@ -61,7 +61,7 @@ export async function ensureCompanyIsPayrollReady(
   // ready). Whichever resolves first ends the wait — no blind hedge.
   const blocker = page.getByRole('heading', { name: /forms require signature/i })
   const readyAction = page
-    .getByRole('button', { name: /^run payroll$/i })
+    .getByRole('button', { name: /^run payroll/i })
     .or(page.getByRole('button', { name: /review and submit/i }))
     .or(page.getByRole('button', { name: /run off-cycle payroll/i }))
     .first()
@@ -182,7 +182,7 @@ export async function runNextRegularPayroll(page: Page, scenario: ScenarioContex
   // payroll has been opened before: "Run payroll" for an untouched row,
   // "Review and submit" for one that's been calculated already. Wait for
   // either, then drive whichever is on screen.
-  const runButton = page.getByRole('button', { name: /^run payroll$/i }).first()
+  const runButton = page.getByRole('button', { name: /^run payroll/i }).first()
   const reviewButton = page.getByRole('button', { name: /review and submit/i }).first()
   await expect(runButton.or(reviewButton).first()).toBeVisible({
     timeout: SDK_NAVIGATION_DEADLINE,

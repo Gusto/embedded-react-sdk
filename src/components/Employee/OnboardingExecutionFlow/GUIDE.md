@@ -9,7 +9,7 @@
 - **Admin onboarding** — the admin completes every step, including federal taxes, state taxes, and payment method.
 - **Self-onboarding** — the admin sets up the basics and the employee completes federal taxes, state taxes, and payment method themselves, so those three steps are skipped here.
 
-The `isSelfOnboardingEnabled` prop only controls whether that toggle is offered: when `false`, the toggle is hidden and the flow always takes the admin path; when `true` (the default), the branch follows the admin's selection.
+The `employeeSelfOnboarding` flag in `features` on `GustoProvider` only controls whether that toggle is offered: when `false`, the toggle is hidden and the flow always takes the admin path; when `true` (the default), the branch follows the admin's selection.
 
 The documents step appears only when `withEmployeeI9` is set.
 

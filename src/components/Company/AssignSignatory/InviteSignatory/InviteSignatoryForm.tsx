@@ -13,12 +13,12 @@ export const InviteSignatorySchema = z
   .object({
     firstName: nameValidation,
     lastName: nameValidation,
-    email: z.string().min(1).email(),
-    confirmEmail: z.string().min(1).email(),
+    email: z.string().min(1).pipe(z.email()),
+    confirmEmail: z.string().min(1).pipe(z.email()),
     title: z.string().min(1),
   })
   .refine(data => data.email === data.confirmEmail, {
-    message: emailMismatchError,
+    error: emailMismatchError,
     path: ['confirmEmail'],
   })
 
@@ -35,7 +35,7 @@ export const InviteSignatoryForm = () => {
     clearErrors,
     formState: { errors, isSubmitted },
     watch,
-  } = useFormContext()
+  } = useFormContext<InviteSignatoryInputs>()
 
   // Some workarounds here to also ensure that modifying the email field
   // sets and clears the confirm_email field error state
@@ -62,9 +62,16 @@ export const InviteSignatoryForm = () => {
         </Flex>
       </header>
 
-      <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
+      <Grid
+        gridTemplateColumns={{
+          base: '1fr',
+          sm: ['1fr', '1fr'],
+        }}
+        gap={20}
+      >
         <TextInputField
           name="email"
+          autoComplete="email"
           label={t('inviteSignatory.signatoryEmail')}
           isRequired
           errorMessage={t('validations.email')}
@@ -82,12 +89,14 @@ export const InviteSignatoryForm = () => {
         />
         <TextInputField
           name="firstName"
+          autoComplete="given-name"
           label={t('inviteSignatory.firstName')}
           isRequired
           errorMessage={t('validations.firstName')}
         />
         <TextInputField
           name="lastName"
+          autoComplete="family-name"
           label={t('inviteSignatory.lastName')}
           isRequired
           errorMessage={t('validations.lastName')}

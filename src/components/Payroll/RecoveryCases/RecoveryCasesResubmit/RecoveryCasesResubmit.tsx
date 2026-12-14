@@ -49,7 +49,7 @@ function Root({ dictionary, recoveryCaseId, className }: RecoveryCasesResubmitPr
 
   const redebitMutation = useRecoveryCasesRedebitMutation()
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     await baseSubmitHandler({}, async () => {
       await redebitMutation.mutateAsync({

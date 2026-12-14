@@ -18,7 +18,7 @@ export const getEmptyEmployeeBankAccounts = http.get(
 
 const getEmployeeBankAccounts = http.get<PathParams, GetV1EmployeesEmployeeIdBankAccountsRequest>(
   `${API_BASE_URL}/v1/employees/:employee_id/bank_accounts`,
-  async ({ params }) => {
+  async () => {
     const responseFixture = await getFixture('get-v1-employees-employee_id-bank_accounts')
     return HttpResponse.json(responseFixture)
   },
@@ -61,7 +61,7 @@ export const getEmptyEmployeePaymentMethod = http.get(
 
 const getEmployeePaymentMethod = http.get<PathParams, GetV1EmployeesEmployeeIdPaymentMethodRequest>(
   `${API_BASE_URL}/v1/employees/:employee_id/payment_method`,
-  async ({ params }) => {
+  async () => {
     const responseFixture = await getFixture('get-v1-employees-employee_id-payment_method')
     return HttpResponse.json(responseFixture)
   },

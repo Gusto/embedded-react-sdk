@@ -165,7 +165,7 @@ export type EmailFieldProps = HookFieldProps<TextInputHookFieldProps<EmailValida
 
 /** @internal */
 export function EmailField(props: EmailFieldProps) {
-  return <TextInputHookField {...props} name="email" />
+  return <TextInputHookField autoComplete="email" {...props} name="email" />
 }
 
 /**
@@ -177,7 +177,7 @@ export type FirstNameFieldProps = HookFieldProps<TextInputHookFieldProps<NameVal
 
 /** @internal */
 export function FirstNameField(props: FirstNameFieldProps) {
-  return <TextInputHookField {...props} name="firstName" />
+  return <TextInputHookField autoComplete="given-name" {...props} name="firstName" />
 }
 
 /**
@@ -189,7 +189,7 @@ export type LastNameFieldProps = HookFieldProps<TextInputHookFieldProps<NameVali
 
 /** @internal */
 export function LastNameField(props: LastNameFieldProps) {
-  return <TextInputHookField {...props} name="lastName" />
+  return <TextInputHookField autoComplete="family-name" {...props} name="lastName" />
 }
 
 /**
@@ -201,7 +201,7 @@ export type MiddleInitialFieldProps = HookFieldProps<TextInputHookFieldProps<Req
 
 /** @internal */
 export function MiddleInitialField(props: MiddleInitialFieldProps) {
-  return <TextInputHookField {...props} name="middleInitial" />
+  return <TextInputHookField autoComplete="additional-name" {...props} name="middleInitial" />
 }
 
 /**

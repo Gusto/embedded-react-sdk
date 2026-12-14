@@ -450,11 +450,11 @@ describe('PayrollConfigurationPresentation', () => {
   })
 
   it.each([
-    { regularRateOfPay: true, expectedPay: '$999.99' },
-    { regularRateOfPay: false, expectedPay: '$1,100.00' },
+    { legacyPayrollCompensation: false, expectedPay: '$999.99' },
+    { legacyPayrollCompensation: true, expectedPay: '$1,100.00' },
   ])(
-    'preserves the pay source with regularRateOfPay=$regularRateOfPay',
-    async ({ regularRateOfPay, expectedPay }) => {
+    'preserves the pay source with legacyPayrollCompensation=$legacyPayrollCompensation',
+    async ({ legacyPayrollCompensation, expectedPay }) => {
       const compensation: PayrollEmployeeCompensationsType = {
         employeeUuid: 'emp-1',
         grossPay: '999.99',
@@ -469,7 +469,7 @@ describe('PayrollConfigurationPresentation', () => {
           {...defaultProps}
           employeeCompensations={[compensation]}
         />,
-        { features: { regularRateOfPay } },
+        { internalSettings: { legacyPayrollCompensation } },
       )
 
       const table = await screen.findByRole('grid', { name: 'Employee compensations' })
@@ -479,7 +479,7 @@ describe('PayrollConfigurationPresentation', () => {
     },
   )
 
-  it('includes reimbursements in the estimated Total pay column when regularRateOfPay is opted out', async () => {
+  it('includes reimbursements in the estimated Total pay column when legacyPayrollCompensation is on', async () => {
     const compensationWithReimbursement: PayrollEmployeeCompensationsType = {
       ...mockEmployeeCompensations[0],
       reimbursements: [{ description: null, amount: '2000.00' }],
@@ -490,7 +490,7 @@ describe('PayrollConfigurationPresentation', () => {
         {...defaultProps}
         employeeCompensations={[compensationWithReimbursement]}
       />,
-      { features: { regularRateOfPay: false } },
+      { internalSettings: { legacyPayrollCompensation: true } },
     )
 
     const table = await screen.findByRole('grid', { name: 'Employee compensations' })

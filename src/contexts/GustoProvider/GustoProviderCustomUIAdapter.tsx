@@ -14,6 +14,8 @@ import { UnstableFeaturesProvider } from '../UnstableFeaturesProvider/UnstableFe
 import type { UnstableFeatures } from '../UnstableFeaturesProvider/useUnstableFeature'
 import { FeaturesProvider } from '../FeaturesProvider/FeaturesProvider'
 import type { Features } from '../FeaturesProvider/useFeature'
+import { InternalSettingsProvider } from '../InternalSettingsProvider/InternalSettingsProvider'
+import type { InternalSettings } from '../InternalSettingsProvider/useInternalSetting'
 import { SDKI18next } from './SDKI18next'
 import { InternalError } from '@/components/Common'
 import { LocaleProvider } from '@/contexts/LocaleProvider'
@@ -83,7 +85,6 @@ export interface GustoBaseProviderProps {
   LoaderComponent?: ({ children }: { children?: ReactNode }) => JSX.Element
   /**
    * Flags for turning released SDK functionality on or off. Omitted flags use their default. See {@link Features}.
-   * @internal
    */
   features?: Features
   /**
@@ -91,6 +92,8 @@ export interface GustoBaseProviderProps {
    * @alpha
    */
   unstableFeatures?: UnstableFeatures
+  /** @internal */
+  internalSettings?: InternalSettings
 }
 
 /**
@@ -133,6 +136,7 @@ export function GustoProviderCustomUIAdapter(props: GustoProviderCustomUIAdapter
     queryClient,
     features,
     unstableFeatures,
+    internalSettings,
   } = props
 
   if (dictionary) {
@@ -192,7 +196,9 @@ export function GustoProviderCustomUIAdapter(props: GustoProviderCustomUIAdapter
                     >
                       <FeaturesProvider value={features}>
                         <UnstableFeaturesProvider value={unstableFeatures}>
-                          {children}
+                          <InternalSettingsProvider value={internalSettings}>
+                            {children}
+                          </InternalSettingsProvider>
                         </UnstableFeaturesProvider>
                       </FeaturesProvider>
                     </ApiProvider>

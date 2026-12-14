@@ -61,7 +61,9 @@ describe('ProfileEditForm — individual contractor', () => {
 
     expect(screen.getByDisplayValue('•••-••-••••')).toBeDisabled()
     expect(screen.getByText('Already on file.')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Change' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Change Social security number' }),
+    ).toBeInTheDocument()
   })
 
   it('reveals an editable SSN input after clicking Change, without submitting the form', async () => {
@@ -72,9 +74,11 @@ describe('ProfileEditForm — individual contractor', () => {
     renderWithProviders(<ProfileEditForm contractorId="contractor-123" onEvent={onEvent} />)
 
     await screen.findByDisplayValue('Ada')
-    await user.click(screen.getByRole('button', { name: 'Change' }))
+    await user.click(screen.getByRole('button', { name: 'Change Social security number' }))
 
-    expect(screen.queryByRole('button', { name: 'Change' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Change Social security number' }),
+    ).not.toBeInTheDocument()
     expect(screen.getByLabelText(/Social security number/)).toBeEnabled()
     expect(updateResolver).not.toHaveBeenCalled()
   })
@@ -227,7 +231,9 @@ describe('ProfileEditForm December EIN writes', () => {
     renderWithProviders(<ProfileEditForm contractorId="contractor-123" onEvent={vi.fn()} />)
     await screen.findByDisplayValue('Pacific Design Co.')
     if (replace) {
-      await user.click(screen.getByRole('button', { name: 'Change' }))
+      await user.click(
+        screen.getByRole('button', { name: 'Change Employer Identification Number (EIN)' }),
+      )
       await user.type(screen.getByLabelText(/Employer Identification Number/), '123456789')
     }
     await user.click(screen.getByRole('button', { name: 'Save' }))

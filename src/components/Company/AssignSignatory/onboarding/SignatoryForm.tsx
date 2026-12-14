@@ -7,7 +7,7 @@ import { SignatoryAssignmentMode, useAssignSignatory } from './useAssignSignator
 export const SignatoryForm = () => {
   const { companyId, signatoryId, onSignatoryFormEvent, defaultValues } = useAssignSignatory()
 
-  const { watch } = useFormContext()
+  const { watch } = useFormContext<{ signatoryAssignmentMode: string }>()
 
   const signatoryAssignmentMode = watch('signatoryAssignmentMode')
 

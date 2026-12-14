@@ -3,7 +3,7 @@ title: 'Endpoint reference'
 description: Auto-generated list of every Gusto Embedded API endpoint each SDK block and hook calls, with HTTP methods, paths, and URL parameters for proxy allowlisting.
 ---
 
-<!-- AUTO-GENERATED FILE. Do not edit manually. Run "npm run endpoints:derive" to regenerate. -->
+<!-- AUTO-GENERATED FILE. Do not edit manually. Run "npm run derive:endpoints" to regenerate. -->
 
 # Endpoint reference
 
@@ -146,19 +146,27 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 | **CompanyManagement.FederalTaxesCard** | GET | [`/v1/companies/:companyId/federal_tax_details`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-federal_tax_details) |
 | **CompanyManagement.FederalTaxesEditForm** | GET | [`/v1/companies/:companyId/federal_tax_details`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-federal_tax_details) |
 |  | PUT | [`/v1/companies/:companyId/federal_tax_details`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_id-federal_tax_details) |
-| **CompanyManagement.BankAccount** | GET | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-bank-accounts) |
-|  | POST | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-companies-company_id-bank-accounts) |
-|  | PUT | [`/v1/companies/:companyId/bank_accounts/:bankAccountUuid/verify`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_id-bank-accounts-verify) |
 | **CompanyManagement.BankAccountCard** | GET | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-bank-accounts) |
-| **CompanyManagement.StateTaxes** | GET | [`/v1/companies/:companyUuid/tax_requirements`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-tax_requirements) |
+| **CompanyManagement.BankAccountFlow** | GET | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-bank-accounts) |
+| **CompanyManagement.BankAccountDetail** | GET | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-bank-accounts) |
+| **CompanyManagement.BankAccountForm** | POST | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-companies-company_id-bank-accounts) |
+| **CompanyManagement.BankAccountVerifyForm** | PUT | [`/v1/companies/:companyId/bank_accounts/:bankAccountUuid/verify`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_id-bank-accounts-verify) |
 | **CompanyManagement.StateTaxesCard** | GET | [`/v1/companies/:companyUuid/tax_requirements`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-tax_requirements) |
+| **CompanyManagement.StateTaxesList** | GET | [`/v1/companies/:companyUuid/tax_requirements`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-tax_requirements) |
+| **CompanyManagement.StateTaxesForm** | GET | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-tax_requirements-state) |
+|  | PUT | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_uuid-tax_requirements-state) |
 | **CompanyManagement.TaxRateManagement** | GET | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-tax_requirements-state) |
 |  | PUT | [`/v1/companies/:companyUuid/tax_requirements/:state`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_uuid-tax_requirements-state) |
 | **CompanyManagement.TaxPaymentsCard** | GET | [`/v1/companies/:companyUuid/tax_payments`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-tax-payments) |
 | **CompanyManagement.SignatoryCard** | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-signatories) |
-| **CompanyManagement.CompanyForms** | GET | [`/v1/companies/:companyId/forms`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-forms) |
-|  | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-signatories) |
 | **CompanyManagement.CompanyFormsCard** | GET | [`/v1/companies/:companyId/forms`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-forms) |
+| **CompanyManagement.CompanyFormsFlow** | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-signatories) |
+| **CompanyManagement.DocumentList** | GET | [`/v1/companies/:companyId/forms`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-forms) |
+|  | GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-signatories) |
+|  | GET | [`/v1/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-form-pdf) |
+| **CompanyManagement.SignatureForm** | GET | [`/v1/forms/:formId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-form) |
+|  | GET | [`/v1/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-form-pdf) |
+|  | PUT | [`/v1/forms/:formId/sign`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-company-form-sign) |
 | **CompanyManagement.Dashboard** | GET | [`/v1/companies/:companyId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies) |
 | **CompanyManagement.DashboardFlow** | GET | [`/v1/companies/:companyId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies) |
 
@@ -166,9 +174,12 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 
 | Flow | Blocks included |
 | --- | --- |
-| **CompanyManagement.DashboardFlow** | CompanyManagement.BankAccount, CompanyManagement.BankAccountCard, CompanyManagement.CompanyForms, CompanyManagement.CompanyFormsCard, CompanyManagement.Dashboard, CompanyManagement.FederalTaxesCard, CompanyManagement.FederalTaxesEditForm, CompanyManagement.IndustryCard, CompanyManagement.IndustryEditForm, CompanyManagement.LocationsCard, CompanyManagement.LocationsFlow, CompanyManagement.PayScheduleFlow, CompanyManagement.PaySchedulesCard, CompanyManagement.SignatoryCard, CompanyManagement.SignatoryEditForm, CompanyManagement.StateTaxes, CompanyManagement.StateTaxesCard, CompanyManagement.TaxPaymentsCard, CompanyManagement.TaxPaymentsFlow |
+| **CompanyManagement.BankAccountFlow** | CompanyManagement.BankAccountDetail, CompanyOnboarding.BankAccount |
+| **CompanyManagement.CompanyFormsFlow** | CompanyManagement.DocumentList, CompanyOnboarding.DocumentSigner |
+| **CompanyManagement.DashboardFlow** | CompanyManagement.BankAccountCard, CompanyManagement.BankAccountFlow, CompanyManagement.CompanyFormsCard, CompanyManagement.CompanyFormsFlow, CompanyManagement.Dashboard, CompanyManagement.FederalTaxesCard, CompanyManagement.FederalTaxesEditForm, CompanyManagement.IndustryCard, CompanyManagement.IndustryEditForm, CompanyManagement.LocationsCard, CompanyManagement.LocationsFlow, CompanyManagement.PayScheduleFlow, CompanyManagement.PaySchedulesCard, CompanyManagement.SignatoryCard, CompanyManagement.SignatoryEditForm, CompanyManagement.StateTaxesCard, CompanyManagement.StateTaxesFlow, CompanyManagement.TaxPaymentsCard, CompanyManagement.TaxPaymentsFlow |
 | **CompanyManagement.LocationsFlow** | CompanyManagement.LocationsList, CompanyOnboarding.Locations |
 | **CompanyManagement.PayScheduleFlow** | CompanyManagement.PayScheduleAssignmentForm, CompanyManagement.PayScheduleAssignmentTypeSelect, CompanyManagement.PayScheduleCreateForm, CompanyManagement.PayScheduleEditForm, CompanyManagement.PayScheduleOverview, CompanyManagement.PaySchedulesCard, CompanyOnboarding.PaySchedule |
+| **CompanyManagement.StateTaxesFlow** | CompanyManagement.StateTaxesList, CompanyOnboarding.StateTaxes |
 | **CompanyManagement.TaxPaymentsFlow** | CompanyManagement.TaxPaymentDetail, CompanyManagement.TaxPaymentsList |
 | **CompanyOnboarding.OnboardingFlow** | CompanyOnboarding.BankAccount, CompanyOnboarding.DocumentSigner, CompanyOnboarding.FederalTaxes, CompanyOnboarding.Industry, CompanyOnboarding.Locations, CompanyOnboarding.OnboardingOverview, CompanyOnboarding.PaySchedule, CompanyOnboarding.StateTaxes, EmployeeOnboarding.OnboardingFlow |
 | **InformationRequests.InformationRequestsFlow** | InformationRequests.InformationRequestForm, InformationRequests.InformationRequestList |
@@ -210,6 +221,7 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 | **EmployeeOnboarding.EmploymentEligibility** | GET | [`/v1/employees/:employeeId/i9_authorization`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employees-employee_id-i9_authorization) |
 |  | PUT | [`/v1/employees/:employeeId/i9_authorization`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-employees-employee_id-i9_authorization) |
 | **EmployeeOnboarding.DocumentList** | GET | [`/v1/employees/:employeeId/forms`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-forms) |
+|  | GET | [`/v1/employees/:employeeId/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-form-pdf) |
 | **EmployeeOnboarding.SignatureForm** | GET | [`/v1/employees/:employeeId/forms/:formId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-form) |
 |  | GET | [`/v1/employees/:employeeId/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-form-pdf) |
 |  | PUT | [`/v1/employees/:employeeId/forms/:formId/sign`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-employee-form-sign) |
@@ -607,6 +619,7 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 | **Payroll.PayrollList** | GET | [`/v1/companies/:companyId/pay_periods`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-pay_periods) |
 |  | GET | [`/v1/companies/:companyId/pay_schedules`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-pay_schedules) |
 |  | GET | [`/v1/companies/:companyId/payrolls`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls) |
+|  | GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls-payroll_id) |
 |  | DELETE | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-companies-company_id-payrolls) |
 |  | GET | [`/v1/companies/:companyUuid/payrolls/blockers`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-payroll-blockers-company_uuid) |
 |  | POST | [`/v1/companies/:companyUuid/payrolls/skip`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-companies-payroll-skip-company_uuid) |
@@ -635,6 +648,7 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 | **Payroll.OffCycleCreation** | GET | [`/v1/companies/:companyId/employees`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-employees) |
 |  | GET | [`/v1/companies/:companyId/pay_schedules`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-pay_schedules) |
 |  | POST | [`/v1/companies/:companyId/payrolls`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-companies-company_id-payrolls) |
+|  | PUT | [`/v1/companies/:companyId/payrolls/:payrollId/prepare`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_id-payrolls-payroll_id-prepare) |
 |  | GET | [`/v1/companies/:companyUuid/payment_configs`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-payment-configs) |
 |  | GET | [`/v1/companies/:companyUuid/payrolls/blockers`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-payroll-blockers-company_uuid) |
 | **Payroll.OffCycleFlow** | GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls-payroll_id) |
@@ -664,6 +678,7 @@ import inventory from '@gusto/embedded-react-sdk/endpoint-inventory.json'
 | **usePayrollList** | GET | [`/v1/companies/:companyId/pay_periods`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-pay_periods) |
 |  | GET | [`/v1/companies/:companyId/pay_schedules`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-pay_schedules) |
 |  | GET | [`/v1/companies/:companyId/payrolls`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls) |
+|  | GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls-payroll_id) |
 |  | DELETE | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-companies-company_id-payrolls) |
 |  | GET | [`/v1/companies/:companyUuid/payrolls/blockers`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-payroll-blockers-company_uuid) |
 |  | POST | [`/v1/companies/:companyUuid/payrolls/skip`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-companies-payroll-skip-company_uuid) |

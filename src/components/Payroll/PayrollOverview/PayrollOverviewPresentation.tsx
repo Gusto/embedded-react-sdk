@@ -103,7 +103,7 @@ export const PayrollOverviewPresentation = ({
   const [isCancelDialogOpen, setIsCancelDialogOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isDesktop = breakpoints.includes('small')
+  const isDesktop = breakpoints.includes('sm')
 
   const isLoading =
     status === PayrollOverviewStatus.Submitting ||
@@ -682,7 +682,7 @@ export const PayrollOverviewPresentation = ({
             {wireInConfirmationRequest}
             {alerts.length > 0 && (
               <Flex flexDirection={'column'} gap={16}>
-                {alerts.map((alert, index) => (
+                {alerts.map(alert => (
                   <Alert
                     key={`${alert.type}-${alert.title}`}
                     label={alert.title}

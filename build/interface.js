@@ -8,7 +8,7 @@ const dirPath = resolve('src/i18n/en')
 // Output: a first-class, checked-in source module. It owns the `Translations`
 // namespace (one key interface per i18n namespace, browsable in the reference),
 // the `Resources` map (`keyof Resources`, backs i18next `t()` typing), and the
-// 'i18next' module augmentation. Regenerate with `npm run i18n:generate`.
+// 'i18next' module augmentation. Regenerate with `npm run derive:i18n`.
 const outputFilePath = resolve('src/i18n/types.d.ts')
 
 // Default namespace

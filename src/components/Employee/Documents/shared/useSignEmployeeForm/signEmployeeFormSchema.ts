@@ -177,7 +177,7 @@ const ALL_PREPARER_FIELDS = PREPARER_FIELDS_BY_INDEX.flat()
 // ── Field validators ───────────────────────────────────────────────────
 
 const agreeValidator = z.boolean().refine(val => val, {
-  message: SignEmployeeFormErrorCodes.REQUIRED,
+  error: SignEmployeeFormErrorCodes.REQUIRED,
 })
 
 const fieldValidators = {

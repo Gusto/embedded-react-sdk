@@ -29,7 +29,7 @@ Every breaking change in v<NEW> is either:
 
 - `src/contexts/ApiProvider/apiVersion.ts`: `API_VERSION` → v<NEW> (drives the `X-Gusto-API-Version` header and `API_QUERY_NAMESPACE`).
 - `package.json` + `package-lock.json`: update the `@gusto/embedded-api` alias (and direct dated dep) to v<NEW>.
-- `src/models/external.ts`: regenerated via `npm run models:derive`.
+- `src/models/external.ts`: regenerated via `npm run derive:models`.
 - Bare-date test assertions updated (`apiVersionHook.test.ts`, `ApiProvider.test.tsx`) + pinned-version prose in `CLAUDE.md` / `AGENTS.md`.
 - [list any real type fixes — e.g., `usePreparedPayrollData.ts`: removed `QueryParamSortBy` import (no longer exported)].
 - Drive-by: [list any pre-existing lint fixes surfaced by the touch].

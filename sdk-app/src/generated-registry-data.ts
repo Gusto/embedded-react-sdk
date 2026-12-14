@@ -3,14 +3,19 @@
 
 import type { UnstableFeatures } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import type { Features } from '@/contexts/FeaturesProvider/useFeature'
+import type { InternalSettings } from '@/contexts/InternalSettingsProvider/useInternalSetting'
 
 export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
-  'CompanyManagement.BankAccount': ['companyId'],
   'CompanyManagement.BankAccountCard': ['companyId'],
-  'CompanyManagement.CompanyForms': ['companyId'],
+  'CompanyManagement.BankAccountDetail': ['companyId'],
+  'CompanyManagement.BankAccountFlow': ['companyId'],
+  'CompanyManagement.BankAccountForm': ['companyId'],
+  'CompanyManagement.BankAccountVerifyForm': ['companyId'],
   'CompanyManagement.CompanyFormsCard': ['companyId'],
+  'CompanyManagement.CompanyFormsFlow': ['companyId'],
   'CompanyManagement.Dashboard': ['companyId'],
   'CompanyManagement.DashboardFlow': ['companyId'],
+  'CompanyManagement.DocumentList': ['companyId'],
   'CompanyManagement.FederalTaxesCard': ['companyId'],
   'CompanyManagement.FederalTaxesEditForm': ['companyId'],
   'CompanyManagement.IndustryCard': ['companyId'],
@@ -19,13 +24,20 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.LocationsCard': ['companyId'],
   'CompanyManagement.LocationsFlow': ['companyId'],
   'CompanyManagement.LocationsList': ['companyId'],
-  'CompanyManagement.PaySchedule': ['companyId'],
-  'CompanyManagement.PayScheduleAssignment': ['companyId'],
+  'CompanyManagement.PayScheduleAssignmentForm': ['companyId'],
+  'CompanyManagement.PayScheduleAssignmentTypeSelect': ['companyId'],
+  'CompanyManagement.PayScheduleCreateForm': ['companyId'],
+  'CompanyManagement.PayScheduleEditForm': ['companyId'],
+  'CompanyManagement.PayScheduleFlow': ['companyId'],
+  'CompanyManagement.PayScheduleOverview': ['companyId'],
   'CompanyManagement.PaySchedulesCard': ['companyId'],
   'CompanyManagement.SignatoryCard': ['companyId'],
   'CompanyManagement.SignatoryEditForm': ['companyId'],
-  'CompanyManagement.StateTaxes': ['companyId'],
+  'CompanyManagement.SignatureForm': ['companyId'],
   'CompanyManagement.StateTaxesCard': ['companyId'],
+  'CompanyManagement.StateTaxesFlow': ['companyId'],
+  'CompanyManagement.StateTaxesForm': ['companyId'],
+  'CompanyManagement.StateTaxesList': ['companyId'],
   'CompanyManagement.TaxPaymentDetail': ['companyId'],
   'CompanyManagement.TaxPaymentsCard': ['companyId'],
   'CompanyManagement.TaxPaymentsFlow': ['companyId'],
@@ -184,6 +196,10 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
 }
 
 export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
+  'CompanyManagement.BankAccountVerifyForm': ['bankAccountId'],
+  'CompanyManagement.PayScheduleEditForm': ['payScheduleId'],
+  'CompanyManagement.SignatureForm': ['formId'],
+  'CompanyManagement.StateTaxesForm': ['state'],
   'CompanyManagement.TaxPaymentDetail': ['taxPaymentId'],
   'CompanyManagement.TaxRateManagement': ['state'],
   'CompanyOnboarding.SignatureForm': ['formId'],
@@ -221,11 +237,14 @@ export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {
   companySettingsDashboard: false,
   compensationHistory: false,
   contractorPaymentHistory: false,
-  historicalPayments: false,
   managePaySchedules: false,
   taxPayments: false,
 }
 
 export const FEATURES_VALUES: Required<Features> = {
-  regularRateOfPay: true,
+  employeeSelfOnboarding: true,
+}
+
+export const INTERNAL_SETTINGS_VALUES: Required<InternalSettings> = {
+  legacyPayrollCompensation: false,
 }

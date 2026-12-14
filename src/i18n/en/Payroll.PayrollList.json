@@ -20,6 +20,7 @@
   },
   "payrollsListLabel": "Payrolls",
   "runPayrollTitle": "Run Payroll",
+  "runPayrollLabel": "Run Payroll - {{payPeriod}}",
   "submitPayrollCta": "Review and submit",
   "skipPayrollCta": "Skip payroll",
   "payrollMenuLabel": "Payroll actions",
@@ -39,6 +40,7 @@
     "cancelCta": "No, go back"
   },
   "deleteSuccessAlert": "Payroll cancelled",
+  "deleteTimedOutAlert": "This payroll is still being cancelled. Check back in a few minutes.",
   "type": {
     "External": "External",
     "Off-Cycle": "Off-Cycle",

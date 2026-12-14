@@ -29,7 +29,7 @@ export function Tabs({ tabs, selectedId, onSelectionChange, className, ...ariaPr
   const { Select } = useComponentContext()
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const shouldUseDropdown = !breakpoints.includes('small')
+  const shouldUseDropdown = !breakpoints.includes('sm')
 
   const selectedTab = tabs.find(tab => tab.id === selectedId)
 

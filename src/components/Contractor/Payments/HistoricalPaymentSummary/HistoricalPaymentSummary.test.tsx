@@ -62,7 +62,6 @@ const renderScreen = (onEvent = vi.fn(), className?: string) => {
       onEvent={onEvent}
       className={className}
     />,
-    { unstableFeatures: { historicalPayments: true } },
   )
   return { onEvent, container }
 }

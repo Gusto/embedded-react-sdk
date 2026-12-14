@@ -85,7 +85,6 @@ export function HomeAddressView({
   createHomeAddressForm,
   employeeHomeAddresses,
   employeeDisplayName,
-  editingHomeAddressUuid,
   onEditAddressTargetChange,
   onSaved,
   onConfirmDelete,
@@ -484,7 +483,7 @@ export function HomeAddressView({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  small: '1fr',
+                  sm: '1fr',
                 }}
                 gap={20}
               >
@@ -536,7 +535,7 @@ export function HomeAddressView({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  small: '1fr',
+                  sm: '1fr',
                 }}
                 gap={20}
               >

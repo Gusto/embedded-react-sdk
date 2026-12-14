@@ -17,9 +17,11 @@ import type { AppMode, ManualConfig, ManualConfigSaves } from './useManualConfig
 import { demoChromes } from './demoChromes/registry'
 import { UNSTABLE_FEATURE_KEYS } from './UnstableFeaturesPanelContext'
 import { FEATURE_KEYS } from './FeaturesPanelContext'
+import { INTERNAL_SETTING_KEYS } from './InternalSettingsPanelContext'
 import styles from './DemoSettingsPanel.module.scss'
 import type { UnstableFeatures } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import type { Features } from '@/contexts/FeaturesProvider/useFeature'
+import type { InternalSettings } from '@/contexts/InternalSettingsProvider/useInternalSetting'
 
 interface DemoSettingsPanelProps {
   onClose: () => void
@@ -46,6 +48,8 @@ interface DemoSettingsPanelProps {
   onFeatureChange: (key: keyof Features, enabled: boolean) => void
   unstableFeatures: UnstableFeatures
   onUnstableFeatureChange: (key: keyof UnstableFeatures, enabled: boolean) => void
+  internalSettings: InternalSettings
+  onInternalSettingChange: (key: keyof InternalSettings, enabled: boolean) => void
 }
 
 const MANUAL_FIELDS: { key: keyof ManualConfig; label: string; required?: boolean }[] = [
@@ -366,6 +370,8 @@ export function DemoSettingsPanel({
   onFeatureChange,
   unstableFeatures,
   onUnstableFeatureChange,
+  internalSettings,
+  onInternalSettingChange,
 }: DemoSettingsPanelProps) {
   const currentDemoType = import.meta.env.VITE_DEMO_TYPE || 'react_sdk_demo_company_onboarded'
   const [selectedDemoType, setSelectedDemoType] = useState(currentDemoType)
@@ -912,6 +918,24 @@ export function DemoSettingsPanel({
                   checked={unstableFeatures[key] ?? false}
                   onChange={e => {
                     onUnstableFeatureChange(key, e.target.checked)
+                  }}
+                />
+                {key}
+              </label>
+            ))}
+          </div>
+        )}
+
+        {INTERNAL_SETTING_KEYS.length > 0 && (
+          <div className={styles.section}>
+            <h3>Internal Settings</h3>
+            {INTERNAL_SETTING_KEYS.map(key => (
+              <label key={key} className={styles.checkboxField}>
+                <input
+                  type="checkbox"
+                  checked={internalSettings[key] ?? false}
+                  onChange={e => {
+                    onInternalSettingChange(key, e.target.checked)
                   }}
                 />
                 {key}

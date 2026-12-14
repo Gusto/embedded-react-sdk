@@ -1,12 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { APIError } from '@gusto/embedded-api/models/errors/apierror'
 import type { PayScheduleListItem } from '@gusto/embedded-api/models/components/payschedulelistitem'
 import { createOffCyclePayPeriodDateFormSchema } from '../OffCyclePayPeriodDateForm/OffCyclePayPeriodDateFormTypes'
 import { OffCycleCreation } from './OffCycleCreation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 const mockCreateOffCyclePayroll = vi.fn()
+const mockPreparePayroll = vi.fn()
+let mockExtraEmployeeCount = 0
 let mockPaySchedules: PayScheduleListItem[] = []
 
 vi.mock('@gusto/embedded-api/react-query/paySchedulesGetAll', () => ({
@@ -46,6 +49,12 @@ vi.mock('@gusto/embedded-api/react-query/employeesList', () => ({
           department: 'Engineering',
           jobs: [{ primary: true, title: null }],
         },
+        ...Array.from({ length: mockExtraEmployeeCount }, (_, index) => ({
+          uuid: `extra-${index + 1}`,
+          firstName: 'Extra',
+          lastName: `Zed${String(index + 1).padStart(3, '0')}`,
+          department: 'Operations',
+        })),
       ],
     },
     isLoading: false,
@@ -55,6 +64,13 @@ vi.mock('@gusto/embedded-api/react-query/employeesList', () => ({
 vi.mock('@gusto/embedded-api/react-query/payrollsCreateOffCycle', () => ({
   usePayrollsCreateOffCycleMutation: () => ({
     mutateAsync: mockCreateOffCyclePayroll,
+    isPending: false,
+  }),
+}))
+
+vi.mock('@gusto/embedded-api/react-query/payrollsPrepare', () => ({
+  usePayrollsPrepareMutation: () => ({
+    mutateAsync: mockPreparePayroll,
     isPending: false,
   }),
 }))
@@ -77,6 +93,9 @@ const defaultProps = {
   onEvent: vi.fn(),
 }
 
+// Wed Dec 2 2026: the Dec 15 2026 payment date these tests submit clears the 2 business day ACH lead time.
+const EARLY_DECEMBER_TODAY = new Date('2026-12-02T12:00:00-08:00')
+
 function renderComponent(props = {}) {
   return renderWithProviders(<OffCycleCreation {...defaultProps} {...props} />)
 }
@@ -85,6 +104,7 @@ describe('OffCycleCreation', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockBlockers = []
+    mockExtraEmployeeCount = 0
     mockPaySchedules = [{ uuid: 'weekly', version: 'v1', active: true, frequency: 'Every week' }]
 
     HTMLDialogElement.prototype.showModal = vi.fn()
@@ -188,6 +208,17 @@ describe('OffCycleCreation', () => {
     const cellFor = (cells: HTMLElement[], day: string) =>
       cells.find(cell => cell.textContent.trim() === day)
 
+    const typeDate = async (
+      user: ReturnType<typeof userEvent.setup>,
+      groupName: string,
+      [month, day, year]: [string, string, string],
+    ) => {
+      const group = screen.getByRole('group', { name: groupName })
+      await user.type(within(group).getByRole('spinbutton', { name: /month/i }), month)
+      await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day)
+      await user.type(within(group).getByRole('spinbutton', { name: /year/i }), year)
+    }
+
     it('disables dates before the ACH lead time', async () => {
       const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
       renderComponent()
@@ -235,16 +266,9 @@ describe('OffCycleCreation', () => {
       )
       await user.click(includeAll)
 
-      const typeDate = async (groupName: string, month: string, day: string, year: string) => {
-        const group = screen.getByRole('group', { name: groupName })
-        await user.type(within(group).getByRole('spinbutton', { name: /month/i }), month)
-        await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day)
-        await user.type(within(group).getByRole('spinbutton', { name: /year/i }), year)
-      }
-
-      await typeDate('Start date', '11', '09', '2026')
-      await typeDate('End date', '11', '22', '2026')
-      await typeDate('Payment date', '11', '26', '2026')
+      await typeDate(user, 'Start date', ['11', '09', '2026'])
+      await typeDate(user, 'End date', ['11', '22', '2026'])
+      await typeDate(user, 'Payment date', ['11', '26', '2026'])
 
       await user.click(screen.getByRole('button', { name: /continue/i }))
 
@@ -256,6 +280,82 @@ describe('OffCycleCreation', () => {
         ).toBeInTheDocument()
       })
       expect(mockCreateOffCyclePayroll).not.toHaveBeenCalled()
+    })
+
+    it('disables weekends and bank holidays for a check-only payroll', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const checkOnly = await waitFor(() =>
+        screen.getByRole('checkbox', { name: /check-only payroll/i }),
+      )
+      await user.click(checkOnly)
+
+      const cells = await openPaymentDateCalendar(user)
+
+      // Sat Sep 5, Labor Day Mon Sep 7, then Tue Sep 8.
+      expect(cellFor(cells, '5')).toHaveAttribute('aria-disabled', 'true')
+      expect(cellFor(cells, '7')).toHaveAttribute('aria-disabled', 'true')
+      expect(cellFor(cells, '8')).not.toHaveAttribute('aria-disabled')
+    })
+
+    it('keeps weekends selectable for a direct deposit payroll', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const cells = await openPaymentDateCalendar(user)
+
+      expect(cellFor(cells, '5')).not.toHaveAttribute('aria-disabled')
+    })
+
+    it('does not submit a typed check-only payment date that falls on a bank holiday', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const includeAll = await waitFor(() =>
+        screen.getByRole('switch', { name: /include all employees/i }),
+      )
+      await user.click(includeAll)
+      await user.click(screen.getByRole('checkbox', { name: /check-only payroll/i }))
+
+      await typeDate(user, 'Start date', ['08', '17', '2026'])
+      await typeDate(user, 'End date', ['08', '30', '2026'])
+      await typeDate(user, 'Payment date', ['09', '07', '2026'])
+
+      await user.click(screen.getByRole('button', { name: /continue/i }))
+
+      await waitFor(() => {
+        expect(
+          screen.getByText(
+            "Payment date for a check-only payroll can't be on a weekend or bank holiday",
+          ),
+        ).toBeInTheDocument()
+      })
+      expect(mockCreateOffCyclePayroll).not.toHaveBeenCalled()
+    })
+
+    it('clears the business day error when check-only is turned off', async () => {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      renderComponent()
+
+      const checkOnly = await waitFor(() =>
+        screen.getByRole('checkbox', { name: /check-only payroll/i }),
+      )
+      await user.click(checkOnly)
+      await typeDate(user, 'Payment date', ['09', '07', '2026'])
+      await user.click(screen.getByRole('button', { name: /continue/i }))
+
+      const businessDayError =
+        "Payment date for a check-only payroll can't be on a weekend or bank holiday"
+      await waitFor(() => {
+        expect(screen.getByText(businessDayError)).toBeInTheDocument()
+      })
+
+      await user.click(checkOnly)
+
+      await waitFor(() => {
+        expect(screen.queryByText(businessDayError)).toBeNull()
+      })
     })
   })
 
@@ -430,6 +530,10 @@ describe('OffCycleCreation', () => {
   })
 
   describe('employee selection', () => {
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
     it('sorts employee dropdown options alphabetically by last name, then first name', async () => {
       const user = userEvent.setup()
       renderComponent()
@@ -543,11 +647,13 @@ describe('OffCycleCreation', () => {
     it.each(['bonus', 'correction'])(
       'submits the weekly frequency for %s with all employees',
       async payrollType => {
+        vi.useFakeTimers({ shouldAdvanceTime: true })
+        vi.setSystemTime(EARLY_DECEMBER_TODAY)
         mockCreateOffCyclePayroll.mockResolvedValueOnce({
           payrollUnprocessed: { payrollUuid: 'new-payroll-uuid' },
         })
 
-        const user = userEvent.setup()
+        const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
         renderComponent({ payrollType })
 
         await waitFor(() => {
@@ -590,6 +696,146 @@ describe('OffCycleCreation', () => {
       },
     )
 
+    describe('employee batching', () => {
+      beforeEach(() => {
+        vi.useFakeTimers({ shouldAdvanceTime: true })
+        vi.setSystemTime(new Date('2026-12-01T20:00:00Z'))
+      })
+
+      const submitWithAllEmployees = async (user: ReturnType<typeof userEvent.setup>) => {
+        await waitFor(() => {
+          expect(screen.getByRole('switch', { name: /include all employees/i })).toBeInTheDocument()
+        })
+        await user.click(screen.getByRole('switch', { name: /include all employees/i }))
+
+        const typeDate = async (groupName: string, month: string, day: string, year: string) => {
+          const group = screen.getByRole('group', { name: groupName })
+          await user.type(within(group).getByRole('spinbutton', { name: /month/i }), month)
+          await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day)
+          await user.type(within(group).getByRole('spinbutton', { name: /year/i }), year)
+        }
+        await typeDate('Start date', '12', '01', '2026')
+        await typeDate('End date', '12', '14', '2026')
+        await typeDate('Payment date', '12', '15', '2026')
+
+        await user.click(screen.getByRole('button', { name: /continue/i }))
+      }
+
+      const preparedRosters = () =>
+        mockPreparePayroll.mock.calls.map(
+          ([{ request }]) => request.requestBody.employeeUuids as string[],
+        )
+
+      beforeEach(() => {
+        mockCreateOffCyclePayroll.mockResolvedValue({
+          payrollUnprocessed: { payrollUuid: 'new-payroll-uuid' },
+        })
+        mockPreparePayroll.mockResolvedValue({})
+      })
+
+      it.each([
+        { employeeCount: 25, prepareSizes: [] },
+        { employeeCount: 26, prepareSizes: [1] },
+        { employeeCount: 100, prepareSizes: [25, 25, 25] },
+      ])(
+        'creates with at most 25 employees and prepares the rest in batches for $employeeCount employees',
+        async ({ employeeCount, prepareSizes }) => {
+          mockExtraEmployeeCount = employeeCount - 4
+          const onEvent = vi.fn()
+          const user = userEvent.setup()
+          renderComponent({ onEvent })
+
+          await submitWithAllEmployees(user)
+
+          await waitFor(() => {
+            expect(onEvent).toHaveBeenCalledWith('offCycle/created', {
+              payrollUuid: 'new-payroll-uuid',
+            })
+          })
+
+          expect(mockCreateOffCyclePayroll).toHaveBeenCalledTimes(1)
+          const createdUuids = mockCreateOffCyclePayroll.mock.calls[0]![0].request.requestBody
+            .employeeUuids as string[]
+          const rosters = preparedRosters()
+          expect(createdUuids).toHaveLength(Math.min(employeeCount, 25))
+          expect(rosters.map(roster => roster.length)).toEqual(prepareSizes)
+          expect(new Set([...createdUuids, ...rosters.flat()]).size).toBe(employeeCount)
+          expect(mockPreparePayroll.mock.calls.map(([{ request }]) => request.payrollId)).toEqual(
+            prepareSizes.map(() => 'new-payroll-uuid'),
+          )
+        },
+      )
+
+      it('retries only the unprepared batches without creating a second payroll', async () => {
+        mockExtraEmployeeCount = 71
+        mockPreparePayroll.mockResolvedValueOnce({}).mockRejectedValueOnce(
+          new APIError('batch failed', {
+            response: new Response('', { status: 500 }),
+            request: new Request('https://api.gusto.com/v1/test'),
+            body: '',
+          }),
+        )
+        const onEvent = vi.fn()
+        const user = userEvent.setup()
+        renderComponent({ onEvent })
+
+        await submitWithAllEmployees(user)
+
+        await waitFor(() => {
+          expect(mockPreparePayroll).toHaveBeenCalledTimes(2)
+        })
+        expect(onEvent).not.toHaveBeenCalledWith('offCycle/created', expect.anything())
+
+        await user.click(screen.getByRole('button', { name: /continue/i }))
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith('offCycle/created', {
+            payrollUuid: 'new-payroll-uuid',
+          })
+        })
+        expect(mockCreateOffCyclePayroll).toHaveBeenCalledTimes(1)
+        const rosters = preparedRosters()
+        expect(rosters.map(roster => roster.length)).toEqual([25, 25, 25])
+        expect(rosters[2]).toEqual(rosters[1])
+      })
+
+      it('creates a new payroll when the form is edited after a failed prepare batch', async () => {
+        mockExtraEmployeeCount = 71
+        mockCreateOffCyclePayroll
+          .mockResolvedValueOnce({ payrollUnprocessed: { payrollUuid: 'first-payroll-uuid' } })
+          .mockResolvedValueOnce({ payrollUnprocessed: { payrollUuid: 'second-payroll-uuid' } })
+        mockPreparePayroll.mockResolvedValueOnce({}).mockRejectedValueOnce(
+          new APIError('batch failed', {
+            response: new Response('', { status: 500 }),
+            request: new Request('https://api.gusto.com/v1/test'),
+            body: '',
+          }),
+        )
+        const onEvent = vi.fn()
+        const user = userEvent.setup()
+        renderComponent({ onEvent })
+
+        await submitWithAllEmployees(user)
+        await waitFor(() => {
+          expect(mockPreparePayroll).toHaveBeenCalledTimes(2)
+        })
+
+        const checkDateGroup = screen.getByRole('group', { name: 'Payment date' })
+        await user.type(within(checkDateGroup).getByRole('spinbutton', { name: /day/i }), '18')
+        await user.click(screen.getByRole('button', { name: /continue/i }))
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith('offCycle/created', {
+            payrollUuid: 'second-payroll-uuid',
+          })
+        })
+        expect(mockCreateOffCyclePayroll).toHaveBeenCalledTimes(2)
+        expect(
+          String(mockCreateOffCyclePayroll.mock.calls[1]![0].request.requestBody.checkDate),
+        ).toBe('2026-12-18')
+      })
+    })
+
     it('shows validation error when submitting with no employees selected', async () => {
       const user = userEvent.setup()
       renderComponent()
@@ -611,9 +857,12 @@ describe('OffCycleCreation', () => {
 
     beforeEach(() => {
       process.env.TZ = 'Asia/Kolkata'
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      vi.setSystemTime(EARLY_DECEMBER_TODAY)
     })
 
     afterEach(() => {
+      vi.useRealTimers()
       process.env.TZ = originalTz
     })
 
@@ -622,7 +871,7 @@ describe('OffCycleCreation', () => {
         payrollUnprocessed: { payrollUuid: 'new-payroll-uuid' },
       })
 
-      const user = userEvent.setup()
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
       renderComponent()
 
       await waitFor(() => {

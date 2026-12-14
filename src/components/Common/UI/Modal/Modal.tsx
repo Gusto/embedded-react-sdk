@@ -41,7 +41,7 @@ export function Modal(rawProps: ModalProps) {
 
   const [isExiting, setIsExiting] = useState(false)
   const transitionTimeoutRef = useRef<NodeJS.Timeout | null>(null)
-  const isSmallOrLarger = breakpoints.includes('small')
+  const isSmallOrLarger = breakpoints.includes('sm')
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current

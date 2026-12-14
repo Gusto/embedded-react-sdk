@@ -29,7 +29,7 @@ export type WorkAddressErrorCode =
 // ── Field validators ───────────────────────────────────────────────────
 
 const fieldValidators = {
-  locationUuid: z.string().min(1, { message: WorkAddressErrorCodes.REQUIRED }),
+  locationUuid: z.string().min(1, { error: WorkAddressErrorCodes.REQUIRED }),
   effectiveDate: z.iso.date({ error: () => WorkAddressErrorCodes.REQUIRED }),
 }
 

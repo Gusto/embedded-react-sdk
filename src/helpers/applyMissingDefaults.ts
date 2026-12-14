@@ -11,14 +11,13 @@
  * @returns A new object combining `rawProps` with defaults filled in for missing keys.
  * @internal
  */
-export function applyMissingDefaults<T>(rawProps: T, defaults: Partial<T>): T {
+export function applyMissingDefaults<T extends object>(rawProps: T, defaults: Partial<T>): T {
   const result = { ...rawProps }
 
   for (const key in defaults) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if ((rawProps as any)[key] === undefined && defaults[key] !== undefined) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ;(result as any)[key] = defaults[key]
+    const defaultValue = defaults[key]
+    if (rawProps[key] === undefined && defaultValue !== undefined) {
+      result[key] = defaultValue
     }
   }
 

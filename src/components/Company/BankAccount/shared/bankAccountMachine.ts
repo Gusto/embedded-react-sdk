@@ -1,7 +1,7 @@
 import { state, transition, reduce } from 'robot3'
 import type { ComponentType } from 'react'
 import type { BankAccountContextInterface, EventPayloads } from './bankAccountComponents'
-import { BankAccountFormContextual, BankAccountVerifyContextual } from './bankAccountComponents'
+import { BankAccountFormContextual, BankAccountVerifyFormContextual } from './bankAccountComponents'
 import { componentEvents } from '@/shared/constants'
 import type { MachineEventType, MachineTransition } from '@/types/Helpers'
 
@@ -41,7 +41,7 @@ export function createBankAccountMachine(listContextual: ComponentType) {
         'verifyBankAccount',
         reduce((ctx: BankAccountContextInterface) => ({
           ...ctx,
-          component: BankAccountVerifyContextual as ComponentType,
+          component: BankAccountVerifyFormContextual as ComponentType,
           showVerifiedMessage: false,
         })),
       ),

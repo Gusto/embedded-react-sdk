@@ -17,20 +17,6 @@ import { createContext, useContext } from 'react'
  */
 export interface UnstableFeatures {
   /**
-   * Recording contractor payments that were made outside of Gusto.
-   *
-   * When `true`, `ContractorManagement.PaymentsList` (and `ContractorManagement.PaymentFlow`, which
-   * renders it) shows a "Record a historical payment" call to action that opens the historical
-   * payment flow. `ContractorManagement.HistoricalPaymentFlow`,
-   * `ContractorManagement.CreateHistoricalPayment`, and
-   * `ContractorManagement.HistoricalPaymentSummary` can be mounted.
-   *
-   * When `false`, the call to action is hidden and those three components throw when mounted.
-   *
-   * @defaultValue `false`
-   */
-  historicalPayments?: boolean
-  /**
    * Reviewing a single contractor's payment history.
    *
    * When `true`, `ContractorManagement.PaymentsCard` can be mounted, and the contractor
@@ -76,8 +62,9 @@ export interface UnstableFeatures {
    * `CompanyManagement.StateTaxesCard`, `CompanyManagement.TaxPaymentsCard`,
    * `CompanyManagement.SignatoryCard` and `CompanyManagement.CompanyFormsCard`, and the forms and
    * flows their actions open: `CompanyManagement.IndustryEditForm`,
-   * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm` and
-   * `CompanyManagement.LocationsFlow`. The Pay schedules and Tax payments cards additionally
+   * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm`,
+   * `CompanyManagement.LocationsFlow`, `CompanyManagement.BankAccountFlow`,
+   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`. The Pay schedules and Tax payments cards additionally
    * require `managePaySchedules` and `taxPayments` respectively, and are omitted from the
    * dashboard when their flag is off; every other card renders regardless.
    *

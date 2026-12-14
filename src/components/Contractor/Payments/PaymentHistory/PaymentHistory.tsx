@@ -78,6 +78,7 @@ const Root = ({ paymentId, dictionary, onEvent, className }: PaymentHistoryProps
   const handleViewPayment = (contractorUuid: string) => {
     onEvent(componentEvents.CONTRACTOR_PAYMENT_VIEW_DETAILS, {
       contractor: contractors.find(c => c.uuid === contractorUuid),
+      contractorUuid,
       paymentGroupId: paymentId,
     })
   }
