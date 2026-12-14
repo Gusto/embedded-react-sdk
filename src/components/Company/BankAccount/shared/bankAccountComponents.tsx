@@ -1,6 +1,6 @@
 import type { CompanyBankAccount } from '@gusto/embedded-api/models/components/companybankaccount'
 import { BankAccountForm } from '../BankAccountForm/BankAccountForm'
-import { BankAccountVerify } from '../BankAccountVerify/BankAccountVerify'
+import { BankAccountVerifyForm } from '../BankAccountVerifyForm/BankAccountVerifyForm'
 import { useFlow, type FlowContextInterface } from '@/components/Flow/useFlow'
 import type { componentEvents } from '@/shared/constants'
 import { ensureRequired } from '@/helpers/ensureRequired'
@@ -34,11 +34,11 @@ export function BankAccountFormContextual() {
   )
 }
 /** @internal */
-export function BankAccountVerifyContextual() {
+export function BankAccountVerifyFormContextual() {
   const { bankAccount, companyId, onEvent } = useFlow<BankAccountContextInterface>()
   if (!bankAccount) return null
   return (
-    <BankAccountVerify
+    <BankAccountVerifyForm
       companyId={ensureRequired(companyId)}
       bankAccountId={bankAccount.uuid}
       onEvent={onEvent}

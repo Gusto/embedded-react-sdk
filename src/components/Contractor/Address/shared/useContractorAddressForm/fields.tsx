@@ -35,7 +35,7 @@ export type Street1FieldProps = HookFieldProps<TextInputHookFieldProps<RequiredV
 
 /** @internal */
 export function Street1Field(props: Street1FieldProps) {
-  return <TextInputHookField {...props} name="street1" />
+  return <TextInputHookField autoComplete="address-line1" {...props} name="street1" />
 }
 
 /**
@@ -47,7 +47,7 @@ export type Street2FieldProps = HookFieldProps<TextInputHookFieldProps<RequiredV
 
 /** @internal */
 export function Street2Field(props: Street2FieldProps) {
-  return <TextInputHookField {...props} name="street2" />
+  return <TextInputHookField autoComplete="address-line2" {...props} name="street2" />
 }
 
 /**
@@ -59,7 +59,7 @@ export type CityFieldProps = HookFieldProps<TextInputHookFieldProps<RequiredVali
 
 /** @internal */
 export function CityField(props: CityFieldProps) {
-  return <TextInputHookField {...props} name="city" />
+  return <TextInputHookField autoComplete="address-level2" {...props} name="city" />
 }
 
 /**
@@ -83,5 +83,5 @@ export type ZipFieldProps = HookFieldProps<TextInputHookFieldProps<ZipValidation
 
 /** @internal */
 export function ZipField(props: ZipFieldProps) {
-  return <TextInputHookField {...props} name="zip" />
+  return <TextInputHookField autoComplete="postal-code" {...props} name="zip" />
 }

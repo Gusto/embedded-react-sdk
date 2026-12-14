@@ -175,7 +175,7 @@ const TWO_YEARS_AHEAD = (() => {
 })()
 
 vi.mock('@/hooks/useContainerBreakpoints/useContainerBreakpoints', () => {
-  const useContainerBreakpoints = () => ['small', 'medium', 'large']
+  const useContainerBreakpoints = () => ['sm', 'md', 'lg']
   return {
     useContainerBreakpoints,
     default: useContainerBreakpoints,
@@ -1983,7 +1983,7 @@ describe('Dashboard', () => {
       expect(screen.getByText('Form I-9')).toBeInTheDocument()
     })
 
-    await user.click(screen.getByRole('button', { name: 'View' }))
+    await user.click(screen.getByRole('button', { name: 'View Form I-9' }))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.EMPLOYEE_MANAGEMENT_DOCUMENTS_CARD_VIEW_REQUESTED,

@@ -1,0 +1,17 @@
+{
+  "alerts": {
+    "bankAccountUpdated": "Cuenta bancaria actualizada",
+    "federalTaxesUpdated": "Configuración de impuestos federales actualizada",
+    "formsSigned": "Documentos firmados",
+    "industryUpdated": "Industria actualizada",
+    "locationsUpdated": "Ubicaciones actualizadas",
+    "signatoryUpdated": "Firmante actualizado",
+    "stateTaxesUpdated": "Configuración de impuestos estatales actualizada"
+  },
+  "backToDashboardCta": "Volver a la configuración de la empresa",
+  "companySettingsLabel": "Configuración de la empresa",
+  "tabs": {
+    "pay": "Pagar"
+  },
+  "tabsLabel": "Pestañas de configuración de la empresa"
+}

@@ -359,7 +359,7 @@ describe('PayrollListPresentation', () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} onRunPayroll={onRunPayroll} />)
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const runPayrollButton = screen.getByRole('button', { name: 'Run Payroll' })
+      const runPayrollButton = screen.getByRole('button', { name: /^Run Payroll/ })
       await user.click(runPayrollButton)
 
       expect(onRunPayroll).toHaveBeenCalledWith({
@@ -414,7 +414,7 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      expect(screen.getByRole('button', { name: 'Run Payroll' })).toBeDisabled()
+      expect(screen.getByRole('button', { name: /^Run Payroll/ })).toBeDisabled()
     })
 
     it('does not disable the run payroll button on regular rows when no transitions exist', async () => {
@@ -423,7 +423,7 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      expect(screen.getByRole('button', { name: 'Run Payroll' })).not.toBeDisabled()
+      expect(screen.getByRole('button', { name: /^Run Payroll/ })).not.toBeDisabled()
     })
 
     it('leaves off-cycle rows enabled when transitions are unprocessed', async () => {
@@ -436,7 +436,7 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const runButtons = screen.getAllByRole('button', { name: 'Run Payroll' })
+      const runButtons = screen.getAllByRole('button', { name: /^Run Payroll/ })
       // First row is the Regular payroll (disabled); second is Off-Cycle (enabled).
       expect(runButtons[0]).toBeDisabled()
       expect(runButtons[1]).not.toBeDisabled()

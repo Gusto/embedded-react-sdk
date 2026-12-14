@@ -38,6 +38,49 @@ describe('PaySchedule', () => {
     server.use(paymentConfigsMock)
   })
 
+  describe('schedule labels', () => {
+    it.each([
+      { name: null, customName: null, frequency: 'Every other week', expected: 'Every other week' },
+      { name: undefined, customName: undefined, frequency: 'Monthly', expected: 'Monthly' },
+      { name: '', customName: '', frequency: 'Every week', expected: 'Every week' },
+      { name: null, customName: null, frequency: undefined, expected: 'Untitled schedule' },
+      {
+        name: null,
+        customName: 'every other Friday',
+        frequency: 'Every other week',
+        expected: 'Every other Friday',
+      },
+      { name: 'q', customName: 'Friday payroll', frequency: 'Every week', expected: 'Q' },
+    ])(
+      'renders $expected when name is $name and custom name is $customName',
+      async ({ name, customName, frequency, expected }) => {
+        server.use(
+          http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules`, () =>
+            HttpResponse.json([
+              {
+                uuid: 'schedule-1',
+                version: 'v1',
+                name,
+                custom_name: customName,
+                frequency,
+                active: true,
+              },
+            ]),
+          ),
+        )
+
+        render(
+          <GustoProvider config={{ baseUrl: API_BASE_URL }}>
+            <PaySchedule companyId="123" onEvent={vi.fn()} />
+          </GustoProvider>,
+        )
+
+        expect(await screen.findByText(expected)).toBeInTheDocument()
+        if (name && customName) expect(screen.getByText(customName)).toBeInTheDocument()
+      },
+    )
+  })
+
   describe('navigation behavior', () => {
     it('navigates directly to form when there are no pay schedules', async () => {
       server.use(
@@ -416,11 +459,14 @@ describe('PaySchedule', () => {
       expect(requestBodies[0]).toMatchObject({ workweek_start_day: 'Sunday' })
     })
 
-    it('does not render the workweek start day field when regularRateOfPay is opted out', async () => {
+    it('does not render the workweek start day field when legacyPayrollCompensation is on', async () => {
       const user = userEvent.setup()
 
       render(
-        <GustoProvider config={{ baseUrl: API_BASE_URL }} features={{ regularRateOfPay: false }}>
+        <GustoProvider
+          config={{ baseUrl: API_BASE_URL }}
+          internalSettings={{ legacyPayrollCompensation: true }}
+        >
           <PaySchedule
             companyId="123"
             onEvent={() => {}}

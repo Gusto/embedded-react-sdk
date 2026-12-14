@@ -98,24 +98,3 @@ export function DocumentSigner(props: DocumentSignerProps) {
     </BaseComponent>
   )
 }
-
-/**
- * {@link DocumentSigner} with signing rights bound to the `signatoryId` the host supplies.
- *
- * @remarks
- * `DocumentSigner` treats whoever creates or updates the signatory from its assign screen as that
- * signatory, which unlocks signing for them. This variant keeps the host's `signatoryId` instead,
- * so changing the signatory never grants the viewer signing rights. Used by
- * `CompanyManagement.DashboardFlow`, where the viewer's identity is a claim only the host can make.
- *
- * @param props - See {@link DocumentSignerProps}.
- * @returns The document signer flow.
- * @internal
- */
-export function ViewerBoundDocumentSigner(props: DocumentSignerProps) {
-  return (
-    <BaseComponent {...props}>
-      <DocumentSignerFlow {...props} adoptsAssignedSignatory={false} />
-    </BaseComponent>
-  )
-}

@@ -1,0 +1,24 @@
+{
+  "alerts": {
+    "bankAccountUpdated": "Cuenta bancaria actualizada."
+  },
+  "card": {
+    "accountName": "Nombre de la cuenta",
+    "emptyState": {
+      "description": "Agrega una cuenta corriente para que se pueda debitar a esta empresa el pago de salarios e impuestos.",
+      "title": "Aún no hay cuenta bancaria"
+    },
+    "listEmptyPlaceholder": "Sin valor",
+    "manageAriaLabel": "Administrar cuenta bancaria",
+    "manageCta": "Administrar",
+    "verification": "Verificación",
+    "verificationStatus": {
+      "awaiting_deposits": "Verificación pendiente",
+      "ready_for_verification": "Listo para verificar",
+      "verified": "Verificado"
+    }
+  },
+  "header": {
+    "backCta": "Volver a la cuenta bancaria"
+  }
+}

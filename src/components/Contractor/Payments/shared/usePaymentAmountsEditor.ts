@@ -6,6 +6,7 @@ import type {
   PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod as ContractorPaymentMethod,
 } from '@gusto/embedded-api/models/operations/postv1companiescompanyidcontractorpaymentgroups'
 import type { Contractor } from '@gusto/embedded-api/models/components/contractor'
+import { getPendingContractorPaymentTotalAmount } from './paymentAmounts'
 import {
   createEditContractorPaymentFormSchema,
   type EditContractorPaymentFormValues,
@@ -94,18 +95,16 @@ export function usePaymentAmountsEditor({
         (acc, payment) => {
           const contractor = contractors.find(c => c.uuid === payment.contractorUuid)
           const isHourly = contractor?.wageType === 'Hourly'
-          const hours = Number(payment.hours || '0')
           const wage = Number(payment.wage || '0')
           const bonus = Number(payment.bonus || '0')
           const reimbursement = Number(payment.reimbursement || '0')
-          const hourlyAmount = isHourly ? hours * Number(contractor.hourlyRate || '0') : 0
           const fixedWage = isHourly ? 0 : wage
 
           return {
             wage: acc.wage + fixedWage,
             bonus: acc.bonus + bonus,
             reimbursement: acc.reimbursement + reimbursement,
-            total: acc.total + hourlyAmount + fixedWage + bonus + reimbursement,
+            total: acc.total + getPendingContractorPaymentTotalAmount(payment, contractor),
           }
         },
         { wage: 0, bonus: 0, reimbursement: 0, total: 0 },

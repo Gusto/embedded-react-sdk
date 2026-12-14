@@ -1,0 +1,21 @@
+{
+  "card": {
+    "addCta": "Agregar calendario de pago",
+    "assignmentMode": {
+      "byDepartment": "Asignado por departamento",
+      "byEmployee": "Asignado por empleado",
+      "hourlySalaried": "Calendarios separados para empleados por hora y asalariados",
+      "single": "Un calendario para todos los empleados"
+    },
+    "emptyState": {
+      "description": "Agrega un calendario de pago para establecer cuándo se les paga a los empleados de esta empresa.",
+      "title": "Aún no hay calendario de pago"
+    },
+    "listLabel": "Calendarios de pago",
+    "manageAriaLabel": "Administrar calendarios de pago",
+    "manageCta": "Administrar",
+    "scheduleColumn": "Calendario",
+    "title": "Calendarios de pago",
+    "unnamedSchedule": "Calendario sin título"
+  }
+}

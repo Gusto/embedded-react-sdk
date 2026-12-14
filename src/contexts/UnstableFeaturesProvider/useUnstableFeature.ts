@@ -17,20 +17,6 @@ import { createContext, useContext } from 'react'
  */
 export interface UnstableFeatures {
   /**
-   * Recording contractor payments that were made outside of Gusto.
-   *
-   * When `true`, `ContractorManagement.PaymentsList` (and `ContractorManagement.PaymentFlow`, which
-   * renders it) shows a "Record a historical payment" call to action that opens the historical
-   * payment flow. `ContractorManagement.HistoricalPaymentFlow`,
-   * `ContractorManagement.CreateHistoricalPayment`, and
-   * `ContractorManagement.HistoricalPaymentSummary` can be mounted.
-   *
-   * When `false`, the call to action is hidden and those three components throw when mounted.
-   *
-   * @defaultValue `false`
-   */
-  historicalPayments?: boolean
-  /**
    * Reviewing a single contractor's payment history.
    *
    * When `true`, `ContractorManagement.PaymentsCard` can be mounted, and the contractor
@@ -46,10 +32,9 @@ export interface UnstableFeatures {
   /**
    * Managing pay schedules and their employee assignments after onboarding.
    *
-   * When `true`, `CompanyManagement.PaySchedule` and `CompanyManagement.PayScheduleAssignment` can
-   * be mounted.
+   * When `true`, `CompanyManagement.PayScheduleFlow` can be mounted.
    *
-   * When `false`, both components throw when mounted. `CompanyOnboarding.PaySchedule` is not
+   * When `false`, the component throws when mounted. `CompanyOnboarding.PaySchedule` is not
    * affected.
    *
    * @defaultValue `false`
@@ -75,12 +60,13 @@ export interface UnstableFeatures {
    * `CompanyManagement.LocationsCard`, `CompanyManagement.FederalTaxesCard`,
    * `CompanyManagement.BankAccountCard`, `CompanyManagement.PaySchedulesCard`,
    * `CompanyManagement.StateTaxesCard`, `CompanyManagement.TaxPaymentsCard`,
-   * `CompanyManagement.SignatoryCard` and `CompanyManagement.CompanyFormsCard`, and the forms
-   * their actions open: `CompanyManagement.IndustryEditForm`,
-   * `CompanyManagement.FederalTaxesEditForm` and `CompanyManagement.SignatoryEditForm`. The Pay
-   * schedules and Tax payments cards additionally require `managePaySchedules` and
-   * `taxPayments` respectively, and are omitted from the dashboard when their flag is off;
-   * every other card renders regardless.
+   * `CompanyManagement.SignatoryCard` and `CompanyManagement.CompanyFormsCard`, and the forms and
+   * flows their actions open: `CompanyManagement.IndustryEditForm`,
+   * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm`,
+   * `CompanyManagement.LocationsFlow`, `CompanyManagement.BankAccountFlow`,
+   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`. The Pay schedules and Tax payments cards additionally
+   * require `managePaySchedules` and `taxPayments` respectively, and are omitted from the
+   * dashboard when their flag is off; every other card renders regardless.
    *
    * When `false`, each of them throws when mounted. The individual company components the
    * dashboard routes to, such as `CompanyOnboarding.Industry` and `CompanyOnboarding.Locations`,

@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
-import { Deductions } from '../Deductions'
 import { DeductionsCard } from './DeductionsCard'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -60,10 +59,7 @@ describe('DeductionsCard (standalone)', () => {
     onEvent.mockClear()
   })
 
-  it.each([
-    ['DeductionsCard', DeductionsCard],
-    ['Deductions', Deductions],
-  ] as const)('shows child support dollars and order frequency in %s', async (_name, Component) => {
+  it('shows child support dollars and order frequency', async () => {
     stubGarnishmentsList([
       buildGarnishment({
         uuid: 'child-support-1',
@@ -75,7 +71,7 @@ describe('DeductionsCard (standalone)', () => {
         child_support: { payment_period: 'Monthly' },
       }),
     ])
-    renderWithProviders(<Component employeeId="employee-123" onEvent={onEvent} />)
+    renderWithProviders(<DeductionsCard employeeId="employee-123" onEvent={onEvent} />)
 
     const description = await screen.findByText('Child Support')
     const tableRow = description.closest('tr')

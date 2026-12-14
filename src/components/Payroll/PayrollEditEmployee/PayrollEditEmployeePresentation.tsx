@@ -6,7 +6,6 @@ import type {
   FixedCompensations,
   PayrollEmployeeCompensationsType,
   PayrollEmployeeCompensationsTypePaidTimeOff,
-  Reimbursements as Reimbursement,
 } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
 import { PayrollEmployeeCompensationsTypePaymentMethod } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
 import type { PayrollFixedCompensationTypesType } from '@gusto/embedded-api/models/components/payrollfixedcompensationtypestype'
@@ -34,7 +33,7 @@ import {
   stripLeadingZeros,
 } from '@/helpers/formattedStrings'
 import { getAdditionalEarningsCompensations, calculateGrossPay } from '@/components/Payroll/helpers'
-import { PayrollCategory, isOffCyclePayroll } from '@/components/Payroll/payrollTypes'
+import { PayrollCategory } from '@/components/Payroll/payrollTypes'
 import {
   COMPENSATION_NAME_DOUBLE_OVERTIME,
   COMPENSATION_NAME_OVERTIME,
@@ -89,10 +88,10 @@ const DraftReimbursementSchema = z.object({
         const num = parseFloat(val)
         return !Number.isNaN(num) && num > 0
       },
-      { message: 'validations.reimbursementAmount' },
+      { error: 'validations.reimbursementAmount' },
     )
     .refine(val => parseFloat(val) <= MAX_REIMBURSEMENT_AMOUNT, {
-      message: 'validations.maxReimbursementAmount',
+      error: 'validations.maxReimbursementAmount',
     }),
 })
 
@@ -104,7 +103,7 @@ const DraftReimbursementSchema = z.object({
 const nonNegativeAmountSchema = z
   .string()
   .optional()
-  .refine(val => !val || parseFloat(val) >= 0, { message: 'validations.negativeAmount' })
+  .refine(val => !val || parseFloat(val) >= 0, { error: 'validations.negativeAmount' })
 
 // Mirrors the server's fixed hours cap (draft_payrolls' MAX_HOURS) so an
 // over-limit value is caught inline instead of round-tripping to a 422.
@@ -113,7 +112,7 @@ const MAX_HOURS = 99_999
 const hoursAmountSchema = z
   .string()
   .optional()
-  .refine(val => !val || parseFloat(val) <= MAX_HOURS, { message: 'validations.maxHours' })
+  .refine(val => !val || parseFloat(val) <= MAX_HOURS, { error: 'validations.maxHours' })
 
 const PayrollEditEmployeeFormSchema = z.object({
   hourlyCompensations: z.record(z.string(), z.record(z.string(), hoursAmountSchema)),
@@ -175,21 +174,13 @@ const buildCompensationFromFormData = (
     }
   })
 
-  // Off-cycle payrolls today use the legacy single Reimbursement field in fixed_compensations
-  // because the backend feature flag `emb_off_cycle_disable_named_reimbursements` (default: true,
-  // expected removal 2026-09-01) rejects named entries in the itemized `reimbursements[]` array.
-  // TODO(post-2026-09-01): once that flag is removed, unify on the itemized path for all categories.
-  const usesItemizedReimbursements = !isOffCyclePayroll(payrollCategory)
-
   const updatedFixedCompensations: FixedCompensations[] = []
 
   Object.entries(formData.fixedCompensations).forEach(([fixedCompensationName, formAmount]) => {
     const isReimbursementEntry =
       fixedCompensationName.toLowerCase() === COMPENSATION_NAME_REIMBURSEMENT.toLowerCase()
 
-    // Regular payrolls write reimbursements via the itemized array; never let the legacy
-    // fixed_compensations entry slip through (the backend rejects it on v2025-11-15+).
-    if (isReimbursementEntry && usesItemizedReimbursements) {
+    if (isReimbursementEntry) {
       return
     }
 
@@ -224,18 +215,12 @@ const buildCompensationFromFormData = (
 
   updatedCompensation.fixedCompensations = updatedFixedCompensations
 
-  if (usesItemizedReimbursements) {
-    updatedCompensation.reimbursements = formData.reimbursements.map(reimbursement => ({
-      amount: reimbursement.amount,
-      description:
-        reimbursement.description.trim() === '' ? null : reimbursement.description.trim(),
-      uuid: reimbursement.uuid ?? null,
-      recurring: reimbursement.recurring,
-    }))
-  } else {
-    // Off-cycle: ensure no itemized array leaks through. The container also strips this defensively.
-    updatedCompensation.reimbursements = []
-  }
+  updatedCompensation.reimbursements = formData.reimbursements.map(reimbursement => ({
+    amount: reimbursement.amount,
+    description: reimbursement.description.trim() === '' ? null : reimbursement.description.trim(),
+    uuid: reimbursement.uuid ?? null,
+    recurring: reimbursement.recurring,
+  }))
 
   return updatedCompensation
 }
@@ -270,7 +255,7 @@ export const PayrollEditEmployeePresentation = ({
   const breakpoints = useContainerBreakpoints({
     ref: containerRef,
   })
-  const isSmallOrGreater = breakpoints.includes('small')
+  const isSmallOrGreater = breakpoints.includes('sm')
 
   employeeCompensation?.hourlyCompensations?.forEach(compensation => {
     const job = employee.jobs?.find(job => job.uuid === compensation.jobUuid)
@@ -289,30 +274,7 @@ export const PayrollEditEmployeePresentation = ({
     excludedTypes: EXCLUDED_ADDITIONAL_EARNINGS,
   })
 
-  // Off-cycle payrolls use the legacy single Reimbursement field in fixed_compensations because
-  // the backend `emb_off_cycle_disable_named_reimbursements` flag (default: true, expected
-  // removal 2026-09-01) rejects named entries in the itemized `reimbursements[]` array.
-  // TODO(post-2026-09-01): unify on the itemized path once that flag is removed.
-  const usesItemizedReimbursements = !isOffCyclePayroll(payrollCategory)
-
-  const initialReimbursements: Reimbursement[] = useMemo(
-    () =>
-      withReimbursements && usesItemizedReimbursements
-        ? (employeeCompensation?.reimbursements ?? [])
-        : [],
-    [withReimbursements, usesItemizedReimbursements, employeeCompensation?.reimbursements],
-  )
-
-  const existingReimbursementFixedCompensation = useMemo(
-    () =>
-      employeeCompensation?.fixedCompensations?.find(
-        comp => comp.name?.toLowerCase() === COMPENSATION_NAME_REIMBURSEMENT.toLowerCase(),
-      ),
-    [employeeCompensation?.fixedCompensations],
-  )
-
-  const showLegacyReimbursementField =
-    withReimbursements && !usesItemizedReimbursements && Boolean(primaryJob?.uuid)
+  const initialReimbursements = employeeCompensation?.reimbursements ?? []
 
   const findMatchingCompensation = (jobUuid: string, compensationName: string) => {
     return employeeCompensation?.hourlyCompensations?.find(
@@ -422,11 +384,6 @@ export const PayrollEditEmployeePresentation = ({
       additionalEarnings.forEach(fixedComp => {
         fixedCompensations[fixedComp.name!] = fixedComp.amount ?? ''
       })
-
-      if (showLegacyReimbursementField) {
-        fixedCompensations[COMPENSATION_NAME_REIMBURSEMENT] =
-          existingReimbursementFixedCompensation?.amount ?? '0.00'
-      }
 
       return fixedCompensations
     })(),
@@ -690,11 +647,23 @@ export const PayrollEditEmployeePresentation = ({
         <Form>
           {hourlyJobs.length > 0 && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3">{t('regularHoursTitle')}</Heading>
+              <Heading as="h2" styledAs="h3">
+                {t('regularHoursTitle')}
+              </Heading>
               {hourlyJobs.map(hourlyJob => (
                 <Flex key={hourlyJob.uuid} flexDirection="column" gap={8}>
-                  {hourlyJobs.length > 1 && <Heading as="h4">{hourlyJob.title}</Heading>}
-                  <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+                  {hourlyJobs.length > 1 && (
+                    <Heading as="h3" styledAs="h4">
+                      {hourlyJob.title}
+                    </Heading>
+                  )}
+                  <Grid
+                    gridTemplateColumns={{
+                      base: '1fr',
+                      sm: [320, 320],
+                    }}
+                    gap={20}
+                  >
                     {HOURS_COMPENSATION_NAMES.map(compensationName => {
                       const employeeHourlyCompensation = findMatchingCompensation(
                         hourlyJob.uuid,
@@ -723,7 +692,7 @@ export const PayrollEditEmployeePresentation = ({
           )}
           {timeOff.length > 0 && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
+              <Heading as="h2" styledAs="h4">
                 {payrollCategory === PayrollCategory.Dismissal
                   ? t('timeOffTitleDismissal')
                   : t('timeOffTitle')}
@@ -761,12 +730,18 @@ export const PayrollEditEmployeePresentation = ({
           {payrollCategory === PayrollCategory.Dismissal && timeOff.length > 0 && (
             <div className={styles.fieldGroup}>
               <Flex flexDirection="column" gap={4}>
-                <Heading as="h3" styledAs="h4">
+                <Heading as="h2" styledAs="h4">
                   {t('finalPayoutTitle')}
                 </Heading>
                 <Text variant="supporting">{t('finalPayoutDescription')}</Text>
               </Flex>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+              <Grid
+                gridTemplateColumns={{
+                  base: '1fr',
+                  sm: [320, 320],
+                }}
+                gap={20}
+              >
                 {timeOff.map(timeOffEntry => (
                   <PayoutTimeOffField
                     key={`payout-${timeOffEntry.name}`}
@@ -779,11 +754,15 @@ export const PayrollEditEmployeePresentation = ({
           )}
           {additionalEarnings.length > 0 && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
+              <Heading as="h2" styledAs="h4">
                 {t('additionalEarningsTitle')}
               </Heading>
               <Grid
-                gridTemplateColumns={{ base: '1fr', small: [320, 320], large: [320, 320, 320] }}
+                gridTemplateColumns={{
+                  base: '1fr',
+                  sm: [320, 320],
+                  lg: [320, 320, 320],
+                }}
                 gap={20}
               >
                 {additionalEarnings.map(fixedCompensation => (
@@ -803,27 +782,9 @@ export const PayrollEditEmployeePresentation = ({
               </Grid>
             </div>
           )}
-          {showLegacyReimbursementField && (
+          {withReimbursements && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
-                {t('reimbursementTitle')}
-              </Heading>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
-                <TextInputField
-                  type="number"
-                  min={0}
-                  transform={stripLeadingZeros}
-                  adornmentStart="$"
-                  label={getFixedCompensationLabel(COMPENSATION_NAME_REIMBURSEMENT)}
-                  name={`fixedCompensations.${COMPENSATION_NAME_REIMBURSEMENT}`}
-                  errorMessage={t('validations.negativeAmount')}
-                />
-              </Grid>
-            </div>
-          )}
-          {withReimbursements && usesItemizedReimbursements && (
-            <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
+              <Heading as="h2" styledAs="h4">
                 {t('reimbursementTitle')}
               </Heading>
               {!(visibleReimbursementRows.length === 0 && isAddingReimbursement) && (
@@ -832,7 +793,13 @@ export const PayrollEditEmployeePresentation = ({
               {isAddingReimbursement ? (
                 <FormProvider {...draftForm}>
                   <Flex flexDirection="column" gap={12}>
-                    <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+                    <Grid
+                      gridTemplateColumns={{
+                        base: '1fr',
+                        sm: [320, 320],
+                      }}
+                      gap={20}
+                    >
                       <TextInputField
                         name="description"
                         label={t('reimbursementDescriptionLabel')}
@@ -885,7 +852,7 @@ export const PayrollEditEmployeePresentation = ({
           )}
           {hasDirectDepositSetup && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
+              <Heading as="h2" styledAs="h4">
                 {t('paymentMethodTitle')}
               </Heading>
               <RadioGroupField

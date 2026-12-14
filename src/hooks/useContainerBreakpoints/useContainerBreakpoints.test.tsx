@@ -39,7 +39,7 @@ describe('useContainerBreakpoints Hook', () => {
     })
 
     await waitFor(() => {
-      expect(result.current).toStrictEqual(['base', 'small'])
+      expect(result.current).toStrictEqual(['base', 'sm'])
     })
   })
 
@@ -64,7 +64,7 @@ describe('useContainerBreakpoints Hook', () => {
     })
 
     await waitFor(() => {
-      expect(result.current).toStrictEqual(['base', 'small'])
+      expect(result.current).toStrictEqual(['base', 'sm'])
     })
 
     resizeObserver.mockElementSize(mockRef.current, {

@@ -5,7 +5,7 @@
     "reset": "Restablecer",
     "selectDates": "Seleccionar fechas",
     "startDate": "De",
-    "trigger": "Filtrar por fecha"
+    "triggerLabel": "Filtrar por fecha, {{selection}}"
   },
   "deletePayrollCta": "Cancelar nómina",
   "deletePayrollDialog": {
@@ -29,6 +29,7 @@
     "title": "Ejecutar una nómina fuera de ciclo"
   },
   "payrollMenuLabel": "Acciones de nómina",
+  "payrollTriggerLabel": "Acciones de nómina - {{payPeriod}}",
   "payrollsListLabel": "Nóminas",
   "runPayrollTitle": "Procesar nómina",
   "skipPayrollCta": "Omitir nómina",

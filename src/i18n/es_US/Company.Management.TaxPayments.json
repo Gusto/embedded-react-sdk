@@ -1,0 +1,26 @@
+{
+  "card": {
+    "agency": "Agencia",
+    "emptyState": {
+      "description": "Los pagos de impuestos aparecerán aquí una vez que esta empresa deba impuestos sobre la nómina a una agencia.",
+      "title": "No hay pagos de impuestos programados"
+    },
+    "errorState": {
+      "title": "No se pudieron cargar los pagos de impuestos. Inténtalo de nuevo más tarde."
+    },
+    "jurisdiction": {
+      "federal": "Federal",
+      "state": "{{jurisdiction}}"
+    },
+    "manageAriaLabel": "Administrar pagos de impuestos",
+    "manageCta": "Administrar",
+    "nextPaymentDue": "Próximo pago pendiente",
+    "noDueDate": "No hay fecha de vencimiento registrada",
+    "noneOverdue": "Ninguno vencido",
+    "overdue": "Vencido",
+    "overdueCount_one": "{{count}} pago vencido",
+    "overdueCount_other": "{{count}} pagos vencidos",
+    "title": "Pagos de impuestos",
+    "unknownAgency": "Agencia desconocida"
+  }
+}

@@ -36,7 +36,7 @@ export interface DeductionsCardProps {
  * Standalone read-only card listing an employee's active deductions, with affordances to add, edit, or delete a deduction.
  *
  * @remarks
- * Fetches its own data and owns the delete confirm dialog. Has no alert API — alert rendering is the consumer's responsibility. Add and edit affordances do not open a form themselves; emit-then-route is the contract, so the consumer listens for the `addRequested` / `editRequested` events and renders {@link DeductionsEditForm} (or its own equivalent) accordingly. For an orchestrated card-plus-form flow, use {@link Deductions} instead.
+ * Fetches its own data and owns the delete confirm dialog. Has no alert API — alert rendering is the consumer's responsibility. Add and edit affordances do not open a form themselves; emit-then-route is the contract, so the consumer listens for the `addRequested` / `editRequested` events and renders {@link DeductionsEditForm} (or its own equivalent) accordingly. {@link DashboardFlow} wires this routing for you.
  *
  * @events
  * | Event | Description | Data |

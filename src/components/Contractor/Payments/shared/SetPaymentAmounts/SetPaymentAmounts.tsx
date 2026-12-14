@@ -5,6 +5,7 @@ import type {
   PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod as ContractorPaymentMethod,
 } from '@gusto/embedded-api/models/operations/postv1companiescompanyidcontractorpaymentgroups'
 import type { UsePaymentAmountsEditorReturn } from '../usePaymentAmountsEditor'
+import { getPendingContractorPaymentTotalAmount } from '../paymentAmounts'
 import { getContractorDisplayName } from '../../../shared/helpers'
 import {
   EditContractorPaymentPresentation,
@@ -15,8 +16,6 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 import { HamburgerMenu } from '@/components/Common/HamburgerMenu'
 import { formatHoursDisplay } from '@/components/Payroll/helpers'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
-
-const ZERO_HOURS_DISPLAY = '0.000'
 
 /**
  * Every string `SetPaymentAmounts` and its edit modal render. There is no default copy or
@@ -118,7 +117,7 @@ export const SetPaymentAmounts = ({
             render: paymentData => {
               if (paymentData.contractorDetails?.wageType === 'Fixed') return dictionary.na
               const hours = Number(paymentData.hours || '0')
-              return hours ? formatHoursDisplay(hours) : ZERO_HOURS_DISPLAY
+              return formatHoursDisplay(hours)
             },
           },
           {
@@ -142,16 +141,8 @@ export const SetPaymentAmounts = ({
           {
             title: dictionary.contractorTableHeaders.total,
             justify: 'end',
-            render: ({ bonus, reimbursement, wage, hours, contractorDetails }) => {
-              const totalAmount =
-                Number(bonus || '0') +
-                Number(reimbursement || '0') +
-                Number(wage || '0') +
-                (contractorDetails?.wageType === 'Hourly' && hours
-                  ? Number(hours || '0') * Number(contractorDetails.hourlyRate || '0')
-                  : 0)
-              return currencyFormatter(totalAmount)
-            },
+            render: ({ contractorDetails, ...payment }) =>
+              currencyFormatter(getPendingContractorPaymentTotalAmount(payment, contractorDetails)),
           },
         ]}
         data={tableData}

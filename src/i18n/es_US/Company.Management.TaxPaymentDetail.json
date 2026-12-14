@@ -1,0 +1,40 @@
+{
+  "backCta": "Volver a pagos de impuestos",
+  "details": {
+    "amountPaid": "Monto pagado",
+    "dueDate": "Fecha de vencimiento",
+    "jurisdiction": "Jurisdicción",
+    "paymentSentOn": "Pago enviado el",
+    "period": "Período"
+  },
+  "errors": {
+    "taxPaymentNotFound": "No se encontró el pago de impuestos"
+  },
+  "federal": "Federal",
+  "liabilities": {
+    "emptyState": "No hay obligaciones tributarias.",
+    "tableLabel": "Obligaciones tributarias",
+    "taxCodes": {
+      "FIT": "Impuesto federal sobre la renta",
+      "FUTA": "Impuesto federal de desempleo",
+      "SDI": "Seguro estatal por discapacidad",
+      "SIT": "Impuesto estatal sobre la renta",
+      "SUI": "Seguro estatal de desempleo"
+    },
+    "taxIdColumn": "Impuesto",
+    "title": "Obligaciones tributarias"
+  },
+  "notAvailable": "—",
+  "overdueAlert": {
+    "description": "Este pago venció el {{dueDate}} y no se ha enviado. Tome medidas para evitar sanciones.",
+    "label": "Pago vencido"
+  },
+  "state": "Estatal · {{jurisdiction}}",
+  "status": {
+    "overdue": "Vencido",
+    "paid": "Pagado",
+    "refund": "Reembolso \/ Crédito",
+    "scheduled": "Programado"
+  },
+  "unknownAgency": "Agencia desconocida"
+}

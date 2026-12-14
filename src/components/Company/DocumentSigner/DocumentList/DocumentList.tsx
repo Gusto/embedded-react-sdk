@@ -32,6 +32,15 @@ export interface DocumentListProps extends BaseComponentInterface<'Company.Docum
    * allowed to sign documents.
    */
   signatoryId?: string
+  /**
+   * Controls visibility of the Continue button below the document list.
+   *
+   * When `false`, hides the Continue button. Use this when the list is a resting screen with
+   * nothing to continue to, rather than one step in a setup flow.
+   *
+   * @defaultValue `true`
+   */
+  showContinueButton?: boolean
 }
 
 /**
@@ -54,7 +63,7 @@ export interface DocumentListProps extends BaseComponentInterface<'Company.Docum
  * | ----- | ----------- | ---- |
  * | `company/forms/view` | Fired when a user selects a form to sign from the document list | The selected company form |
  * | `company/forms/editSignatory` | Fired when user requests to change the document signatory | The current signatory entity |
- * | `company/forms/done` | Fired when user completes the document signing process | — |
+ * | `company/forms/done` | Fired when user completes the document signing process. Not raised when `showContinueButton` is `false` | — |
  *
  * @param props - Component props including the company id and optional signatory id
  * @returns The document list view with signatory management and continue action
@@ -68,7 +77,14 @@ export function DocumentList(props: DocumentListProps) {
   )
 }
 
-function Root({ companyId, signatoryId, className, children, dictionary }: DocumentListProps) {
+function Root({
+  companyId,
+  signatoryId,
+  className,
+  children,
+  dictionary,
+  showContinueButton = true,
+}: DocumentListProps) {
   useComponentDictionary('Company.DocumentList', dictionary)
   useI18n('Company.DocumentList')
   const { onEvent, componentName } = useBase()
@@ -169,7 +185,7 @@ function Root({ companyId, signatoryId, className, children, dictionary }: Docum
               <Head />
               <ManageSignatories />
               <List />
-              <Actions />
+              {showContinueButton && <Actions />}
             </>
           )}
         </Flex>

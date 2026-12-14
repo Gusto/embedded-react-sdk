@@ -4,7 +4,8 @@
     "anchorEndOfPayPeriodDescription": "La última fecha del primer período de pago para ayudar a calcular los períodos de pago futuros. Esta puede ser la misma fecha que la primera fecha de pago.",
     "anchorPayDateDescription_one": "Por favor, ten en cuenta el {{count}} día que tomará procesar la nómina.",
     "anchorPayDateDescription_other": "Ten en cuenta los {{count}} días que tomará procesar la nómina.",
-    "frequencyOptionsDescription": "Selecciona los días de pago para el mes."
+    "frequencyOptionsDescription": "Selecciona los días de pago para el mes.",
+    "workweekStartDayDescription": "El día de la semana en que comienzan las semanas laborales de este calendario de nómina. Se usa para los cálculos de horas extra con la tarifa regular de pago."
   },
   "frequencies": {
     "everyOtherWeek": "Cada dos semanas",
@@ -29,7 +30,9 @@
     "lastPayDayOfTheMonth": "Último día de pago del mes",
     "legend": "Leyenda",
     "payfrequency": "Frecuencia de pago",
-    "preview": "Vista previa"
+    "preview": "Vista previa",
+    "workweekStartDay": "Día de inicio de la semana laboral",
+    "workweekStartDayPlaceholder": "Selecciona un día..."
   },
   "listDescription": "Elige con qué frecuencia deseas procesar la nómina. Si necesitas ayuda, puedes leer más sobre <ScheduleLink href=\"https:\/\/gusto.com\/resources\/articles\/payroll\/best-payroll-schedule-small-business\" target=\"_blank\">cómo elegir un calendario de pago.<\/ScheduleLink>",
   "listDescription2": "¿Por qué tenemos que pedir esto? Necesitamos saber cuándo pagarles a tus empleados. Algunos estados tienen <PaymentLawLink href=\"https:\/\/www.dol.gov\/agencies\/whd\/state\/payday\" target=\"_blank\">leyes sobre cuándo debes pagarles a tus empleados.<\/PaymentLawLink> Elige calendarios de pago que sean legales para tus empleados.",

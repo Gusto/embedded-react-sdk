@@ -6,7 +6,7 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 /** @internal */
 export function Actions() {
   const { t } = useTranslation('Company.Locations')
-  const { handleAddLocation, handleContinue } = useLocationsList()
+  const { handleAddLocation, handleContinue, showContinueButton } = useLocationsList()
   const Components = useComponentContext()
 
   return (
@@ -14,7 +14,9 @@ export function Actions() {
       <Components.Button variant="secondary" onClick={handleAddLocation}>
         {t('addLocationCta')}
       </Components.Button>
-      <Components.Button onClick={handleContinue}>{t('continueCta')}</Components.Button>
+      {showContinueButton && (
+        <Components.Button onClick={handleContinue}>{t('continueCta')}</Components.Button>
+      )}
     </ActionsLayout>
   )
 }

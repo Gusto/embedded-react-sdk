@@ -25,17 +25,11 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * top of the dashboard after each successful edit. Wraps the dashboard in
  * error and suspense boundaries.
  *
- * Every tab section of the dashboard is also exported as a self-contained
- * block that can be dropped into a custom layout without the surrounding
- * dashboard chrome (see the blocks below).
- *
- * Each block wraps its read-only card, its edit form, and the card↔form
- * transitions as a single drop-in. For cases where that built-in orchestration
- * doesn't fit — rendering a form in a modal, driving navigation via a router,
- * or showing a card read-only — each block's card and form are also exported
- * individually (e.g. {@link CompensationCard}, {@link CompensationEditForm}).
- * Using the individual pieces means owning the swap, any success alerts, and
- * cross-component state yourself.
+ * Every card and edit screen on the dashboard is also exported on its own
+ * (e.g. {@link HomeAddressCard}, {@link HomeAddressEditForm}). Cards own no
+ * navigation: each emits a `*Requested` event, and you choose what to show in
+ * response. Using the individual pieces means owning the swap between card and
+ * edit screen, any success alerts, and cross-component state yourself.
  *
  * The dashboard composes self-fetching cards and their edit forms and forwards
  * every event they emit to the partner via `onEvent`; its internal state

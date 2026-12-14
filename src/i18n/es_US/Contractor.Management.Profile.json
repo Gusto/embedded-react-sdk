@@ -2,6 +2,7 @@
   "alerts": {
     "profileUpdated": "Perfil actualizado"
   },
+  "editCtaLabel": "Editar datos básicos",
   "email": "Correo electrónico",
   "employerIdentificationNumber": "Número de identificación del empleador (EIN)",
   "form": {

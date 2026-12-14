@@ -36,7 +36,6 @@ export interface OnboardingContextInterface extends FlowContextInterface {
   startDate?: string
   paymentMethod?: PaymentMethodBankAccount
   defaultValues?: OnboardingDefaultValues
-  isSelfOnboardingEnabled?: boolean
   withEmployeeI9?: boolean
   showContinueButton?: boolean
 }

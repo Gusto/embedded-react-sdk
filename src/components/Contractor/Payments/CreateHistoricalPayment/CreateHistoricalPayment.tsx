@@ -26,14 +26,13 @@ import { useDateFormatter } from '@/hooks/useDateFormatter'
 import { componentEvents } from '@/shared/constants'
 import { SelectContractors } from '@/components/Contractor/shared/SelectContractors/SelectContractors'
 import CaretLeftIcon from '@/assets/icons/caret-left.svg?react'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 
 const ALLOWED_PAYMENT_METHODS: ContractorPaymentMethod[] = ['Historical Payment']
 
 /**
  * Props for {@link CreateHistoricalPayment}.
  *
- * @alpha
+ * @public
  */
 export interface CreateHistoricalPaymentProps extends BaseComponentInterface<'Contractor.Payments.CreateHistoricalPayment'> {
   /** UUID of the company recording the historical payment. */
@@ -70,7 +69,7 @@ export interface CreateHistoricalPaymentProps extends BaseComponentInterface<'Co
  * @param props - See {@link CreateHistoricalPaymentProps}.
  * @returns The rendered contractor-selection screen, the payment-amounts entry screen, or its
  * in-place review.
- * @alpha
+ * @public
  */
 export function CreateHistoricalPayment(props: CreateHistoricalPaymentProps) {
   return (
@@ -86,7 +85,6 @@ interface ContractorSelection {
 }
 
 function Root({ companyId, dictionary, onEvent, className }: CreateHistoricalPaymentProps) {
-  useUnstableFeature('historicalPayments', { throwIfDisabled: true })
   useI18n('Contractor.Payments.CreateHistoricalPayment')
   useComponentDictionary('Contractor.Payments.CreateHistoricalPayment', dictionary)
   const { t } = useTranslation('Contractor.Payments.CreateHistoricalPayment')

@@ -1,5 +1,6 @@
 import { useBankAccountsGet } from '@gusto/embedded-api/react-query/bankAccountsGet'
 import type { CompanyBankAccount } from '@gusto/embedded-api/models/components/companybankaccount'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { composeErrorHandler } from '@/partner-hook-utils/composeErrorHandler'
 import type { BaseHookReady, HookLoadingResult } from '@/partner-hook-utils/types'
 
@@ -29,8 +30,8 @@ export type UseCompanyBankAccountSummaryResult =
 /**
  * Read-only data hook for the company Bank account management card. Wraps
  * `useBankAccountsGet` and returns the company's default bank account, or
- * `undefined` when none is on file. Gusto supports a single default company
- * bank account, so the first entry is the one reported. Mutations live in
+ * `undefined` when none is on file. Falls back to the first account when no
+ * account is marked default. Mutations live in
  * `CompanyOnboarding.BankAccount`.
  *
  * @param params - See {@link UseCompanyBankAccountSummaryParams}.
@@ -50,7 +51,9 @@ export function useCompanyBankAccountSummary({
 
   return {
     isLoading: false,
-    data: { bankAccount: bankAccountsQuery.data?.companyBankAccounts?.[0] },
+    data: {
+      bankAccount: selectDefaultCompanyBankAccount(bankAccountsQuery.data?.companyBankAccounts),
+    },
     status: {
       isFetching: bankAccountsQuery.isFetching,
       isPending: false,

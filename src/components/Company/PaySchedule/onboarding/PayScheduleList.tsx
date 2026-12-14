@@ -28,12 +28,12 @@ export function PayScheduleList({ companyId, onEvent }: PayScheduleListProps) {
         key: 'customName',
         render: schedule => {
           const hasName = !!schedule.name
-          let displayName = hasName ? schedule.name : schedule.customName
-          if (displayName && displayName.length > 1) {
-            displayName = displayName.charAt(0).toUpperCase() + displayName.slice(1)
-          } else {
-            displayName = schedule.customName
-          }
+          const scheduleName =
+            schedule.name ||
+            schedule.customName ||
+            schedule.frequency ||
+            t('payScheduleList.unnamedSchedule')
+          const displayName = scheduleName.charAt(0).toUpperCase() + scheduleName.slice(1)
           const displayFrequency = schedule.customName
           return (
             <Flex flexDirection="column" gap={0}>

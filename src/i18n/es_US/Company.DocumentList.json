@@ -9,5 +9,6 @@
   "otherSignatoryDescription": "Su firmante es {{signatory}}, {{title}}.",
   "otherSignatoryTitle": "Solo el firmante puede firmar documentos.",
   "selfSignatoryDescription": "Eres la persona designada para firmar.",
-  "selfSignatoryTitle": "Ten en cuenta que solo la persona autorizada para firmar puede firmar documentos."
+  "selfSignatoryTitle": "Ten en cuenta que solo la persona autorizada para firmar puede firmar documentos.",
+  "viewDocumentError": "No se pudo abrir este documento. Inténtelo de nuevo más tarde."
 }

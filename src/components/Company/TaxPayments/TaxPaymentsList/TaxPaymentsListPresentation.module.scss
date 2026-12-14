@@ -1,5 +1,5 @@
 // Mobile-first, matching the rest of the SDK: narrow is the base case and the
-// `small` global breakpoint (40em) opts into the wide layout. `container-query`
+// `sm` global breakpoint (40em) opts into the wide layout. `container-query`
 // is injected globally via @/styles/Responsive and resolves against the nearest
 // ancestor container, which is the root Flex this toolbar sits in.
 .toolbar {

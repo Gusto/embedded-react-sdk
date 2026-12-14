@@ -1,0 +1,74 @@
+{
+  "compensationStep": {
+    "addPayScheduleCta": "Agregar calendario de pago",
+    "heading": "Asignar empleados",
+    "hourlyPayScheduleDescription": "El calendario de pago que se usará para los empleados por hora.",
+    "hourlyPayScheduleLabel": "Empleados por hora",
+    "salariedPayScheduleDescription": "El calendario de pago que se usará para los empleados con salario fijo.",
+    "salariedPayScheduleLabel": "Empleados con salario fijo"
+  },
+  "departmentAccessDenied": "Los calendarios por departamento no están disponibles porque falta acceso a los departamentos. Puedes elegir otro tipo de calendario o contactar a tu administrador.",
+  "departmentStep": {
+    "addPayScheduleCta": "Agregar calendario de pago",
+    "defaultPayScheduleDescription": "Selecciona un calendario de pago para los empleados que no están asignados a ningún departamento.",
+    "defaultPayScheduleLabel": "Empleados sin categoría",
+    "heading": "Asignar empleados",
+    "unnamedDepartment": "Departamento sin nombre"
+  },
+  "employeeAccessDenied": "Las asignaciones de empleados no están disponibles porque faltan datos obligatorios de empleados o compensación. Verifique el acceso a employees:read y compensations:read, o comuníquese con su administrador.",
+  "employeeStep": {
+    "addPayScheduleCta": "Agregar calendario de pagos",
+    "heading": "Asignar empleados",
+    "payScheduleLabel": "Calendario de pago",
+    "scheduleForEmployee": "Calendario de pago para {{name}}",
+    "tableLabel": "Asignaciones de calendario de pagos de empleados",
+    "types": {
+      "hourly": "Por hora \/ No exento",
+      "owner": "Propietario",
+      "salariedExempt": "Asalariado \/ Exento",
+      "salariedNonexempt": "Asalariado \/ No exento"
+    }
+  },
+  "reviewStep": {
+    "employeeChangesHeading": "Empleados afectados",
+    "firstPayPeriodLabel": "Primer período de pago",
+    "heading": "Revisar cambios",
+    "noChangesDescription": "Si tenías la intención de hacer cambios, vuelve atrás y hazlos.",
+    "noChangesHeading": "No hay cambios para revisar.",
+    "noTransitionNeeded": "No se necesita transición",
+    "payFrequencyLabel": "Nueva frecuencia de pago",
+    "transitionPayPeriodLabel": "Período de pago de transición"
+  },
+  "scheduleForm": {
+    "anchorEndOfPayPeriodDescription": "La última fecha del primer período de pago; puede ser la misma que la primera fecha de pago.",
+    "payrollDeadline": "Procesar nómina antes del"
+  },
+  "scheduleStep": {
+    "addPayScheduleCta": "Agregar calendario de nómina",
+    "heading": "Asignar empleados",
+    "payScheduleDescription": "El calendario de nómina que se usará para todos los empleados.",
+    "payScheduleLabel": "Calendario de nómina"
+  },
+  "typeStep": {
+    "description": "Después de elegir, podrás crear un calendario de nómina para cada grupo.",
+    "heading": "Elige el tipo de calendario",
+    "options": {
+      "byDepartment": {
+        "description": "Asigna calendarios de pago a los departamentos. Usa esta opción para pagar por separado a Ventas u otro departamento basado en comisiones.",
+        "label": "Por departamento"
+      },
+      "byEmployee": {
+        "description": "Asigna un calendario de pago a cada empleado individual.",
+        "label": "Por empleado"
+      },
+      "hourlySalaried": {
+        "description": "Elige un calendario de pago para empleados por hora y otro para empleados con salario fijo",
+        "label": "Separar los calendarios por tipo de compensación"
+      },
+      "single": {
+        "description": "Elige un calendario de nómina para todos tus empleados",
+        "label": "Todos en un solo calendario"
+      }
+    }
+  }
+}

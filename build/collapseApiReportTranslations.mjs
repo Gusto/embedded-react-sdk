@@ -16,7 +16,7 @@
 //
 // The `// @public export namespace Translations` line is kept (so the report
 // still records that the namespace is exported) and its body is replaced with a
-// single placeholder. Runs as the last step of `api-report:derive`, so both
+// single placeholder. Runs as the last step of `derive:api-report`, so both
 // local derives and CI's derive-check-dist (which calls the same script) produce
 // the identical collapsed report.
 

@@ -101,6 +101,10 @@ describe('Company Dashboard', () => {
             routing_number: '851070439',
             hidden_account_number: 'XXXX4087',
             verification_status: 'verified',
+            verification_type: 'bank_deposits',
+            reverse_wire_enabled: false,
+            funding_method_uuid: 'funding-method-1',
+            default: true,
             name: 'Employer Funding Account',
           },
         ]),
@@ -347,6 +351,10 @@ describe('Company DashboardFlow', () => {
             routing_number: '851070439',
             hidden_account_number: 'XXXX4087',
             verification_status: 'verified',
+            verification_type: 'bank_deposits',
+            reverse_wire_enabled: false,
+            funding_method_uuid: 'funding-method-1',
+            default: true,
             name: 'Employer Funding Account',
           },
         ]),
@@ -683,7 +691,7 @@ describe('Company DashboardFlow', () => {
 
   it('surfaces the Documents alert when the viewer signs a form and then leaves', async () => {
     // Guards the event retarget: the spoke now records its alert on
-    // `company/management/companyForms/updated`, which CompanyFormsEditScreen translates from
+    // `company/management/companyForms/updated`, which CompanyFormsFlow translates from
     // the signature form's own `company/forms/sign/signForm`. Without that translation no
     // alert would ever surface, and the route-and-back cases above would still pass.
     const user = userEvent.setup()

@@ -1,0 +1,16 @@
+{
+  "actions": {
+    "submit": "Volver a contratar al contratista"
+  },
+  "alert": {
+    "label": "Esto se puede cancelar",
+    "text": "La reincorporación se puede cancelar desde la lista de contratistas en cualquier momento antes de que entre en vigor la fecha de inicio."
+  },
+  "subtitle": "Programe una fecha de inicio para este contratista.",
+  "successMessage": "Recontratación programada",
+  "title": "Volver a contratar a {{name}}",
+  "validation": {
+    "startDateBeforeMin": "La fecha de inicio debe ser posterior a la fecha de baja",
+    "startDateRequired": "Ingrese una fecha de inicio"
+  }
+}

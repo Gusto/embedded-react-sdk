@@ -33,14 +33,14 @@ export interface ViewPaymentInternalFlowProps extends ViewPaymentFlowProps {
  * @remarks
  * This is the inner flow that powers the view-payment spoke of `ContractorManagement.PaymentFlow`.
  * Render it directly when you have built your own payments landing page and want to hand the user
- * off to the standard payment-viewing experience without re-implementing it. The flow ships with
- * breadcrumb navigation and lets the user cancel an individual payment from the history screen.
+ * off to the standard payment-viewing experience without re-implementing it. The flow renders a
+ * breadcrumb trail between the history and statement screens, and lets the user cancel an individual payment from the history screen.
  *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
- * | `contractor/payments/view/details` | Fired when the user views a specific contractor payment | `{ contractor: Contractor, paymentGroupId: string }` |
- * | `contractor/payments/cancel` | Fired when a payment is cancelled | `{ paymentId: string }` |
+ * | `contractor/payments/view/details` | Fired when the user views a specific contractor payment | `{ contractor: Contractor \| undefined, contractorUuid: string, paymentGroupId: string }` — `contractor` is `undefined` if the contractor is not found in the loaded list; use `contractorUuid` to identify them |
+ * | `contractor/payments/cancel` | Fired when an individual contractor payment is cancelled | `{ paymentId: string }` — the individual contractor payment UUID, not the payment group UUID |
  * | `breadcrumb/navigate` | Fired when the user clicks a breadcrumb to navigate back | `{ key: string, onNavigate: (ctx) => ctx }` |
  *
  * @components
@@ -49,17 +49,23 @@ export interface ViewPaymentInternalFlowProps extends ViewPaymentFlowProps {
  *
  * @param props - See {@link ViewPaymentFlowProps}.
  * @returns The composed view-payment flow.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
  * import { ContractorManagement } from '@gusto/embedded-react-sdk'
  *
  * function MyApp() {
+ *   const navigate = useNavigate()
+ *
  *   return (
  *     <ContractorManagement.ViewPaymentFlow
  *       paymentId="0987fcea-7b59-4907-a301-f232b5aff508"
- *       onEvent={() => {}}
+ *       onEvent={eventType => {
+ *         if (eventType === 'contractor/payments/cancel') {
+ *           navigate('/contractor-payments')
+ *         }
+ *       }}
  *     />
  *   )
  * }

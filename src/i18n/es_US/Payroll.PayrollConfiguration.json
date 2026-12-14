@@ -12,6 +12,10 @@
     },
     "payrollLate": "Tu fecha de pago original era el {{initialCheckDate}}",
     "payrollLateText": "Ejecuta la nómina antes de {{time}} el {{date}} para pagarles a tus empleados el {{newCheckDate}}.",
+    "processingFailed": {
+      "label": "No se pudo calcular esta nómina",
+      "message": "Intenta calcularla de nuevo."
+    },
     "progressSaved": "Tu progreso se ha guardado",
     "skippedEmployees": {
       "employeeAddressNotVerified": "Dirección del empleado no verificada",
@@ -30,6 +34,7 @@
   "editMenu": {
     "setNetEarnings": "Establecer las ganancias netas del empleado",
     "skip": "Omitir empleado",
+    "triggerLabel": "Más opciones para {{name}}",
     "unskip": "Dejar de omitir empleado"
   },
   "employeeCompensationsTitle": "Compensaciones de empleados",
@@ -42,7 +47,8 @@
     "additionalEarnings": "Ingresos adicionales",
     "reimbursements": "Reembolsos",
     "timeOff": "Tiempo libre",
-    "totalPay": "Pago total"
+    "totalPay": "Pago total",
+    "unusedHours": "Horas no utilizadas"
   },
   "unknownEmployeeFallback": "Empleado desconocido"
 }

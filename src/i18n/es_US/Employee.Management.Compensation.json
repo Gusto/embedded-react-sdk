@@ -17,6 +17,7 @@
       "description": "{{jobTitle}} se eliminará permanentemente.",
       "title": "¿Eliminar puesto?"
     },
+    "editCtaLabel": "Editar compensación",
     "effectiveDate": "Fecha de vigencia",
     "emptyState": {
       "description": "La compensación aparecerá aquí una vez que se agregue",
@@ -57,6 +58,7 @@
       "hourly": "Por hora\/Con derecho a horas extra",
       "salary": "Salario\/Sin horas extra"
     },
+    "viewHistoryCta": "Ver historial",
     "wage": "Salario"
   },
   "classificationLink": "<ClassificationLink href=\"https:\/\/support.gusto.com\/team-management\/team-payments\/pay-rates\/1001671771\/Employee-classification-options.htm\" target=\"_blank\">Obtén más información sobre las clasificaciones de empleados.<\/ClassificationLink>",
@@ -87,6 +89,22 @@
   },
   "flsaStatusPlaceholder": "Seleccionar clasificación...",
   "hireDateLabel": "Fecha de contratación",
+  "history": {
+    "columns": {
+      "effectiveDate": "Fecha de vigencia",
+      "employeeType": "Tipo de empleado",
+      "wage": "Salario"
+    },
+    "emptyState": {
+      "description": "El historial de compensación aparecerá aquí una vez que se agregue la compensación",
+      "title": "No hay historial de compensación"
+    },
+    "statusLabels": {
+      "upcoming": "Próximo"
+    },
+    "tableLabel": "Historial de compensación de {{jobTitle}}",
+    "title": "Historial de compensación"
+  },
   "jobTitle": "Título del puesto",
   "minimumWageDescription": "¿A qué requisito de salario mínimo se debe ajustar la compensación?",
   "minimumWageLabel": "Salario mínimo",

@@ -8,6 +8,7 @@ describe('parseRate', () => {
 
   it('returns null when there is no usable value', () => {
     expect(parseRate(undefined)).toBeNull()
+    expect(parseRate(null)).toBeNull()
     expect(parseRate('')).toBeNull()
     expect(parseRate('not a rate')).toBeNull()
   })

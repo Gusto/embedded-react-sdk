@@ -62,14 +62,12 @@ describe('employeeListStateMachine', () => {
     expect(service.context.employeeId).toBeUndefined()
   })
 
-  it('carries isSelfOnboardingEnabled and withEmployeeI9 into the onboard state on EMPLOYEE_CREATE', () => {
+  it('carries withEmployeeI9 into the onboard state on EMPLOYEE_CREATE', () => {
     const service = createService('list', {
-      isSelfOnboardingEnabled: false,
       withEmployeeI9: true,
     })
     send(service, componentEvents.EMPLOYEE_CREATE)
     expect(service.machine.current).toBe('onboard')
-    expect(service.context.isSelfOnboardingEnabled).toBe(false)
     expect(service.context.withEmployeeI9).toBe(true)
   })
 

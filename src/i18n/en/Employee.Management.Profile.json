@@ -8,9 +8,6 @@
   "dateOfBirth": "Date of birth",
   "personalEmail": "Personal email",
   "listEmptyPlaceholder": "No value",
-  "alerts": {
-    "profileUpdated": "Profile updated"
-  },
   "form": {
     "title": "Basics",
     "firstName": "Legal first name",

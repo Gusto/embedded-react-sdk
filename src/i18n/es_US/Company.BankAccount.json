@@ -8,9 +8,11 @@
   },
   "validations": {
     "accountNumber": "El número de cuenta es obligatorio",
+    "accountNumberInvalid": "El número de cuenta debe tener entre 1 y 17 dígitos",
     "deposit1": "El depósito 1 es obligatorio",
     "deposit2": "El depósito 2 es obligatorio",
-    "routingNumber": "El número de ruta es obligatorio"
+    "routingNumber": "El número de ruta es obligatorio",
+    "routingNumberInvalid": "El número de ruta debe tener 9 dígitos"
   },
   "verificationAlert": {
     "awaiting_deposits": {

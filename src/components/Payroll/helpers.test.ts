@@ -2,6 +2,7 @@ import { expect, describe, it, vi, beforeEach, afterEach } from 'vitest'
 import {
   formatEmployeePayRate,
   getRegularHours,
+  getOvertimeHours,
   getTotalPtoHours,
   getAdditionalEarnings,
   getReimbursements,
@@ -335,6 +336,28 @@ describe('Payroll helpers', () => {
       expect(formatHoursDisplay(-30.756)).toBe('-30.76')
     })
   })
+  describe('getOvertimeHours', () => {
+    it.each([
+      { excluded: false, expectedHours: 8 },
+      { excluded: true, expectedHours: 0 },
+    ])(
+      'classifies multiplier-free lines with excluded=$excluded',
+      ({ excluded, expectedHours }) => {
+        expect(
+          getOvertimeHours({
+            excluded,
+            hourlyCompensations: [
+              { name: 'REGULAR HOURS', hours: '32', jobUuid: 'job-1' },
+              { name: 'oVeRtImE', hours: '5', jobUuid: 'job-1' },
+              { name: 'DOUBLE OVERTIME', hours: '3', jobUuid: 'job-2' },
+              { name: 'Holiday hours', hours: '4', jobUuid: 'job-2' },
+              { hours: '2', jobUuid: 'job-2' },
+            ],
+          }),
+        ).toBe(expectedHours)
+      },
+    )
+  })
   describe('calculateGrossPay', () => {
     const compensationEffectiveDate = '2024-01-15'
     const jobUuid = 'job-123'
@@ -390,14 +413,24 @@ describe('Payroll helpers', () => {
         },
       ]
 
+      it('uses a one-times estimate for unknown or missing earning names', () => {
+        const employee = createEmployee(jobs)
+        const compensation = createEmployeeCompensation([
+          { name: 'Holiday hours', jobUuid, hours: '3.0' },
+          { jobUuid, hours: '2.0' },
+        ])
+
+        expect(calculateGrossPay(compensation, employee, compensationEffectiveDate)).toBe(500)
+      })
+
       it('calculates total pay correctly', () => {
         const employee = createEmployee(jobs)
         const paySchedule = createPaySchedule()
         const compensation = createEmployeeCompensation(
           [
-            { name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '32.0' },
-            { name: 'Overtime', jobUuid, compensationMultiplier: 1.5, hours: '5.0' },
-            { name: 'Double Overtime', jobUuid, compensationMultiplier: 2.0, hours: '3.0' },
+            { name: 'Regular Hours', jobUuid, hours: '32.0' },
+            { name: 'oVeRtImE', jobUuid, hours: '5.0' },
+            { name: 'DOUBLE OVERTIME', jobUuid, hours: '3.0' },
           ],
           [
             { name: 'Cash Tips', amount: '333.33' },
@@ -423,9 +456,9 @@ describe('Payroll helpers', () => {
         const paySchedule = createPaySchedule()
         const compensation = createEmployeeCompensation(
           [
-            { name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '32.0' },
-            { name: 'Overtime', jobUuid, compensationMultiplier: 1.5, hours: '5.0' },
-            { name: 'Double Overtime', jobUuid, compensationMultiplier: 2.0, hours: '3.0' },
+            { name: 'Regular Hours', jobUuid, hours: '32.0' },
+            { name: 'Overtime', jobUuid, hours: '5.0' },
+            { name: 'Double Overtime', jobUuid, hours: '3.0' },
           ],
           [
             { name: 'Cash Tips', amount: '333.33' },
@@ -485,25 +518,22 @@ describe('Payroll helpers', () => {
           const paySchedule = createPaySchedule()
           const compensation = createEmployeeCompensation(
             [
-              { name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '32.0' },
-              { name: 'Overtime', jobUuid, compensationMultiplier: 1.5, hours: '5.0' },
-              { name: 'Double Overtime', jobUuid, compensationMultiplier: 2.0, hours: '3.0' },
+              { name: 'Regular Hours', jobUuid, hours: '32.0' },
+              { name: 'Overtime', jobUuid, hours: '5.0' },
+              { name: 'Double Overtime', jobUuid, hours: '3.0' },
               {
                 name: 'Regular Hours',
                 jobUuid: secondJobUuid,
-                compensationMultiplier: 1.0,
                 hours: '7.0',
               },
               {
                 name: 'Overtime',
                 jobUuid: secondJobUuid,
-                compensationMultiplier: 1.5,
                 hours: '8.0',
               },
               {
                 name: 'Double Overtime',
                 jobUuid: secondJobUuid,
-                compensationMultiplier: 2.0,
                 hours: '1.0',
               },
             ],
@@ -530,25 +560,22 @@ describe('Payroll helpers', () => {
           const paySchedule = createPaySchedule()
           const compensation = createEmployeeCompensation(
             [
-              { name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '0.0' },
-              { name: 'Overtime', jobUuid, compensationMultiplier: 1.5, hours: '0.0' },
-              { name: 'Double Overtime', jobUuid, compensationMultiplier: 2.0, hours: '0.0' },
+              { name: 'Regular Hours', jobUuid, hours: '0.0' },
+              { name: 'Overtime', jobUuid, hours: '0.0' },
+              { name: 'Double Overtime', jobUuid, hours: '0.0' },
               {
                 name: 'Regular Hours',
                 jobUuid: secondJobUuid,
-                compensationMultiplier: 1.0,
                 hours: '0.0',
               },
               {
                 name: 'Overtime',
                 jobUuid: secondJobUuid,
-                compensationMultiplier: 1.5,
                 hours: '0.0',
               },
               {
                 name: 'Double Overtime',
                 jobUuid: secondJobUuid,
-                compensationMultiplier: 2.0,
                 hours: '0.0',
               },
             ],
@@ -594,9 +621,9 @@ describe('Payroll helpers', () => {
           const paySchedule = createPaySchedule()
           const compensation = createEmployeeCompensation(
             [
-              { name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '40.0' },
-              { name: 'Overtime', jobUuid, compensationMultiplier: 1.5, hours: '4.0' },
-              { name: 'Double Overtime', jobUuid, compensationMultiplier: 2.0, hours: '0.0' },
+              { name: 'Regular Hours', jobUuid, hours: '40.0' },
+              { name: 'Overtime', jobUuid, hours: '4.0' },
+              { name: 'Double Overtime', jobUuid, hours: '0.0' },
             ],
             [
               { name: 'Cash Tips', amount: '535.33' },
@@ -624,9 +651,9 @@ describe('Payroll helpers', () => {
           const paySchedule = createPaySchedule()
           const compensation = createEmployeeCompensation(
             [
-              { name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '40.0' },
-              { name: 'Overtime', jobUuid, compensationMultiplier: 1.5, hours: '4.0' },
-              { name: 'Double Overtime', jobUuid, compensationMultiplier: 2.0, hours: '0.0' },
+              { name: 'Regular Hours', jobUuid, hours: '40.0' },
+              { name: 'Overtime', jobUuid, hours: '4.0' },
+              { name: 'Double Overtime', jobUuid, hours: '0.0' },
             ],
             [
               { name: 'Cash Tips', amount: '25.50' },
@@ -674,7 +701,7 @@ describe('Payroll helpers', () => {
         const employee = createEmployee(jobs)
         const paySchedule = createPaySchedule()
         const compensation = createEmployeeCompensation(
-          [{ name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '40' }],
+          [{ name: 'Regular Hours', jobUuid, hours: '40' }],
           [{ name: 'Cash Tips', amount: '333.33' }],
           [
             { name: 'Sick', hours: '0' },
@@ -695,7 +722,7 @@ describe('Payroll helpers', () => {
         const employee = createEmployee(jobs)
         const paySchedule = createPaySchedule()
         const compensation = createEmployeeCompensation(
-          [{ name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '30' }],
+          [{ name: 'Regular Hours', jobUuid, hours: '30' }],
           [{ name: 'Cash Tips', amount: '333.33' }],
           [
             { name: 'Sick', hours: '0' },
@@ -716,7 +743,7 @@ describe('Payroll helpers', () => {
         const employee = createEmployee(jobs)
         const paySchedule = createPaySchedule()
         const compensation = createEmployeeCompensation(
-          [{ name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '40' }],
+          [{ name: 'Regular Hours', jobUuid, hours: '40' }],
           [{ name: 'Cash Tips', amount: '333.33' }],
           [
             { name: 'Sick', hours: '0' },
@@ -774,7 +801,7 @@ describe('Payroll helpers', () => {
           const employee = createEmployee(jobs)
           const paySchedule = createPaySchedule()
           const compensation = createEmployeeCompensation(
-            [{ name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '40' }],
+            [{ name: 'Regular Hours', jobUuid, hours: '40' }],
             [{ name: 'Cash Tips', amount: '333.33' }],
           )
 
@@ -791,7 +818,7 @@ describe('Payroll helpers', () => {
           const employee = createEmployee(jobs)
           const paySchedule = createPaySchedule()
           const compensation = createEmployeeCompensation(
-            [{ name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '40' }],
+            [{ name: 'Regular Hours', jobUuid, hours: '40' }],
             [{ name: 'Cash Tips', amount: '333.33' }],
           )
 
@@ -803,7 +830,7 @@ describe('Payroll helpers', () => {
           const employee = createEmployee(jobs)
           const paySchedule = createPaySchedule()
           const compensation = createEmployeeCompensation(
-            [{ name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '40' }],
+            [{ name: 'Regular Hours', jobUuid, hours: '40' }],
             [{ name: 'Cash Tips', amount: '333.33' }],
           )
 
@@ -816,7 +843,7 @@ describe('Payroll helpers', () => {
           const employee = createEmployee(jobs)
           const paySchedule = createPaySchedule()
           const compensation = createEmployeeCompensation(
-            [{ name: 'Regular Hours', jobUuid, compensationMultiplier: 1.0, hours: '40' }],
+            [{ name: 'Regular Hours', jobUuid, hours: '40' }],
             [{ name: 'Cash Tips', amount: '333.33' }],
           )
 

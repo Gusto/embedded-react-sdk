@@ -73,9 +73,9 @@ export * as EmployeeManagement from './Employee/exports/employeeManagement'
 export * as CompanyOnboarding from './Company/exports/companyOnboarding'
 
 /**
- * Flows and blocks for managing a company after onboarding — a settings dashboard, and a card
- * and editor per section: industry, locations, bank account, pay schedules, federal and state
- * taxes, tax payments, signatory and company forms.
+ * Flows and blocks for managing a company after onboarding — a settings dashboard, and for each
+ * section a card plus the form or flow its action opens: industry, locations, bank account, pay
+ * schedules, federal and state taxes, tax payments, signatory and company forms.
  *
  * @remarks
  * ```ts

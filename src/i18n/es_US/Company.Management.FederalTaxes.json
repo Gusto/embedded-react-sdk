@@ -1,0 +1,16 @@
+{
+  "card": {
+    "editAriaLabel": "Editar impuestos federales",
+    "ein": "EIN",
+    "einMissing": "No proporcionado",
+    "einUnverified": "En espera de verificación",
+    "einVerified": "Verificado",
+    "emptyState": {
+      "description": "Agrega el nombre legal, el EIN y el formulario de declaración de esta empresa para que se puedan presentar los impuestos sobre la nómina.",
+      "title": "Aún no hay datos de impuestos federales"
+    },
+    "legalName": "Nombre legal",
+    "listEmptyPlaceholder": "Sin valor",
+    "title": "Impuestos federales"
+  }
+}

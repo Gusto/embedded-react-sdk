@@ -24,7 +24,6 @@ const mockEmployeeCompensations: PayrollEmployeeCompensationsType[] = [
         flsaStatus: 'Nonexempt',
         jobUuid: 'job-1',
         amount: '880.0',
-        compensationMultiplier: 1.0,
       },
     ],
     paidTimeOff: [
@@ -450,7 +449,37 @@ describe('PayrollConfigurationPresentation', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('includes reimbursements in the estimated Total pay column when regularRateOfPay is opted out', async () => {
+  it.each([
+    { legacyPayrollCompensation: false, expectedPay: '$999.99' },
+    { legacyPayrollCompensation: true, expectedPay: '$1,100.00' },
+  ])(
+    'preserves the pay source with legacyPayrollCompensation=$legacyPayrollCompensation',
+    async ({ legacyPayrollCompensation, expectedPay }) => {
+      const compensation: PayrollEmployeeCompensationsType = {
+        employeeUuid: 'emp-1',
+        grossPay: '999.99',
+        hourlyCompensations: [
+          { name: 'REGULAR HOURS', hours: '40', jobUuid: 'job-1' },
+          { name: 'overtime', hours: '4', jobUuid: 'job-1' },
+          { name: 'Double overtime', hours: '2', jobUuid: 'job-1' },
+        ],
+      }
+      renderWithProviders(
+        <PayrollConfigurationPresentation
+          {...defaultProps}
+          employeeCompensations={[compensation]}
+        />,
+        { internalSettings: { legacyPayrollCompensation } },
+      )
+
+      const table = await screen.findByRole('grid', { name: 'Employee compensations' })
+      const row = within(table).getByRole('row', { name: /John Doe/i })
+      expect(getCellByColumnHeader(table, row, 'Hours')).toHaveTextContent('46.0')
+      expect(getCellByColumnHeader(table, row, 'Total pay')).toHaveTextContent(expectedPay)
+    },
+  )
+
+  it('includes reimbursements in the estimated Total pay column when legacyPayrollCompensation is on', async () => {
     const compensationWithReimbursement: PayrollEmployeeCompensationsType = {
       ...mockEmployeeCompensations[0],
       reimbursements: [{ description: null, amount: '2000.00' }],
@@ -461,7 +490,7 @@ describe('PayrollConfigurationPresentation', () => {
         {...defaultProps}
         employeeCompensations={[compensationWithReimbursement]}
       />,
-      { features: { regularRateOfPay: false } },
+      { internalSettings: { legacyPayrollCompensation: true } },
     )
 
     const table = await screen.findByRole('grid', { name: 'Employee compensations' })

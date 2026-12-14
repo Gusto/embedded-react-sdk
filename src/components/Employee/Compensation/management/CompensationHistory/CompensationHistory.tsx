@@ -30,8 +30,8 @@ export interface CompensationHistoryProps {
  * unbadged. A job the employee has not started yet has no current row.
  *
  * The view performs no mutations — it emits a close event rather than owning
- * navigation, so the consumer decides where "Back" leads. {@link Compensation}
- * wires this up alongside the card and the form surfaces as a single drop-in.
+ * navigation, so the consumer decides where "Back" leads. {@link DashboardFlow}
+ * routes to this view from {@link CompensationCard}.
  *
  * Requires the `compensationHistory` unstable feature flag; mounting without it renders an error.
  *

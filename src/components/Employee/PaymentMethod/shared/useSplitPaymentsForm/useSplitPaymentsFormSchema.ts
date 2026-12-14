@@ -146,7 +146,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
           if (value === null) {
             anyInvalid = true
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               path: ['splitAmount', uuid],
               message: SplitPaymentsFormErrorCodes.REQUIRED,
             })
@@ -155,7 +155,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
           if (!Number.isInteger(value) || value < 0 || value > 100) {
             anyInvalid = true
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               path: ['splitAmount', uuid],
               message: SplitPaymentsFormErrorCodes.INVALID_PERCENTAGE,
             })
@@ -171,7 +171,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
         // polluting per-field errors.
         if (!anyInvalid && total !== 100) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: [PERCENTAGE_TOTAL_PATH],
             message: SplitPaymentsFormErrorCodes.PERCENTAGE_TOTAL_MISMATCH,
           })
@@ -182,7 +182,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
           if (uuid === remainderUuid) continue
           if (value === null) {
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               path: ['splitAmount', uuid],
               message: SplitPaymentsFormErrorCodes.REQUIRED,
             })
@@ -190,7 +190,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
           }
           if (value > MAX_DOLLAR_SPLIT_AMOUNT || !DOLLAR_SPLIT_AMOUNT_PATTERN.test(String(value))) {
             ctx.addIssue({
-              code: z.ZodIssueCode.custom,
+              code: 'custom',
               path: ['splitAmount', uuid],
               message: SplitPaymentsFormErrorCodes.INVALID_AMOUNT,
             })
@@ -199,7 +199,7 @@ export function createSplitPaymentsFormSchema(options: SplitPaymentsFormSchemaOp
         const priorities = Object.values(data.priority)
         if (new Set(priorities).size !== priorities.length) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['priority'],
             message: SplitPaymentsFormErrorCodes.DUPLICATE_PRIORITIES,
           })

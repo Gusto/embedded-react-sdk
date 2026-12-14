@@ -4,6 +4,7 @@ import type { Form as FormSchema } from '@gusto/embedded-api/models/components/f
 import { useDocumentList } from './useDocumentList'
 import styles from './List.module.scss'
 import { Flex, DocumentList as SharedDocumentList } from '@/components/Common'
+import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 
 /**
  * Resolves a form's rendered description, preferring a partner-provided
@@ -19,12 +20,28 @@ function resolveFormDescription(form: FormSchema, t: TFunction<'Employee.Documen
 
 /** @internal */
 export function List() {
-  const { employeeForms, handleRequestFormToSign, documentListError } = useDocumentList()
+  const {
+    employeeForms,
+    handleRequestFormToSign,
+    handleViewForm,
+    viewingFormUuid,
+    viewFormError,
+    dismissViewFormError,
+    documentListError,
+  } = useDocumentList()
   const { t } = useTranslation('Employee.DocumentSigner')
+  const Components = useComponentContext()
 
   return (
     <section className={styles.root}>
       <Flex flexDirection="column" gap={32}>
+        {viewFormError && (
+          <Components.Alert
+            status="error"
+            label={t('viewDocumentError')}
+            onDismiss={dismissViewFormError}
+          />
+        )}
         <SharedDocumentList
           forms={employeeForms.map(form => ({
             uuid: form.uuid,
@@ -33,6 +50,10 @@ export function List() {
             requires_signing: form.requiresSigning,
           }))}
           onRequestSign={handleRequestFormToSign}
+          onView={form => {
+            handleViewForm(form.uuid)
+          }}
+          viewingUuid={viewingFormUuid}
           withError={!!documentListError}
           label={t('documentListLabel')}
           columnLabels={{
@@ -43,6 +64,7 @@ export function List() {
             signCta: t('signDocumentCta'),
             notSigned: t('notSigned'),
             complete: t('signDocumentComplete'),
+            viewCta: t('viewCta'),
           }}
           emptyStateLabel={t('emptyTableTitle')}
           errorLabel={t('documentListError')}

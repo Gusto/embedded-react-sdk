@@ -7,6 +7,7 @@
   "pleaseVerify": "Please make sure to verify this information is accurate. If this information isn't correct, it can delay when your team will be paid.",
   "payScheduleList": {
     "name": "Name",
+    "unnamedSchedule": "Untitled schedule",
     "actions": "Actions",
     "active": "Active",
     "inactive": "Inactive",

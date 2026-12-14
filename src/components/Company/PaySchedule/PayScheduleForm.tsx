@@ -126,7 +126,13 @@ function PayScheduleFormRoot({
               </header>
             </Flex>
             <div className={style.payScheduleContainer}>
-              <Grid gap={32} gridTemplateColumns={{ base: '1fr', small: '1fr 1fr' }}>
+              <Grid
+                gap={32}
+                gridTemplateColumns={{
+                  base: '1fr',
+                  sm: '1fr 1fr',
+                }}
+              >
                 <div className={style.payScheduleForm}>
                   <Flex flexDirection="column">
                     <Fields.CustomName
@@ -165,8 +171,8 @@ function PayScheduleFormRoot({
                       }
                       validationMessages={{ REQUIRED: t('validations.firstPayPeriodEndDate') }}
                     />
-                    {Fields.Day1 && (
-                      <Fields.Day1
+                    {Fields.FirstPayPeriodPayDay && (
+                      <Fields.FirstPayPeriodPayDay
                         label={t('labels.firstPayDayOfTheMonth')}
                         validationMessages={{
                           REQUIRED: t('validations.firstPayDayOfTheMonth'),
@@ -174,8 +180,8 @@ function PayScheduleFormRoot({
                         }}
                       />
                     )}
-                    {Fields.Day2 && (
-                      <Fields.Day2
+                    {Fields.SecondPayPeriodPayDay && (
+                      <Fields.SecondPayPeriodPayDay
                         label={t('labels.lastPayDayOfTheMonth')}
                         validationMessages={{
                           REQUIRED: t('validations.lastPayDayOfTheMonth'),

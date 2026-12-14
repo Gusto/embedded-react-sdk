@@ -77,6 +77,7 @@ interface PayrollListPresentationProps {
   onDismissDeleteSuccessAlert: () => void
   skippingPayrollId: string | null
   deletingPayrollId: string | null
+  showDeleteTimedOutAlert?: boolean
   blockers: ApiPayrollBlocker[]
   wireInRequests: WireInRequest[]
   dateRangeFilter: UseDateRangeFilterResult
@@ -101,6 +102,7 @@ export const PayrollListPresentation = ({
   onDismissDeleteSuccessAlert,
   skippingPayrollId,
   deletingPayrollId,
+  showDeleteTimedOutAlert,
   blockers,
   wireInRequests,
   dateRangeFilter,
@@ -113,7 +115,7 @@ export const PayrollListPresentation = ({
   const dateFormatter = useDateFormatter()
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isDesktop = breakpoints.includes('large')
+  const isDesktop = breakpoints.includes('lg')
 
   const todayAtMidnight = useMemo(() => {
     const todayDateString = formatDateToStringDate(new Date())
@@ -236,6 +238,9 @@ export const PayrollListPresentation = ({
           onRunPayroll({ payrollUuid, payPeriod })
         }}
         title={t('runPayrollTitle')}
+        aria-label={t('runPayrollLabel', {
+          payPeriod: formatPayPeriod(payPeriod?.startDate, payPeriod?.endDate).fullPeriod,
+        })}
         variant="secondary"
       >
         {t('runPayrollTitle')}
@@ -264,6 +269,11 @@ export const PayrollListPresentation = ({
             />
           </div>
         )}
+        {showDeleteTimedOutAlert && (
+          <div className={styles.alertContainer}>
+            <Alert status="info" label={t('deleteTimedOutAlert')} />
+          </div>
+        )}
         <Flex justifyContent="space-between" alignItems="center">
           <Heading as="h2">{t('title')}</Heading>
           <DateRangeFilter
@@ -285,7 +295,7 @@ export const PayrollListPresentation = ({
         </Flex>
 
         <DataView
-          breakAt="large"
+          breakAt="lg"
           pagination={pagination}
           isFetching={pagination?.isFetching}
           emptyState={() =>

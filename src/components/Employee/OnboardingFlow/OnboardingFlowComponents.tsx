@@ -30,7 +30,6 @@ export function OnboardingExecutionFlowContextual() {
     onboardingStatus,
     defaultValues,
     isAdmin,
-    isSelfOnboardingEnabled,
     withEmployeeI9,
   } = useFlow<OnboardingContextInterface>()
 
@@ -42,7 +41,6 @@ export function OnboardingExecutionFlowContextual() {
       initialOnboardingStatus={onboardingStatus}
       defaultValues={defaultValues}
       isAdmin={isAdmin}
-      isSelfOnboardingEnabled={isSelfOnboardingEnabled}
       withEmployeeI9={withEmployeeI9}
     />
   )

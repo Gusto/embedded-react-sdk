@@ -33,8 +33,6 @@ export interface OnboardingExecutionFlowProps {
   defaultValues?: OnboardingDefaultValues
   /** When true, the flow renders in the admin context. When false, it is configured for employee self-onboarding. Defaults to `true`. */
   isAdmin?: boolean
-  /** When true, presents the self-onboarding toggle on the profile step. Defaults to `true`. */
-  isSelfOnboardingEnabled?: boolean
   /** When true, enables the Employee Documents step in the flow, allowing the admin to configure I-9 document requirements. Defaults to `false`. */
   withEmployeeI9?: boolean
 }
@@ -90,7 +88,6 @@ export function OnboardingExecutionFlow({
   initialOnboardingStatus,
   defaultValues,
   isAdmin = true,
-  isSelfOnboardingEnabled = true,
   withEmployeeI9 = false,
 }: OnboardingExecutionFlowProps) {
   const machine = useMemo(
@@ -106,7 +103,6 @@ export function OnboardingExecutionFlow({
           onboardingStatus: initialOnboardingStatus,
           defaultValues,
           isAdmin,
-          isSelfOnboardingEnabled,
           withEmployeeI9,
         }),
       ),
@@ -117,7 +113,6 @@ export function OnboardingExecutionFlow({
       initialOnboardingStatus,
       defaultValues,
       isAdmin,
-      isSelfOnboardingEnabled,
       withEmployeeI9,
     ],
   )

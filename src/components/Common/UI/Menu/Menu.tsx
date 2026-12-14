@@ -1,8 +1,8 @@
 import { Menu as AriaMenu, MenuItem as AriaMenuItem, Popover } from 'react-aria-components'
+import { OverlayPortalProvider } from '../hooks/OverlayPortalProvider'
 import styles from './Menu.module.scss'
 import { type MenuProps, MenuDefaults } from './MenuTypes'
 import { applyMissingDefaults } from '@/helpers/applyMissingDefaults'
-import { useTheme } from '@/contexts/ThemeProvider'
 
 /**
  * Popover menu anchored to a trigger element, with a configurable list of actions.
@@ -23,8 +23,6 @@ export function Menu(rawProps: MenuProps) {
     'aria-label': ariaLabel,
     ...otherProps
   } = resolvedProps
-  const { container } = useTheme()
-
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {
       onClose?.()
@@ -32,33 +30,34 @@ export function Menu(rawProps: MenuProps) {
   }
 
   return (
-    <Popover
-      UNSTABLE_portalContainer={portalContainer ?? container.current ?? undefined}
-      onOpenChange={handleOpenChange}
-      isOpen={isOpen}
-      triggerRef={triggerRef}
-      placement={placement}
-      offset={8}
-      shouldUpdatePosition={true}
-      aria-label={ariaLabel}
-    >
-      <AriaMenu onClose={onClose} aria-label={ariaLabel} className={styles.root} {...otherProps}>
-        {items?.map(({ onClick, isDisabled, href, icon, label, ...itemProps }, index) => (
-          <AriaMenuItem
-            key={index}
-            onAction={() => {
-              onClick()
-            }}
-            isDisabled={isDisabled}
-            href={href}
-            className={styles.menuItem}
-            {...itemProps}
-          >
-            {icon && <div className={styles.menuIcon}>{icon}</div>}
-            {label}
-          </AriaMenuItem>
-        ))}
-      </AriaMenu>
-    </Popover>
+    <OverlayPortalProvider portalContainer={portalContainer}>
+      <Popover
+        onOpenChange={handleOpenChange}
+        isOpen={isOpen}
+        triggerRef={triggerRef}
+        placement={placement}
+        offset={8}
+        shouldUpdatePosition={true}
+        aria-label={ariaLabel}
+      >
+        <AriaMenu onClose={onClose} aria-label={ariaLabel} className={styles.root} {...otherProps}>
+          {items?.map(({ onClick, isDisabled, href, icon, label, ...itemProps }, index) => (
+            <AriaMenuItem
+              key={index}
+              onAction={() => {
+                onClick()
+              }}
+              isDisabled={isDisabled}
+              href={href}
+              className={styles.menuItem}
+              {...itemProps}
+            >
+              {icon && <div className={styles.menuIcon}>{icon}</div>}
+              {label}
+            </AriaMenuItem>
+          ))}
+        </AriaMenu>
+      </Popover>
+    </OverlayPortalProvider>
   )
 }

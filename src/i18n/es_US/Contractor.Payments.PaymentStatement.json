@@ -12,6 +12,7 @@
     "detailsLabel": "Detalles del recibo",
     "disclaimer": "Este recibo confirma que los fondos se han transferido electrónicamente a la cuenta bancaria del destinatario. Los servicios de transmisión de dinero son proporcionados por Gusto, Inc. de conformidad con sus <licensesLink>licencias<\/licensesLink>.",
     "from": "De",
+    "receiptId": "ID del recibo",
     "to": "A",
     "totalLabel": "Total"
   },

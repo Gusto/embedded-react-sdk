@@ -19,7 +19,7 @@
   "hourTypeColumn": "Tipo de hora",
   "overtimeExcludedEarningsGroupLabel": "No se considera en el cálculo de horas extra",
   "overtimeIncludedEarningsGroupLabel": "Incluido en el cálculo del multiplicador de horas extra",
-  "overtimeMultiplierEarningsAlert": "Los ingresos ingresados aquí se incluyen en el multiplicador de horas extra utilizado para calcular el pago total de {{employeeName}}.",
+  "overtimeMultiplierEarningsAlertDescription": "A continuación, solo se deben ingresar ganancias adicionales atribuibles a este período de pago. Estos importes se incluirán en los cálculos de la prima por horas extra de esta nómina. Las ganancias de los empleados atribuibles a cualquier período distinto de este período de pago (como una bonificación trimestral o anual) deben ingresarse como una nómina independiente fuera de ciclo, especificando las fechas correspondientes.",
   "overtimeWorkweekAlert": "Al agregar horas extra, debe registrar las horas y los ingresos por semana laboral para que el pago de {{employeeName}} se calcule correctamente.",
   "pageTitle": "Editar nómina para {{employeeName}}",
   "paymentMethodDescription": "Cambiar el método de pago predeterminado solo se aplicará a esta nómina.",
@@ -47,6 +47,8 @@
   "timeOffTitle": "Tiempo libre",
   "timeOffTitleDismissal": "Horas de tiempo libre usadas en este período de pago",
   "validations": {
+    "maxHours": "Las horas deben ser menores o iguales a 99,999",
+    "maxReimbursementAmount": "El importe debe ser menor o igual que 1,000,000",
     "negativeAmount": "El monto no puede ser negativo",
     "reimbursementAmount": "El monto debe ser mayor que cero",
     "requiredWorkweek": "Ingrese un monto para cada semana laboral"

@@ -3,7 +3,7 @@ import { exec } from 'child_process'
 import { join } from 'path'
 
 const WATCH_DIR = './src/i18n'
-const COMMAND = 'npm run i18n:generate'
+const COMMAND = 'npm run derive:i18n'
 
 console.log(`Watching for changes in ${WATCH_DIR}...`)
 

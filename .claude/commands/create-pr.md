@@ -11,7 +11,7 @@ This command prepares and creates a pull request using the repo template and con
 - Fill relevant template sections with accurate details only; do not invent missing facts
 - Follow template guidance for optional sections:
   - `## Demo`: include screenshots/recordings for UI work; otherwise delete the section
-  - `## Related`: include Jira/Figma/related PR links when available
+  - `## Related`: include SDK ticket/related PR links when available
 - In `## Testing`, include manual validation steps, exact commands run, and short results
 - Propose a conventional-commit PR title using the semver mapping below:
 

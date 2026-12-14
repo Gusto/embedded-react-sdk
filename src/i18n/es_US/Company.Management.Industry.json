@@ -1,0 +1,11 @@
+{
+  "card": {
+    "editAriaLabel": "Editar industria",
+    "emptyState": {
+      "description": "Elige la industria que mejor represente la actividad comercial principal de esta empresa.",
+      "title": "No se seleccionó ninguna industria"
+    },
+    "listEmptyPlaceholder": "Sin valor",
+    "naicsCode": "Código NAICS"
+  }
+}

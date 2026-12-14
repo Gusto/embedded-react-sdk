@@ -69,25 +69,25 @@ const fieldValidators = {
   firstName: z
     .string()
     .trim()
-    .min(1, { message: ContractorDetailsErrorCodes.REQUIRED })
-    .regex(NAME_REGEX, { message: ContractorDetailsErrorCodes.INVALID_NAME }),
+    .min(1, { error: ContractorDetailsErrorCodes.REQUIRED })
+    .regex(NAME_REGEX, { error: ContractorDetailsErrorCodes.INVALID_NAME }),
   lastName: z
     .string()
     .trim()
-    .min(1, { message: ContractorDetailsErrorCodes.REQUIRED })
-    .regex(NAME_REGEX, { message: ContractorDetailsErrorCodes.INVALID_NAME }),
+    .min(1, { error: ContractorDetailsErrorCodes.REQUIRED })
+    .regex(NAME_REGEX, { error: ContractorDetailsErrorCodes.INVALID_NAME }),
   middleInitial: z.string(),
   businessName: z.string(),
   workState: z.string(),
   ssn: z
     .string({ error: () => ContractorDetailsErrorCodes.REQUIRED })
     .refine((v: string) => SSN_REGEX.test(v.replace(/\D/g, '')), {
-      message: ContractorDetailsErrorCodes.INVALID_SSN,
+      error: ContractorDetailsErrorCodes.INVALID_SSN,
     }),
   ein: z
     .string({ error: () => ContractorDetailsErrorCodes.REQUIRED })
     .refine((v: string) => EIN_REGEX.test(normalizeEin(v)), {
-      message: ContractorDetailsErrorCodes.INVALID_EIN,
+      error: ContractorDetailsErrorCodes.INVALID_EIN,
     }),
 }
 

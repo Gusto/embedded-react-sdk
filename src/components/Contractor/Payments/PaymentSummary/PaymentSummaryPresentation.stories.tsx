@@ -1,4 +1,5 @@
 import { fn } from 'storybook/test'
+import type { CompanyBankAccount } from '@gusto/embedded-api/models/components/companybankaccount'
 import type { ContractorPaymentGroup } from '@gusto/embedded-api/models/components/contractorpaymentgroup'
 import type { Contractor } from '@gusto/embedded-api/models/components/contractor'
 import { PaymentSummaryPresentation } from './PaymentSummaryPresentation'
@@ -87,11 +88,18 @@ const mockContractorPaymentGroup: ContractorPaymentGroup = {
   ],
 }
 
-const mockBankAccount = {
+const mockBankAccount: CompanyBankAccount = {
+  companyUuid: 'company-123',
+  accountType: 'Checking',
+  name: 'Employer Funding Account',
+  verificationStatus: 'verified',
+  reverseWireEnabled: false,
+  fundingMethodUuid: 'funding-method-1',
+  default: true,
   uuid: 'bank-1',
   hiddenAccountNumber: '****1234',
   routingNumber: '121000358',
-  verificationType: 'bank_deposits' as const,
+  verificationType: 'bank_deposits',
 }
 
 const defaultProps = {

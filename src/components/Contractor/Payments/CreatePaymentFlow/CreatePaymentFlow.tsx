@@ -32,14 +32,19 @@ export interface CreatePaymentInternalFlowProps extends CreatePaymentFlowProps {
  * @remarks
  * This is the inner flow that powers the create-payment spoke of `ContractorManagement.PaymentFlow`.
  * Render it directly when you have built your own payments landing page and want to hand the user
- * off to the standard create-payment experience without re-implementing it. The flow ships with
- * breadcrumb navigation and handles Fast ACH blockers and wire transfer requirements inline.
+ * off to the standard create-payment experience without re-implementing it. The flow renders a
+ * breadcrumb trail between its screens, and handles Fast ACH blockers and wire transfer requirements inline.
  *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
+ * | `contractor/payments/edit` | Fired when the edit modal is opened for a contractor | — |
+ * | `contractor/payments/update` | Fired when a contractor's payment values are updated locally | The updated form values (hours, wage, bonus, reimbursement, payment method, etc.) |
+ * | `contractor/payments/preview` | Fired when the preview API call succeeds | The contractor payment group preview response |
+ * | `contractor/payments/backToEdit` | Fired when the user returns from preview to continue editing | — |
  * | `contractor/payments/created` | Fired when a payment group is successfully created | The created `ContractorPaymentGroup` |
- * | `contractor/payments/exit` | Fired when the user completes the payment flow | `{ uuid?: string \| null }` |
+ * | `contractor/payments/rfi/respond` | Fired when the user clicks to respond to a payment blocker | — |
+ * | `contractor/payments/exit` | Fired when the user completes the payment flow | — |
  * | `payroll/wire/form/done` | Fired when wire transfer details are submitted | `{ wireInRequest: WireInRequest, confirmationAlert: { title: string, content?: string } }` |
  * | `breadcrumb/navigate` | Fired when the user clicks a breadcrumb to navigate back | `{ key: string, onNavigate: (ctx) => ctx }` |
  *
@@ -49,17 +54,23 @@ export interface CreatePaymentInternalFlowProps extends CreatePaymentFlowProps {
  *
  * @param props - See {@link CreatePaymentFlowProps}.
  * @returns The composed create-payment flow.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
  * import { ContractorManagement } from '@gusto/embedded-react-sdk'
  *
  * function MyApp() {
+ *   const navigate = useNavigate()
+ *
  *   return (
  *     <ContractorManagement.CreatePaymentFlow
  *       companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
- *       onEvent={() => {}}
+ *       onEvent={eventType => {
+ *         if (eventType === 'contractor/payments/exit') {
+ *           navigate('/contractor-payments')
+ *         }
+ *       }}
  *     />
  *   )
  * }

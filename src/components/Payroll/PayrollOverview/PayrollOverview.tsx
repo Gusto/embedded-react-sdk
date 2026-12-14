@@ -32,6 +32,7 @@ import { PayrollOverviewPresentation } from './PayrollOverviewPresentation'
 import { PayrollOverviewStatus } from './PayrollOverviewTypes'
 import styles from './PayrollOverview.module.scss'
 import { useSubmissionPoll, type PayrollShow } from './useSubmissionPoll'
+import { selectPayrollFundingBankAccount } from '@/helpers/companyBankAccounts'
 import { useCompanyPaymentSpeed } from '@/hooks/useCompanyPaymentSpeed'
 import {
   componentEvents,
@@ -136,6 +137,10 @@ const findWireInRequestUuid = (
  * passed deadline (`debit_date`) is not recalculated automatically, because recalculating moves
  * the debit and pay dates; it renders as an error instead.
  *
+ * The debit account matches the payroll's selected funding method when present.
+ * With no selection it uses the company default, then the first available account.
+ * An explicit selection with no matching account leaves the debit-account cell blank.
+ *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -203,14 +208,7 @@ const Root = ({
     () => ({
       companyId,
       payrollId,
-      include: [
-        'taxes',
-        'benefits',
-        'deductions',
-        'totals',
-        'payroll_taxes',
-        'payroll_status_meta',
-      ],
+      include: ['taxes', 'benefits', 'deductions', 'payroll_taxes', 'payroll_status_meta'],
       page: currentPage,
       per: itemsPerPage,
       sortBy: 'last_name',
@@ -433,7 +431,10 @@ const Root = ({
   const { data: bankAccountData } = useBankAccountsGetSuspense({
     companyId,
   })
-  const bankAccount = bankAccountData.companyBankAccounts?.[0]
+  const bankAccount = selectPayrollFundingBankAccount(
+    bankAccountData.companyBankAccounts,
+    payrollData?.selectedFundingMethodUuid,
+  )
 
   const { paymentSpeed } = useCompanyPaymentSpeed(companyId)
 
@@ -499,7 +500,7 @@ const Root = ({
     payrollData.payrollTaxes?.reduce(
       (acc, tax) => {
         if (!tax.name) return acc
-        const amount = tax.amount ?? 0
+        const amount = Number(tax.amount ?? 0)
         acc[tax.name] = {
           employee: (acc[tax.name]?.employee ?? 0) + (tax.employer ? 0 : amount),
           employer: (acc[tax.name]?.employer ?? 0) + (tax.employer ? amount : 0),

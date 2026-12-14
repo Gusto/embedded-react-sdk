@@ -108,7 +108,7 @@ describe('InformationRequestList', () => {
 
     await screen.findByText('Company Onboarding')
 
-    const respondButtons = screen.getAllByRole('button', { name: 'Respond' })
+    const respondButtons = screen.getAllByRole('button', { name: /^Respond/ })
     expect(respondButtons).toHaveLength(2)
   })
 
@@ -117,7 +117,7 @@ describe('InformationRequestList', () => {
 
     await screen.findByText('Company Onboarding')
 
-    const respondButton = screen.getAllByRole('button', { name: 'Respond' })[0] as HTMLElement
+    const respondButton = screen.getAllByRole('button', { name: /^Respond/ })[0] as HTMLElement
     await user.click(respondButton)
 
     expect(onEvent).toHaveBeenCalledWith(informationRequestEvents.INFORMATION_REQUEST_RESPOND, {

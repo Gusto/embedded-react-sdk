@@ -37,6 +37,7 @@ export function TextInput(rawProps: TextInputProps) {
     min,
     max,
     maxLength,
+    autoComplete,
     'aria-describedby': ariaDescribedByFromProps,
     'aria-labelledby': ariaLabelledBy,
     ...otherProps
@@ -84,6 +85,7 @@ export function TextInput(rawProps: TextInputProps) {
         min={min}
         max={max}
         maxLength={maxLength}
+        autoComplete={autoComplete}
       />
     </FieldLayout>
   )

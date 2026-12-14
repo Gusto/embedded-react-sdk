@@ -67,7 +67,6 @@ export const employeeEvents = {
   EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: 'employee/management/stateTaxes/editRequested',
   EMPLOYEE_MANAGEMENT_STATE_TAXES_EDIT_CANCELLED: 'employee/management/stateTaxes/editCancelled',
   EMPLOYEE_MANAGEMENT_STATE_TAXES_UPDATED: 'employee/management/stateTaxes/updated',
-  EMPLOYEE_MANAGEMENT_STATE_TAXES_ALERT_DISMISSED: 'employee/management/stateTaxes/alertDismissed',
   EMPLOYEE_SPLIT_PAYCHECK: 'employee/bankAccount/split',
   EMPLOYEE_JOB_CREATED: 'employee/job/created',
   EMPLOYEE_JOB_UPDATED: 'employee/job/updated',
@@ -89,7 +88,6 @@ export const employeeEvents = {
   EMPLOYEE_MANAGEMENT_PROFILE_EDIT_REQUESTED: 'employee/management/profile/editRequested',
   EMPLOYEE_MANAGEMENT_PROFILE_UPDATED: 'employee/management/profile/updated',
   EMPLOYEE_MANAGEMENT_PROFILE_EDIT_CANCELLED: 'employee/management/profile/editCancelled',
-  EMPLOYEE_MANAGEMENT_PROFILE_ALERT_DISMISSED: 'employee/management/profile/alertDismissed',
   EMPLOYEE_MANAGEMENT_WORK_ADDRESS_EDIT_REQUESTED: 'employee/management/workAddress/editRequested',
   EMPLOYEE_MANAGEMENT_WORK_ADDRESS_CREATED: 'employee/management/workAddress/created',
   EMPLOYEE_MANAGEMENT_WORK_ADDRESS_UPDATED: 'employee/management/workAddress/updated',
@@ -109,8 +107,6 @@ export const employeeEvents = {
     'employee/management/paymentMethod/splitForm/submitted',
   EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_SPLIT_FORM_CANCELLED:
     'employee/management/paymentMethod/splitForm/cancelled',
-  EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_ALERT_DISMISSED:
-    'employee/management/paymentMethod/alertDismissed',
   EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOAD_REQUESTED:
     'employee/management/paystubs/card/downloadRequested',
   EMPLOYEE_MANAGEMENT_PAYSTUBS_CARD_DOWNLOADED: 'employee/management/paystubs/card/downloaded',
@@ -125,15 +121,12 @@ export const employeeEvents = {
     'employee/management/deductions/editForm/updated',
   EMPLOYEE_MANAGEMENT_DEDUCTIONS_EDIT_FORM_CANCELLED:
     'employee/management/deductions/editForm/cancelled',
-  EMPLOYEE_MANAGEMENT_DEDUCTIONS_ALERT_DISMISSED: 'employee/management/deductions/alertDismissed',
   EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_CARD_EDIT_REQUESTED:
     'employee/management/federalTaxes/card/editRequested',
   EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_SUBMITTED:
     'employee/management/federalTaxes/editForm/submitted',
   EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_EDIT_FORM_CANCELLED:
     'employee/management/federalTaxes/editForm/cancelled',
-  EMPLOYEE_MANAGEMENT_FEDERAL_TAXES_ALERT_DISMISSED:
-    'employee/management/federalTaxes/alertDismissed',
   EMPLOYEE_MANAGEMENT_DOCUMENTS_CARD_VIEW_REQUESTED:
     'employee/management/documents/card/viewRequested',
   EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_EDIT_REQUESTED:
@@ -162,8 +155,6 @@ export const employeeEvents = {
     'employee/management/compensation/addAnotherJobForm/submitted',
   EMPLOYEE_MANAGEMENT_COMPENSATION_ADD_ANOTHER_JOB_FORM_CANCELLED:
     'employee/management/compensation/addAnotherJobForm/cancelled',
-  EMPLOYEE_MANAGEMENT_COMPENSATION_ALERT_DISMISSED:
-    'employee/management/compensation/alertDismissed',
 } as const
 
 /**
@@ -214,40 +205,23 @@ export const companyEvents = {
   COMPANY_OVERVIEW_CONTINUE: 'company/overview/continue',
   COMPANY_MANAGEMENT_INDUSTRY_EDIT_REQUESTED: 'company/management/industry/editRequested',
   COMPANY_MANAGEMENT_INDUSTRY_UPDATED: 'company/management/industry/updated',
-  COMPANY_MANAGEMENT_INDUSTRY_EDIT_CANCELLED: 'company/management/industry/editCancelled',
-  COMPANY_MANAGEMENT_INDUSTRY_ALERT_DISMISSED: 'company/management/industry/alertDismissed',
   COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED: 'company/management/locations/editRequested',
   COMPANY_MANAGEMENT_LOCATIONS_UPDATED: 'company/management/locations/updated',
-  COMPANY_MANAGEMENT_LOCATIONS_EDIT_CANCELLED: 'company/management/locations/editCancelled',
-  COMPANY_MANAGEMENT_LOCATIONS_ALERT_DISMISSED: 'company/management/locations/alertDismissed',
   COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED: 'company/management/federalTaxes/editRequested',
   COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED: 'company/management/federalTaxes/updated',
-  COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_CANCELLED: 'company/management/federalTaxes/editCancelled',
-  COMPANY_MANAGEMENT_FEDERAL_TAXES_ALERT_DISMISSED:
-    'company/management/federalTaxes/alertDismissed',
   COMPANY_DASHBOARD_TAB_CHANGE: 'company/dashboard/tabChange',
   COMPANY_DASHBOARD_ALERT_DISMISSED: 'company/dashboard/alertDismissed',
   COMPANY_DASHBOARD_BACK: 'company/dashboard/back',
   COMPANY_MANAGEMENT_BANK_ACCOUNT_EDIT_REQUESTED: 'company/management/bankAccount/editRequested',
   COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED: 'company/management/bankAccount/updated',
-  COMPANY_MANAGEMENT_BANK_ACCOUNT_EDIT_CANCELLED: 'company/management/bankAccount/editCancelled',
-  COMPANY_MANAGEMENT_BANK_ACCOUNT_ALERT_DISMISSED: 'company/management/bankAccount/alertDismissed',
   COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED: 'company/management/paySchedule/editRequested',
-  COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_CANCELLED: 'company/management/paySchedule/editCancelled',
   COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: 'company/management/stateTaxes/editRequested',
   COMPANY_MANAGEMENT_STATE_TAXES_UPDATED: 'company/management/stateTaxes/updated',
-  COMPANY_MANAGEMENT_STATE_TAXES_EDIT_CANCELLED: 'company/management/stateTaxes/editCancelled',
-  COMPANY_MANAGEMENT_STATE_TAXES_ALERT_DISMISSED: 'company/management/stateTaxes/alertDismissed',
   COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED: 'company/management/taxPayments/editRequested',
   COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED: 'company/management/signatory/editRequested',
   COMPANY_MANAGEMENT_SIGNATORY_UPDATED: 'company/management/signatory/updated',
-  COMPANY_MANAGEMENT_SIGNATORY_EDIT_CANCELLED: 'company/management/signatory/editCancelled',
-  COMPANY_MANAGEMENT_SIGNATORY_ALERT_DISMISSED: 'company/management/signatory/alertDismissed',
   COMPANY_MANAGEMENT_COMPANY_FORMS_EDIT_REQUESTED: 'company/management/companyForms/editRequested',
   COMPANY_MANAGEMENT_COMPANY_FORMS_UPDATED: 'company/management/companyForms/updated',
-  COMPANY_MANAGEMENT_COMPANY_FORMS_EDIT_CANCELLED: 'company/management/companyForms/editCancelled',
-  COMPANY_MANAGEMENT_COMPANY_FORMS_ALERT_DISMISSED:
-    'company/management/companyForms/alertDismissed',
 } as const
 
 /**
@@ -422,7 +396,6 @@ export const payScheduleEvents = {
   PAY_SCHEDULE_AUTO_PILOT_DISABLED: 'paySchedule/management/autoPilotDisabled',
   PAY_SCHEDULE_AUTO_PILOT_DISMISSED: 'paySchedule/management/autoPilotDismissed',
   PAY_SCHEDULE_ASSIGNMENT_TYPE_SELECTED: 'paySchedule/management/assignment/typeSelected',
-  PAY_SCHEDULE_ASSIGNMENT_SCHEDULE_SELECTED: 'paySchedule/management/assignment/scheduleSelected',
   PAY_SCHEDULE_ASSIGNMENT_BACK: 'paySchedule/management/assignment/back',
   PAY_SCHEDULE_ASSIGNMENT_CANCEL: 'paySchedule/management/assignment/cancel',
   PAY_SCHEDULE_ASSIGNED: 'paySchedule/management/assignment/assigned',
@@ -927,9 +900,9 @@ export const PAY_PERIODS = {
 /** @internal */
 export const BREAKPOINTS = {
   BASE: 'base',
-  SMALL: 'small',
-  MEDIUM: 'medium',
-  LARGE: 'large',
+  SMALL: 'sm',
+  MEDIUM: 'md',
+  LARGE: 'lg',
 } as const
 
 /** @internal */

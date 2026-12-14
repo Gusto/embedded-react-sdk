@@ -91,6 +91,9 @@
       "help": "Completa todos los pasos de incorporación requeridos.",
       "title": "Incorporación incompleta"
     },
+    "partner_tos_not_accepted": {
+      "title": "Se requieren los Términos de servicio"
+    },
     "pay_schedule_setup_not_complete": {
       "description": "Algunos empleados aún no tienen un calendario de pago configurado.",
       "help": "Asigna a todos los empleados a un calendario de pago.",
@@ -133,6 +136,7 @@
   "defaultBlockerHelp": "Comunícate con el soporte, por favor.",
   "estimatedTime": "Tiempo estimado",
   "exitFlowCta": "Salir",
+  "genericBlockerTitle": "Bloqueador de nómina",
   "multipleIssuesTitle": "{{count}} problemas te impiden procesar la nómina",
   "noBlockersMessage": "No hay bloqueadores de nómina en este momento.",
   "viewAllBlockers": "Ver todos los bloqueadores",

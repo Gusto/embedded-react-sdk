@@ -143,6 +143,7 @@ function Root({ companyId, dictionary, onEvent, className }: InformationRequestL
       return (
         <Button
           variant="secondary"
+          aria-label={t('cta.respondLabel', { type: getTypeLabel(request.type) })}
           onClick={() => {
             onEvent(informationRequestEvents.INFORMATION_REQUEST_RESPOND, {
               requestId: request.uuid,

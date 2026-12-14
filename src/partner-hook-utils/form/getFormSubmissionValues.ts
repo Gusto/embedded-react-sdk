@@ -1,5 +1,5 @@
 import type { FieldValues, UseFormReturn } from 'react-hook-form'
-import type { ZodTypeAny } from 'zod'
+import type { ZodType } from 'zod'
 
 /**
  * Creates a typed getter that returns the current form values parsed through
@@ -27,7 +27,7 @@ import type { ZodTypeAny } from 'zod'
  */
 export function createGetFormSubmissionValues<TFormData extends FieldValues, TFormOutputs>(
   formMethods: UseFormReturn<TFormData, unknown, TFormOutputs>,
-  schema: ZodTypeAny,
+  schema: ZodType,
 ): () => TFormOutputs | undefined {
   return () => {
     const result = schema.safeParse(formMethods.getValues())

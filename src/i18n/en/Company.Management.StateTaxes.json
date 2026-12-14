@@ -22,11 +22,5 @@
   "manage": {
     "title": "State taxes",
     "description": "Review each state's tax setup and schedule upcoming tax rate changes."
-  },
-  "header": {
-    "backCta": "Back to state taxes"
-  },
-  "alerts": {
-    "stateTaxesUpdated": "State tax settings updated."
   }
 }

@@ -1,6 +1,5 @@
 {
   "checkAmount": "Monto del cheque",
-  "downloadCta": "Descargar recibo de pago",
   "downloadError": "No se puede descargar el recibo de pago",
   "downloadLoadingMessage": "Generando recibo de pago…",
   "emptyState": {

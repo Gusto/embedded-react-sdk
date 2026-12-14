@@ -9,7 +9,6 @@
     "docs/reference/**",
     "docs/guides/endpoint-reference.md",
     "docs/guides/endpoint-inventory.json",
-    "docs/test-fests/**",
     "typedoc/typedoc-custom/**",
     "CHANGELOG.md"
   ],
