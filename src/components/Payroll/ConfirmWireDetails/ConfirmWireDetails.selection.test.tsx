@@ -9,6 +9,7 @@ import { handleGetWireInRequests, createWireInRequest } from '@/test/mocks/apis/
 import { handleGetPayrolls } from '@/test/mocks/apis/payrolls'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import { API_BASE_URL } from '@/test/constants'
+import { createSdkQueryClient } from '@/contexts/ApiProvider/createSdkQueryClient'
 
 const olderRequest = createWireInRequest({
   uuid: 'wire-older',
@@ -100,6 +101,62 @@ describe('ConfirmWireDetails request selection', () => {
     await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
 
     expect(await screen.findByText('TRACK-OLDER')).toBeInTheDocument()
+  })
+
+  it('without wireInId, shows instructions for a request that is still waiting after the list refreshes', async () => {
+    const user = userEvent.setup()
+    const queryClient = createSdkQueryClient()
+    let currentList = newestFirst
+    server.use(handleGetWireInRequests(() => HttpResponse.json(currentList)))
+
+    render(
+      <GustoTestProvider queryClient={queryClient}>
+        <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    await screen.findByRole('button', { name: 'Start your wire transfer' })
+
+    currentList = [olderRequest]
+    await queryClient.invalidateQueries()
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+
+    const dialog = await screen.findByRole('dialog')
+    expect(await within(dialog).findByText('TRACK-OLDER')).toBeInTheDocument()
+  })
+
+  it('without wireInId, confirms the request picked in the dropdown', async () => {
+    const user = userEvent.setup()
+    let requestedWireInId: string | readonly string[] | undefined
+    server.use(
+      handleGetWireInRequests(() => HttpResponse.json(newestFirst)),
+      handleGetWireInRequest(({ params }) => {
+        requestedWireInId = params.wire_in_request_uuid
+        return HttpResponse.json(olderRequest)
+      }),
+    )
+
+    render(
+      <GustoTestProvider>
+        <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+    const dialog = await screen.findByRole('dialog')
+    await user.click(
+      await within(dialog).findByRole('button', { name: /Wire transfer for payroll/ }),
+    )
+    await user.click(await screen.findByRole('option', { name: 'Payroll for $1,000.00' }))
+
+    expect(await within(dialog).findByText('TRACK-OLDER')).toBeInTheDocument()
+
+    await user.click(within(dialog).getByRole('button', { name: "I've made a wire transfer" }))
+
+    await waitFor(() => {
+      expect(requestedWireInId).toBe('wire-older')
+    })
   })
 
   describe('when a payroll request has no matching payroll in the processed list', () => {

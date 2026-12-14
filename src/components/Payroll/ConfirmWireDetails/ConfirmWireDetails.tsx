@@ -69,14 +69,6 @@ function Root({ companyId, wireInId, onEvent, LoaderComponent }: ConfirmWireDeta
     r => r.status === 'awaiting_funds',
   )
 
-  const selectedWireInId = useMemo(() => {
-    if (wireInId) {
-      return wireInId
-    }
-
-    return activeWireInRequests[0]?.uuid
-  }, [wireInId, activeWireInRequests[0]?.uuid])
-
   const confirmWireDetailsMachineInstance = useMemo(
     () =>
       createMachine(
@@ -86,7 +78,6 @@ function Root({ companyId, wireInId, onEvent, LoaderComponent }: ConfirmWireDeta
           component: null,
           companyId,
           wireInId,
-          selectedWireInId,
           onEvent: handleEvent,
           modalContainerRef,
         }),
@@ -121,16 +112,22 @@ function Root({ companyId, wireInId, onEvent, LoaderComponent }: ConfirmWireDeta
     setIsModalOpen(false)
   }
 
+  const pickedWireInId = current.context.selectedWireInId
+  const pickedRequestIsStillWaiting = activeWireInRequests.some(r => r.uuid === pickedWireInId)
+  const selectedWireInId =
+    wireInId ?? (pickedRequestIsStillWaiting ? pickedWireInId : activeWireInRequests[0]?.uuid)
+
+  const flowContext: ConfirmWireDetailsContextInterface = {
+    ...current.context,
+    selectedWireInId,
+    onEvent: handleEvent,
+  }
+
   const CurrentComponent = current.context.component
   const Footer = CurrentComponent?.Footer || undefined
 
   return (
-    <FlowContext.Provider
-      value={{
-        ...current.context,
-        onEvent: handleEvent,
-      }}
-    >
+    <FlowContext.Provider value={flowContext}>
       <ConfirmWireDetailsBanner
         companyId={companyId}
         wireInId={wireInId}
