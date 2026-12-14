@@ -77,6 +77,9 @@ const defaultProps = {
   onEvent: vi.fn(),
 }
 
+// Wed Dec 2 2026: the Dec 15 2026 payment date these tests submit clears the 2 business day ACH lead time.
+const EARLY_DECEMBER_TODAY = new Date('2026-12-02T12:00:00-08:00')
+
 function renderComponent(props = {}) {
   return renderWithProviders(<OffCycleCreation {...defaultProps} {...props} />)
 }
@@ -430,6 +433,10 @@ describe('OffCycleCreation', () => {
   })
 
   describe('employee selection', () => {
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
     it('sorts employee dropdown options alphabetically by last name, then first name', async () => {
       const user = userEvent.setup()
       renderComponent()
@@ -543,11 +550,13 @@ describe('OffCycleCreation', () => {
     it.each(['bonus', 'correction'])(
       'submits the weekly frequency for %s with all employees',
       async payrollType => {
+        vi.useFakeTimers({ shouldAdvanceTime: true })
+        vi.setSystemTime(EARLY_DECEMBER_TODAY)
         mockCreateOffCyclePayroll.mockResolvedValueOnce({
           payrollUnprocessed: { payrollUuid: 'new-payroll-uuid' },
         })
 
-        const user = userEvent.setup()
+        const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
         renderComponent({ payrollType })
 
         await waitFor(() => {
@@ -611,9 +620,12 @@ describe('OffCycleCreation', () => {
 
     beforeEach(() => {
       process.env.TZ = 'Asia/Kolkata'
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      vi.setSystemTime(EARLY_DECEMBER_TODAY)
     })
 
     afterEach(() => {
+      vi.useRealTimers()
       process.env.TZ = originalTz
     })
 
@@ -622,7 +634,7 @@ describe('OffCycleCreation', () => {
         payrollUnprocessed: { payrollUuid: 'new-payroll-uuid' },
       })
 
-      const user = userEvent.setup()
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
       renderComponent()
 
       await waitFor(() => {
