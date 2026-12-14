@@ -21,7 +21,7 @@ export const generateCreateSignatorySchema = (hasSsn?: boolean) =>
   z.object({
     firstName: nameValidation,
     lastName: nameValidation,
-    email: z.string().min(1).email(),
+    email: z.string().min(1).pipe(z.email()),
     title: z.string().min(1),
     phone: phoneValidation,
     ssn: createSSNValidation(hasSsn),

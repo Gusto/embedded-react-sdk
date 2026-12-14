@@ -77,4 +77,16 @@ describe('PreviewPresentation', () => {
       '$260.00',
     )
   })
+
+  it('formats the pay and debit dates in the summary table', async () => {
+    renderScreen()
+
+    const summaryTable = await screen.findByRole('grid', { name: 'Payment Summary' })
+    const summaryRows = await within(summaryTable).findAllByRole('row')
+    const summaryRow = summaryRows[1]
+    assertDefined(summaryRow)
+    expect(getCellByColumnHeader(summaryTable, summaryRow, 'Debit date')).toHaveTextContent(
+      'July 15, 2026',
+    )
+  })
 })

@@ -155,6 +155,7 @@ function ProfileEditFormRoot({
                     maskedValue={contractor.maskedEin ?? t('form.einMask')}
                     hint={t('form.onFileHint')}
                     changeLabel={t('form.changeCta')}
+                    changeAriaLabel={t('form.changeEinAriaLabel')}
                     onEdit={() => {
                       setIsEditingEin(true)
                       setValue('ein', '')
@@ -175,8 +176,14 @@ function ProfileEditFormRoot({
             ) : (
               <>
                 <Grid
-                  gap={{ base: 20, small: 8 }}
-                  gridTemplateColumns={{ base: '1fr', small: ['1fr', 200] }}
+                  gap={{
+                    base: 20,
+                    sm: 8,
+                  }}
+                  gridTemplateColumns={{
+                    base: '1fr',
+                    sm: ['1fr', 200],
+                  }}
                 >
                   {Fields.FirstName && (
                     <Fields.FirstName
@@ -208,6 +215,7 @@ function ProfileEditFormRoot({
                     maskedValue={t('form.ssnMask')}
                     hint={t('form.onFileHint')}
                     changeLabel={t('form.changeCta')}
+                    changeAriaLabel={t('form.changeSsnAriaLabel')}
                     onEdit={() => {
                       setIsEditingSsn(true)
                       setValue('ssn', '')
@@ -256,12 +264,14 @@ function LockedField({
   maskedValue,
   hint,
   changeLabel,
+  changeAriaLabel,
   onEdit,
 }: {
   label: string
   maskedValue: string
   hint: string
   changeLabel: string
+  changeAriaLabel: string
   onEdit: () => void
 }) {
   const Components = useComponentContext()
@@ -286,6 +296,7 @@ function LockedField({
           type="button"
           className={styles.lockedFieldButton}
           onClick={onEdit}
+          aria-label={changeAriaLabel}
         >
           {changeLabel}
         </Components.Button>

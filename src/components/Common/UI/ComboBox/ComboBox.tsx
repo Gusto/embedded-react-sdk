@@ -12,11 +12,11 @@ import {
 import { useTranslation } from 'react-i18next'
 import { useMemo } from 'react'
 import classNames from 'classnames'
+import { OverlayPortalProvider } from '../hooks/OverlayPortalProvider'
 import { useFieldIds } from '../hooks/useFieldIds'
 import styles from './ComboBox.module.scss'
 import type { ComboBoxProps } from './ComboBoxTypes'
 import { FieldLayout } from '@/components/Common/FieldLayout'
-import { useTheme } from '@/contexts/ThemeProvider'
 import AlertCircle from '@/assets/icons/alert-circle.svg?react'
 import CaretDown from '@/assets/icons/caret-down.svg?react'
 
@@ -54,67 +54,63 @@ export const ComboBox = ({
     errorMessage,
     description,
   })
-  const { container } = useTheme()
-
   const items = useMemo(() => {
     return options.map(option => ({ name: option.label, id: option.value }))
   }, [options])
 
   return (
-    <FieldLayout
-      label={label}
-      htmlFor={inputId}
-      errorMessage={errorMessage}
-      errorMessageId={errorMessageId}
-      descriptionId={descriptionId}
-      isRequired={isRequired}
-      description={description}
-      shouldVisuallyHideLabel={shouldVisuallyHideLabel}
-      className={classNames(styles.root, className)}
-      withErrorIcon={false}
-    >
-      <AriaComboBox
-        aria-label={label}
-        aria-describedby={ariaDescribedBy}
-        className={'react-aria-ComboBox-root'}
-        isDisabled={isDisabled}
-        isInvalid={isInvalid}
-        menuTrigger="focus"
-        allowsCustomValue={allowsCustomValue}
-        {...(allowsCustomValue
-          ? {
-              inputValue: value ?? '',
-              onInputChange: (inputVal: string) => onChange?.(inputVal),
-            }
-          : {
-              selectedKey: value ? (value as Key) : null,
-              onSelectionChange: (key: Key | null) => {
-                if (key) onChange?.(key.toString())
-              },
-            })}
-        id={inputId}
-        name={name}
+    <OverlayPortalProvider portalContainer={portalContainer}>
+      <FieldLayout
+        label={label}
+        htmlFor={inputId}
+        errorMessage={errorMessage}
+        errorMessageId={errorMessageId}
+        descriptionId={descriptionId}
+        isRequired={isRequired}
+        description={description}
+        shouldVisuallyHideLabel={shouldVisuallyHideLabel}
+        className={classNames(styles.root, className)}
+        withErrorIcon={false}
       >
-        <Input ref={inputRef} placeholder={placeholder} onBlur={onBlur} {...props} />
-        <Button>
-          <div aria-hidden="true" className={styles.icons}>
-            {isInvalid && <AlertCircle fontSize={16} />}
-            <CaretDown title={t('icons.selectArrow')} />
-          </div>
-        </Button>
-
-        <Popover
-          className={classNames(styles.popover, 'react-aria-Popover')}
-          UNSTABLE_portalContainer={portalContainer ?? container.current ?? undefined}
-          maxHeight={320}
+        <AriaComboBox
+          aria-label={label}
+          aria-describedby={ariaDescribedBy}
+          className={'react-aria-ComboBox-root'}
+          isDisabled={isDisabled}
+          isInvalid={isInvalid}
+          menuTrigger="focus"
+          allowsCustomValue={allowsCustomValue}
+          {...(allowsCustomValue
+            ? {
+                inputValue: value ?? '',
+                onInputChange: (inputVal: string) => onChange?.(inputVal),
+              }
+            : {
+                value: value ? (value as Key) : null,
+                onChange: (key: Key | null) => {
+                  if (key) onChange?.(key.toString())
+                },
+              })}
+          id={inputId}
+          name={name}
         >
-          <Virtualizer layout={ListLayout}>
-            <ListBox items={items}>
-              {item => <ListBoxItem key={item.id}>{item.name}</ListBoxItem>}
-            </ListBox>
-          </Virtualizer>
-        </Popover>
-      </AriaComboBox>
-    </FieldLayout>
+          <Input ref={inputRef} placeholder={placeholder} onBlur={onBlur} {...props} />
+          <Button>
+            <div aria-hidden="true" className={styles.icons}>
+              {isInvalid && <AlertCircle fontSize={16} />}
+              <CaretDown title={t('icons.selectArrow')} />
+            </div>
+          </Button>
+
+          <Popover className={classNames(styles.popover, 'react-aria-Popover')} maxHeight={320}>
+            <Virtualizer layout={ListLayout}>
+              <ListBox items={items}>
+                {item => <ListBoxItem key={item.id}>{item.name}</ListBoxItem>}
+              </ListBox>
+            </Virtualizer>
+          </Popover>
+        </AriaComboBox>
+      </FieldLayout>
+    </OverlayPortalProvider>
   )
 }

@@ -29,7 +29,7 @@ export function DocumentViewer({
     ref: containerRef,
   })
 
-  const isContainerWidthSmallOrGreater = matches.includes('small')
+  const isContainerWidthSmallOrGreater = matches.includes('sm')
 
   if (!url) return null
 

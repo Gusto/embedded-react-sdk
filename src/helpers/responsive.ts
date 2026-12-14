@@ -53,9 +53,11 @@ export function transformResponsiveValue(
 
   const transformedResponsiveValue: Record<string, string> = {}
 
-  Object.entries(responsiveValue).forEach(([key, value]) => {
-    transformedResponsiveValue[key] = transformValue(value)
-  })
+  Object.entries(responsiveValue).forEach(
+    ([key, value]: [string, CustomPropertyValue | CustomPropertyValue[]]) => {
+      transformedResponsiveValue[key] = transformValue(value)
+    },
+  )
 
   return transformedResponsiveValue
 }
@@ -91,13 +93,15 @@ export function createResponsiveCustomProperties(
   const responsiveValues = isResponsiveValue(value) ? value : { base: value }
   const properties: Record<string, string> = {}
 
-  Object.entries(responsiveValues).forEach(([key, customPropertyValue]) => {
-    const customPropertyValueResult = Array.isArray(customPropertyValue)
-      ? customPropertyValue.map(toRemIfNumeric).join(' ')
-      : toRemIfNumeric(customPropertyValue)
+  Object.entries(responsiveValues).forEach(
+    ([key, customPropertyValue]: [string, CustomPropertyValue | CustomPropertyValue[]]) => {
+      const customPropertyValueResult = Array.isArray(customPropertyValue)
+        ? customPropertyValue.map(toRemIfNumeric).join(' ')
+        : toRemIfNumeric(customPropertyValue)
 
-    properties[`--g-${property}-${key}`] = customPropertyValueResult
-  })
+      properties[`--g-${property}-${key}`] = customPropertyValueResult
+    },
+  )
 
   return properties
 }

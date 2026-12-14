@@ -125,7 +125,7 @@ function validateDayRanges(data: PayScheduleFormData, ctx: z.RefinementCtx) {
     (data.firstPayPeriodPayDay < 1 || data.firstPayPeriodPayDay > 31)
   ) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: 'custom',
       path: ['firstPayPeriodPayDay'],
       message:
         data.firstPayPeriodPayDay < 1
@@ -138,7 +138,7 @@ function validateDayRanges(data: PayScheduleFormData, ctx: z.RefinementCtx) {
     (data.secondPayPeriodPayDay < 1 || data.secondPayPeriodPayDay > 31)
   ) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: 'custom',
       path: ['secondPayPeriodPayDay'],
       message:
         data.secondPayPeriodPayDay < 1

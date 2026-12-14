@@ -29,22 +29,22 @@ Signing a company form requires knowing who is looking at the dashboard. Pass `v
 
 The dashboard is a hub: the `Dashboard` cards view is the resting state. A card's Edit or Manage CTA opens that section's management surface, and a "Back to company settings" header returns to the cards. A successful save shows a dismissible success alert.
 
-Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens — for example `IndustryCard` with `IndustryEditForm`, `FederalTaxesCard` with `FederalTaxesEditForm`, and `SignatoryCard` with `SignatoryEditForm`, and `LocationsCard` with `LocationsFlow`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
+Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens. For example, `IndustryCard` opens `IndustryEditForm`, `LocationsCard` opens `LocationsFlow`, and `CompanyFormsCard` opens `CompanyFormsFlow`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
 
 ```mermaid
 flowchart LR
   start@{ shape: sm-circ } --> Dashboard
   Dashboard <--> IndustryEditForm
   Dashboard <--> LocationsFlow
-  Dashboard <--> BankAccount
+  Dashboard <--> BankAccountFlow
   Dashboard <--> PayScheduleFlow
   Dashboard <--> FederalTaxesEditForm
-  Dashboard <--> StateTaxes
+  Dashboard <--> StateTaxesFlow
   Dashboard <--> TaxPaymentsFlow
   Dashboard <--> SignatoryEditForm
-  Dashboard <--> DocumentSigner
+  Dashboard <--> CompanyFormsFlow
 
-  class PayScheduleFlow,TaxPaymentsFlow flow
+  class LocationsFlow,BankAccountFlow,PayScheduleFlow,StateTaxesFlow,TaxPaymentsFlow,CompanyFormsFlow flow
   linkStyle 1,2,3,4,5,6,7,8,9 stroke-width:2.5px
 ```
 
@@ -70,7 +70,7 @@ Cancelling inside a spoke is separate: it returns you to that spoke's own list �
 
 Some actions stay on the cards view without a screen swap: switching tabs (`company/dashboard/tabChange`) and dismissing a success alert (`company/dashboard/alertDismissed`).
 
-`StateTaxes` is a hub too, with two levels of its own: a list of states, and per state either a requirements form or a tax rate history view. Moving between them raises `company/stateTaxes/edit` and `company/stateTaxes/manageRates`, saving a state raises `company/stateTaxes/updated`, and scheduling a future-dated rate raises `company/stateTaxes/rateScheduled` — all of which keep the spoke open, since a company is rarely done after one state. The state list has no Continue button, so the back header is the only way from it to the dashboard; the "State tax settings updated" alert surfaces then, if a state was saved or a rate scheduled during the visit.
+`StateTaxesFlow` is a hub too, with two levels of its own: a list of states, and per state either a requirements form or a tax rate history view. Moving between them raises `company/stateTaxes/edit` and `company/stateTaxes/manageRates`, saving a state raises `company/stateTaxes/updated`, and scheduling a future-dated rate raises `company/stateTaxes/rateScheduled` — all of which keep the spoke open, since a company is rarely done after one state. The state list has no Continue button, so the back header is the only way from it to the dashboard; the "State tax settings updated" alert surfaces then, if a state was saved or a rate scheduled during the visit.
 
 The tax rate history lists a state's past, current, and scheduled rates. A new rate can be scheduled only for one of the effective dates the state accepts, which the API supplies. A scheduled rate cannot be cancelled from the dashboard: the tax requirements API has no operation for removing one.
 

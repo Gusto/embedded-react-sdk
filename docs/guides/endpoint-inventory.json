@@ -228,6 +228,11 @@
           "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls"
         },
         {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/payrolls/:payrollId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls-payroll_id"
+        },
+        {
           "method": "DELETE",
           "path": "/v1/companies/:companyId/payrolls/:payrollId",
           "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-companies-company_id-payrolls"
@@ -438,6 +443,11 @@
           "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-companies-company_id-payrolls"
         },
         {
+          "method": "PUT",
+          "path": "/v1/companies/:companyId/payrolls/:payrollId/prepare",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_id-payrolls-payroll_id-prepare"
+        },
+        {
           "method": "GET",
           "path": "/v1/companies/:companyUuid/payment_configs",
           "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-payment-configs"
@@ -450,7 +460,8 @@
       ],
       "variables": [
         "companyId",
-        "companyUuid"
+        "companyUuid",
+        "payrollId"
       ]
     },
     "Payroll.OffCycleFlow": {
@@ -908,10 +919,16 @@
           "method": "GET",
           "path": "/v1/employees/:employeeId/forms",
           "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-forms"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/employees/:employeeId/forms/:formId/pdf",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-employee-form-pdf"
         }
       ],
       "variables": [
-        "employeeId"
+        "employeeId",
+        "formId"
       ]
     },
     "EmployeeOnboarding.SignatureForm": {
@@ -2754,29 +2771,6 @@
         "companyId"
       ]
     },
-    "CompanyManagement.BankAccount": {
-      "endpoints": [
-        {
-          "method": "GET",
-          "path": "/v1/companies/:companyId/bank_accounts",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-bank-accounts"
-        },
-        {
-          "method": "POST",
-          "path": "/v1/companies/:companyId/bank_accounts",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-companies-company_id-bank-accounts"
-        },
-        {
-          "method": "PUT",
-          "path": "/v1/companies/:companyId/bank_accounts/:bankAccountUuid/verify",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_id-bank-accounts-verify"
-        }
-      ],
-      "variables": [
-        "bankAccountUuid",
-        "companyId"
-      ]
-    },
     "CompanyManagement.BankAccountCard": {
       "endpoints": [
         {
@@ -2789,16 +2783,53 @@
         "companyId"
       ]
     },
-    "CompanyManagement.StateTaxes": {
+    "CompanyManagement.BankAccountFlow": {
       "endpoints": [
         {
           "method": "GET",
-          "path": "/v1/companies/:companyUuid/tax_requirements",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-tax_requirements"
+          "path": "/v1/companies/:companyId/bank_accounts",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-bank-accounts"
         }
       ],
       "variables": [
-        "companyUuid"
+        "companyId"
+      ]
+    },
+    "CompanyManagement.BankAccountDetail": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/bank_accounts",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-bank-accounts"
+        }
+      ],
+      "variables": [
+        "companyId"
+      ]
+    },
+    "CompanyManagement.BankAccountForm": {
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/companies/:companyId/bank_accounts",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-v1-companies-company_id-bank-accounts"
+        }
+      ],
+      "variables": [
+        "companyId"
+      ]
+    },
+    "CompanyManagement.BankAccountVerifyForm": {
+      "endpoints": [
+        {
+          "method": "PUT",
+          "path": "/v1/companies/:companyId/bank_accounts/:bankAccountUuid/verify",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_id-bank-accounts-verify"
+        }
+      ],
+      "variables": [
+        "bankAccountUuid",
+        "companyId"
       ]
     },
     "CompanyManagement.StateTaxesCard": {
@@ -2811,6 +2842,36 @@
       ],
       "variables": [
         "companyUuid"
+      ]
+    },
+    "CompanyManagement.StateTaxesList": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/tax_requirements",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-tax_requirements"
+        }
+      ],
+      "variables": [
+        "companyUuid"
+      ]
+    },
+    "CompanyManagement.StateTaxesForm": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/tax_requirements/:state",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-tax_requirements-state"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/companies/:companyUuid/tax_requirements/:state",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-companies-company_uuid-tax_requirements-state"
+        }
+      ],
+      "variables": [
+        "companyUuid",
+        "state"
       ]
     },
     "CompanyManagement.TaxRateManagement": {
@@ -2855,24 +2916,6 @@
         "companyUuid"
       ]
     },
-    "CompanyManagement.CompanyForms": {
-      "endpoints": [
-        {
-          "method": "GET",
-          "path": "/v1/companies/:companyId/forms",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-forms"
-        },
-        {
-          "method": "GET",
-          "path": "/v1/companies/:companyUuid/signatories",
-          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-signatories"
-        }
-      ],
-      "variables": [
-        "companyId",
-        "companyUuid"
-      ]
-    },
     "CompanyManagement.CompanyFormsCard": {
       "endpoints": [
         {
@@ -2883,6 +2926,64 @@
       ],
       "variables": [
         "companyId"
+      ]
+    },
+    "CompanyManagement.CompanyFormsFlow": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/signatories",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-signatories"
+        }
+      ],
+      "variables": [
+        "companyUuid"
+      ]
+    },
+    "CompanyManagement.DocumentList": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/forms",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-forms"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyUuid/signatories",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-signatories"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/forms/:formId/pdf",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-form-pdf"
+        }
+      ],
+      "variables": [
+        "companyId",
+        "companyUuid",
+        "formId"
+      ]
+    },
+    "CompanyManagement.SignatureForm": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/forms/:formId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-form"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/forms/:formId/pdf",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-company-form-pdf"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/forms/:formId/sign",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-company-form-sign"
+        }
+      ],
+      "variables": [
+        "formId"
       ]
     },
     "CompanyManagement.Dashboard": {
@@ -3661,12 +3762,24 @@
     }
   },
   "flows": {
+    "CompanyManagement.BankAccountFlow": {
+      "blocks": [
+        "CompanyManagement.BankAccountDetail",
+        "CompanyOnboarding.BankAccount"
+      ]
+    },
+    "CompanyManagement.CompanyFormsFlow": {
+      "blocks": [
+        "CompanyManagement.DocumentList",
+        "CompanyOnboarding.DocumentSigner"
+      ]
+    },
     "CompanyManagement.DashboardFlow": {
       "blocks": [
-        "CompanyManagement.BankAccount",
         "CompanyManagement.BankAccountCard",
-        "CompanyManagement.CompanyForms",
+        "CompanyManagement.BankAccountFlow",
         "CompanyManagement.CompanyFormsCard",
+        "CompanyManagement.CompanyFormsFlow",
         "CompanyManagement.Dashboard",
         "CompanyManagement.FederalTaxesCard",
         "CompanyManagement.FederalTaxesEditForm",
@@ -3678,8 +3791,8 @@
         "CompanyManagement.PaySchedulesCard",
         "CompanyManagement.SignatoryCard",
         "CompanyManagement.SignatoryEditForm",
-        "CompanyManagement.StateTaxes",
         "CompanyManagement.StateTaxesCard",
+        "CompanyManagement.StateTaxesFlow",
         "CompanyManagement.TaxPaymentsCard",
         "CompanyManagement.TaxPaymentsFlow"
       ]
@@ -3699,6 +3812,12 @@
         "CompanyManagement.PayScheduleOverview",
         "CompanyManagement.PaySchedulesCard",
         "CompanyOnboarding.PaySchedule"
+      ]
+    },
+    "CompanyManagement.StateTaxesFlow": {
+      "blocks": [
+        "CompanyManagement.StateTaxesList",
+        "CompanyOnboarding.StateTaxes"
       ]
     },
     "CompanyManagement.TaxPaymentsFlow": {
@@ -4560,6 +4679,11 @@
           "method": "GET",
           "path": "/v1/companies/:companyId/payrolls",
           "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/companies/:companyId/payrolls/:payrollId",
+          "docsUrl": "https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls-payroll_id"
         },
         {
           "method": "DELETE",

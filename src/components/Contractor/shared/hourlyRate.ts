@@ -24,8 +24,5 @@ export const HOURLY_RATE_CAP = 1_000_000_000_000
  * @internal
  */
 export function createHourlyRateValidator(maxErrorCode: string) {
-  return z.preprocess(
-    coerceNaN(0),
-    z.number().min(0).max(HOURLY_RATE_CAP, { message: maxErrorCode }),
-  )
+  return z.preprocess(coerceNaN(0), z.number().min(0).max(HOURLY_RATE_CAP, { error: maxErrorCode }))
 }

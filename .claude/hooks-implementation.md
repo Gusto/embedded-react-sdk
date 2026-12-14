@@ -440,14 +440,14 @@ pick the tier from the table above by key structure, then verify:
 ```bash
 npx tsc --noEmit
 npm run test -- --run <path>/use{Name}Form.test.tsx     # then the full suite
-npm run docs:api:generate                                # form.fieldsMetadata is a
+npm run derive:reference-docs                                # form.fieldsMetadata is a
                                                          # single link to the named
                                                          # {Domain}FieldsMetadata alias
                                                          # (never the raw
                                                          # `TFieldsMetadata` — if you
                                                          # see that, the theme fix or
                                                          # alias section is missing)
-npm run build && npm run api-report:derive               # ae-forgotten-export count
+npm run build && npm run derive:api-report               # ae-forgotten-export count
                                                          # unchanged (currently 19);
                                                          # no build{Domain}FieldsMetadata
                                                          # symbol leaks (static tier)

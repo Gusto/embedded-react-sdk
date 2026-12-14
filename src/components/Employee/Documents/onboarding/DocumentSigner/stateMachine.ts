@@ -29,7 +29,7 @@ export const documentSignerMachine = {
       reduce(
         (
           ctx: DocumentSignerContextInterface,
-          ev: MachineEventType<
+          _ev: MachineEventType<
             EventPayloads,
             typeof componentEvents.EMPLOYEE_EMPLOYMENT_ELIGIBILITY_DONE
           >,
@@ -67,7 +67,7 @@ export const documentSignerMachine = {
       reduce(
         (
           ctx: DocumentSignerContextInterface,
-          ev: MachineEventType<EventPayloads, typeof componentEvents.CANCEL>,
+          _ev: MachineEventType<EventPayloads, typeof componentEvents.CANCEL>,
         ): DocumentSignerContextInterface => ({
           ...ctx,
           formId: undefined,
@@ -82,7 +82,7 @@ export const documentSignerMachine = {
       reduce(
         (
           ctx: DocumentSignerContextInterface,
-          ev: MachineEventType<EventPayloads, typeof componentEvents.EMPLOYEE_SIGN_FORM>,
+          _ev: MachineEventType<EventPayloads, typeof componentEvents.EMPLOYEE_SIGN_FORM>,
         ): DocumentSignerContextInterface => ({
           ...ctx,
           formId: undefined,
@@ -97,7 +97,7 @@ export const documentSignerMachine = {
       reduce(
         (
           ctx: DocumentSignerContextInterface,
-          ev: MachineEventType<
+          _ev: MachineEventType<
             EventPayloads,
             typeof componentEvents.EMPLOYEE_CHANGE_ELIGIBILITY_STATUS
           >,

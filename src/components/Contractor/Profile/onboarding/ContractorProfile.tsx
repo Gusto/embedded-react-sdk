@@ -329,7 +329,7 @@ function ContractorProfileReady({
 
               {Fields.FirstName && Fields.LastName && (
                 <>
-                  <Grid gridTemplateColumns={{ base: '1fr', medium: '1fr 1fr' }} gap={16}>
+                  <Grid gridTemplateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={16}>
                     <Fields.FirstName
                       label={t('fields.firstName.label')}
                       validationMessages={{

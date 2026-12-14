@@ -171,7 +171,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      const runPayrollButton = await screen.findByRole('button', { name: 'Run Payroll' })
+      const runPayrollButton = await screen.findByRole('button', { name: /^Run Payroll/ })
       expect(runPayrollButton).toBeDisabled()
     })
 
@@ -185,7 +185,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      const runPayrollButton = await screen.findByRole('button', { name: 'Run Payroll' })
+      const runPayrollButton = await screen.findByRole('button', { name: /^Run Payroll/ })
       expect(runPayrollButton).not.toBeDisabled()
     })
   })
@@ -248,7 +248,7 @@ describe('PayrollList', () => {
 
     renderWithProviders(<PayrollList {...defaultProps} />)
 
-    const runPayrollButton = await screen.findByRole('button', { name: 'Run Payroll' })
+    const runPayrollButton = await screen.findByRole('button', { name: /^Run Payroll/ })
 
     await user.click(screen.getByTestId('pagination-next'))
 
@@ -269,7 +269,7 @@ describe('PayrollList', () => {
     resolveSecondPage?.()
 
     await waitFor(() => {
-      expect(screen.queryByRole('button', { name: 'Run Payroll' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /^Run Payroll/ })).not.toBeInTheDocument()
     })
   })
 
@@ -313,7 +313,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      expect(await screen.findAllByRole('button', { name: 'Run Payroll' })).toHaveLength(2)
+      expect(await screen.findAllByRole('button', { name: /^Run Payroll/ })).toHaveLength(2)
       expect(screen.getByRole('button', { name: 'Review and submit' })).toBeInTheDocument()
       expect(screen.getByText('Bonus')).toBeInTheDocument()
       expect(screen.getAllByText('Regular')).toHaveLength(2)
@@ -334,7 +334,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
 
-      await user.click(await screen.findByRole('button', { name: 'Run Payroll' }))
+      await user.click(await screen.findByRole('button', { name: /^Run Payroll/ }))
 
       expect(onEvent).toHaveBeenCalledWith(componentEvents.RUN_PAYROLL_SELECTED, {
         payrollUuid: 'payroll-regular-1',
@@ -353,7 +353,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
 
-      await user.click(await screen.findByRole('button', { name: 'Run Payroll' }))
+      await user.click(await screen.findByRole('button', { name: /^Run Payroll/ }))
 
       expect(onEvent).toHaveBeenCalledWith(componentEvents.TRANSITION_PAYROLL_SELECTED, {
         payrollUuid: 'payroll-off-cycle-transition-from-old-pay-schedule',
@@ -397,7 +397,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} withOffcyclePayroll={false} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       expect(screen.queryByRole('button', { name: 'Run off-cycle payroll' })).toBeNull()
     })
   })
@@ -705,7 +705,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       expect(screen.queryByRole('button', { name: /payroll actions/i })).toBeNull()
     })
   })
@@ -724,7 +724,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       await user.click(screen.getByTestId('pagination-next'))
 
       await waitFor(() => {
@@ -763,7 +763,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       await user.click(screen.getByTestId('pagination-next'))
       await waitFor(() => {
         expect(requests.at(-1)!.searchParams.get('page')).toBe('2')
@@ -795,7 +795,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       const defaultStartDate = requests[0]!.searchParams.get('start_date')
       const defaultEndDate = requests[0]!.searchParams.get('end_date')
 
@@ -828,7 +828,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} />)
 
-      await screen.findByRole('button', { name: 'Run Payroll' })
+      await screen.findByRole('button', { name: /^Run Payroll/ })
       await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
       await enterDate(user, 'Start Date', '02012030')
       await user.click(screen.getByRole('button', { name: 'Apply' }))

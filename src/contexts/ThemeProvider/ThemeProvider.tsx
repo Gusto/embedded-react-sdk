@@ -76,9 +76,9 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 
   return (
     <ThemeContext.Provider value={{ container: portalContainerRef }}>
-      <article className="GSDK" data-testid="GSDK">
+      <section className="GSDK" data-testid="GSDK">
         {children}
-      </article>
+      </section>
     </ThemeContext.Provider>
   )
 }

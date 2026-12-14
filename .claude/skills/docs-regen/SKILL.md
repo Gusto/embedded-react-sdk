@@ -27,12 +27,12 @@ Run from the repo root:
 
 ```bash
 test -d typedoc/node_modules || npm run docs:install      # one-time prerequisite
-npm run docs:api:generate                                # fast path: reference only
+npm run derive:reference-docs                                # fast path: reference only
 git diff docs/reference/                                 # confirm only intended changes
 npm run docs:lint:links                                  # relative links still resolve
 ```
 
-- `docs:api:generate` (TypeDoc only) is the quick loop while iterating.
+- `derive:reference-docs` (TypeDoc only) is the quick loop while iterating.
 - `npm run derive` is the full pipeline (SDK build + endpoint inventory + api report +
   reference) — run it for the final pass before a PR.
 - The generated `_category_.json` sidebar files come from the plugin too, so they may

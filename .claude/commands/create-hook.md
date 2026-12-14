@@ -489,7 +489,7 @@ npm run build                                              # regenerates .d.ts �
 
 The `npm run build` step is critical: TypeScript errors in hook implementations (e.g. missing `validationMessages` keys, mis-typed field generics) often only surface during build, not during unit tests or `tsc --noEmit`.
 
-Hooks must not own translations: do **not** call `useTranslation` or `t()` inside the hook, do not add i18n keys for hook-rendered labels, and do not run `npm run i18n:generate` as part of hook scaffolding. Display labels and option labels are the consuming view's responsibility — partners pass them via `validationMessages` on each field and via `getOptionLabel` on select/radio fields (paired with `withOptions(baseMetadata.field, options, entries)` in the hook so the typed `entries` flow through). Run `npm run i18n:generate` only if you also touched translation keys in a component or an existing `*.json` translation file as part of the same change.
+Hooks must not own translations: do **not** call `useTranslation` or `t()` inside the hook, do not add i18n keys for hook-rendered labels, and do not run `npm run derive:i18n` as part of hook scaffolding. Display labels and option labels are the consuming view's responsibility — partners pass them via `validationMessages` on each field and via `getOptionLabel` on select/radio fields (paired with `withOptions(baseMetadata.field, options, entries)` in the hook so the typed `entries` flow through). Run `npm run derive:i18n` only if you also touched translation keys in a component or an existing `*.json` translation file as part of the same change.
 
 ### Step 6: Document the hook
 

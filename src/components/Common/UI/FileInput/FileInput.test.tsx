@@ -33,6 +33,16 @@ describe('FileInput', () => {
     expect(screen.getByText('Only JPG, PNG, PDF files are permitted')).toBeInTheDocument()
   })
 
+  it('describes the upload button with the accepted types hint', () => {
+    renderWithProviders(
+      <FileInput {...defaultProps} accept={['image/jpeg', 'image/png', 'application/pdf']} />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Upload document' })).toHaveAccessibleDescription(
+      'Only JPG, PNG, PDF files are permitted',
+    )
+  })
+
   it('does not render accepted types hint when accept is not provided', () => {
     renderWithProviders(<FileInput {...defaultProps} />)
 

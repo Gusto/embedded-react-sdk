@@ -2,6 +2,7 @@
   "title": "Forms",
   "listLabel": "List of employee forms",
   "viewCta": "View",
+  "viewCtaLabel": "View {{title}}",
   "columns": {
     "title": "Form",
     "year": "Year",

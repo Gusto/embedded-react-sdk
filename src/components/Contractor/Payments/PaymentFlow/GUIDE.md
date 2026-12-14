@@ -4,20 +4,20 @@
 
 ## Payment Workflow <!-- slot: overview -->
 
-The typical step sequence when composing the blocks manually:
+The typical step sequence when composing the flow manually:
 
 1. [`PaymentsList`](./blocks.md#paymentslist) — browse existing payment groups and start a new one.
-2. [`CreatePayment`](./blocks.md#createpayment) — select a date, edit per-contractor amounts, preview, and submit. Handles Fast ACH blockers and wire transfer requirements inline.
-3. [`PaymentSummary`](./blocks.md#paymentsummary) — review the created group, debit details, and wire instructions when required.
-4. [`PaymentHistory`](./blocks.md#paymenthistory) — inspect a payment group's details and cancel individual payments.
-5. [`PaymentStatement`](./blocks.md#paymentstatement) — see the full breakdown for one contractor's payment.
+2. [`CreatePaymentFlow`](./create-payment-flow.md) — select a date, edit per-contractor amounts, preview, and submit, then review the created group, debit details, and wire instructions when required.
+3. [`ViewPaymentFlow`](./view-payment-flow.md) — inspect a payment group's details, cancel individual payments, and see the full breakdown for one contractor's payment.
+4. [`HistoricalPaymentFlow`](./historical-payment-flow.md) — record a payment that was made outside of Gusto and review its summary.
 
 ## Step flow <!-- slot: appendix -->
 
 The flow is a hub-and-spoke loop with no terminal state — the payments list is the landing screen, and every path returns to it:
 
-- **Create a payment** — `PaymentsList` → `CreatePayment` → `PaymentSummary`, then back to the list.
-- **View history** — `PaymentsList` → `PaymentHistory` → `PaymentStatement`; the history view can also cancel a payment and return to the list.
+- **Create a payment** — `PaymentsList` → `CreatePaymentFlow` (`CreatePayment` → `PaymentSummary`), then back to the list.
+- **View history** — `PaymentsList` → `ViewPaymentFlow` (`PaymentHistory` → `PaymentStatement`); the history view can also cancel a payment and return to the list.
+- **Record a historical payment** — `PaymentsList` → `HistoricalPaymentFlow`, then back to the list when `contractor/historicalPayments/exit` fires.
 - **Respond to a request** — `PaymentsList` opens the embedded `InformationRequestsFlow`, returning to the list once the request is submitted or cancelled.
 
 Breadcrumbs navigate back to any prior step, and submitting wire-transfer details surfaces a success alert on the list and summary screens. The diagram below shows the topology; the event behind each transition is listed in the events table above.
@@ -26,14 +26,13 @@ Breadcrumbs navigate back to any prior step, and submitting wire-transfer detail
 flowchart LR
   start@{ shape: sm-circ } --> PaymentsList
 
-  PaymentsList --> CreatePayment --> PaymentSummary --> PaymentsList
+  PaymentsList <--> CreatePaymentFlow
+  PaymentsList <--> ViewPaymentFlow
+  PaymentsList <--> HistoricalPaymentFlow
+  PaymentsList <--> InformationRequests["InformationRequests.<br/>InformationRequestsFlow"]
 
-  PaymentsList --> PaymentHistory --> PaymentStatement
-  PaymentHistory --> PaymentsList
-
-  PaymentsList --> InformationRequests["InformationRequests.<br/>InformationRequestsFlow"] --> PaymentsList
-
-  class InformationRequests flow
+  class CreatePaymentFlow,ViewPaymentFlow,HistoricalPaymentFlow,InformationRequests flow
+  linkStyle 1,2,3,4 stroke-width:2.5px
 ```
 
 ## Important Notes <!-- slot: appendix -->

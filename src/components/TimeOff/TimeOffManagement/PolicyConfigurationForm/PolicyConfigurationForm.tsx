@@ -314,7 +314,7 @@ interface EditRootProps {
   className?: string
 }
 
-function EditRoot({ companyId, policyType, policyId, defaultValues, className }: EditRootProps) {
+function EditRoot({ policyType, policyId, defaultValues, className }: EditRootProps) {
   const { onEvent, baseSubmitHandler } = useBase()
   const queryClient = useQueryClient()
 

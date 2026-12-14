@@ -30,7 +30,7 @@ export function DataViewFilters({
   const { TextInput } = useComponentContext()
   const containerRef = useRef<HTMLDivElement | null>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isCompact = !breakpoints.includes('small')
+  const isCompact = !breakpoints.includes('sm')
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   const anyFilterActive = filters.some(f => isFilterActive(f.selected))

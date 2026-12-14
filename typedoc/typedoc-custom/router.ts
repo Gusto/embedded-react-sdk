@@ -1275,8 +1275,10 @@ export class SDKRouter extends MemberRouter {
     // buildAnchors requires pageTarget to be an ancestor of the target, so passing
     // reflection.parent (the Project) keeps the slug to just the reflection's name.
     if (reflection.parent?.kind === ReflectionKind.Project) {
-      this.buildAnchors(reflection, reflection.parent)
-      return
+      throw new Error(
+        `Exported symbol "${reflection.name}" is not routed to any reference page, so links to it would be broken. ` +
+          `Add its source path to a page's \`sources\` in router.config.ts, or tag it with \`@page <id>\`.`,
+      )
     }
 
     super.buildChildPages(reflection, outPages)

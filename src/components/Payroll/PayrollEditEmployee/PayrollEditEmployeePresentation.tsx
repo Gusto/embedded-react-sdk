@@ -88,10 +88,10 @@ const DraftReimbursementSchema = z.object({
         const num = parseFloat(val)
         return !Number.isNaN(num) && num > 0
       },
-      { message: 'validations.reimbursementAmount' },
+      { error: 'validations.reimbursementAmount' },
     )
     .refine(val => parseFloat(val) <= MAX_REIMBURSEMENT_AMOUNT, {
-      message: 'validations.maxReimbursementAmount',
+      error: 'validations.maxReimbursementAmount',
     }),
 })
 
@@ -103,7 +103,7 @@ const DraftReimbursementSchema = z.object({
 const nonNegativeAmountSchema = z
   .string()
   .optional()
-  .refine(val => !val || parseFloat(val) >= 0, { message: 'validations.negativeAmount' })
+  .refine(val => !val || parseFloat(val) >= 0, { error: 'validations.negativeAmount' })
 
 // Mirrors the server's fixed hours cap (draft_payrolls' MAX_HOURS) so an
 // over-limit value is caught inline instead of round-tripping to a 422.
@@ -112,7 +112,7 @@ const MAX_HOURS = 99_999
 const hoursAmountSchema = z
   .string()
   .optional()
-  .refine(val => !val || parseFloat(val) <= MAX_HOURS, { message: 'validations.maxHours' })
+  .refine(val => !val || parseFloat(val) <= MAX_HOURS, { error: 'validations.maxHours' })
 
 const PayrollEditEmployeeFormSchema = z.object({
   hourlyCompensations: z.record(z.string(), z.record(z.string(), hoursAmountSchema)),
@@ -255,7 +255,7 @@ export const PayrollEditEmployeePresentation = ({
   const breakpoints = useContainerBreakpoints({
     ref: containerRef,
   })
-  const isSmallOrGreater = breakpoints.includes('small')
+  const isSmallOrGreater = breakpoints.includes('sm')
 
   employeeCompensation?.hourlyCompensations?.forEach(compensation => {
     const job = employee.jobs?.find(job => job.uuid === compensation.jobUuid)
@@ -647,11 +647,23 @@ export const PayrollEditEmployeePresentation = ({
         <Form>
           {hourlyJobs.length > 0 && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3">{t('regularHoursTitle')}</Heading>
+              <Heading as="h2" styledAs="h3">
+                {t('regularHoursTitle')}
+              </Heading>
               {hourlyJobs.map(hourlyJob => (
                 <Flex key={hourlyJob.uuid} flexDirection="column" gap={8}>
-                  {hourlyJobs.length > 1 && <Heading as="h4">{hourlyJob.title}</Heading>}
-                  <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+                  {hourlyJobs.length > 1 && (
+                    <Heading as="h3" styledAs="h4">
+                      {hourlyJob.title}
+                    </Heading>
+                  )}
+                  <Grid
+                    gridTemplateColumns={{
+                      base: '1fr',
+                      sm: [320, 320],
+                    }}
+                    gap={20}
+                  >
                     {HOURS_COMPENSATION_NAMES.map(compensationName => {
                       const employeeHourlyCompensation = findMatchingCompensation(
                         hourlyJob.uuid,
@@ -680,7 +692,7 @@ export const PayrollEditEmployeePresentation = ({
           )}
           {timeOff.length > 0 && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
+              <Heading as="h2" styledAs="h4">
                 {payrollCategory === PayrollCategory.Dismissal
                   ? t('timeOffTitleDismissal')
                   : t('timeOffTitle')}
@@ -718,12 +730,18 @@ export const PayrollEditEmployeePresentation = ({
           {payrollCategory === PayrollCategory.Dismissal && timeOff.length > 0 && (
             <div className={styles.fieldGroup}>
               <Flex flexDirection="column" gap={4}>
-                <Heading as="h3" styledAs="h4">
+                <Heading as="h2" styledAs="h4">
                   {t('finalPayoutTitle')}
                 </Heading>
                 <Text variant="supporting">{t('finalPayoutDescription')}</Text>
               </Flex>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+              <Grid
+                gridTemplateColumns={{
+                  base: '1fr',
+                  sm: [320, 320],
+                }}
+                gap={20}
+              >
                 {timeOff.map(timeOffEntry => (
                   <PayoutTimeOffField
                     key={`payout-${timeOffEntry.name}`}
@@ -736,11 +754,15 @@ export const PayrollEditEmployeePresentation = ({
           )}
           {additionalEarnings.length > 0 && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
+              <Heading as="h2" styledAs="h4">
                 {t('additionalEarningsTitle')}
               </Heading>
               <Grid
-                gridTemplateColumns={{ base: '1fr', small: [320, 320], large: [320, 320, 320] }}
+                gridTemplateColumns={{
+                  base: '1fr',
+                  sm: [320, 320],
+                  lg: [320, 320, 320],
+                }}
                 gap={20}
               >
                 {additionalEarnings.map(fixedCompensation => (
@@ -762,7 +784,7 @@ export const PayrollEditEmployeePresentation = ({
           )}
           {withReimbursements && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
+              <Heading as="h2" styledAs="h4">
                 {t('reimbursementTitle')}
               </Heading>
               {!(visibleReimbursementRows.length === 0 && isAddingReimbursement) && (
@@ -771,7 +793,13 @@ export const PayrollEditEmployeePresentation = ({
               {isAddingReimbursement ? (
                 <FormProvider {...draftForm}>
                   <Flex flexDirection="column" gap={12}>
-                    <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+                    <Grid
+                      gridTemplateColumns={{
+                        base: '1fr',
+                        sm: [320, 320],
+                      }}
+                      gap={20}
+                    >
                       <TextInputField
                         name="description"
                         label={t('reimbursementDescriptionLabel')}
@@ -824,7 +852,7 @@ export const PayrollEditEmployeePresentation = ({
           )}
           {hasDirectDepositSetup && (
             <div className={styles.fieldGroup}>
-              <Heading as="h3" styledAs="h4">
+              <Heading as="h2" styledAs="h4">
                 {t('paymentMethodTitle')}
               </Heading>
               <RadioGroupField

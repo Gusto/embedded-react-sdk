@@ -57,13 +57,13 @@ const schema = z
     if (needsFirstPayPeriodPayDay) {
       if (data.firstPayPeriodPayDay == null) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['firstPayPeriodPayDay'],
           message: 'First pay day of the month is required',
         })
       } else if (data.firstPayPeriodPayDay < 1 || data.firstPayPeriodPayDay > 31) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['firstPayPeriodPayDay'],
           message: 'Must be between 1 and 31',
         })
@@ -72,13 +72,13 @@ const schema = z
     if (needsSecondPayPeriodPayDay) {
       if (data.secondPayPeriodPayDay == null) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['secondPayPeriodPayDay'],
           message: 'Last pay day of the month is required',
         })
       } else if (data.secondPayPeriodPayDay < 1 || data.secondPayPeriodPayDay > 31) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['secondPayPeriodPayDay'],
           message: 'Must be between 1 and 31',
         })
@@ -265,7 +265,13 @@ export function PayScheduleForm({
       <Components.Heading as="h2">
         {isEdit ? 'Edit pay schedule' : 'Add pay schedule'}
       </Components.Heading>
-      <Grid gap={32} gridTemplateColumns={{ base: '1fr', small: '1fr 1fr' }}>
+      <Grid
+        gap={32}
+        gridTemplateColumns={{
+          base: '1fr',
+          sm: '1fr 1fr',
+        }}
+      >
         <Flex flexDirection="column" gap={20} alignItems="stretch">
           <Controller
             control={control}

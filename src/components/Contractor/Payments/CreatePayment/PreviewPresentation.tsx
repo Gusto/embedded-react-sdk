@@ -14,9 +14,8 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 import { useI18n } from '@/i18n'
 import { formatHoursDisplay } from '@/components/Payroll/helpers'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
+import { useDateFormatter } from '@/hooks/useDateFormatter'
 import { PAYROLL_RESOLVABLE_SUBMISSION_BLOCKER_TYPES } from '@/shared/constants'
-
-const ZERO_HOURS_DISPLAY = '0.000'
 
 interface PreviewPresentationProps {
   /** CSS class name applied to the root element. */
@@ -46,6 +45,7 @@ export const PreviewPresentation = ({
   paymentSpeed,
 }: PreviewPresentationProps) => {
   const { Button, Text, Heading, Alert } = useComponentContext()
+  const { formatLongWithYear } = useDateFormatter()
   useI18n('Contractor.Payments.CreatePayment')
   const { t } = useTranslation('Contractor.Payments.CreatePayment', {
     keyPrefix: 'previewPresentation',
@@ -98,7 +98,9 @@ export const PreviewPresentation = ({
         <Flex flexDirection="column" gap={2}>
           <Heading as="h2">{t('reviewAndSubmitTitle')}</Heading>
           <Text variant="supporting">
-            {t('reviewSubtitle', { debitDate: contractorPaymentGroup.debitDate })}
+            {t('reviewSubtitle', {
+              debitDate: formatLongWithYear(contractorPaymentGroup.debitDate),
+            })}
           </Text>
         </Flex>
         <Flex justifyContent="flex-end" gap={16}>
@@ -119,8 +121,8 @@ export const PreviewPresentation = ({
       <Alert
         status="info"
         label={t('alerts.submitPaymentsDeadline', {
-          checkDate: contractorPaymentGroup.checkDate,
-          debitDate: contractorPaymentGroup.debitDate,
+          checkDate: formatLongWithYear(contractorPaymentGroup.checkDate),
+          debitDate: formatLongWithYear(contractorPaymentGroup.debitDate),
         })}
       />
 
@@ -163,11 +165,12 @@ export const PreviewPresentation = ({
           },
           {
             title: t('summaryTableHeaders.debitDate'),
-            render: () => contractorPaymentGroup.debitDate || 'debitDate',
+            render: () => formatLongWithYear(contractorPaymentGroup.debitDate) || 'debitDate',
           },
           {
             title: t('summaryTableHeaders.contractorPayDate'),
-            render: () => contractorPaymentGroup.checkDate || 'contractorPayDate',
+            render: () =>
+              formatLongWithYear(contractorPaymentGroup.checkDate) || 'contractorPayDate',
           },
         ]}
         data={[contractorPaymentGroup]}
@@ -200,7 +203,7 @@ export const PreviewPresentation = ({
             render: contractorPayment => {
               if (contractorPayment.wageType === 'Fixed') return t('na')
               const hours = Number(contractorPayment.hours || '0')
-              return hours ? formatHoursDisplay(hours) : ZERO_HOURS_DISPLAY
+              return formatHoursDisplay(hours)
             },
           },
           {

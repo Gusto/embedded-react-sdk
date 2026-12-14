@@ -139,7 +139,13 @@ function AddressEditFormRoot({
                 })}
               </Components.Text>
             </Flex>
-            <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
+            <Grid
+              gridTemplateColumns={{
+                base: '1fr',
+                sm: ['1fr', '1fr'],
+              }}
+              gap={20}
+            >
               <Fields.Street1
                 label={t('form.street1')}
                 validationMessages={{ REQUIRED: t('form.validations.street1') }}

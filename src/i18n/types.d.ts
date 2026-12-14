@@ -1144,14 +1144,6 @@ export namespace Translations {
         description: string
       }
     }
-    header: {
-      /** @defaultValue `"Back to bank account"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Bank account updated."` */
-      bankAccountUpdated: string
-    }
   }
   /** Translation keys for the `Company.Management.CompanyForms` i18n namespace. */
   export interface CompanyManagementCompanyForms {
@@ -1186,14 +1178,6 @@ export namespace Translations {
         /** @defaultValue `"Documents appear here once this company's tax and authorization forms are generated."` */
         description: string
       }
-    }
-    header: {
-      /** @defaultValue `"Back to company documents"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"Documents signed."` */
-      formsSigned: string
     }
   }
   /** Translation keys for the `Company.Management.FederalTaxes` i18n namespace. */
@@ -1604,14 +1588,6 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Review each state's tax setup and schedule upcoming tax rate changes."` */
       description: string
-    }
-    header: {
-      /** @defaultValue `"Back to state taxes"` */
-      backCta: string
-    }
-    alerts: {
-      /** @defaultValue `"State tax settings updated."` */
-      stateTaxesUpdated: string
     }
   }
   /** Translation keys for the `Company.Management.TaxPaymentDetail` i18n namespace. */
@@ -3669,6 +3645,10 @@ export namespace Translations {
       onFileHint: string
       /** @defaultValue `"Change"` */
       changeCta: string
+      /** @defaultValue `"Change Social security number"` */
+      changeSsnAriaLabel: string
+      /** @defaultValue `"Change Employer Identification Number (EIN)"` */
+      changeEinAriaLabel: string
       /** @defaultValue `"Email address"` */
       email: string
       /** @defaultValue `"Used to send onboarding and payment notifications."` */
@@ -5660,6 +5640,10 @@ export namespace Translations {
     signFormCta: string
     /** @defaultValue `"View document"` */
     viewDocumentCta: string
+    /** @defaultValue `"View"` */
+    viewCta: string
+    /** @defaultValue `"Could not open this document, try again later."` */
+    viewDocumentError: string
     /** @defaultValue `"Please review the document. When you're finished, sign below."` */
     downloadAndReviewInstructions: string
     forms: {
@@ -6637,6 +6621,8 @@ export namespace Translations {
     listLabel: string
     /** @defaultValue `"View"` */
     viewCta: string
+    /** @defaultValue `"View {{title}}"` */
+    viewCtaLabel: string
     columns: {
       /** @defaultValue `"Form"` */
       title: string
@@ -7355,6 +7341,8 @@ export namespace Translations {
   /** Translation keys for the `Employee.PaymentMethod` i18n namespace. */
   export interface EmployeePaymentMethod {
     /** @defaultValue `"Account number"` */
+    accountNumberColumn: string
+    /** @defaultValue `"Account number"` */
     accountNumberLabel: string
     /** @defaultValue `"Account type"` */
     accountTypeColumn: string
@@ -7907,6 +7895,8 @@ export namespace Translations {
     cta: {
       /** @defaultValue `"Respond"` */
       respond: string
+      /** @defaultValue `"Respond to {{type}} request"` */
+      respondLabel: string
     }
   }
   /** Translation keys for the `InformationRequests` i18n namespace. */
@@ -8141,7 +8131,7 @@ export namespace Translations {
   export interface PayrollOffCyclePayPeriodDateForm {
     /** @defaultValue `"Check-only payroll"` */
     checkOnlyLabel: string
-    /** @defaultValue `"Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future date."` */
+    /** @defaultValue `"Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future business day."` */
     checkOnlyDescription: string
     /** @defaultValue `"Start date"` */
     startDateLabel: string
@@ -8166,6 +8156,8 @@ export namespace Translations {
       checkDateAchLeadTime_other: string
       /** @defaultValue `"Payment date must be today or a future date"` */
       checkDateNotPast: string
+      /** @defaultValue `"Payment date for a check-only payroll can't be on a weekend or bank holiday"` */
+      checkDateBusinessDay: string
     }
   }
   /** Translation keys for the `Payroll.OffCycleReasonSelection` i18n namespace. */
@@ -8928,6 +8920,8 @@ export namespace Translations {
     payrollsListLabel: string
     /** @defaultValue `"Run Payroll"` */
     runPayrollTitle: string
+    /** @defaultValue `"Run Payroll - {{payPeriod}}"` */
+    runPayrollLabel: string
     /** @defaultValue `"Review and submit"` */
     submitPayrollCta: string
     /** @defaultValue `"Skip payroll"` */

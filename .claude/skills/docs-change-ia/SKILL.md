@@ -9,9 +9,8 @@ argument-hint: '[what you want to reorganize — e.g. "move theming guide next t
 
 # Reorganize the docs content
 
-Docs publishing exists in an internal, private repo. This repo owns only the docs content;
-any routing, IA, sidebar, or other logic about how the docs site is navigated & rendered
-belongs in the private repo.
+This repo owns only the docs content. Routing, IA, sidebar, and other logic about how the
+docs site is navigated and rendered is out of scope here.
 
 For the script map and the hand-authored-vs-generated content model (which everything
 below hinges on), see [`docs-shared.md`](../../doc-guides/docs-shared.md). Deep reference

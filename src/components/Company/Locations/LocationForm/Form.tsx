@@ -32,18 +32,26 @@ export function Form({ isMailingLocked = false, isFilingLocked = false }: FormPr
   return (
     <Flex flexDirection="column" gap={20}>
       <Grid
-        gap={{ base: 20, small: 8 }}
-        gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }}
+        gap={{
+          base: 20,
+          sm: 8,
+        }}
+        gridTemplateColumns={{
+          base: '1fr',
+          sm: ['1fr', '1fr'],
+        }}
       >
         <TextInputField
           name="street1"
+          autoComplete="address-line1"
           isRequired
           label={t('street1Label')}
           errorMessage={t('validations.street1')}
         />
-        <TextInputField name="street2" label={t('street2Label')} />
+        <TextInputField name="street2" autoComplete="address-line2" label={t('street2Label')} />
         <TextInputField
           name="city"
+          autoComplete="address-level2"
           label={t('cityLabel')}
           isRequired
           errorMessage={t('validations.city')}
@@ -61,12 +69,14 @@ export function Form({ isMailingLocked = false, isFilingLocked = false }: FormPr
         />
         <TextInputField
           name="zip"
+          autoComplete="postal-code"
           isRequired
           label={t('zipLabel')}
           errorMessage={t('validations.zip')}
         />
         <TextInputField
           name="phoneNumber"
+          autoComplete="tel"
           isRequired
           label={t('phoneNumberLabel')}
           errorMessage={t('validations.phone')}

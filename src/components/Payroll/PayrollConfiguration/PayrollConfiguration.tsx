@@ -442,6 +442,7 @@ const Root = ({
     const { paymentMethod } = compensation
     return {
       employeeUuid: compensation.employeeUuid,
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- generated client types `version` as `any`
       version: compensation.version,
       excluded: compensation.excluded,
       fixedCompensations: compensation.fixedCompensations,

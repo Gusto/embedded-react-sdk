@@ -126,7 +126,13 @@ function PayScheduleFormRoot({
               </header>
             </Flex>
             <div className={style.payScheduleContainer}>
-              <Grid gap={32} gridTemplateColumns={{ base: '1fr', small: '1fr 1fr' }}>
+              <Grid
+                gap={32}
+                gridTemplateColumns={{
+                  base: '1fr',
+                  sm: '1fr 1fr',
+                }}
+              >
                 <div className={style.payScheduleForm}>
                   <Flex flexDirection="column">
                     <Fields.CustomName

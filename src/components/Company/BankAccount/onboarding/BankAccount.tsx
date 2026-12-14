@@ -6,7 +6,7 @@ import {
   type BankAccountContextInterface,
 } from '../shared/bankAccountComponents'
 import { createBankAccountMachine } from '../shared/bankAccountMachine'
-import { BankAccountListContextual } from './BankAccountListContextual'
+import { BankAccountDetailContextual } from './BankAccountDetailContextual'
 import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
@@ -31,10 +31,10 @@ function BankAccountFlow({ companyId, onEvent, dictionary }: BankAccountProps) {
     () =>
       createMachine(
         bankAccount ? 'viewBankAccount' : 'addBankAccount',
-        createBankAccountMachine(BankAccountListContextual),
+        createBankAccountMachine(BankAccountDetailContextual),
         (initialContext: BankAccountContextInterface) => ({
           ...initialContext,
-          component: bankAccount ? BankAccountListContextual : BankAccountFormContextual,
+          component: bankAccount ? BankAccountDetailContextual : BankAccountFormContextual,
           companyId,
           bankAccount,
           showVerifiedMessage: false,
