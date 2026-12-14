@@ -943,27 +943,43 @@ describe('useJobForm', () => {
       expect(compCalls).toHaveLength(0)
     })
 
-    it('surfaces a secondary PUT failure through errorHandling and skips submitResult', async () => {
+    it('surfaces a processed-compensation 422 on a secondary PUT through errorHandling, after the job PUT saved, and skips submitResult', async () => {
+      const processedMessage =
+        'Compensation has already been processed on payroll. It is no longer modifiable.'
+      const updateJobResolver = vi.fn<HttpResponseResolver>(() => jobPutResponse('2099-08-01'))
       const updateCompResolver = vi.fn<HttpResponseResolver>(({ request }) => {
         const compensationId = new URL(request.url).pathname.split('/').pop() ?? ''
         if (compensationId === 'compensation-uuid-secondary-a') {
-          return new HttpResponse(null, { status: 500, headers: { 'content-length': '0' } })
+          return HttpResponse.json(
+            {
+              errors: [
+                { error_key: 'base', category: 'invalid_operation', message: processedMessage },
+              ],
+            },
+            { status: 422 },
+          )
         }
         return HttpResponse.json(buildCompensation({ uuid: compensationId }))
       })
       server.use(
         handleGetEmployeeJobs(getJobsResolver('2099-08-01')),
-        handleUpdateEmployeeJob(() => jobPutResponse('2099-08-01')),
+        handleUpdateEmployeeJob(updateJobResolver),
         handleUpdateEmployeeCompensation(updateCompResolver),
       )
 
       // Secondary A needs restoring at this hire date (its 2099-08-16
       // effective_date is still after 2099-08-01), so its PUT actually fires
-      // and the simulated 500 is reachable.
+      // and the simulated 422 is reachable.
       const { result, submitResult } = await renderAndSubmit('2099-08-01')
 
       expect(submitResult).toBeUndefined()
-      expect(result.current.errorHandling.errors.length).toBeGreaterThan(0)
+      expect(updateJobResolver).toHaveBeenCalledBefore(updateCompResolver)
+      expect(result.current.errorHandling.errors).toEqual([
+        expect.objectContaining({
+          category: 'api_error',
+          fieldErrors: [expect.objectContaining({ message: processedMessage })],
+        }),
+      ])
     })
   })
 })
