@@ -40,6 +40,12 @@ Place `@components` after `@events` and before `@param`/`@returns` (the `tsdoc-s
 - **Cross-namespace nodes need the namespace.** `{@link EmployeeOnboarding.OnboardingExecutionFlow}`, not just `{@link OnboardingExecutionFlow}`.
 - **The diagram and `@components` must agree.** If the GUIDE.md diagram collapses a sub-flow to one node, the `@components` list must match.
 
+## Feature flags
+
+Don't hand-write `@feature`, `@featureOn`, or `@featureOff` on a flow that only composes blocks. The generated reference page rolls each listed block's flag entries up through `@components` into a Feature flags table, so the flow's table is only as correct as its `@components` list. Adding, removing, or swapping a block means updating `@components`; the table follows.
+
+A flow that reads a flag directly (calls `useFeature`) is tagged like any other component; see the feature flags section of the components guide for the three-tag format and sort order.
+
 ## @example
 
 Every flow needs a `@example`. Examples live in TSDoc as the source of truth.

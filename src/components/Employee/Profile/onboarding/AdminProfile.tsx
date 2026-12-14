@@ -50,7 +50,11 @@ function computeOptionalFieldsToRequire(
   }
 }
 
-/** @internal */
+/**
+ * @feature employeeSelfOnboarding
+ *
+ * @internal
+ */
 export function AdminProfile({
   companyId,
   employeeId,
