@@ -171,7 +171,9 @@ const Root = ({
                   paymentType === 'Payroll'
                     ? payrollRange
                       ? t('selectLabelPayroll', { payrollRange })
-                      : t('selectFallback')
+                      : t('selectLabelPayrollAmount', {
+                          requestedAmount: formatCurrency(Number(requestedAmount)),
+                        })
                     : paymentType === 'ContractorPaymentGroup'
                       ? t('selectLabelContractorPaymentGroup', {
                           requestedAmount: formatCurrency(Number(requestedAmount)),

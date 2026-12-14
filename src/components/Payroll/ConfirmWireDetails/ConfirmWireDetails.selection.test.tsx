@@ -1,0 +1,146 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { http, HttpResponse, type HttpResponseResolver } from 'msw'
+import { ConfirmWireDetails } from './ConfirmWireDetails'
+import { server } from '@/test/mocks/server'
+import { setupApiTestMocks } from '@/test/mocks/apiServer'
+import { handleGetWireInRequests, createWireInRequest } from '@/test/mocks/apis/wire_in_requests'
+import { handleGetPayrolls } from '@/test/mocks/apis/payrolls'
+import { GustoTestProvider } from '@/test/GustoTestApiProvider'
+import { API_BASE_URL } from '@/test/constants'
+
+const olderRequest = createWireInRequest({
+  uuid: 'wire-older',
+  unique_tracking_code: 'TRACK-OLDER',
+  payment_uuid: 'payroll-older',
+  requested_amount: '1000.00',
+})
+const newerRequest = createWireInRequest({
+  uuid: 'wire-newer',
+  unique_tracking_code: 'TRACK-NEWER',
+  payment_uuid: 'payroll-newer',
+  requested_amount: '2000.00',
+})
+
+const oldestFirst = [olderRequest, newerRequest]
+const newestFirst = [newerRequest, olderRequest]
+
+function handleGetWireInRequest(resolver: HttpResponseResolver) {
+  return http.get(`${API_BASE_URL}/v1/wire_in_requests/:wire_in_request_uuid`, resolver)
+}
+
+describe('ConfirmWireDetails request selection', () => {
+  beforeEach(() => {
+    setupApiTestMocks()
+    server.use(handleGetPayrolls(() => HttpResponse.json([])))
+  })
+
+  describe.each([
+    ['oldest-first', oldestFirst],
+    ['newest-first', newestFirst],
+  ])('when the list is returned %s', (_label, list) => {
+    it('opens the request named by wireInId, regardless of response order', async () => {
+      const user = userEvent.setup()
+      let requestedWireInId: string | readonly string[] | undefined
+      const getRequestResolver = vi.fn<HttpResponseResolver>(({ params }) => {
+        requestedWireInId = params.wire_in_request_uuid
+        return HttpResponse.json(olderRequest)
+      })
+      server.use(
+        handleGetWireInRequests(() => HttpResponse.json(list)),
+        handleGetWireInRequest(getRequestResolver),
+      )
+
+      render(
+        <GustoTestProvider>
+          <ConfirmWireDetails companyId="company-123" wireInId="wire-older" onEvent={vi.fn()} />
+        </GustoTestProvider>,
+      )
+
+      await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+
+      expect(await screen.findByText('TRACK-OLDER')).toBeInTheDocument()
+      expect(screen.queryByText('TRACK-NEWER')).toBeNull()
+
+      await user.click(screen.getByRole('button', { name: "I've made a wire transfer" }))
+
+      await waitFor(() => {
+        expect(getRequestResolver).toHaveBeenCalled()
+      })
+      expect(requestedWireInId).toBe('wire-older')
+    })
+  })
+
+  it('without wireInId, preselects the first awaiting-funds request in response order', async () => {
+    const user = userEvent.setup()
+    server.use(handleGetWireInRequests(() => HttpResponse.json(newestFirst)))
+
+    render(
+      <GustoTestProvider>
+        <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+
+    expect(await screen.findByText('TRACK-NEWER')).toBeInTheDocument()
+  })
+
+  it('without wireInId, preselects the other request when the same data arrives oldest-first', async () => {
+    const user = userEvent.setup()
+    server.use(handleGetWireInRequests(() => HttpResponse.json(oldestFirst)))
+
+    render(
+      <GustoTestProvider>
+        <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+
+    expect(await screen.findByText('TRACK-OLDER')).toBeInTheDocument()
+  })
+
+  describe('when a payroll request has no matching payroll in the processed list', () => {
+    it('labels each request by its wire amount in the banner list and the request dropdown', async () => {
+      const user = userEvent.setup()
+      server.use(handleGetWireInRequests(() => HttpResponse.json(newestFirst)))
+
+      render(
+        <GustoTestProvider>
+          <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+        </GustoTestProvider>,
+      )
+
+      expect(await screen.findByText('Payroll for $2,000.00')).toBeInTheDocument()
+      expect(screen.getByText('Payroll for $1,000.00')).toBeInTheDocument()
+
+      await user.click(screen.getByRole('button', { name: 'Start your wire transfer' }))
+      const dialog = await screen.findByRole('dialog')
+      await user.click(
+        await within(dialog).findByRole('button', { name: /Wire transfer for payroll/ }),
+      )
+
+      const options = await screen.findAllByRole('option')
+      expect(options.map(option => option.textContent)).toEqual([
+        'Payroll for $2,000.00',
+        'Payroll for $1,000.00',
+      ])
+    })
+
+    it('titles a single request banner by its wire amount', async () => {
+      server.use(handleGetWireInRequests(() => HttpResponse.json([olderRequest])))
+
+      render(
+        <GustoTestProvider>
+          <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+        </GustoTestProvider>,
+      )
+
+      expect(
+        await screen.findByText('Wire transfer details required for payroll of $1,000.00'),
+      ).toBeInTheDocument()
+    })
+  })
+})

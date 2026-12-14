@@ -7958,12 +7958,16 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Wire transfer details required for {{payrollRange}} payroll"` */
       titleWithPayroll: string
+      /** @defaultValue `"Wire transfer details required for payroll of {{requestedAmount}}"` */
+      titleWithPayrollAmount: string
       /** @defaultValue `"Wire transfer details required for {{count}} payrolls or payments"` */
       titleMultiple: string
       /** @defaultValue `"We can't pay your team until we get your wire. It may take time to get from your bank to ours, so we recommend sending it as soon as you can."` */
       description: string
       /** @defaultValue `"Payroll for {{payrollRange}}"` */
       requestLabelPayroll: string
+      /** @defaultValue `"Payroll for {{requestedAmount}}"` */
+      requestLabelPayrollAmount: string
       /** @defaultValue `"Contractor payment for {{requestedAmount}}"` */
       requestLabelContractorPaymentGroup: string
     }
@@ -9740,6 +9744,8 @@ export namespace Translations {
     selectLabel: string
     /** @defaultValue `"Payroll for {{payrollRange}}"` */
     selectLabelPayroll: string
+    /** @defaultValue `"Payroll for {{requestedAmount}}"` */
+    selectLabelPayrollAmount: string
     /** @defaultValue `"Contractor payment for {{requestedAmount}}"` */
     selectLabelContractorPaymentGroup: string
     /** @defaultValue `"Wire Transfer"` */
