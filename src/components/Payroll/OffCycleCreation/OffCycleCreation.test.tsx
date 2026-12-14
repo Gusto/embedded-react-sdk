@@ -1,12 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { APIError } from '@gusto/embedded-api/models/errors/apierror'
 import type { PayScheduleListItem } from '@gusto/embedded-api/models/components/payschedulelistitem'
 import { createOffCyclePayPeriodDateFormSchema } from '../OffCyclePayPeriodDateForm/OffCyclePayPeriodDateFormTypes'
 import { OffCycleCreation } from './OffCycleCreation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 const mockCreateOffCyclePayroll = vi.fn()
+const mockPreparePayroll = vi.fn()
+let mockExtraEmployeeCount = 0
 let mockPaySchedules: PayScheduleListItem[] = []
 
 vi.mock('@gusto/embedded-api/react-query/paySchedulesGetAll', () => ({
@@ -46,6 +49,12 @@ vi.mock('@gusto/embedded-api/react-query/employeesList', () => ({
           department: 'Engineering',
           jobs: [{ primary: true, title: null }],
         },
+        ...Array.from({ length: mockExtraEmployeeCount }, (_, index) => ({
+          uuid: `extra-${index + 1}`,
+          firstName: 'Extra',
+          lastName: `Zed${String(index + 1).padStart(3, '0')}`,
+          department: 'Operations',
+        })),
       ],
     },
     isLoading: false,
@@ -55,6 +64,13 @@ vi.mock('@gusto/embedded-api/react-query/employeesList', () => ({
 vi.mock('@gusto/embedded-api/react-query/payrollsCreateOffCycle', () => ({
   usePayrollsCreateOffCycleMutation: () => ({
     mutateAsync: mockCreateOffCyclePayroll,
+    isPending: false,
+  }),
+}))
+
+vi.mock('@gusto/embedded-api/react-query/payrollsPrepare', () => ({
+  usePayrollsPrepareMutation: () => ({
+    mutateAsync: mockPreparePayroll,
     isPending: false,
   }),
 }))
@@ -85,6 +101,7 @@ describe('OffCycleCreation', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockBlockers = []
+    mockExtraEmployeeCount = 0
     mockPaySchedules = [{ uuid: 'weekly', version: 'v1', active: true, frequency: 'Every week' }]
 
     HTMLDialogElement.prototype.showModal = vi.fn()
@@ -589,6 +606,141 @@ describe('OffCycleCreation', () => {
         })
       },
     )
+
+    describe('employee batching', () => {
+      const submitWithAllEmployees = async (user: ReturnType<typeof userEvent.setup>) => {
+        await waitFor(() => {
+          expect(screen.getByRole('switch', { name: /include all employees/i })).toBeInTheDocument()
+        })
+        await user.click(screen.getByRole('switch', { name: /include all employees/i }))
+
+        const typeDate = async (groupName: string, month: string, day: string, year: string) => {
+          const group = screen.getByRole('group', { name: groupName })
+          await user.type(within(group).getByRole('spinbutton', { name: /month/i }), month)
+          await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day)
+          await user.type(within(group).getByRole('spinbutton', { name: /year/i }), year)
+        }
+        await typeDate('Start date', '12', '01', '2026')
+        await typeDate('End date', '12', '14', '2026')
+        await typeDate('Payment date', '12', '15', '2026')
+
+        await user.click(screen.getByRole('button', { name: /continue/i }))
+      }
+
+      const preparedRosters = () =>
+        mockPreparePayroll.mock.calls.map(
+          ([{ request }]) => request.requestBody.employeeUuids as string[],
+        )
+
+      beforeEach(() => {
+        mockCreateOffCyclePayroll.mockResolvedValue({
+          payrollUnprocessed: { payrollUuid: 'new-payroll-uuid' },
+        })
+        mockPreparePayroll.mockResolvedValue({})
+      })
+
+      it.each([
+        { employeeCount: 25, prepareSizes: [] },
+        { employeeCount: 26, prepareSizes: [1] },
+        { employeeCount: 100, prepareSizes: [25, 25, 25] },
+      ])(
+        'creates with at most 25 employees and prepares the rest in batches for $employeeCount employees',
+        async ({ employeeCount, prepareSizes }) => {
+          mockExtraEmployeeCount = employeeCount - 4
+          const onEvent = vi.fn()
+          const user = userEvent.setup()
+          renderComponent({ onEvent })
+
+          await submitWithAllEmployees(user)
+
+          await waitFor(() => {
+            expect(onEvent).toHaveBeenCalledWith('offCycle/created', {
+              payrollUuid: 'new-payroll-uuid',
+            })
+          })
+
+          expect(mockCreateOffCyclePayroll).toHaveBeenCalledTimes(1)
+          const createdUuids = mockCreateOffCyclePayroll.mock.calls[0]![0].request.requestBody
+            .employeeUuids as string[]
+          const rosters = preparedRosters()
+          expect(createdUuids).toHaveLength(Math.min(employeeCount, 25))
+          expect(rosters.map(roster => roster.length)).toEqual(prepareSizes)
+          expect(new Set([...createdUuids, ...rosters.flat()]).size).toBe(employeeCount)
+          expect(mockPreparePayroll.mock.calls.map(([{ request }]) => request.payrollId)).toEqual(
+            prepareSizes.map(() => 'new-payroll-uuid'),
+          )
+        },
+      )
+
+      it('retries only the unprepared batches without creating a second payroll', async () => {
+        mockExtraEmployeeCount = 71
+        mockPreparePayroll.mockResolvedValueOnce({}).mockRejectedValueOnce(
+          new APIError('batch failed', {
+            response: new Response('', { status: 500 }),
+            request: new Request('https://api.gusto.com/v1/test'),
+            body: '',
+          }),
+        )
+        const onEvent = vi.fn()
+        const user = userEvent.setup()
+        renderComponent({ onEvent })
+
+        await submitWithAllEmployees(user)
+
+        await waitFor(() => {
+          expect(mockPreparePayroll).toHaveBeenCalledTimes(2)
+        })
+        expect(onEvent).not.toHaveBeenCalledWith('offCycle/created', expect.anything())
+
+        await user.click(screen.getByRole('button', { name: /continue/i }))
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith('offCycle/created', {
+            payrollUuid: 'new-payroll-uuid',
+          })
+        })
+        expect(mockCreateOffCyclePayroll).toHaveBeenCalledTimes(1)
+        const rosters = preparedRosters()
+        expect(rosters.map(roster => roster.length)).toEqual([25, 25, 25])
+        expect(rosters[2]).toEqual(rosters[1])
+      })
+
+      it('creates a new payroll when the form is edited after a failed prepare batch', async () => {
+        mockExtraEmployeeCount = 71
+        mockCreateOffCyclePayroll
+          .mockResolvedValueOnce({ payrollUnprocessed: { payrollUuid: 'first-payroll-uuid' } })
+          .mockResolvedValueOnce({ payrollUnprocessed: { payrollUuid: 'second-payroll-uuid' } })
+        mockPreparePayroll.mockResolvedValueOnce({}).mockRejectedValueOnce(
+          new APIError('batch failed', {
+            response: new Response('', { status: 500 }),
+            request: new Request('https://api.gusto.com/v1/test'),
+            body: '',
+          }),
+        )
+        const onEvent = vi.fn()
+        const user = userEvent.setup()
+        renderComponent({ onEvent })
+
+        await submitWithAllEmployees(user)
+        await waitFor(() => {
+          expect(mockPreparePayroll).toHaveBeenCalledTimes(2)
+        })
+
+        const checkDateGroup = screen.getByRole('group', { name: 'Payment date' })
+        await user.type(within(checkDateGroup).getByRole('spinbutton', { name: /day/i }), '18')
+        await user.click(screen.getByRole('button', { name: /continue/i }))
+
+        await waitFor(() => {
+          expect(onEvent).toHaveBeenCalledWith('offCycle/created', {
+            payrollUuid: 'second-payroll-uuid',
+          })
+        })
+        expect(mockCreateOffCyclePayroll).toHaveBeenCalledTimes(2)
+        expect(
+          String(mockCreateOffCyclePayroll.mock.calls[1]![0].request.requestBody.checkDate),
+        ).toBe('2026-12-18')
+      })
+    })
 
     it('shows validation error when submitting with no employees selected', async () => {
       const user = userEvent.setup()
