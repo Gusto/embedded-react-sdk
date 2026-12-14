@@ -1,5 +1,57 @@
 # Changelog
 
+## [0.62.0](https://github.com/Gusto/embedded-react-sdk/compare/v0.61.0...v0.62.0) (2026-12-14)
+
+### ⚠ BREAKING CHANGES
+
+- The `isSelfOnboardingEnabled` prop is removed from `EmployeeOnboarding.OnboardingFlow`, `EmployeeOnboarding.OnboardingExecutionFlow`, `EmployeeOnboarding.Profile`, and `EmployeeManagement.EmployeeListFlow`. Employee self-onboarding is now controlled by the `employeeSelfOnboarding` flag in `features` on `GustoProvider`, which defaults to `true` ([#3312](https://github.com/Gusto/embedded-react-sdk/issues/3312)).
+
+  ```tsx
+  // Before
+  <GustoProvider config={config}>
+    <EmployeeOnboarding.OnboardingFlow companyId={companyId} isSelfOnboardingEnabled={false} onEvent={onEvent} />
+  </GustoProvider>
+
+  // After
+  <GustoProvider config={config} features={{ employeeSelfOnboarding: false }}>
+    <EmployeeOnboarding.OnboardingFlow companyId={companyId} onEvent={onEvent} />
+  </GustoProvider>
+  ```
+
+- The `EDIT_CANCELLED` and `ALERT_DISMISSED` company management event constants are removed from `componentEvents`, for example `COMPANY_MANAGEMENT_BANK_ACCOUNT_EDIT_CANCELLED` and `COMPANY_MANAGEMENT_BANK_ACCOUNT_ALERT_DISMISSED`. This covers the industry, locations, federal taxes, bank account, state taxes, signatory, and company forms events. No component raised them, so remove any handlers that reference them ([#3281](https://github.com/Gusto/embedded-react-sdk/issues/3281)).
+
+  ```ts
+  // Before
+  if (eventType === componentEvents.COMPANY_MANAGEMENT_BANK_ACCOUNT_EDIT_CANCELLED) {
+    closeEditor()
+  }
+
+  // After: delete the branch. The event is never emitted.
+  ```
+
+### Features & Enhancements
+
+- `features` on `GustoProvider` is now public, with the `Features` type and an `employeeSelfOnboarding` flag. Set it to `false` to keep employee onboarding on the admin path and hide the self-onboarding warning in the state tax list ([#3311](https://github.com/Gusto/embedded-react-sdk/issues/3311), [#3312](https://github.com/Gusto/embedded-react-sdk/issues/3312))
+- Add a view action to `EmployeeOnboarding.DocumentList` ([#3330](https://github.com/Gusto/embedded-react-sdk/issues/3330))
+- Show the masked account number in the employee onboarding payment method bank account list ([#3326](https://github.com/Gusto/embedded-react-sdk/issues/3326))
+- Add `autoComplete` to `TextInputProps`, `InputProps`, and `TextInputHookFieldProps`, and set autocomplete tokens on personal and address fields ([#3310](https://github.com/Gusto/embedded-react-sdk/issues/3310))
+- `@alpha` `CompanyManagement` now exports `BankAccountFlow` with its `BankAccountDetail`, `BankAccountForm`, and `BankAccountVerifyForm` blocks, replacing `CompanyManagement.BankAccount` and `BankAccountDictionary` ([#3260](https://github.com/Gusto/embedded-react-sdk/issues/3260))
+- `@alpha` `CompanyManagement` now exports `StateTaxesFlow` with its `StateTaxesList` and `StateTaxesForm` blocks, and `CompanyFormsFlow` with its `DocumentList` and `SignatureForm` blocks. These replace `CompanyManagement.StateTaxes`, `CompanyManagement.CompanyForms`, `StateTaxesDictionary`, and `CompanyFormsDictionary`. `DocumentList` gains a `showContinueButton` prop ([#3261](https://github.com/Gusto/embedded-react-sdk/issues/3261))
+
+### Fixes
+
+- Weekends and bank holidays can no longer be picked as payment dates for check-only off-cycle payrolls ([#3338](https://github.com/Gusto/embedded-react-sdk/issues/3338))
+- State tax forms no longer submit answers the user never provided ([#3327](https://github.com/Gusto/embedded-react-sdk/issues/3327))
+- Per-workweek values are kept when you reopen an employee with partial breakdowns ([#3325](https://github.com/Gusto/embedded-react-sdk/issues/3325))
+- Give the Run Payroll, contractor Change SSN/EIN, employee document View, and information request Respond buttons unique, descriptive accessible names ([#3305](https://github.com/Gusto/embedded-react-sdk/issues/3305), [#3296](https://github.com/Gusto/embedded-react-sdk/issues/3296), [#3297](https://github.com/Gusto/embedded-react-sdk/issues/3297), [#3298](https://github.com/Gusto/embedded-react-sdk/issues/3298))
+- Associate the accepted file types hint with the upload button ([#3307](https://github.com/Gusto/embedded-react-sdk/issues/3307))
+- Use `h2` for the employee section headings in Edit Payroll ([#3308](https://github.com/Gusto/embedded-react-sdk/issues/3308))
+- Render the SDK root as a `section` instead of an `article` ([#3309](https://github.com/Gusto/embedded-react-sdk/issues/3309))
+
+### Chores & Maintenance
+
+- Update runtime dependencies: `react-hook-form` 7.93.0, `@hookform/resolvers` 7.0.12, `i18next` 27.2.11, `dompurify` 3.5.1, `react-error-boundary` 6.1.7, and `@internationalized/number` 3.6.10
+
 ## [0.61.0](https://github.com/Gusto/embedded-react-sdk/compare/v0.60.1...v0.61.0) (2026-12-04)
 
 ### ⚠ BREAKING CHANGES
