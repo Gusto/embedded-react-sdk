@@ -196,6 +196,82 @@ describe('ConfirmWireDetails request selection', () => {
     expect(new Set(requestedWireInIds)).toEqual(new Set(['wire-newer']))
   })
 
+  it('starts every new session from the live list, even after the previous one was dismissed on the confirmation form', async () => {
+    const user = userEvent.setup()
+    const queryClient = createSdkQueryClient()
+    let currentList = newestFirst
+    server.use(
+      handleGetWireInRequests(() => HttpResponse.json(currentList)),
+      handleGetWireInRequest(() => HttpResponse.json(newerRequest)),
+    )
+
+    render(
+      <GustoTestProvider queryClient={queryClient}>
+        <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+    const dialog = await screen.findByRole('dialog')
+    await user.click(
+      await within(dialog).findByRole('button', { name: "I've made a wire transfer" }),
+    )
+    const submitButton = await within(dialog).findByRole('button', { name: 'Submit' })
+
+    submitButton.focus()
+    await user.keyboard('{Escape}')
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull()
+    })
+
+    currentList = [olderRequest]
+    await queryClient.invalidateQueries()
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+
+    const reopenedDialog = await screen.findByRole('dialog')
+    expect(await within(reopenedDialog).findByText('TRACK-OLDER')).toBeInTheDocument()
+  })
+
+  it('shows the confirmation alert on the banner after the form is submitted, and clears it when a new transfer starts', async () => {
+    const user = userEvent.setup()
+    server.use(
+      handleGetWireInRequests(() => HttpResponse.json([olderRequest])),
+      handleGetWireInRequest(() => HttpResponse.json(olderRequest)),
+      http.put(`${API_BASE_URL}/v1/wire_in_requests/:wire_in_request_uuid`, () =>
+        HttpResponse.json(olderRequest),
+      ),
+    )
+
+    render(
+      <GustoTestProvider>
+        <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+    const dialog = await screen.findByRole('dialog')
+    await user.click(
+      await within(dialog).findByRole('button', { name: "I've made a wire transfer" }),
+    )
+
+    await user.type(await within(dialog).findByLabelText('Total amount sent'), '1000')
+    const dateInput = within(dialog).getByLabelText('Date sent')
+    await user.type(within(dateInput).getByRole('spinbutton', { name: /^month/i }), '12')
+    await user.type(within(dateInput).getByRole('spinbutton', { name: /^day/i }), '14')
+    await user.type(within(dateInput).getByRole('spinbutton', { name: /^year/i }), '2026')
+    await user.type(within(dialog).getByLabelText(/Initiating bank/), 'Test Bank')
+    await user.click(within(dialog).getByRole('button', { name: 'Submit' }))
+
+    expect(await screen.findByText('Wire details submitted')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Start your wire transfer' }))
+
+    const nextDialog = await screen.findByRole('dialog')
+    expect(await within(nextDialog).findByText('TRACK-OLDER')).toBeInTheDocument()
+    expect(screen.queryByText('Wire details submitted')).toBeNull()
+  })
+
   describe('when a payroll request has no matching payroll in the processed list', () => {
     it('labels each request by its wire amount in the banner list and the request dropdown', async () => {
       const user = userEvent.setup()

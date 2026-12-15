@@ -1,11 +1,14 @@
 import { createMachine } from 'robot3'
 import { useMachine } from 'react-robot'
-import { Suspense, useMemo, useRef, useState } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import { useWireInRequestsListSuspense } from '@gusto/embedded-api/react-query/wireInRequestsList'
 import { ConfirmWireDetailsBanner } from './ConfirmWireDetailsBanner'
 import { confirmWireDetailsMachine } from './confirmWireDetailsStateMachine'
-import { type ConfirmWireDetailsContextInterface } from './ConfirmWireDetailsComponents'
-import type { ConfirmWireDetailsProps } from './types'
+import {
+  WireInstructionsContextual,
+  type ConfirmWireDetailsContextInterface,
+} from './ConfirmWireDetailsComponents'
+import type { ConfirmationAlert, ConfirmWireDetailsProps } from './types'
 export type { ConfirmWireDetailsComponentType } from './types'
 import styles from './ConfirmWireDetails.module.scss'
 import { BaseComponent, BaseBoundaries } from '@/components/Base'
@@ -56,72 +59,119 @@ export function ConfirmWireDetails({ onEvent, ...props }: ConfirmWireDetailsProp
   )
 }
 
+function isConfirmationAlertPayload(
+  data: unknown,
+): data is { confirmationAlert: ConfirmationAlert } {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    'confirmationAlert' in data &&
+    typeof data.confirmationAlert === 'object' &&
+    data.confirmationAlert !== null &&
+    'title' in data.confirmationAlert &&
+    typeof data.confirmationAlert.title === 'string'
+  )
+}
+
 function Root({ companyId, wireInId, onEvent, LoaderComponent }: ConfirmWireDetailsProps) {
-  const { Modal, LoadingSpinner } = useComponentContext()
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const modalContainerRef = useRef<HTMLDivElement>(null)
-
-  const { data: wireInRequestsData } = useWireInRequestsListSuspense({
-    companyUuid: companyId,
-  })
-
-  const activeWireInRequests = (wireInRequestsData.wireInRequestList || []).filter(
-    r => r.status === 'awaiting_funds',
-  )
-
-  const confirmWireDetailsMachineInstance = useMemo(
-    () =>
-      createMachine(
-        'banner',
-        confirmWireDetailsMachine,
-        (): ConfirmWireDetailsContextInterface => ({
-          component: null,
-          companyId,
-          wireInId,
-          onEvent: handleEvent,
-          modalContainerRef,
-        }),
-      ),
-    [companyId, wireInId],
-  )
-  const [current, send] = useMachine(confirmWireDetailsMachineInstance)
+  const [sessionCount, setSessionCount] = useState(0)
+  const [confirmationAlert, setConfirmationAlert] = useState<ConfirmationAlert>()
 
   function handleEvent(type: EventType, data?: unknown) {
-    send({ type, payload: data })
-
     if (type === payrollWireEvents.PAYROLL_WIRE_START_TRANSFER) {
+      setConfirmationAlert(undefined)
+      setSessionCount(count => count + 1)
       setIsModalOpen(true)
     }
 
     if (
       type === payrollWireEvents.PAYROLL_WIRE_INSTRUCTIONS_CANCEL ||
-      type === payrollWireEvents.PAYROLL_WIRE_FORM_CANCEL ||
-      type === payrollWireEvents.PAYROLL_WIRE_FORM_DONE
+      type === payrollWireEvents.PAYROLL_WIRE_FORM_CANCEL
     ) {
+      setIsModalOpen(false)
+    }
+
+    if (type === payrollWireEvents.PAYROLL_WIRE_FORM_DONE) {
+      if (isConfirmationAlertPayload(data)) {
+        setConfirmationAlert(data.confirmationAlert)
+      }
       setIsModalOpen(false)
     }
 
     onEvent(type, data)
   }
 
-  const handleStartWireTransfer = () => {
-    handleEvent(payrollWireEvents.PAYROLL_WIRE_START_TRANSFER)
-  }
+  return (
+    <>
+      <ConfirmWireDetailsBanner
+        companyId={companyId}
+        wireInId={wireInId}
+        onStartWireTransfer={() => {
+          handleEvent(payrollWireEvents.PAYROLL_WIRE_START_TRANSFER)
+        }}
+        onEvent={onEvent}
+        confirmationAlert={confirmationAlert}
+        LoaderComponent={LoaderComponent}
+      />
+      {sessionCount > 0 && (
+        <WireSession
+          key={sessionCount}
+          isOpen={isModalOpen}
+          companyId={companyId}
+          wireInId={wireInId}
+          onEvent={handleEvent}
+          onClose={() => {
+            setIsModalOpen(false)
+          }}
+        />
+      )}
+    </>
+  )
+}
 
-  const handleCloseModal = () => {
-    setIsModalOpen(false)
-  }
+interface WireSessionProps {
+  isOpen: boolean
+  companyId: string
+  wireInId?: string
+  onEvent: (type: EventType, data?: unknown) => void
+  onClose: () => void
+}
 
-  const pickedWireInId = current.context.selectedWireInId
-  const isConfirming = current.name === 'confirmForm'
-  const pickedRequestIsStillWaiting = activeWireInRequests.some(r => r.uuid === pickedWireInId)
-  const selectedWireInId =
-    wireInId ??
-    (isConfirming || pickedRequestIsStillWaiting ? pickedWireInId : activeWireInRequests[0]?.uuid)
+function WireSession({ isOpen, companyId, wireInId, onEvent, onClose }: WireSessionProps) {
+  const { Modal, LoadingSpinner } = useComponentContext()
+  const modalContainerRef = useRef<HTMLDivElement>(null)
+
+  const { data: wireInRequestsData } = useWireInRequestsListSuspense({
+    companyUuid: companyId,
+  })
+  const firstWaitingRequestId = (wireInRequestsData.wireInRequestList || []).find(
+    request => request.status === 'awaiting_funds',
+  )?.uuid
+
+  const [machine] = useState(() =>
+    createMachine(
+      'wireInstructions',
+      confirmWireDetailsMachine,
+      (): ConfirmWireDetailsContextInterface => ({
+        component: WireInstructionsContextual,
+        companyId,
+        wireInId,
+        selectedWireInId: wireInId ?? firstWaitingRequestId,
+        onEvent,
+        modalContainerRef,
+      }),
+    ),
+  )
+  const [current, send] = useMachine(machine)
+
+  function handleEvent(type: EventType, data?: unknown) {
+    send({ type, payload: data })
+    onEvent(type, data)
+  }
 
   const flowContext: ConfirmWireDetailsContextInterface = {
     ...current.context,
-    selectedWireInId,
     onEvent: handleEvent,
   }
 
@@ -130,17 +180,9 @@ function Root({ companyId, wireInId, onEvent, LoaderComponent }: ConfirmWireDeta
 
   return (
     <FlowContext.Provider value={flowContext}>
-      <ConfirmWireDetailsBanner
-        companyId={companyId}
-        wireInId={wireInId}
-        onStartWireTransfer={handleStartWireTransfer}
-        onEvent={onEvent}
-        confirmationAlert={current.context.confirmationAlert}
-        LoaderComponent={LoaderComponent}
-      />
       <Modal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
+        isOpen={isOpen}
+        onClose={onClose}
         containerRef={modalContainerRef}
         footer={
           Footer && (

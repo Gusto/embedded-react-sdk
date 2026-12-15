@@ -1,4 +1,3 @@
-import type { ConfirmationAlert } from './types'
 import { WireInstructions } from './WireInstructions'
 import { ConfirmWireDetailsForm } from './ConfirmWireDetailsForm'
 import { useFlow } from '@/components/Flow/useFlow'
@@ -24,8 +23,6 @@ export interface ConfirmWireDetailsContextInterface extends FlowContextInterface
   modalContainerRef?: React.RefObject<HTMLDivElement | null>
   /** Whether the modal footer should hide the primary action and show only the close button. */
   showOnlyCloseButton?: boolean
-  /** Confirmation alert displayed on the banner after a successful submission. */
-  confirmationAlert?: ConfirmationAlert
   /** Component to render inside the modal for the current state, with an optional footer slot. */
   component:
     | (React.ComponentType<CommonComponentInterface> & {

@@ -1,17 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import { createMachine, interpret, type SendFunction } from 'robot3'
 import { confirmWireDetailsMachine } from './confirmWireDetailsStateMachine'
-import type { ConfirmWireDetailsContextInterface } from './ConfirmWireDetailsComponents'
+import {
+  WireInstructionsContextual,
+  ConfirmWireDetailsFormContextual,
+  type ConfirmWireDetailsContextInterface,
+} from './ConfirmWireDetailsComponents'
 import { payrollWireEvents } from '@/shared/constants'
 
 function createService() {
   const machine = createMachine(
-    'banner',
+    'wireInstructions',
     confirmWireDetailsMachine,
     (initialContext: ConfirmWireDetailsContextInterface): ConfirmWireDetailsContextInterface => ({
       ...initialContext,
-      component: null,
+      component: WireInstructionsContextual,
       companyId: 'test-company',
+      selectedWireInId: 'wire-newer',
     }),
   )
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -23,31 +28,31 @@ function send(service: ReturnType<typeof createService>, type: string, payload?:
 }
 
 describe('confirmWireDetailsMachine', () => {
-  it('shows the confirmation alert on the banner after the form is submitted', () => {
+  it('stays on the instructions step and tracks the request picked in the dropdown', () => {
     const service = createService()
-    send(service, payrollWireEvents.PAYROLL_WIRE_START_TRANSFER)
-    send(service, payrollWireEvents.PAYROLL_WIRE_INSTRUCTIONS_DONE, { selectedWireInId: 'wire-1' })
 
-    send(service, payrollWireEvents.PAYROLL_WIRE_FORM_DONE, {
-      confirmationAlert: { title: 'Wire submitted' },
+    send(service, payrollWireEvents.PAYROLL_WIRE_INSTRUCTIONS_SELECT, {
+      selectedWireInId: 'wire-older',
     })
 
-    expect(service.machine.current).toBe('banner')
-    expect(service.context.confirmationAlert).toEqual({ title: 'Wire submitted' })
+    expect(service.machine.current).toBe('wireInstructions')
+    expect(service.context).toMatchObject({
+      component: WireInstructionsContextual,
+      selectedWireInId: 'wire-older',
+    })
   })
 
-  it('clears the previous confirmation alert when a new transfer starts', () => {
+  it('moves to the confirmation form for the request chosen on the instructions step', () => {
     const service = createService()
-    send(service, payrollWireEvents.PAYROLL_WIRE_START_TRANSFER)
-    send(service, payrollWireEvents.PAYROLL_WIRE_INSTRUCTIONS_DONE, { selectedWireInId: 'wire-1' })
-    send(service, payrollWireEvents.PAYROLL_WIRE_FORM_DONE, {
-      confirmationAlert: { title: 'Wire submitted' },
+
+    send(service, payrollWireEvents.PAYROLL_WIRE_INSTRUCTIONS_DONE, {
+      selectedWireInId: 'wire-older',
     })
 
-    send(service, payrollWireEvents.PAYROLL_WIRE_START_TRANSFER)
-    send(service, payrollWireEvents.PAYROLL_WIRE_FORM_CANCEL)
-
-    expect(service.machine.current).toBe('banner')
-    expect(service.context.confirmationAlert).toBeUndefined()
+    expect(service.machine.current).toBe('confirmForm')
+    expect(service.context).toMatchObject({
+      component: ConfirmWireDetailsFormContextual,
+      selectedWireInId: 'wire-older',
+    })
   })
 })
