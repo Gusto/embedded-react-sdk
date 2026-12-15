@@ -11,17 +11,23 @@ import type { BaseComponentInterface } from '@/components/Base'
 import { BaseComponent, useBase } from '@/components/Base'
 import type { BaseComponentKeys } from '@/components/Base/Base'
 import { useI18n } from '@/i18n'
-import { useComponentDictionary } from '@/i18n/I18n'
-import { pickNamespaceDictionary } from '@/i18n/pickNamespaceDictionary'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { Flow } from '@/components/Flow/Flow'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
-import type { DeepPartial, Resources, SupportedLanguages } from '@/types/Helpers'
+import type {
+  DeepPartial,
+  GlobalResourceDictionary,
+  Resources,
+  SupportedLanguages,
+} from '@/types/Helpers'
 
 /**
- * Translation overrides for {@link PayScheduleFlow}, covering its own namespace,
- * `Company.Management.AutoPilotDialog` — the AutoPilot dialog is rendered by the overview
- * and has no standalone `dictionary` prop of its own — and
- * `Company.Management.PayScheduleAssignment`.
+ * Translation overrides for the pay schedule management blocks ({@link PayScheduleOverview},
+ * {@link PayScheduleCreateForm} and {@link PayScheduleEditForm}). Covers
+ * `Company.Management.PaySchedule`, `Company.Management.AutoPilotDialog` (the AutoPilot dialog
+ * is rendered by the overview and has no standalone `dictionary` prop of its own) and
+ * `Company.Management.PayScheduleAssignment`. {@link PayScheduleFlow} takes a
+ * {@link GlobalResourceDictionary} instead.
  *
  * @alpha
  */
@@ -52,8 +58,11 @@ export interface PayScheduleFlowProps extends Omit<
   enableAutoPilot?: boolean
   /** Shows the Manage action. */
   enableMultipleSchedules?: boolean
-  /** Overrides for this flow's i18n strings, including the AutoPilot dialog's. */
-  dictionary?: PayScheduleDictionary
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders.
+   */
+  dictionary?: GlobalResourceDictionary
 }
 
 /**
@@ -152,23 +161,10 @@ function Root({
   enableMultipleSchedules,
   dictionary,
 }: Omit<PayScheduleFlowProps, BaseComponentKeys>) {
+  useFlowDictionary(dictionary)
   useI18n('Company.Management.PaySchedule')
-  useComponentDictionary(
-    'Company.Management.PaySchedule',
-    pickNamespaceDictionary(dictionary, 'Company.Management.PaySchedule'),
-  )
-  // AutoPilotDialog is an internal spoke off PayScheduleOverviewContextual, not standalone-
-  // mountable, so PaySchedule's own dictionary covers this namespace too.
   useI18n('Company.Management.AutoPilotDialog')
-  useComponentDictionary(
-    'Company.Management.AutoPilotDialog',
-    pickNamespaceDictionary(dictionary, 'Company.Management.AutoPilotDialog'),
-  )
   useI18n('Company.Management.PayScheduleAssignment')
-  useComponentDictionary(
-    'Company.Management.PayScheduleAssignment',
-    pickNamespaceDictionary(dictionary, 'Company.Management.PayScheduleAssignment'),
-  )
   // The schedule form contextuals reuse the onboarding PayScheduleForm, whose translations
   // live under its own namespace and are otherwise never loaded from this flow.
   useI18n('Company.PaySchedule')
