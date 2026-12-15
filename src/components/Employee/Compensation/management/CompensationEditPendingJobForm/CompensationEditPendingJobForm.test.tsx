@@ -254,6 +254,53 @@ describe('management/CompensationEditPendingJobForm', () => {
     )
   })
 
+  it('keeps the entered values, shows the API reason, and does not retry when the compensation PUT conflicts', async () => {
+    const conflictMessage =
+      'Payroll for this company is being updated by another operation. Try again shortly.'
+    const updateCompensationResolver = vi.fn<HttpResponseResolver>(() =>
+      HttpResponse.json(
+        {
+          errors: [{ error_key: 'base', category: 'invalid_operation', message: conflictMessage }],
+        },
+        { status: 409 },
+      ),
+    )
+    server.use(
+      handleUpdateEmployeeJob(() => makeUpdateJobResponse()),
+      handleUpdateEmployeeCompensation(updateCompensationResolver),
+    )
+
+    const user = userEvent.setup()
+    const onEvent = vi.fn()
+
+    renderWithProviders(
+      <CompensationEditPendingJobForm
+        employeeId="employee-uuid"
+        jobId="job-uuid"
+        compensationId="compensation-future-uuid"
+        isNewJob={false}
+        isPrimaryJob={true}
+        onEvent={onEvent}
+      />,
+    )
+
+    await screen.findByRole('heading', { name: 'Edit compensation' })
+
+    const wageInput = screen.getByLabelText('Wage')
+    await user.clear(wageInput)
+    await user.type(wageInput, '130')
+    await user.tab()
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(await screen.findByText(conflictMessage)).toBeInTheDocument()
+    expect(updateCompensationResolver).toHaveBeenCalledTimes(1)
+    expect(screen.getByLabelText('Wage')).toHaveValue('130.00')
+    expect(onEvent).not.toHaveBeenCalledWith(
+      componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_EDIT_FORM_SUBMITTED,
+      expect.anything(),
+    )
+  })
+
   it('puts title on the compensation body and omits it from the job body', async () => {
     let updateJobBody: Record<string, unknown> | null = null
     const updateJobResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {

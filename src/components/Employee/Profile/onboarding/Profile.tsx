@@ -86,6 +86,10 @@ export interface ProfileProps extends BaseComponentInterface<'Employee.Profile'>
  * | `employee/workAddress/updated` | Fired after the work address is updated (admin variant) | {@link APIModels.EmployeeWorkAddress} |
  * | `employee/profile/done` | Fired when all profile saves complete and the parent flow can advance | {@link APIModels.Employee} extended with `startDate` (admin variant) |
  *
+ * @feature employeeSelfOnboarding
+ * @featureOn employeeSelfOnboarding The admin variant shows the toggle that invites the employee to complete onboarding themselves.
+ * @featureOff employeeSelfOnboarding The admin variant hides that toggle, so onboarding always takes the admin path.
+ *
  * @param input - See {@link ProfileProps}.
  * @returns The employee profile onboarding step.
  * @public

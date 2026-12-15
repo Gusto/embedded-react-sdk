@@ -5294,9 +5294,11 @@ Translation keys for the `Payroll.ConfirmWireDetailsBanner` i18n namespace.
 | `banner.description` | `"We can't pay your team until we get your wire. It may take time to get from your bank to ours, so we recommend sending it as soon as you can."` |
 | `banner.requestLabelContractorPaymentGroup` | `"Contractor payment for {{requestedAmount}}"` |
 | `banner.requestLabelPayroll` | `"Payroll for {{payrollRange}}"` |
+| `banner.requestLabelPayrollAmount` | `"Payroll for {{requestedAmount}}"` |
 | `banner.title` | `"To make payroll, wire funds by {{time}} on {{date}}"` |
 | `banner.titleMultiple` | `"Wire transfer details required for {{count}} payrolls or payments"` |
 | `banner.titleWithPayroll` | `"Wire transfer details required for {{payrollRange}} payroll"` |
+| `banner.titleWithPayrollAmount` | `"Wire transfer details required for payroll of {{requestedAmount}}"` |
 | <a id="property-payrollconfirmwiredetailsbannerbreadcrumblabel"></a> `breadcrumbLabel` | `"Confirm Wire Details"` |
 | <a id="property-payrollconfirmwiredetailsbannercta"></a> `cta` | |
 | `cta.startWireTransfer` | `"Start your wire transfer"` |
@@ -6458,6 +6460,7 @@ Translation keys for the `Payroll.WireInstructions` i18n namespace.
 | <a id="property-payrollwireinstructionsselectlabel"></a> `selectLabel` | `"Wire transfer for payroll"` |
 | <a id="property-payrollwireinstructionsselectlabelcontractorpaymentgroup"></a> `selectLabelContractorPaymentGroup` | `"Contractor payment for {{requestedAmount}}"` |
 | <a id="property-payrollwireinstructionsselectlabelpayroll"></a> `selectLabelPayroll` | `"Payroll for {{payrollRange}}"` |
+| <a id="property-payrollwireinstructionsselectlabelpayrollamount"></a> `selectLabelPayrollAmount` | `"Payroll for {{requestedAmount}}"` |
 | <a id="property-payrollwireinstructionssubtitle"></a> `subtitle` | `"This info tells your bank how much and where to send the wire transfer. Make sure to send a wire transfer—we will not accept ACH transfers. Afterwards, confirm below that you have completed this step."` |
 | <a id="property-payrollwireinstructionstitle"></a> `title` | `"Wire instructions"` |
 

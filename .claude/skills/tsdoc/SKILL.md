@@ -76,6 +76,8 @@ One blank line between summary and tag group. `@remarks`, `@events`, and `@compo
 
 **`@components` tag:** A registered block tag listing the sub-components/hooks a composing symbol pulls together — one `{@link Name} - description` per line. The doc engine renders these as a "Sub-components" table on the generated page. Used mainly on flows (see the flows guide); skip it on leaf components that compose nothing.
 
+**`@feature` / `@featureOn` / `@featureOff` tags:** One group per `Features` flag a component or hook depends on, sorted by flag name, after `@components`. Internal symbols need only `@feature <flag>`; public/beta/alpha symbols also need `@featureOn <flag> <behavior>` and `@featureOff <flag> <behavior>`. `npm run lint` autofixes missing/stale/unsorted tags (`tsdoc-coverage/require-features-tag`) but leaves `TODO: describe` placeholders for you to replace. Public wrappers the rule can't trace need hand-written tags. Flows inherit flags through `@components`. See the components guide for details.
+
 **`@group` tags:** Optional, but expected on `@public` exports so TypeDoc organizes the sidebar. When present, the value **must** come from this fixed set (`tsdoc-coverage/valid-group` errors otherwise) — match the existing siblings in the barrel rather than inventing a label:
 
 | `@group` value                                | Use for                                           |

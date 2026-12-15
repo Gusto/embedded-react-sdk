@@ -42,6 +42,10 @@ export interface StateTaxesProps extends BaseComponentInterface<'Company.StateTa
  * | `company/stateTaxes/done` | The list view was completed | — |
  * | `CANCEL` | Editing or rate management was cancelled and the list was shown again | — |
  *
+ * @feature employeeSelfOnboarding
+ * @featureOn employeeSelfOnboarding Shows the warning that self-onboarding employees can change the company's state tax requirements.
+ * @featureOff employeeSelfOnboarding Hides that warning.
+ *
  * @param props - {@link StateTaxesProps}
  * @returns The rendered state taxes flow.
  * @public
