@@ -7600,7 +7600,7 @@ export namespace Translations {
     validations: {
       /** @defaultValue `"Splits must total 100%. Currently {{total}}%."` */
       percentageErrorWithTotal: string
-      /** @defaultValue `"Please enter valid amount"` */
+      /** @defaultValue `"Enter an amount of $0 or more with up to 2 decimal places."` */
       amountError: string
       /** @defaultValue `"Percentage should be a whole number between 0 and 100"` */
       percentageAmountError: string
