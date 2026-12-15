@@ -32,8 +32,14 @@ export function Form({ isMailingLocked = false, isFilingLocked = false }: FormPr
   return (
     <Flex flexDirection="column" gap={20}>
       <Grid
-        gap={{ base: 20, small: 8 }}
-        gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }}
+        gap={{
+          base: 20,
+          sm: 8,
+        }}
+        gridTemplateColumns={{
+          base: '1fr',
+          sm: ['1fr', '1fr'],
+        }}
       >
         <TextInputField
           name="street1"

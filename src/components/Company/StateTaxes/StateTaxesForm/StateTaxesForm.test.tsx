@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { StateTaxesForm } from './StateTaxesForm'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { componentEvents } from '@/shared/constants'
@@ -698,6 +698,205 @@ describe('StateTaxesForm', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent(
         'Some values in Registrations, Tax Rates for CO are invalid.',
       )
+    })
+  })
+
+  describe('Requirements the user has not answered', () => {
+    const onEvent = vi.fn()
+    const user = userEvent.setup()
+    const letterIdKey = 'ca-edd-letter-id'
+    const letterIdMessage = 'Letter IDs begin with an ‘L’ followed by 10 numbers.'
+
+    interface SubmittedBody {
+      requirement_sets: Array<{
+        key: string
+        requirements: Array<{ key: string; value: string }>
+      }>
+    }
+
+    const letterIdSet = {
+      state: 'CA',
+      key: 'authorizations',
+      label: 'Authorizations',
+      effective_from: null,
+      requirements: [
+        {
+          key: letterIdKey,
+          applicable_if: [],
+          label: 'Enter a Letter ID from your tax account',
+          value: null,
+          editable: true,
+          metadata: { type: 'text', mask: 'L##########' },
+        },
+      ],
+    }
+
+    const taxRatesSet = {
+      state: 'CA',
+      key: 'taxrates',
+      label: 'Tax Rates',
+      effective_from: null,
+      requirements: [
+        {
+          key: 'rate-uuid',
+          applicable_if: [],
+          label: 'Unemployment tax rate',
+          value: '0.02',
+          editable: true,
+          metadata: {
+            type: 'tax_rate',
+            validation: { type: 'min_max', min: '0.015', max: '0.062' },
+          },
+        },
+      ],
+    }
+
+    const accountNumberSet = {
+      state: 'CA',
+      key: 'registrations',
+      label: 'Registrations',
+      effective_from: null,
+      requirements: [
+        {
+          key: 'edd-account-number',
+          applicable_if: [],
+          label: 'EDD account number',
+          value: '12345678',
+          editable: true,
+          metadata: { type: 'account_number', mask: '########' },
+        },
+      ],
+    }
+
+    function renderCalifornia(requirementSets: Array<Record<string, unknown>>) {
+      const submittedBodies: SubmittedBody[] = []
+      const updateRequirements = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        const body = (await request.json()) as SubmittedBody
+        submittedBodies.push(body)
+
+        const submittedLetterId = body.requirement_sets
+          .flatMap(requirementSet => requirementSet.requirements)
+          .find(requirement => requirement.key === letterIdKey)
+
+        if (submittedLetterId && !/L\d{10}/.test(submittedLetterId.value)) {
+          return HttpResponse.json(
+            {
+              errors: [
+                {
+                  error_key: 'requirement_sets',
+                  category: 'nested_errors',
+                  metadata: { key: 'authorizations', effective_from: null, state: 'CA' },
+                  errors: [
+                    {
+                      error_key: 'requirements',
+                      category: 'nested_errors',
+                      metadata: { key: letterIdKey },
+                      errors: [
+                        {
+                          error_key: 'value',
+                          category: 'invalid_attribute_value',
+                          message: letterIdMessage,
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            { status: 422 },
+          )
+        }
+        return HttpResponse.json({})
+      })
+
+      setupApiTestMocks()
+      server.use(
+        http.get(`${API_BASE_URL}/v1/companies/:company_id/tax_requirements/:state`, () =>
+          HttpResponse.json({
+            company_uuid: 'company-123',
+            state: 'CA',
+            requirement_sets: requirementSets,
+          }),
+        ),
+        http.put(
+          `${API_BASE_URL}/v1/companies/:company_id/tax_requirements/:state`,
+          updateRequirements,
+        ),
+      )
+      render(
+        <GustoTestProvider>
+          <StateTaxesForm companyId="company-123" state="CA" onEvent={onEvent} />
+        </GustoTestProvider>,
+      )
+
+      return { submittedBodies, updateRequirements }
+    }
+
+    async function save() {
+      await user.click(await screen.findByRole('button', { name: /Save/i }))
+      await waitFor(() => {
+        expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_STATE_TAX_UPDATED)
+      })
+    }
+
+    beforeEach(() => {
+      onEvent.mockReset()
+    })
+
+    it('leaves a blank, never-answered requirement out of the submitted answers', async () => {
+      const { submittedBodies } = renderCalifornia([letterIdSet, taxRatesSet])
+
+      await save()
+
+      expect(submittedBodies).toMatchObject([
+        {
+          requirement_sets: [
+            { key: 'taxrates', requirements: [{ key: 'rate-uuid', value: '0.02' }] },
+          ],
+        },
+      ])
+    })
+
+    it('does not call the API when none of the requirements has an answer to submit', async () => {
+      const { updateRequirements } = renderCalifornia([letterIdSet])
+
+      await save()
+
+      expect(updateRequirements).not.toHaveBeenCalled()
+    })
+
+    it('submits the Letter ID once the user enters one', async () => {
+      const { submittedBodies } = renderCalifornia([letterIdSet, taxRatesSet])
+
+      await user.type(await screen.findByLabelText(/Letter ID/i), 'L1234567890')
+      await save()
+
+      expect(submittedBodies).toMatchObject([
+        {
+          requirement_sets: [
+            { key: 'authorizations', requirements: [{ key: letterIdKey, value: 'L1234567890' }] },
+            { key: 'taxrates', requirements: [{ key: 'rate-uuid', value: '0.02' }] },
+          ],
+        },
+      ])
+    })
+
+    it('still submits a blank for a requirement that had an answer, so the user can clear it', async () => {
+      const { submittedBodies } = renderCalifornia([accountNumberSet])
+
+      await user.clear(await screen.findByLabelText(/EDD account number/i))
+      await save()
+
+      expect(submittedBodies).toMatchObject([
+        {
+          requirement_sets: [
+            {
+              key: 'registrations',
+              requirements: [{ key: 'edd-account-number', value: '' }],
+            },
+          ],
+        },
+      ])
     })
   })
 })

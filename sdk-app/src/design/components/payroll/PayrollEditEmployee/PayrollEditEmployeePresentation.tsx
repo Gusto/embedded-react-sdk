@@ -434,7 +434,7 @@ export const PayrollEditEmployeePresentation = ({
   const breakpoints = useContainerBreakpoints({
     ref: containerRef,
   })
-  const isSmallOrGreater = breakpoints.includes('small')
+  const isSmallOrGreater = breakpoints.includes('sm')
 
   employeeCompensation?.hourlyCompensations?.forEach(compensation => {
     const job = employee.jobs?.find(job => job.uuid === compensation.jobUuid)
@@ -946,7 +946,13 @@ export const PayrollEditEmployeePresentation = ({
           {showLegacyReimbursementField && (
             <div className={styles.fieldGroup}>
               <Heading as="h4">{t('reimbursementTitle')}</Heading>
-              <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+              <Grid
+                gridTemplateColumns={{
+                  base: '1fr',
+                  sm: [320, 320],
+                }}
+                gap={20}
+              >
                 <TextInputField
                   type="number"
                   min={0}
@@ -1013,7 +1019,13 @@ export const PayrollEditEmployeePresentation = ({
               })}
               {isAddingReimbursement ? (
                 <Flex flexDirection="column" gap={12}>
-                  <Grid gridTemplateColumns={{ base: '1fr', small: [320, 320] }} gap={20}>
+                  <Grid
+                    gridTemplateColumns={{
+                      base: '1fr',
+                      sm: [320, 320],
+                    }}
+                    gap={20}
+                  >
                     <TextInput
                       name="newReimbursementDescription"
                       label={t('reimbursementDescriptionLabel')}

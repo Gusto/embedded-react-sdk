@@ -425,7 +425,7 @@ export function WorkAddressView({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  small: '1fr',
+                  sm: '1fr',
                 }}
                 gap={20}
               >
@@ -456,7 +456,7 @@ export function WorkAddressView({
               <Grid
                 gridTemplateColumns={{
                   base: '1fr',
-                  small: '1fr',
+                  sm: '1fr',
                 }}
                 gap={20}
               >

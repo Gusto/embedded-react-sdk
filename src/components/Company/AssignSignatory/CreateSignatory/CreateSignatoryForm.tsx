@@ -32,7 +32,13 @@ export const CreateSignatoryForm = () => {
           </Flex>
         </header>
 
-        <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
+        <Grid
+          gridTemplateColumns={{
+            base: '1fr',
+            sm: ['1fr', '1fr'],
+          }}
+          gap={20}
+        >
           <TextInputField
             name="firstName"
             autoComplete="given-name"
@@ -89,7 +95,13 @@ export const CreateSignatoryForm = () => {
           </Flex>
         </header>
 
-        <Grid gridTemplateColumns={{ base: '1fr', small: ['1fr', '1fr'] }} gap={20}>
+        <Grid
+          gridTemplateColumns={{
+            base: '1fr',
+            sm: ['1fr', '1fr'],
+          }}
+          gap={20}
+        >
           <TextInputField
             name="street1"
             autoComplete="address-line1"

@@ -24,7 +24,7 @@ export const createEditContractorPaymentFormSchema = () => {
       return true
     },
     {
-      message: 'directDepositNotAvailable',
+      error: 'directDepositNotAvailable',
       path: ['paymentMethod'],
     },
   )

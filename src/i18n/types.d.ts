@@ -5638,6 +5638,10 @@ export namespace Translations {
     signFormCta: string
     /** @defaultValue `"View document"` */
     viewDocumentCta: string
+    /** @defaultValue `"View"` */
+    viewCta: string
+    /** @defaultValue `"Could not open this document, try again later."` */
+    viewDocumentError: string
     /** @defaultValue `"Please review the document. When you're finished, sign below."` */
     downloadAndReviewInstructions: string
     forms: {
@@ -7335,6 +7339,8 @@ export namespace Translations {
   /** Translation keys for the `Employee.PaymentMethod` i18n namespace. */
   export interface EmployeePaymentMethod {
     /** @defaultValue `"Account number"` */
+    accountNumberColumn: string
+    /** @defaultValue `"Account number"` */
     accountNumberLabel: string
     /** @defaultValue `"Account type"` */
     accountTypeColumn: string
@@ -7952,12 +7958,16 @@ export namespace Translations {
       title: string
       /** @defaultValue `"Wire transfer details required for {{payrollRange}} payroll"` */
       titleWithPayroll: string
+      /** @defaultValue `"Wire transfer details required for payroll of {{requestedAmount}}"` */
+      titleWithPayrollAmount: string
       /** @defaultValue `"Wire transfer details required for {{count}} payrolls or payments"` */
       titleMultiple: string
       /** @defaultValue `"We can't pay your team until we get your wire. It may take time to get from your bank to ours, so we recommend sending it as soon as you can."` */
       description: string
       /** @defaultValue `"Payroll for {{payrollRange}}"` */
       requestLabelPayroll: string
+      /** @defaultValue `"Payroll for {{requestedAmount}}"` */
+      requestLabelPayrollAmount: string
       /** @defaultValue `"Contractor payment for {{requestedAmount}}"` */
       requestLabelContractorPaymentGroup: string
     }
@@ -8123,7 +8133,7 @@ export namespace Translations {
   export interface PayrollOffCyclePayPeriodDateForm {
     /** @defaultValue `"Check-only payroll"` */
     checkOnlyLabel: string
-    /** @defaultValue `"Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future date."` */
+    /** @defaultValue `"Select this option if all employees will be paid by check only. This allows you to set the check date to today or any future business day."` */
     checkOnlyDescription: string
     /** @defaultValue `"Start date"` */
     startDateLabel: string
@@ -8148,6 +8158,8 @@ export namespace Translations {
       checkDateAchLeadTime_other: string
       /** @defaultValue `"Payment date must be today or a future date"` */
       checkDateNotPast: string
+      /** @defaultValue `"Payment date for a check-only payroll can't be on a weekend or bank holiday"` */
+      checkDateBusinessDay: string
     }
   }
   /** Translation keys for the `Payroll.OffCycleReasonSelection` i18n namespace. */
@@ -9732,6 +9744,8 @@ export namespace Translations {
     selectLabel: string
     /** @defaultValue `"Payroll for {{payrollRange}}"` */
     selectLabelPayroll: string
+    /** @defaultValue `"Payroll for {{requestedAmount}}"` */
+    selectLabelPayrollAmount: string
     /** @defaultValue `"Contractor payment for {{requestedAmount}}"` */
     selectLabelContractorPaymentGroup: string
     /** @defaultValue `"Wire Transfer"` */

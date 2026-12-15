@@ -103,7 +103,7 @@ export const PayrollOverviewPresentation = ({
   const [isCancelDialogOpen, setIsCancelDialogOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
-  const isDesktop = breakpoints.includes('small')
+  const isDesktop = breakpoints.includes('sm')
 
   const isLoading =
     status === PayrollOverviewStatus.Submitting ||

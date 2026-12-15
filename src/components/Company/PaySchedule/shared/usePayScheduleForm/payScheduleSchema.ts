@@ -112,14 +112,14 @@ const requiredFieldsConfig = {
 function validateDayRanges(data: PayScheduleFormData, ctx: z.RefinementCtx) {
   if (needsDay1(data) && (data.day1 < 1 || data.day1 > 31)) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: 'custom',
       path: ['day1'],
       message: data.day1 < 1 ? PayScheduleErrorCodes.REQUIRED : PayScheduleErrorCodes.DAY_RANGE,
     })
   }
   if (needsDay2(data) && (data.day2 < 1 || data.day2 > 31)) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: 'custom',
       path: ['day2'],
       message: data.day2 < 1 ? PayScheduleErrorCodes.REQUIRED : PayScheduleErrorCodes.DAY_RANGE,
     })

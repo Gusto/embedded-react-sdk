@@ -115,14 +115,18 @@ const Root = ({
 
   const getBannerTitle = () => {
     const isSingleWireInRequest = wireInRequestsWithPayrolls.length === 1
-    const { wireInRequest, payrollRange } = wireInRequestsWithPayrolls[0] || {}
+    const { wireInRequest, payrollRange, requestedAmount } = wireInRequestsWithPayrolls[0] || {}
 
     if (isSingleWireInRequest) {
       if (wireInId && wireInRequest?.wireInDeadline) {
         const { time, date } = formatDeadline(wireInRequest.wireInDeadline)
         return t('banner.title', { time, date })
       }
-      return t('banner.titleWithPayroll', { payrollRange })
+      return payrollRange
+        ? t('banner.titleWithPayroll', { payrollRange })
+        : t('banner.titleWithPayrollAmount', {
+            requestedAmount: currencyFormatter(Number(requestedAmount)),
+          })
     }
     return t('banner.titleMultiple', { count: wireInRequestsWithPayrolls.length })
   }
@@ -134,7 +138,13 @@ const Root = ({
           items={wireInRequestsWithPayrolls.map(
             ({ paymentType, payrollRange, requestedAmount }, index) =>
               paymentType === 'Payroll' ? (
-                <Text key={index}>{t('banner.requestLabelPayroll', { payrollRange })}</Text>
+                <Text key={index}>
+                  {payrollRange
+                    ? t('banner.requestLabelPayroll', { payrollRange })
+                    : t('banner.requestLabelPayrollAmount', {
+                        requestedAmount: currencyFormatter(Number(requestedAmount)),
+                      })}
+                </Text>
               ) : (
                 <Text key={index}>
                   {t('banner.requestLabelContractorPaymentGroup', {

@@ -44,9 +44,18 @@ ruleTester.run('tsdoc-sort-tags', rule, {
 
     // @events without @remarks — its own group before @components
     `/**\n * Description.\n *\n * @events\n * | Event | Description | Data |\n * | ----- | ----------- | ---- |\n *\n * @public\n */\nfunction foo(): void {}`,
+    // @feature tags are their own group between @components and the other tags
+    `/**\n * Description.\n *\n * @components\n * - {@link Bar}\n *\n * @feature flag\n * @featureOn flag Does a thing.\n *\n * @public\n */\nfunction foo(): void {}`,
   ],
 
   invalid: [
+    // @feature tags placed after release tags moves up into its own group
+    {
+      code: `/**\n * Description.\n *\n * @public\n * @feature flag\n * @featureOn flag Does a thing.\n */\nfunction foo(): void {}`,
+      output: `/**\n * Description.\n *\n * @feature flag\n * @featureOn flag Does a thing.\n *\n * @public\n */\nfunction foo(): void {}`,
+      errors: [{ messageId: 'incorrectGrouping' }],
+    },
+
     // Tags out of order: @public appears before @param and @returns
     {
       code: `/**\n * Description.\n *\n * @public\n * @param x - the input\n * @returns string\n */\nfunction foo(x: string): string { return x }`,

@@ -212,6 +212,7 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | Method | Path |
 | --- | --- |
 | GET | [`/v1/employees/:employeeId/forms`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employee-forms) |
+| GET | [`/v1/employees/:employeeId/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employee-form-pdf) |
 
 ***
 
@@ -831,6 +832,16 @@ _Inherits `children`, `className`, `FallbackComponent`, `LoaderComponent` from [
 | `employee/workAddress/created` | Fired after the work address is created (admin variant) | [APIModels.EmployeeWorkAddress](../../APIModels/index.md#employeeworkaddress) |
 | `employee/workAddress/updated` | Fired after the work address is updated (admin variant) | [APIModels.EmployeeWorkAddress](../../APIModels/index.md#employeeworkaddress) |
 | `employee/profile/done` | Fired when all profile saves complete and the parent flow can advance | [APIModels.Employee](../../APIModels/index.md#employee) extended with `startDate` (admin variant) |
+
+<br />
+
+### Feature flags
+
+Set these with the `features` prop on `GustoProvider`.
+
+| Flag | Default | When on | When off |
+| ------ | ------ | ------ | ------ |
+| [`employeeSelfOnboarding`](../../providers.md#features) | `true` | The admin variant shows the toggle that invites the employee to complete onboarding themselves. | The admin variant hides that toggle, so onboarding always takes the admin path. |
 
 <br />
 
