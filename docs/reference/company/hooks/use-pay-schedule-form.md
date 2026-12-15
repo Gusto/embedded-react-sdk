@@ -560,7 +560,7 @@ Use these as `validationMessages` keys on the corresponding `Fields.*` component
 
 ### PayScheduleField
 
-> **PayScheduleField** = `"customName"` \| `"frequency"` \| `"customTwicePerMonth"` \| `"anchorPayDate"` \| `"anchorEndOfPayPeriod"` \| `"firstPayPeriodPayDay"` \| `"secondPayPeriodPayDay"` \| `"firstPayPeriodEndDay"` \| `"secondPayPeriodEndDay"` \| `"workweekStartDay"`
+> **PayScheduleField** = `"frequency"` \| `"workweekStartDay"` \| `"customName"` \| `"anchorPayDate"` \| `"anchorEndOfPayPeriod"` \| `"firstPayPeriodPayDay"` \| `"secondPayPeriodPayDay"` \| `"firstPayPeriodEndDay"` \| `"secondPayPeriodEndDay"` \| `"customTwicePerMonth"`
 
 Union of field names managed by the pay schedule form.
 
