@@ -113,9 +113,11 @@ function Root({ companyId, wireInId, onEvent, LoaderComponent }: ConfirmWireDeta
   }
 
   const pickedWireInId = current.context.selectedWireInId
+  const isConfirming = current.name === 'confirmForm'
   const pickedRequestIsStillWaiting = activeWireInRequests.some(r => r.uuid === pickedWireInId)
   const selectedWireInId =
-    wireInId ?? (pickedRequestIsStillWaiting ? pickedWireInId : activeWireInRequests[0]?.uuid)
+    wireInId ??
+    (isConfirming || pickedRequestIsStillWaiting ? pickedWireInId : activeWireInRequests[0]?.uuid)
 
   const flowContext: ConfirmWireDetailsContextInterface = {
     ...current.context,

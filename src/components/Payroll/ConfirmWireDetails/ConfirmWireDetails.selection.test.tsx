@@ -159,6 +159,43 @@ describe('ConfirmWireDetails request selection', () => {
     })
   })
 
+  it('without wireInId, keeps the confirmation form on the same request when a refresh drops it from the list', async () => {
+    const user = userEvent.setup()
+    const queryClient = createSdkQueryClient()
+    let currentList = newestFirst
+    const requestedWireInIds: string[] = []
+    server.use(
+      handleGetWireInRequests(() => HttpResponse.json(currentList)),
+      handleGetWireInRequest(({ params }) => {
+        requestedWireInIds.push(String(params.wire_in_request_uuid))
+        return HttpResponse.json(newerRequest)
+      }),
+    )
+
+    render(
+      <GustoTestProvider queryClient={queryClient}>
+        <ConfirmWireDetails companyId="company-123" onEvent={vi.fn()} />
+      </GustoTestProvider>,
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+    const dialog = await screen.findByRole('dialog')
+    await user.click(
+      await within(dialog).findByRole('button', { name: "I've made a wire transfer" }),
+    )
+    await waitFor(() => {
+      expect(requestedWireInIds).toEqual(['wire-newer'])
+    })
+
+    currentList = [olderRequest]
+    await queryClient.invalidateQueries()
+
+    await waitFor(() => {
+      expect(requestedWireInIds.length).toBeGreaterThan(1)
+    })
+    expect(new Set(requestedWireInIds)).toEqual(new Set(['wire-newer']))
+  })
+
   describe('when a payroll request has no matching payroll in the processed list', () => {
     it('labels each request by its wire amount in the banner list and the request dropdown', async () => {
       const user = userEvent.setup()
