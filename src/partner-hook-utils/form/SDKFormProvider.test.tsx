@@ -63,6 +63,14 @@ function Harness({ errors }: { errors: SDKError[] }) {
       <button
         type="button"
         onClick={() => {
+          formMethods.setError('street1', { type: 'required', message: 'Street is required' })
+        }}
+      >
+        Set client error
+      </button>
+      <button
+        type="button"
+        onClick={() => {
           forceRender(count => count + 1)
         }}
       >
@@ -141,4 +149,30 @@ describe('SDKFormProvider field-error syncing', () => {
     // The fresh-array-every-render instability must not resurrect the cleared error.
     expect(screen.getByTestId('error-street1')).toHaveTextContent('')
   })
+})
+
+it('clears a synced API field error when its source disappears', async () => {
+  const { rerender } = render(
+    <Harness errors={[apiError([fieldError('street1', 'Street is invalid')])]} />,
+  )
+  await waitFor(() => {
+    expect(screen.getByTestId('error-street1')).toHaveTextContent('Street is invalid')
+  })
+  rerender(<Harness errors={[]} />)
+  await waitFor(() => {
+    expect(screen.getByTestId('error-street1')).toBeEmptyDOMElement()
+  })
+})
+
+it('preserves a client validation error when the old API error disappears', async () => {
+  const user = userEvent.setup()
+  const { rerender } = render(
+    <Harness errors={[apiError([fieldError('street1', 'Street is invalid')])]} />,
+  )
+  await waitFor(() => {
+    expect(screen.getByTestId('error-street1')).toHaveTextContent('Street is invalid')
+  })
+  await user.click(screen.getByRole('button', { name: 'Set client error' }))
+  rerender(<Harness errors={[]} />)
+  expect(screen.getByTestId('error-street1')).toHaveTextContent('Street is required')
 })

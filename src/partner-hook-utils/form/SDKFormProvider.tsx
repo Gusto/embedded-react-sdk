@@ -69,14 +69,14 @@ function useSyncFieldErrors<TFormData extends FieldValues>(
   applicableFieldErrors: ApplicableFieldError[],
   formMethods: UseFormReturn<TFormData>,
 ) {
-  const { setError, clearErrors, watch } = formMethods
+  const { setError, clearErrors, watch, getFieldState } = formMethods
 
   useEffect(() => {
     if (!applicableFieldErrors.length) return
 
     const apiErrorFields = new Set<string>()
     for (const { name, message } of applicableFieldErrors) {
-      setError(name as FieldPath<TFormData>, { type: 'custom', message })
+      setError(name as FieldPath<TFormData>, { type: 'server', message })
       apiErrorFields.add(name)
     }
 
@@ -89,8 +89,13 @@ function useSyncFieldErrors<TFormData extends FieldValues>(
 
     return () => {
       subscription.unsubscribe()
+      for (const { name, message } of applicableFieldErrors) {
+        const field = name as FieldPath<TFormData>
+        const error = getFieldState(field).error
+        if (error?.type === 'server' && error.message === message) clearErrors(field)
+      }
     }
-  }, [applicableFieldErrors, watch, setError, clearErrors])
+  }, [applicableFieldErrors, watch, setError, clearErrors, getFieldState])
 }
 
 /**
