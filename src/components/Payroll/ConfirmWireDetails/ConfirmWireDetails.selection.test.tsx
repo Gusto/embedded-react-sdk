@@ -272,6 +272,37 @@ describe('ConfirmWireDetails request selection', () => {
     expect(screen.queryByText('Wire details submitted')).toBeNull()
   })
 
+  it('forwards every flow event to the partner callback, in order', async () => {
+    const user = userEvent.setup()
+    const onEvent = vi.fn()
+    server.use(
+      handleGetWireInRequests(() => HttpResponse.json(newestFirst)),
+      handleGetWireInRequest(() => HttpResponse.json(olderRequest)),
+    )
+
+    render(
+      <GustoTestProvider>
+        <ConfirmWireDetails companyId="company-123" onEvent={onEvent} />
+      </GustoTestProvider>,
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Start your wire transfer' }))
+    const dialog = await screen.findByRole('dialog')
+    await user.click(
+      await within(dialog).findByRole('button', { name: /Wire transfer for payroll/ }),
+    )
+    await user.click(await screen.findByRole('option', { name: 'Payroll for $1,000.00' }))
+    await user.click(within(dialog).getByRole('button', { name: "I've made a wire transfer" }))
+    await user.click(await within(dialog).findByRole('button', { name: 'Cancel' }))
+
+    expect(onEvent.mock.calls.map(([type]) => type)).toEqual([
+      'payroll/wire/startTransfer',
+      'payroll/wire/instructions/select',
+      'payroll/wire/instructions/done',
+      'payroll/wire/form/cancel',
+    ])
+  })
+
   describe('when a payroll request has no matching payroll in the processed list', () => {
     it('labels each request by its wire amount in the banner list and the request dropdown', async () => {
       const user = userEvent.setup()
