@@ -5967,6 +5967,7 @@ Translation keys for the `Payroll.PayrollList` i18n namespace.
 | `deletePayrollDialog.confirmCta` | `"Yes, cancel payroll"` |
 | `deletePayrollDialog.title` | `"Cancel {{payPeriod}} payroll?"` |
 | <a id="property-payrollpayrolllistdeletesuccessalert"></a> `deleteSuccessAlert` | `"Payroll cancelled"` |
+| <a id="property-payrollpayrolllistdeletetimedoutalert"></a> `deleteTimedOutAlert` | `"This payroll is still being cancelled. Check back in a few minutes."` |
 | <a id="property-payrollpayrolllistemptystate"></a> `emptyState` | |
 | `emptyState.default` | |
 | `emptyState.default.title` | `"All payrolls have been processed"` |

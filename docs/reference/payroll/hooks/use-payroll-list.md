@@ -102,7 +102,7 @@ Ready state of [usePayrollList](#usepayrolllist).
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | `actions` | `object` | Actions that change a payroll's state. |
-| `actions.onDelete` | (`payrollId`: `string`) => `Promise`\<[`HookSubmitResult`](../../hooks.md#hooksubmitresult)\<[`PayrollListActionResult`](#payrolllistactionresult)\> \| `undefined`\> | Deletes a cancellable off-cycle payroll. Resolves to the result, or `undefined` when the payroll is not on the current page or the request failed — read `errorHandling.errors`. |
+| `actions.onDelete` | (`payrollId`: `string`) => `Promise`\<[`HookSubmitResult`](../../hooks.md#hooksubmitresult)\<[`PayrollListDeleteResult`](#payrolllistdeleteresult)\> \| `undefined`\> | Deletes a cancellable off-cycle payroll. The API deletes asynchronously: once it accepts the request, the payroll will be deleted. Resolves with `status: 'deleted'` once deletion is confirmed, meaning the payroll no longer appears in API responses. Resolves with `status: 'delete-requested'` if the API accepted the request but the payroll still existed when polling stopped (see `status.deletionTimedOut`) or the host unmounted first. The payroll will still be deleted, but may appear in API responses for a short time. Resolves to `undefined` when the payroll is not on the current page, another delete is in progress, or the request or its follow-up check failed (read `errorHandling.errors`). |
 | `actions.onSkip` | (`payrollId`: `string`) => `Promise`\<[`HookSubmitResult`](../../hooks.md#hooksubmitresult)\<[`PayrollListActionResult`](#payrolllistactionresult)\> \| `undefined`\> | Skips the payroll's pay period. Resolves to the result, or `undefined` when the payroll has no pay period to skip or the request failed — read `errorHandling.errors` for why. |
 | `data` | `object` | Hook-specific data payload; shape is narrowed by each concrete hook via `TData`. |
 | `data.blockers` | [`ApiPayrollBlocker`](../blocks.md#apipayrollblocker)[] | Issues that must be resolved before any payroll can be run. |
@@ -114,7 +114,8 @@ Ready state of [usePayrollList](#usepayrolllist).
 | `isLoading` | `false` | Always `false` in this branch; discriminates from [HookLoadingResult](../../hooks.md#hookloadingresult). |
 | `pagination` | [`PaginationControlProps`](../../component-inventory.md#paginationcontrolprops) | Pagination controls for the current page of payrolls. |
 | `status` | `object` | Hook-specific status flags; shape is narrowed by each concrete hook via `TStatus`. |
-| `status.deletingPayrollId` | `string` \| `null` | Identifier of the payroll currently being deleted, or `null` when no delete is in flight. |
+| `status.deletingPayrollId` | `string` \| `null` | Identifier of the payroll currently being deleted, or `null` when no delete is in flight. Stays set after the API accepts the delete, until the payroll is confirmed gone. |
+| `status.deletionTimedOut` | `boolean` | Whether the most recent delete was accepted but the payroll still existed when polling stopped. The delete may still complete; the API has no deletion-failure signal. |
 | `status.hasUnprocessedTransitions` | `boolean` | Whether the company has an unprocessed transition pay period within the next 90 days. |
 | `status.skippingPayrollId` | `string` \| `null` | Identifier of the payroll currently being skipped, or `null` when no skip is in flight. |
 
@@ -128,9 +129,13 @@ Outcome of [a skip or delete action](#usepayrolllistready) on a payroll.
 
 #### Remarks
 
-Both endpoints reply with an empty body — `202 Accepted` for skip, `204 No Content` for
-delete — so there is no server-returned entity to hand back. `payroll` is the record as it
+Neither endpoint returns an entity — skip replies `202 Accepted` and delete replies with an
+empty body — so there is nothing server-returned to hand back. `payroll` is the record as it
 appeared in the list when the action ran, which identifies what changed.
+
+#### Extended by
+
+- [`PayrollListDeleteResult`](#payrolllistdeleteresult)
 
 #### Properties
 
@@ -139,6 +144,26 @@ appeared in the list when the action ran, which identifies what changed.
 | `payroll` | [`Payroll`](../../APIModels/index.md#payroll) | The payroll record the action applied to, as it appeared in the list beforehand. |
 | `payrollId` | `string` | Identifier of the payroll the action applied to. |
 
+***
+
+<a id="payrolllistdeleteresult"></a>
+
+### PayrollListDeleteResult
+
+Outcome of deleting a payroll with [\`actions.onDelete\`](#usepayrolllistready).
+
+#### Extends
+
+- [`PayrollListActionResult`](#payrolllistactionresult)
+
+#### Properties
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `payroll` | [`Payroll`](../../APIModels/index.md#payroll) | The payroll record the action applied to, as it appeared in the list beforehand. |
+| `payrollId` | `string` | Identifier of the payroll the action applied to. |
+| `status` | `"deleted"` \| `"delete-requested"` | `'deleted'` once the payroll can no longer be read from the API. `'delete-requested'` when the API accepted the delete but the payroll was still readable when polling stopped, or the host unmounted first. A requested delete will still complete, but the payroll may appear in API responses for a short time. |
+
 ## Endpoints
 
 | Method | Path |
@@ -146,6 +171,7 @@ appeared in the list when the action ran, which identifies what changed.
 | GET | [`/v1/companies/:companyId/pay_periods`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-pay_periods) |
 | GET | [`/v1/companies/:companyId/pay_schedules`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-pay_schedules) |
 | GET | [`/v1/companies/:companyId/payrolls`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls) |
+| GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_id-payrolls-payroll_id) |
 | DELETE | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-companies-company_id-payrolls) |
 | GET | [`/v1/companies/:companyUuid/payrolls/blockers`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-payroll-blockers-company_uuid) |
 | POST | [`/v1/companies/:companyUuid/payrolls/skip`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/post-companies-payroll-skip-company_uuid) |
