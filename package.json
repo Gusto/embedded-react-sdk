@@ -102,7 +102,7 @@
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/addon-docs": "^11.0.5",
     "@storybook/addon-onboarding": "^11.0.2",
-    "@storybook/react-vite": "^11.0.2",
+    "@storybook/react-vite": "^11.0.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
