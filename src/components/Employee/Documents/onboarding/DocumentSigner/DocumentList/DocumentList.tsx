@@ -65,7 +65,7 @@ function Root({ employeeId, className, children, dictionary }: DocumentListProps
   const [viewFormError, setViewFormError] = useState(false)
 
   const { data, error: documentListError } = useEmployeeFormsListSuspense({ employeeId })
-  const employeeForms = data.forms!
+  const employeeForms = data.forms ?? []
 
   const hasSignedAllForms = employeeForms.every(employeeForm => !employeeForm.requiresSigning)
 

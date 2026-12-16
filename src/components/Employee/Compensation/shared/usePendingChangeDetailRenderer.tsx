@@ -35,10 +35,11 @@ export function usePendingChangeDetailRenderer(employeeFirstName: string | null 
           ...interpolation,
         })
       case 'newJob': {
-        const hasRate = detail.rate !== null && detail.paymentUnit !== null
-        const formattedRate = hasRate
-          ? formatCompensationRate(detail.rate!, detail.paymentUnit!)
-          : null
+        const formattedRate =
+          detail.rate !== null && detail.paymentUnit !== null
+            ? formatCompensationRate(detail.rate, detail.paymentUnit)
+            : null
+        const hasRate = formattedRate !== null
         if (detail.title && hasRate) {
           return t('card.pendingChange.details.newJob', {
             name,

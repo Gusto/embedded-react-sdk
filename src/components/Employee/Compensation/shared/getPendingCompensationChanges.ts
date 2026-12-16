@@ -168,9 +168,10 @@ export function getPendingCompensationChanges(
     // comp's title — that's the title the job is starting with.
     const displayTitle = currentComp?.title ?? futureComps[0]?.title ?? null
 
-    for (let i = 0; i < futureComps.length; i++) {
-      const future = futureComps[i]!
-      const baseline = i === 0 ? currentComp : futureComps[i - 1]!
+    for (const [i, future] of futureComps.entries()) {
+      if (!future.effectiveDate) continue
+
+      const baseline = i === 0 ? currentComp : (futureComps[i - 1] ?? null)
 
       const details = baseline
         ? buildExistingJobDetails(baseline, future)
@@ -179,7 +180,7 @@ export function getPendingCompensationChanges(
       results.push({
         compensationUuid: future.uuid,
         jobUuid: job.uuid,
-        effectiveDate: future.effectiveDate!,
+        effectiveDate: future.effectiveDate,
         jobTitle: displayTitle,
         details,
         isNewJob: baseline === null,

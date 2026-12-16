@@ -150,7 +150,7 @@ function CompensationCardReady({
     setPendingDeleteJob(null)
   }
 
-  const singleJob = jobs.length === 1 ? jobs[0]! : undefined
+  const singleJob = jobs.length === 1 ? jobs[0] : undefined
   // Block adding a secondary if the primary already has a future-dated
   // compensation that isn't Nonexempt — that comp will delete secondary jobs
   // at its effective date, matching the gws-flows guard on the new-job action.

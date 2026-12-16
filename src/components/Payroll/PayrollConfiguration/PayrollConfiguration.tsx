@@ -121,10 +121,9 @@ const Root = ({
 
   const excludedEmployeeUuids = useMemo(
     () =>
-      payrollData.payrollShow?.employeeCompensations
-        ?.filter(comp => comp.excluded)
-        .map(comp => comp.employeeUuid!)
-        .filter(Boolean) ?? [],
+      payrollData.payrollShow?.employeeCompensations?.flatMap(comp =>
+        comp.excluded && comp.employeeUuid ? [comp.employeeUuid] : [],
+      ) ?? [],
     [payrollData.payrollShow?.employeeCompensations],
   )
 

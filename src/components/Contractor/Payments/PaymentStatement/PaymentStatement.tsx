@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { PaymentStatementPresentation } from './PaymentStatementPresentation'
 import { useComponentDictionary } from '@/i18n'
 import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link PaymentStatement}.
@@ -46,7 +47,7 @@ const Root = ({ paymentGroupId, contractorUuid, dictionary, className }: Payment
     throw new Error(t('errors.paymentGroupNotFound'))
   }
 
-  const companyId = paymentGroupResponse.contractorPaymentGroup.companyUuid!
+  const companyId = ensureRequired(paymentGroupResponse.contractorPaymentGroup.companyUuid)
   // Fetching all contractors for the company
   const { data: contractorList } = useContractorsListSuspense({ companyUuid: companyId })
   const contractors = contractorList.showContractors || []
@@ -62,7 +63,7 @@ const Root = ({ paymentGroupId, contractorUuid, dictionary, className }: Payment
   // Note: 404 is expected for receipts that aren't available (e.g., non-direct deposit or not yet funded)
   const { data: paymentResponse } = useContractorPaymentsGetReceipt(
     {
-      contractorPaymentUuid: payment.uuid!,
+      contractorPaymentUuid: ensureRequired(payment.uuid),
     },
     {
       retry: false,

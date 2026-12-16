@@ -54,11 +54,12 @@ export function usePaymentMethodList({
   // or if a normalization mutation is already in-flight (prevents version-conflict 409s).
   useEffect(() => {
     if (!paymentMethod) return
-    const firstSplit = paymentMethod.splits?.[0]
+    const splits = paymentMethod.splits ?? []
+    const firstSplit = splits[0]
     const alreadyNormalized =
       firstSplit?.splitAmount === 100 && paymentMethod.splitBy === SPLIT_BY.percentage
     if (
-      paymentMethod.splits?.length === 1 &&
+      splits.length === 1 &&
       paymentMethod.type === 'Direct Deposit' &&
       !alreadyNormalized &&
       !normalizingRef.current
@@ -71,7 +72,7 @@ export function usePaymentMethodList({
               employeeId,
               requestBody: {
                 splitBy: SPLIT_BY.percentage,
-                splits: paymentMethod.splits!.map(split => ({
+                splits: splits.map(split => ({
                   ...split,
                   splitAmount: 100,
                   priority: 1,

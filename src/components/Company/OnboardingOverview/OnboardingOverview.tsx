@@ -51,7 +51,8 @@ const Root = ({ companyId, className, children, dictionary }: OnboardingOverview
   const { onEvent } = useBase()
 
   const { data } = useCompaniesGetOnboardingStatusSuspense({ companyUuid: companyId })
-  const { onboardingCompleted, onboardingSteps } = data.companyOnboardingStatus!
+  const onboardingCompleted = data.companyOnboardingStatus?.onboardingCompleted
+  const onboardingSteps = data.companyOnboardingStatus?.onboardingSteps
 
   const handleDone = () => {
     onEvent(componentEvents.COMPANY_OVERVIEW_DONE)
