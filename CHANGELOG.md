@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.62.1](https://github.com/Gusto/embedded-react-sdk/compare/v0.62.0...v0.62.1) (2026-12-16)
+
+### Features & Enhancements
+
+- `CompanyManagement.LocationsCard` has an **Add address** button next to **Manage**. It raises the new `COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED` event (`company/management/locations/addRequested`), which `CompanyManagement.DashboardFlow` routes to the new `@alpha` `CompanyManagement.LocationAddForm`. After the address saves, the dashboard returns with a success alert. New translation keys: `addCta` and `addAriaLabel` in `Company.Management.Locations` ([#3363](https://github.com/Gusto/embedded-react-sdk/issues/3363)).
+
+### Fixes
+
+- `LocationsList` in `CompanyOnboarding` and `CompanyManagement` shows an **Edit** button on each address row instead of an actions menu that held only one item. The button's accessible name includes the address. The `hamburgerTitle` translation key in `Company.Locations` is replaced by `editAriaLabel` ([#3362](https://github.com/Gusto/embedded-react-sdk/issues/3362)).
+- `ConfirmWireDetails` keeps the selected wire request in sync with the current request list. Before, if the selected request stopped awaiting funds, the wire instructions modal showed "No wire instructions available" and hid the request dropdown, even while other requests were still waiting ([#3347](https://github.com/Gusto/embedded-react-sdk/issues/3347)).
+- `ConfirmWireDetails` labels a payroll wire request by its requested amount when its pay period isn't available, instead of showing a blank pay period in the banner title, banner list, and request dropdown. New translation keys: `banner.titleWithPayrollAmount` and `banner.requestLabelPayrollAmount` in `Payroll.ConfirmWireDetailsBanner`, and `selectLabelPayrollAmount` in `Payroll.WireInstructions` ([#3347](https://github.com/Gusto/embedded-react-sdk/issues/3347)).
+- Company state tax fields in `StateTaxes` and `StateTaxesForm` no longer show a required marker. These fields can be saved partially, and some account numbers are issued weeks after setup ([#3328](https://github.com/Gusto/embedded-react-sdk/issues/3328)).
+
+### Chores & Maintenance
+
+- Bump dependencies: runtime `i18next` ([#3350](https://github.com/Gusto/embedded-react-sdk/issues/3350)); dev `@playwright/test`, Storybook packages, `@typescript-eslint/rule-tester`, `msw`
+
 ## [0.62.0](https://github.com/Gusto/embedded-react-sdk/compare/v0.61.0...v0.62.0) (2026-12-14)
 
 ### ⚠ BREAKING CHANGES
