@@ -8,9 +8,10 @@ const messages = stylelint.utils.ruleMessages(ruleName, {
 
 const meta = {
   url: 'https://github.com/Gusto/embedded-react-sdk',
+  fixable: true,
 }
 
-const ruleFunction = (primary, secondaryOptions, context) => {
+const ruleFunction = primary => {
   return (root, result) => {
     const validOptions = stylelint.utils.validateOptions(result, ruleName, {
       actual: primary,
@@ -24,16 +25,14 @@ const ruleFunction = (primary, secondaryOptions, context) => {
       const params = rule.params.trim()
 
       if (params.includes('@/styles/Helpers')) {
-        if (context.fix) {
-          rule.remove()
-          return
-        }
-
         stylelint.utils.report({
           message: messages.rejected,
           node: rule,
           result,
           ruleName,
+          fix: () => {
+            rule.remove()
+          },
         })
       }
     })

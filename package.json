@@ -151,7 +151,8 @@
     "release-it": "^21.2.0",
     "sass-embedded": "^1.109.0",
     "storybook": "^11.0.5",
-    "stylelint-config-standard": "^40.0.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "ts-morph": "^28.0.0",
     "tsx": "^4.23.15",
     "typescript-eslint": "^8.75.0",
@@ -160,7 +161,7 @@
     "vite-plugin-circular-dependency": "^0.6.0",
     "vite-plugin-dts": "^5.1.2",
     "vite-plugin-externalize-deps": "^0.10.0",
-    "vite-plugin-stylelint": "^6.4.0",
+    "vite-plugin-stylelint": "^6.4.1",
     "vite-plugin-svgr": "^5.2.0",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
