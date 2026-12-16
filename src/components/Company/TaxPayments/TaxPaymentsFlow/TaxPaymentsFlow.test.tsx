@@ -1,8 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { screen, waitFor, within } from '@testing-library/react'
+import { renderHook, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, type HttpResponseResolver } from 'msw'
+import { useTaxPaymentsGetTaxPayments } from '@gusto/embedded-api/react-query/taxPaymentsGetTaxPayments'
+import { UnprocessableEntityError } from '@gusto/embedded-api/models/errors/unprocessableentityerror'
 import { TaxPaymentsFlow } from './TaxPaymentsFlow'
+import { API_VERSION } from '@/contexts/ApiProvider/apiVersion'
+import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import { server } from '@/test/mocks/server'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
@@ -11,6 +15,7 @@ import {
   handleGetTaxPayment,
   handleGetTaxPayments,
   mockTaxPaymentWithLineItems,
+  mockFederalTaxPayment,
 } from '@/test/mocks/apis/tax_payments'
 import { handleGetPayrolls, handleGetPayroll } from '@/test/mocks/apis/payrolls'
 
@@ -234,5 +239,66 @@ describe('TaxPaymentsFlow', () => {
     // Window is the tax period (2026-09-01 – 2026-09-30) padded by 45 days on each end.
     expect(payrollsUrl!.searchParams.get('start_date')).toBe('2026-07-18')
     expect(payrollsUrl!.searchParams.get('end_date')).toBe('2026-11-14')
+  })
+
+  it('displays a jurisdiction 422 and recovers when the user retries', async () => {
+    const message = 'must be two-letter state codes or US (invalid: BOGUS)'
+    let failing = true
+    const taxPaymentsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
+      expect(request.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
+      return failing
+        ? HttpResponse.json(
+            {
+              errors: [{ error_key: 'jurisdiction', category: 'invalid_attribute_value', message }],
+            },
+            { status: 422 },
+          )
+        : HttpResponse.json([mockFederalTaxPayment])
+    })
+    server.use(handleGetTaxPayments(taxPaymentsResolver))
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(message)
+    expect(onEvent).toHaveBeenCalledWith(
+      componentEvents.ERROR,
+      expect.any(UnprocessableEntityError),
+    )
+    expect(taxPaymentsResolver).toHaveBeenCalledTimes(1)
+
+    failing = false
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
+
+    expect(await screen.findByRole('heading', { name: 'Tax payments' })).toBeVisible()
+    expect(screen.queryByTestId('internal-error-card')).not.toBeInTheDocument()
+    expect(taxPaymentsResolver).toHaveBeenCalledTimes(2)
+  })
+
+  it('decodes an unknown-jurisdiction response through the generated operation', async () => {
+    const message = 'must be two-letter state codes or US (invalid: BOGUS)'
+    const taxPaymentsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
+      expect(new URL(request.url).searchParams.get('jurisdiction')).toBe('bogus')
+      expect(request.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
+      return HttpResponse.json(
+        { errors: [{ error_key: 'jurisdiction', category: 'invalid_attribute_value', message }] },
+        { status: 422, headers: { 'X-Gusto-API-Version': API_VERSION } },
+      )
+    })
+    server.use(handleGetTaxPayments(taxPaymentsResolver))
+    const { result } = renderHook(
+      () => useTaxPaymentsGetTaxPayments({ companyUuid: 'company-123', jurisdiction: ['bogus'] }),
+      { wrapper: GustoTestProvider },
+    )
+
+    await waitFor(() => {
+      expect(result.current.error).toBeInstanceOf(UnprocessableEntityError)
+    })
+    const error = result.current.error
+    if (!(error instanceof UnprocessableEntityError))
+      throw new Error('Expected a decoded 422 API error')
+    expect(error.errors).toEqual(
+      expect.arrayContaining([expect.objectContaining({ errorKey: 'jurisdiction', message })]),
+    )
+    expect(error.httpMeta.response.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
+    expect(taxPaymentsResolver).toHaveBeenCalledTimes(1)
   })
 })
