@@ -206,6 +206,7 @@ export const companyEvents = {
   COMPANY_MANAGEMENT_INDUSTRY_EDIT_REQUESTED: 'company/management/industry/editRequested',
   COMPANY_MANAGEMENT_INDUSTRY_UPDATED: 'company/management/industry/updated',
   COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED: 'company/management/locations/editRequested',
+  COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED: 'company/management/locations/addRequested',
   COMPANY_MANAGEMENT_LOCATIONS_UPDATED: 'company/management/locations/updated',
   COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED: 'company/management/federalTaxes/editRequested',
   COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED: 'company/management/federalTaxes/updated',

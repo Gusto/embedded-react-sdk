@@ -3,6 +3,7 @@ import type { DashboardTab } from './Dashboard'
 import {
   DashboardViewContextual,
   IndustryContextual,
+  LocationAddContextual,
   LocationsContextual,
   FederalTaxesContextual,
   BankAccountContextual,
@@ -144,6 +145,11 @@ export const dashboardStateMachine = {
       toSpoke(LocationsContextual),
     ),
     transition(
+      componentEvents.COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED,
+      'locationAdd',
+      toSpoke(LocationAddContextual),
+    ),
+    transition(
       componentEvents.COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED,
       'federalTaxes',
       toSpoke(FederalTaxesContextual),
@@ -209,6 +215,16 @@ export const dashboardStateMachine = {
       componentEvents.COMPANY_MANAGEMENT_INDUSTRY_UPDATED,
       'index',
       returnToIndexWithAlert('industryUpdated'),
+    ),
+    transition(componentEvents.COMPANY_DASHBOARD_BACK, 'index', returnToIndex),
+  ),
+  locationAdd: state<MachineTransition>(
+    // A single address is added from the card, so the save returns straight to the dashboard
+    // with the alert, unlike the locations spoke where several are usually added in a row.
+    transition(
+      componentEvents.COMPANY_MANAGEMENT_LOCATIONS_UPDATED,
+      'index',
+      returnToIndexWithAlert('locationsUpdated'),
     ),
     transition(componentEvents.COMPANY_DASHBOARD_BACK, 'index', returnToIndex),
   ),

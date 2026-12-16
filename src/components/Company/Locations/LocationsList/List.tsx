@@ -1,10 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { useLocationsList } from './useLocationsList'
 import styles from './List.module.scss'
-import PencilSvg from '@/assets/icons/pencil.svg?react'
 import { DataView, EmptyData, useDataView, VisuallyHidden } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { HamburgerMenu } from '@/components/Common/HamburgerMenu'
 import { formatStreetForDisplay, getCityStateZip } from '@/helpers/formattedStrings'
 
 /** @internal */
@@ -66,20 +64,16 @@ export const List = () => {
     ],
     itemMenu: location => {
       return (
-        <HamburgerMenu
-          items={[
-            {
-              label: t('editCta'),
-              onClick: () => {
-                handleEditLocation(location.uuid)
-              },
-              icon: <PencilSvg aria-hidden />,
-              'data-testid': 'edit-location',
-            },
-          ]}
-          data-testid="location-hamburger"
-          triggerLabel={t('hamburgerTitle')}
-        />
+        <Components.Button
+          variant="secondary"
+          onClick={() => {
+            handleEditLocation(location.uuid)
+          }}
+          aria-label={t('editAriaLabel', { address: formatStreetForDisplay(location) })}
+          data-testid="edit-location"
+        >
+          {t('editCta')}
+        </Components.Button>
       )
     },
     pagination: {

@@ -431,6 +431,34 @@ describe('Company DashboardFlow', () => {
     ).toBeInTheDocument()
   })
 
+  it('opens the add address form from the Locations card and returns with an alert after saving', async () => {
+    const user = userEvent.setup()
+    server.use(
+      http.post(`${API_BASE_URL}/v1/companies/:company_id/locations`, () =>
+        HttpResponse.json({ ...basicLocation, uuid: 'new-location-uuid' }, { status: 201 }),
+      ),
+    )
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Add address to locations' })).toBeEnabled()
+    })
+    await user.click(screen.getByRole('button', { name: 'Add address to locations' }))
+
+    await user.type(await screen.findByLabelText('Street 1'), '1 Test Way')
+    await user.type(screen.getByLabelText('City'), 'Testville')
+    await user.click(screen.getByLabelText('State'))
+    await user.click(await screen.findByRole('option', { name: 'New York' }))
+    await user.type(screen.getByLabelText('Zip'), '10005')
+    await user.type(screen.getByLabelText(/Phone Number/i), '2125550100')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(await screen.findByText('Locations updated')).toBeInTheDocument()
+    expect(await screen.findByRole('tab', { name: 'Company details' })).toBeInTheDocument()
+  }, 20000)
+
   it('surfaces the Locations alert when the user leaves the spoke after a save', async () => {
     const user = userEvent.setup()
     renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
@@ -443,8 +471,7 @@ describe('Company DashboardFlow', () => {
     await user.click(screen.getByRole('button', { name: 'Manage locations' }))
 
     // Saving an address keeps the spoke open rather than returning to the dashboard...
-    // The list's rows arrive after its chrome, so wait for the row menu itself.
-    await user.click(await screen.findByRole('button', { name: 'Location actions' }))
+    // The list's rows arrive after its chrome, so wait for the row's Edit button itself.
     await user.click(await screen.findByTestId('edit-location'))
 
     // The edit form loads the address before it can be submitted.
