@@ -4965,7 +4965,7 @@ const PayScheduleFlow: (input: PayScheduleFlowProps) => JSX;
 // @alpha
 interface PayScheduleFlowProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
-    dictionary?: GlobalResourceDictionary;
+    dictionary?: Partial<GlobalResourceDictionary>;
     enableAutoPilot?: boolean;
     enableMultipleSchedules?: boolean;
 }

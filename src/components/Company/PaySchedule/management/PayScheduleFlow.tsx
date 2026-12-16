@@ -60,9 +60,10 @@ export interface PayScheduleFlowProps extends Omit<
   enableMultipleSchedules?: boolean
   /**
    * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
-   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders.
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
    */
-  dictionary?: GlobalResourceDictionary
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
