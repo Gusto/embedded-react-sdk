@@ -8,6 +8,9 @@ import { FederalTaxesEditForm } from '@/components/Company/FederalTaxes/manageme
 import { BankAccountFlow } from '@/components/Company/BankAccount/BankAccountFlow'
 import { PayScheduleFlow } from '@/components/Company/PaySchedule/management/PayScheduleFlow'
 import { StateTaxesFlow } from '@/components/Company/StateTaxes/StateTaxesFlow'
+import { StateTaxesEditForm } from '@/components/Company/StateTaxes/management/StateTaxesEditForm'
+import { TaxRateManagement } from '@/components/Company/StateTaxes/TaxRateManagement'
+import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { TaxPaymentsFlow } from '@/components/Company/TaxPayments'
 import { SignatoryEditForm } from '@/components/Company/AssignSignatory/management/SignatoryEditForm'
 import { CompanyFormsFlow } from '@/components/Company/DocumentSigner/CompanyFormsFlow'
@@ -52,6 +55,12 @@ export interface DashboardContextInterface extends FlowContextInterface {
    * deletes the existing signatory before creating a replacement.
    */
   signatoryId?: string
+  /**
+   * Two-letter code of the state the State taxes card asked to open, recorded when one of its
+   * row menu actions is chosen. The state requirements form and the tax rate history are each
+   * about a single state, so neither can be mounted from the company alone.
+   */
+  stateTaxesState?: string
   /** Forwarded to the pay schedule spoke to show the AutoPilot row and its Edit action. */
   enableAutoPilot?: boolean
   /** Forwarded to the pay schedule spoke to show its Manage action. */
@@ -144,6 +153,43 @@ export function PayScheduleContextual() {
 export function StateTaxesContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
   return <StateTaxesFlow companyId={ensureRequired(companyId)} onEvent={onEvent} />
+}
+
+/** @internal */
+export function StateTaxesEditContextual() {
+  const { companyId, stateTaxesState, onEvent } = useFlow<DashboardContextInterface>()
+  return (
+    <StateTaxesEditForm
+      companyId={ensureRequired(companyId)}
+      state={ensureRequired(stateTaxesState)}
+      onEvent={onEvent}
+    />
+  )
+}
+
+/**
+ * The tax rate history of one state, opened from the State taxes card.
+ *
+ * @remarks
+ * The history's own Back button raises the generic `CANCEL`, which the dashboard deliberately
+ * does not transition on, so it is mapped to the dashboard's back event here. Scheduling a rate is
+ * reported as the management update the dashboard acts on.
+ *
+ * @internal
+ */
+export function StateTaxesRatesContextual() {
+  const { companyId, stateTaxesState, onEvent } = useFlow<DashboardContextInterface>()
+  return (
+    <TaxRateManagement
+      companyId={ensureRequired(companyId)}
+      state={ensureRequired(stateTaxesState)}
+      onEvent={translateEvents(onEvent, {
+        [componentEvents.CANCEL]: componentEvents.COMPANY_DASHBOARD_BACK,
+        [componentEvents.COMPANY_STATE_TAX_RATE_SCHEDULED]:
+          componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
+      })}
+    />
+  )
 }
 
 /** @internal */

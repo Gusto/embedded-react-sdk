@@ -590,6 +590,48 @@ describe('Company DashboardFlow', () => {
     expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
   })
 
+  it("opens one state's requirements form from the State taxes card menu and returns with an alert after saving", async () => {
+    const user = userEvent.setup()
+    server.use(
+      http.put(`${API_BASE_URL}/v1/companies/:company_id/tax_requirements/:state`, () =>
+        HttpResponse.json({}),
+      ),
+    )
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
+    await user.click(await screen.findByRole('button', { name: 'Actions for California' }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Edit tax settings' }))
+
+    expect(
+      await screen.findByRole('button', { name: 'Back to company settings' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
+
+    await user.click(await screen.findByRole('button', { name: 'Save' }))
+
+    expect(await screen.findByText('State tax settings updated')).toBeInTheDocument()
+    expect(await screen.findByRole('tab', { name: 'Taxes' })).toBeInTheDocument()
+  }, 20000)
+
+  it("opens one state's tax rate history from the State taxes card menu and returns to the cards on its Back button", async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
+    await user.click(await screen.findByRole('button', { name: 'Actions for California' }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Manage tax rates' }))
+
+    await user.click(await screen.findByRole('button', { name: 'Back to states' }))
+
+    expect(await screen.findByRole('tab', { name: 'Taxes' })).toBeInTheDocument()
+    expect(screen.queryByText('State tax settings updated')).toBeNull()
+  })
+
   it('routes the Tax payments card Manage CTA to the TaxPayments spoke', async () => {
     const user = userEvent.setup()
     renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
