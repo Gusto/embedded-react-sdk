@@ -964,10 +964,10 @@ export namespace Translations {
     filingAddress: string
     /** @defaultValue `"Mailing Address"` */
     mailingAddress: string
-    /** @defaultValue `"Location actions"` */
-    hamburgerTitle: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit {{address}}"` */
+    editAriaLabel: string
     /** @defaultValue `"No addresses"` */
     emptyTableTitle: string
     /** @defaultValue `"Once you’ve added addresses they will appear here"` */
