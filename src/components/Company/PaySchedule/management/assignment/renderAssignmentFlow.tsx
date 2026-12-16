@@ -15,7 +15,6 @@ import type { EventType } from '@/shared/constants'
 export async function renderAssignmentFlow(onEvent: OnEventType<EventType, unknown> = vi.fn()) {
   const result = renderWithProviders(
     <PayScheduleFlow companyId="123" onEvent={onEvent} enableMultipleSchedules />,
-    { unstableFeatures: { managePaySchedules: true } },
   )
   await userEvent.setup().click(await screen.findByRole('button', { name: /manage/i }))
   return result
@@ -28,8 +27,5 @@ export async function renderAssignmentFlow(onEvent: OnEventType<EventType, unkno
  * @internal
  */
 export function renderTypeStep() {
-  return renderWithProviders(
-    <PayScheduleAssignmentTypeSelect companyId="123" onEvent={vi.fn()} />,
-    { unstableFeatures: { managePaySchedules: true } },
-  )
+  return renderWithProviders(<PayScheduleAssignmentTypeSelect companyId="123" onEvent={vi.fn()} />)
 }

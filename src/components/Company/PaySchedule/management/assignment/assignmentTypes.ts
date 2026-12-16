@@ -2,7 +2,7 @@ import type { PayScheduleAssignmentBodyType } from '@gusto/embedded-api/models/c
 /**
  * The assignment types supported by the management flow.
  *
- * @alpha
+ * @public
  */
 export type PayScheduleAssignmentMode = Extract<
   PayScheduleAssignmentBodyType,
@@ -12,7 +12,7 @@ export type PayScheduleAssignmentMode = Extract<
 /**
  * Schedule picks for an assignment, used to pre-fill the schedule step.
  *
- * @alpha
+ * @public
  */
 export type PayScheduleAssignmentDefaultValues = {
   /** Schedule per department (`by_department`). */
@@ -30,7 +30,7 @@ export type PayScheduleAssignmentDefaultValues = {
 /**
  * Picks plus the type they were made under, as carried by the `create` and `back` events.
  *
- * @alpha
+ * @public
  */
 export type AssignmentDraft = PayScheduleAssignmentDefaultValues & {
   assignmentType?: PayScheduleAssignmentMode

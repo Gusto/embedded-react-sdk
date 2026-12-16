@@ -26,10 +26,6 @@ import { componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 const unstableFeatures = { companySettingsDashboard: true }
-const unstableFeaturesWithPaySchedules = {
-  companySettingsDashboard: true,
-  managePaySchedules: true,
-}
 const unstableFeaturesWithTaxPayments = {
   companySettingsDashboard: true,
   taxPayments: true,
@@ -199,19 +195,7 @@ describe('Company Dashboard', () => {
     expect(await screen.findByRole('heading', { name: 'Bank account' })).toBeInTheDocument()
   })
 
-  it('renders the Pay schedules card on the Pay tab when managePaySchedules is also on', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures: unstableFeaturesWithPaySchedules,
-    })
-
-    await user.click(await screen.findByRole('tab', { name: 'Pay' }))
-
-    expect(await screen.findByRole('heading', { name: 'Pay schedules' })).toBeInTheDocument()
-    expect(await screen.findByText('Biweekly')).toBeInTheDocument()
-  })
-
-  it('omits the Pay schedules card without managePaySchedules, leaving the rest of the tab intact', async () => {
+  it('renders the Pay schedules card on the Pay tab', async () => {
     const user = userEvent.setup()
     renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
       unstableFeatures,
@@ -219,10 +203,8 @@ describe('Company Dashboard', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))
 
-    // The card is omitted rather than throwing: the dashboard still renders, and the
-    // rest of the Pay tab is unaffected.
-    expect(await screen.findByRole('heading', { name: 'Bank account' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Pay schedules' })).toBeNull()
+    expect(await screen.findByRole('heading', { name: 'Pay schedules' })).toBeInTheDocument()
+    expect(await screen.findByText('Biweekly')).toBeInTheDocument()
   })
 
   it('stacks the Federal and State taxes cards on the Taxes tab', async () => {
@@ -528,7 +510,7 @@ describe('Company DashboardFlow', () => {
   it('routes the Pay schedules card Manage CTA to the PaySchedule spoke', async () => {
     const user = userEvent.setup()
     renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures: unstableFeaturesWithPaySchedules,
+      unstableFeatures,
     })
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))

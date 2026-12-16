@@ -51,9 +51,9 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * and cross-component state yourself.
  *
  * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws. The Pay schedules and Tax payments cards and their spokes additionally require
- * `managePaySchedules` and `taxPayments` respectively; with a flag off its card is omitted, which
- * keeps the spoke unreachable rather than routing to a screen that would throw.
+ * throws. The Tax payments card and its spokes additionally require `taxPayments`; with the flag
+ * off its card is omitted, which keeps the spoke unreachable rather than routing to a screen
+ * that would throw.
  *
  * @events
  * | Event | Description | Data |
