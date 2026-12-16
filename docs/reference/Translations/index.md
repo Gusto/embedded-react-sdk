@@ -633,6 +633,7 @@ Translation keys for the `Company.Locations` i18n namespace.
 | <a id="property-companylocationscancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-companylocationscitylabel"></a> `cityLabel` | `"City"` |
 | <a id="property-companylocationscontinuecta"></a> `continueCta` | `"Continue"` |
+| <a id="property-companylocationseditarialabel"></a> `editAriaLabel` | `"Edit {{address}}"` |
 | <a id="property-companylocationseditcta"></a> `editCta` | `"Edit"` |
 | <a id="property-companylocationsemptytabledescription"></a> `emptyTableDescription` | `"Once you’ve added addresses they will appear here"` |
 | <a id="property-companylocationsemptytabletitle"></a> `emptyTableTitle` | `"No addresses"` |
@@ -640,7 +641,6 @@ Translation keys for the `Company.Locations` i18n namespace.
 | <a id="property-companylocationsfilingaddressdescription"></a> `filingAddressDescription` | `"This is your primary physical place of business. It can't be a P.O. Box. The filing address should match the address you have on file with the IRS, which you can find on your federal EIN assignment form (Form CP575). We'll use it for all local, state, and federal filings."` |
 | <a id="property-companylocationsfilingaddressdescriptionlocked"></a> `filingAddressDescriptionLocked` | `"This is your company's filing address. To change it, designate a different location as the filing address."` |
 | <a id="property-companylocationsfilingaddresslabel"></a> `filingAddressLabel` | `"Filing address"` |
-| <a id="property-companylocationshamburgertitle"></a> `hamburgerTitle` | `"Location actions"` |
 | <a id="property-companylocationslocationformdescription"></a> `locationFormDescription` | `"We will need to collect and add any employee’s physical working address in the US including remote employees and employees who work from home"` |
 | <a id="property-companylocationslocationformtitle"></a> `locationFormTitle` | `"Add company address"` |
 | <a id="property-companylocationslocationlistcol1"></a> `locationListCol1` | `"Addresses"` |
