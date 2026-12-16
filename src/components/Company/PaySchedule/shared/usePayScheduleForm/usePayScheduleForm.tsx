@@ -443,7 +443,9 @@ export function usePayScheduleForm({
                 },
               })
 
-              submitResult = { mode: 'create', data: ensureRequired(result.payScheduleShow) }
+              if (result.payScheduleShow) {
+                submitResult = { mode: 'create', data: result.payScheduleShow }
+              }
             } else {
               const result = await updatePayScheduleMutation.mutateAsync({
                 request: {
@@ -464,7 +466,9 @@ export function usePayScheduleForm({
                 },
               })
 
-              submitResult = { mode: 'update', data: ensureRequired(result.payScheduleShow) }
+              if (result.payScheduleShow) {
+                submitResult = { mode: 'update', data: result.payScheduleShow }
+              }
             }
           })
           resolve()

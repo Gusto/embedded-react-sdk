@@ -15,7 +15,6 @@ import { useI18n } from '@/i18n'
 import { useBase, BaseComponent, type BaseComponentInterface } from '@/components/Base'
 import { Flex } from '@/components/Common'
 import { companyEvents } from '@/shared/constants'
-import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for the {@link InviteSignatory} component.
@@ -63,7 +62,7 @@ function Root({ companyId, defaultValues, className, children }: InviteSignatory
   } = useSignatoriesListSuspense({
     companyUuid: companyId,
   })
-  const signatories = ensureRequired(signatoryList)
+  const signatories = signatoryList ?? []
 
   const inviteSignatoryMutation = useSignatoriesInviteMutation()
   const deleteSignatoryMutation = useSignatoriesDeleteMutation()

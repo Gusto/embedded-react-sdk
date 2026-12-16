@@ -75,7 +75,7 @@ function Root({
   } = useSignatoriesListSuspense({
     companyUuid: companyId,
   })
-  const signatories = ensureRequired(signatoryList)
+  const signatories = signatoryList ?? []
 
   const currentSignatory = signatories.find(signatory => signatory.uuid === signatoryId)
 

@@ -13,7 +13,6 @@ import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
 import { useBase } from '@/components/Base/useBase'
 import { componentEvents } from '@/shared/constants'
 import { formatMonthDay } from '@/helpers/dateFormatting'
-import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link PolicyConfigurationForm}.
@@ -283,7 +282,7 @@ function CreateRoot({ companyId, policyType, defaultValues, className }: CreateR
         })
 
         onEvent(componentEvents.TIME_OFF_POLICY_DETAILS_DONE, {
-          policyId: ensureRequired(response.timeOffPolicy).uuid,
+          policyId: response.timeOffPolicy?.uuid,
           accrualMethod: requestBody.accrualMethod,
         })
       })

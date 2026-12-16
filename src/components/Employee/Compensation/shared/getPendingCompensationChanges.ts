@@ -2,7 +2,6 @@ import type { Compensation } from '@gusto/embedded-api/models/components/compens
 import type { FlsaStatusType } from '@gusto/embedded-api/models/components/flsastatustype'
 import type { Job } from '@gusto/embedded-api/models/components/job'
 import { normalizeToDate } from '@/helpers/dateFormatting'
-import { ensureRequired } from '@/helpers/ensureRequired'
 
 /** @internal */
 export type PendingChangeDetail =
@@ -170,6 +169,8 @@ export function getPendingCompensationChanges(
     const displayTitle = currentComp?.title ?? futureComps[0]?.title ?? null
 
     for (const [i, future] of futureComps.entries()) {
+      if (!future.effectiveDate) continue
+
       const baseline = i === 0 ? currentComp : (futureComps[i - 1] ?? null)
 
       const details = baseline
@@ -179,7 +180,7 @@ export function getPendingCompensationChanges(
       results.push({
         compensationUuid: future.uuid,
         jobUuid: job.uuid,
-        effectiveDate: ensureRequired(future.effectiveDate),
+        effectiveDate: future.effectiveDate,
         jobTitle: displayTitle,
         details,
         isNewJob: baseline === null,

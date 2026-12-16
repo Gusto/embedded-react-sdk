@@ -131,7 +131,7 @@ const Root = ({ employeeId, companyId, dictionary, className }: TerminateEmploye
   if (employee?.terminated && existingTermination) {
     onEvent(componentEvents.EMPLOYEE_TERMINATION_VIEW_SUMMARY, {
       employeeId,
-      effectiveDate: ensureRequired(existingTermination.effectiveDate),
+      effectiveDate: existingTermination.effectiveDate,
       termination: existingTermination,
     })
     return null

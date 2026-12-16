@@ -9,7 +9,6 @@ import { useI18n } from '@/i18n/I18n'
 import { Flex } from '@/components/Common/Flex/Flex'
 import { componentEvents } from '@/shared/constants'
 import { useBase } from '@/components/Base'
-import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for the {@link StateTaxesList} component.
@@ -66,7 +65,7 @@ function Root({ className, children, companyId, showContinueButton = true }: Sta
   useI18n('Company.StateTaxes')
   const { onEvent } = useBase()
   const { data } = useTaxRequirementsGetAllSuspense({ companyUuid: companyId })
-  const stateTaxRequirements = ensureRequired(data.taxRequirementStatesList)
+  const stateTaxRequirements = data.taxRequirementStatesList ?? []
 
   const handleContinue = () => {
     onEvent(componentEvents.COMPANY_STATE_TAX_DONE)

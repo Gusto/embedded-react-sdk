@@ -39,7 +39,6 @@ import {
 } from '@/shared/constants'
 import type { PaginationControlProps } from '@/components/Common/PaginationControl/PaginationControlTypes'
 import DownloadIcon from '@/assets/icons/download-cloud.svg?react'
-import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface PayrollOverviewProps {
   className?: string
@@ -314,7 +313,7 @@ export const PayrollOverviewPresentation = ({
         <DataView
           label={t('dataViews.companyPaysTable')}
           columns={companyPaysColumns}
-          data={ensureRequired(payrollData.employeeCompensations)}
+          data={payrollData.employeeCompensations ?? []}
           pagination={pagination}
           itemMenu={
             isProcessed && !isDesktop
@@ -443,7 +442,7 @@ export const PayrollOverviewPresentation = ({
                 (isDismissal ? getTotalOutstandingPtoHours(employeeCompensations) : 0),
             },
           ]}
-          data={ensureRequired(payrollData.employeeCompensations)}
+          data={payrollData.employeeCompensations ?? []}
           pagination={pagination}
         />
       ),
@@ -527,7 +526,7 @@ export const PayrollOverviewPresentation = ({
                 ),
             },
           ]}
-          data={ensureRequired(payrollData.employeeCompensations)}
+          data={payrollData.employeeCompensations ?? []}
           pagination={pagination}
         />
       ),
