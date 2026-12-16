@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { HttpResponse } from 'msw'
+import { HttpResponse, type HttpResponseResolver } from 'msw'
 import { FederalTaxes } from './FederalTaxes'
+import { API_VERSION } from '@/contexts/ApiProvider/apiVersion'
 import { server } from '@/test/mocks/server'
 import {
   handleGetCompanyFederalTaxes,
@@ -188,4 +189,55 @@ describe('FederalTaxes', () => {
       expect(legalNameInput).toHaveValue('Test Company')
     })
   })
+
+  it.each([
+    [
+      'migrate',
+      'EIN belongs to an active Gusto account. The customer must migrate their existing account to proceed.',
+    ],
+    [
+      'unsuspend_and_migrate',
+      'EIN belongs to a suspended Gusto account. The customer must unsuspend their existing account and then migrate it to proceed.',
+    ],
+    [
+      'manual_support',
+      'EIN belongs to an existing Gusto account that cannot be resolved automatically. Please contact support to proceed.',
+    ],
+  ])(
+    'displays the %s EIN collision message without emitting success',
+    async (resolution, message) => {
+      const updateResolver = vi.fn<HttpResponseResolver>(({ request }) => {
+        expect(request.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
+        return HttpResponse.json(
+          {
+            errors: [
+              {
+                error_key: 'ein',
+                category: 'invalid_attribute_value',
+                message,
+                metadata: { resolution },
+              },
+            ],
+          },
+          { status: 422 },
+        )
+      })
+      server.use(handleUpdateCompanyFederalTaxes(updateResolver))
+      const user = userEvent.setup()
+      const onEvent = vi.fn()
+      renderWithProviders(<FederalTaxes companyId="company-123" onEvent={onEvent} />)
+
+      await user.clear(await screen.findByLabelText('Legal entity name'))
+      await user.type(screen.getByLabelText('Legal entity name'), 'Synthetic Example Company')
+      await user.click(screen.getByRole('button', { name: 'Continue' }))
+
+      expect(await screen.findByText(message)).toBeVisible()
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+      expect(onEvent).not.toHaveBeenCalledWith(
+        companyEvents.COMPANY_FEDERAL_TAXES_UPDATED,
+        expect.anything(),
+      )
+      expect(onEvent).not.toHaveBeenCalledWith(companyEvents.COMPANY_FEDERAL_TAXES_DONE)
+    },
+  )
 })
