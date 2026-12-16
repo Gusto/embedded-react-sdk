@@ -134,7 +134,7 @@ function LocationsCardContent({ companyId, onEvent, LoaderComponent }: Locations
           <Components.BoxHeader
             title={t('card.title')}
             action={
-              <Flex gap={8} alignItems="center">
+              <Flex gap={8} alignItems="center" justifyContent="flex-end">
                 <Components.Button
                   variant="secondary"
                   onClick={handleAdd}
