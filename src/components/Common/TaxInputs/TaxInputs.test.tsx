@@ -6,7 +6,13 @@ import type { TaxRequirementMetadata } from '@gusto/embedded-api/models/componen
 import { QuestionInput } from './TaxInputs'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 
-function TestForm({ requirement }: { requirement: TaxRequirement }) {
+function TestForm({
+  requirement,
+  isRequired,
+}: {
+  requirement: TaxRequirement
+  isRequired?: boolean
+}) {
   const methods = useForm({ defaultValues: { [requirement.key as string]: requirement.value } })
   return (
     <GustoTestProvider>
@@ -14,6 +20,7 @@ function TestForm({ requirement }: { requirement: TaxRequirement }) {
         <QuestionInput
           requirement={requirement}
           questionType={requirement.metadata?.type ?? 'text'}
+          isRequired={isRequired}
         />
       </FormProvider>
     </GustoTestProvider>
@@ -90,6 +97,16 @@ describe('TaxInputs', () => {
       },
     ]
 
+    function isMarkedRequired() {
+      const label = screen.getByText('Requirement')
+      const control = screen.getByLabelText('Requirement')
+      return (
+        label.hasAttribute('data-required') ||
+        control.hasAttribute('required') ||
+        control.getAttribute('aria-required') === 'true'
+      )
+    }
+
     it.each(requirementTypes)('does not mark a $name requirement as required', ({ metadata }) => {
       render(
         <TestForm
@@ -97,8 +114,21 @@ describe('TaxInputs', () => {
         />,
       )
 
-      expect(screen.getByText('Requirement')).not.toHaveAttribute('data-required')
-      expect(screen.getByLabelText('Requirement')).not.toBeRequired()
+      expect(isMarkedRequired()).toBe(false)
     })
+
+    it.each(requirementTypes)(
+      'marks a $name requirement as required when asked',
+      ({ metadata }) => {
+        render(
+          <TestForm
+            requirement={{ key: 'requirement', label: 'Requirement', value: null, metadata }}
+            isRequired
+          />,
+        )
+
+        expect(isMarkedRequired()).toBe(true)
+      },
+    )
   })
 })
