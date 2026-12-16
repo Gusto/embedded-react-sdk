@@ -443,8 +443,7 @@ describe('Company DashboardFlow', () => {
     await user.click(screen.getByRole('button', { name: 'Manage locations' }))
 
     // Saving an address keeps the spoke open rather than returning to the dashboard...
-    // The list's rows arrive after its chrome, so wait for the row menu itself.
-    await user.click(await screen.findByRole('button', { name: 'Location actions' }))
+    // The list's rows arrive after its chrome, so wait for the row's Edit button itself.
     await user.click(await screen.findByTestId('edit-location'))
 
     // The edit form loads the address before it can be submitted.
