@@ -31,6 +31,7 @@ export {
   type IndustryEditFormProps,
 } from '../Industry/management/IndustryEditForm'
 export { LocationsCard, type LocationsCardProps } from '../Locations/management/LocationsCard'
+export { LocationAddForm, type LocationAddFormProps } from '../Locations/management/LocationAddForm'
 export { LocationsFlow, type LocationsFlowProps } from '../Locations/LocationsFlow'
 export { LocationsList, type LocationsListProps } from '../Locations/LocationsList'
 export { LocationForm, type LocationFormProps } from '../Locations/LocationForm'

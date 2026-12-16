@@ -3,6 +3,7 @@ import { Dashboard, type DashboardTab } from './Dashboard'
 import { useViewerSignatoryId } from './ViewerSignatoryContext'
 import { IndustryEditForm } from '@/components/Company/Industry/management/IndustryEditForm'
 import { LocationsFlow } from '@/components/Company/Locations/LocationsFlow'
+import { LocationAddForm } from '@/components/Company/Locations/management/LocationAddForm'
 import { FederalTaxesEditForm } from '@/components/Company/FederalTaxes/management/FederalTaxesEditForm'
 import { BankAccountFlow } from '@/components/Company/BankAccount/BankAccountFlow'
 import { PayScheduleFlow } from '@/components/Company/PaySchedule/management/PayScheduleFlow'
@@ -105,6 +106,12 @@ export function IndustryContextual() {
 export function LocationsContextual() {
   const { companyId, onEvent } = useFlow<DashboardContextInterface>()
   return <LocationsFlow companyId={ensureRequired(companyId)} onEvent={onEvent} />
+}
+
+/** @internal */
+export function LocationAddContextual() {
+  const { companyId, onEvent } = useFlow<DashboardContextInterface>()
+  return <LocationAddForm companyId={ensureRequired(companyId)} onEvent={onEvent} />
 }
 
 /** @internal */

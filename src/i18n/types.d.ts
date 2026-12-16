@@ -1245,6 +1245,10 @@ export namespace Translations {
       manageCta: string
       /** @defaultValue `"Manage locations"` */
       manageAriaLabel: string
+      /** @defaultValue `"Add address"` */
+      addCta: string
+      /** @defaultValue `"Add address to locations"` */
+      addAriaLabel: string
       /** @defaultValue `"Company locations"` */
       listLabel: string
       /** @defaultValue `"Address"` */

@@ -39,6 +39,7 @@ export interface LocationsCardProps {
  * @remarks
  * Owns its own data fetch and emits
  * `company/management/locations/editRequested` when the Manage button is
+ * clicked, or `company/management/locations/addRequested` when Add address is
  * clicked. The card is read-only — adding and editing addresses happens in the
  * screen the parent routes to — and renders no alerts: alert presentation is
  * the surrounding surface's responsibility.
@@ -50,6 +51,7 @@ export interface LocationsCardProps {
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
  * | `company/management/locations/editRequested` | Fired when "Manage" is clicked | `{ companyId: string }` |
+ * | `company/management/locations/addRequested` | Fired when "Add address" is clicked | `{ companyId: string }` |
  *
  * @param props - See {@link LocationsCardProps}.
  * @returns The locations summary card.
@@ -80,6 +82,10 @@ function LocationsCardContent({ companyId, onEvent, LoaderComponent }: Locations
 
   const handleManage = () => {
     onEvent(componentEvents.COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED, { companyId })
+  }
+
+  const handleAdd = () => {
+    onEvent(componentEvents.COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED, { companyId })
   }
 
   const locationsDataView = useDataView({
@@ -128,14 +134,24 @@ function LocationsCardContent({ companyId, onEvent, LoaderComponent }: Locations
           <Components.BoxHeader
             title={t('card.title')}
             action={
-              <Components.Button
-                variant="secondary"
-                onClick={handleManage}
-                isDisabled={isLoading}
-                aria-label={t('card.manageAriaLabel')}
-              >
-                {t('card.manageCta')}
-              </Components.Button>
+              <Flex gap={8} alignItems="center">
+                <Components.Button
+                  variant="secondary"
+                  onClick={handleAdd}
+                  isDisabled={isLoading}
+                  aria-label={t('card.addAriaLabel')}
+                >
+                  {t('card.addCta')}
+                </Components.Button>
+                <Components.Button
+                  variant="secondary"
+                  onClick={handleManage}
+                  isDisabled={isLoading}
+                  aria-label={t('card.manageAriaLabel')}
+                >
+                  {t('card.manageCta')}
+                </Components.Button>
+              </Flex>
             }
           />
         }
