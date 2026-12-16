@@ -841,6 +841,8 @@ Translation keys for the `Company.Management.Locations` i18n namespace.
 | Property |
 | ------ |
 | <a id="property-companymanagementlocationscard"></a> `card` |
+| `card.addAriaLabel` |
+| `card.addCta` |
 | `card.addressColumn` |
 | `card.designationsColumn` |
 | `card.emptyState` |

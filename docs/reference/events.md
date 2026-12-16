@@ -83,6 +83,7 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED` | `"company/management/federalTaxes/updated"` |
 | `COMPANY_MANAGEMENT_INDUSTRY_EDIT_REQUESTED` | `"company/management/industry/editRequested"` |
 | `COMPANY_MANAGEMENT_INDUSTRY_UPDATED` | `"company/management/industry/updated"` |
+| `COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED` | `"company/management/locations/addRequested"` |
 | `COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED` | `"company/management/locations/editRequested"` |
 | `COMPANY_MANAGEMENT_LOCATIONS_UPDATED` | `"company/management/locations/updated"` |
 | `COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED` | `"company/management/paySchedule/editRequested"` |

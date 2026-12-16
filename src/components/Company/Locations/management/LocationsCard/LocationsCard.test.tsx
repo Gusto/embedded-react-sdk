@@ -69,6 +69,24 @@ describe('LocationsCard', () => {
     )
   })
 
+  it('emits the add-requested event with the company id when Add address is clicked', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<LocationsCard companyId="company-123" onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Add address to locations' })).toBeEnabled()
+    })
+
+    await user.click(screen.getByRole('button', { name: 'Add address to locations' }))
+
+    expect(onEvent).toHaveBeenCalledWith(
+      componentEvents.COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED,
+      { companyId: 'company-123' },
+    )
+  })
+
   it('renders the empty state when the company has no locations', async () => {
     server.use(handleGetCompanyLocations(() => HttpResponse.json([])))
 

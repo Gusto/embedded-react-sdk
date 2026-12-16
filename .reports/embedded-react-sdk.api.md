@@ -1214,6 +1214,8 @@ declare namespace CompanyManagement {
         IndustryEditFormProps,
         LocationsCard,
         LocationsCardProps,
+        LocationAddForm,
+        LocationAddFormProps,
         LocationsFlow,
         LocationsFlowProps,
         LocationsList,
@@ -1705,6 +1707,7 @@ export const componentEvents: {
     readonly COMPANY_MANAGEMENT_INDUSTRY_EDIT_REQUESTED: "company/management/industry/editRequested";
     readonly COMPANY_MANAGEMENT_INDUSTRY_UPDATED: "company/management/industry/updated";
     readonly COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED: "company/management/locations/editRequested";
+    readonly COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED: "company/management/locations/addRequested";
     readonly COMPANY_MANAGEMENT_LOCATIONS_UPDATED: "company/management/locations/updated";
     readonly COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED: "company/management/federalTaxes/editRequested";
     readonly COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED: "company/management/federalTaxes/updated";
@@ -4086,6 +4089,14 @@ export type LoaderComponentType = (input: {
 export interface LoadingSpinnerProps extends Pick<HTMLAttributes<HTMLDivElement>, 'className' | 'id' | 'aria-label'> {
     size?: 'lg' | 'sm';
     style?: 'inline' | 'block';
+}
+
+// @alpha
+function LocationAddForm(input: LocationAddFormProps): JSX;
+
+// @alpha
+interface LocationAddFormProps extends Omit<BaseComponentInterface<'Company.Locations'>, 'children' | 'defaultValues'> {
+    companyId: string;
 }
 
 // @public
