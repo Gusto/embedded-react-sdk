@@ -4,7 +4,9 @@ description: Look up which Gusto Embedded API version each SDK release sends in 
 order: 1
 ---
 
-Each SDK release sends one Gusto Embedded API version in the `X-Gusto-API-Version` header on every request. The SDK sets this value. You can't change it without changing your SDK version.
+The SDK calls the Gusto Embedded API through a client generated for one specific API version. Each SDK release is built on one of these clients, and it sends that API version in the `X-Gusto-API-Version` header on every request. The SDK sets this value. To send a different API version, change your SDK version.
+
+Your application's minimum API version must not be newer than the version your SDK sends. If it is, SDK requests fail with `406 invalid_api_version`. Talk to your Gusto solutions architect to make sure your minimum API version is one listed here.
 
 <!-- BEGIN GENERATED: api-version-history. Do not edit; run `npm run derive:api-versions`. -->
 
