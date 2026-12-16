@@ -24,8 +24,10 @@ export type PayScheduleDefaultFields = {
       PayScheduleFormData,
       | 'anchorPayDate'
       | 'anchorEndOfPayPeriod'
-      | 'day1'
-      | 'day2'
+      | 'firstPayPeriodPayDay'
+      | 'secondPayPeriodPayDay'
+      | 'firstPayPeriodEndDay'
+      | 'secondPayPeriodEndDay'
       | 'customName'
       | 'frequency'
       | 'workweekStartDay'

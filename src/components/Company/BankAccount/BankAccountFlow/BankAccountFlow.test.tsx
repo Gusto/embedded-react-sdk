@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { HttpResponse } from 'msw'
+import { HttpResponse, type HttpResponseResolver } from 'msw'
 import { BankAccountFlow } from './BankAccountFlow'
 import { server } from '@/test/mocks/server'
 import {
@@ -26,11 +26,15 @@ const readyForVerification = {
   verification_status: 'ready_for_verification',
   verification_type: 'bank_deposits',
   name: 'Employer Funding Account',
+  funding_method_uuid: 'default-funding-method',
+  default: true,
+  reverse_wire_enabled: false,
 }
 
 const newAccount = {
   ...readyForVerification,
   uuid: 'new-account-uuid',
+  funding_method_uuid: 'new-funding-method',
   hidden_account_number: 'XXXX6789',
   verification_status: 'awaiting_deposits',
 }
@@ -99,6 +103,44 @@ describe('CompanyManagement.BankAccountFlow', () => {
     expect(await screen.findByRole('button', { name: /Change bank account/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Verify bank account/i })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
+  })
+
+  it('displays and verifies the marked default when it is second in the response', async () => {
+    let verificationPath: string | undefined
+    const verifyResolver = vi.fn<HttpResponseResolver>(({ request }) => {
+      verificationPath = new URL(request.url).pathname
+      return HttpResponse.json({ ...readyForVerification, verification_status: 'verified' })
+    })
+    server.use(
+      handleGetCompanyBankAccounts(() =>
+        HttpResponse.json([
+          {
+            ...readyForVerification,
+            uuid: 'other-account',
+            funding_method_uuid: 'other-funding',
+            default: false,
+            hidden_account_number: 'XXXX1111',
+          },
+          readyForVerification,
+        ]),
+      ),
+      handlePutCompanyBankAccountVerify(verifyResolver),
+    )
+    const user = userEvent.setup()
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+    expect(await screen.findByText('XXXX4087')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Verify bank account/i }))
+    await user.type(await screen.findByLabelText('Test deposit #1'), '0.61')
+    await user.type(screen.getByLabelText('Test deposit #2'), '0.78')
+    await user.click(screen.getByTestId('bank-account-verify-submit'))
+    await waitFor(() => {
+      expect(verifyResolver).toHaveBeenCalledTimes(1)
+    })
+    expect(verificationPath).toBe(
+      `/v1/companies/${COMPANY_ID}/bank_accounts/${readyForVerification.uuid}/verify`,
+    )
   })
 
   it('opens on the add-account form when the company has no account on file', async () => {

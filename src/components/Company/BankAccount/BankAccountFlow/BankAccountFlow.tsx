@@ -11,6 +11,7 @@ import {
   BankAccountFlowDetailContextual,
   type BankAccountFlowProps,
 } from './BankAccountFlowComponents'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent } from '@/components/Base'
@@ -89,9 +90,7 @@ export const BankAccountFlow = (props: BankAccountFlowProps) => {
 function BankAccountFlowRoot({ companyId, onEvent, dictionary }: BankAccountFlowProps) {
   useComponentDictionary('Company.BankAccount', dictionary)
   const { data } = useBankAccountsGetSuspense({ companyId })
-  // Gusto supports a single default company bank account, so this is one account rather than a
-  // list.
-  const bankAccount = data.companyBankAccounts?.[0] ?? null
+  const bankAccount = selectDefaultCompanyBankAccount(data.companyBankAccounts) ?? null
 
   // Remount and reset all state if companyId ever changes.
   return (

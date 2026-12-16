@@ -17,6 +17,7 @@ import type { InternalAlert } from '../types'
 import { CreatePaymentPresentation } from './CreatePaymentPresentation'
 import { PreviewPresentation } from './PreviewPresentation'
 import { useCreatePaymentAmountsDictionary } from './useFormDictionary'
+import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { addBusinessDays } from '@/helpers/dateFormatting'
 import { useCompanyPaymentSpeed } from '@/hooks/useCompanyPaymentSpeed'
 import {
@@ -128,7 +129,7 @@ const Root = ({ companyId, dictionary, onEvent, className }: CreatePaymentProps)
   )
   const { data: bankAccounts } = useBankAccountsGet({ companyId })
   const { paymentSpeed, paymentSpeedDays } = useCompanyPaymentSpeed(companyId)
-  const bankAccount = bankAccounts?.companyBankAccounts?.[0]
+  const bankAccount = selectDefaultCompanyBankAccount(bankAccounts?.companyBankAccounts)
 
   const [paymentDate, setPaymentDate] = useState(calculateInitialPaymentDate(paymentSpeedDays))
   const hasInitializedPaymentDateRef = useRef(false)

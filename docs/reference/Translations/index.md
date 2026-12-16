@@ -1349,6 +1349,7 @@ Translation keys for the `Company.PaySchedule` i18n namespace.
 | `payScheduleList.inactive` | `"Inactive"` |
 | `payScheduleList.name` | `"Name"` |
 | `payScheduleList.status` | `"Status"` |
+| `payScheduleList.unnamedSchedule` | `"Untitled schedule"` |
 | <a id="property-companypayschedulepayschedulelistlabel"></a> `payScheduleListLabel` | `"Pay schedules"` |
 | <a id="property-companypayschedulepleaseverify"></a> `pleaseVerify` | `"Please make sure to verify this information is accurate. If this information isn't correct, it can delay when your team will be paid."` |
 | <a id="property-companypayschedulepreviewalert"></a> `previewAlert` | |
@@ -4997,7 +4998,7 @@ Translation keys for the `Employee.SplitPaymentsFormBody` i18n namespace.
 | <a id="property-employeesplitpaymentsformbodysplitdescription"></a> `splitDescription` | `"You can split your paycheck into different accounts by percentage or flat dollar amounts. When splitting by amount, you can reorder the priority of the bank accounts by clicking and dragging the list icon to the left of the bank account field. We’ll pay the amounts in the order specified until your salary has been fully distributed to the last “remainder” account."` |
 | <a id="property-employeesplitpaymentsformbodytitle"></a> `title` | `"Split employee paycheck"` |
 | <a id="property-employeesplitpaymentsformbodyvalidations"></a> `validations` | |
-| `validations.amountError` | `"Please enter valid amount"` |
+| `validations.amountError` | `"Enter an amount of $0 or more with up to 2 decimal places."` |
 | `validations.percentageAmountError` | `"Percentage should be a whole number between 0 and 100"` |
 | `validations.percentageErrorWithTotal` | `"Splits must total 100%. Currently {{total}}%."` |
 
@@ -5968,6 +5969,7 @@ Translation keys for the `Payroll.PayrollList` i18n namespace.
 | `deletePayrollDialog.confirmCta` | `"Yes, cancel payroll"` |
 | `deletePayrollDialog.title` | `"Cancel {{payPeriod}} payroll?"` |
 | <a id="property-payrollpayrolllistdeletesuccessalert"></a> `deleteSuccessAlert` | `"Payroll cancelled"` |
+| <a id="property-payrollpayrolllistdeletetimedoutalert"></a> `deleteTimedOutAlert` | `"This payroll is still being cancelled. Check back in a few minutes."` |
 | <a id="property-payrollpayrolllistemptystate"></a> `emptyState` | |
 | `emptyState.default` | |
 | `emptyState.default.title` | `"All payrolls have been processed"` |

@@ -11,7 +11,7 @@ import { name, version } from '../../../package.json'
  *
  * @internal
  */
-export const API_VERSION = '2026-06-15'
+export const API_VERSION = '2026-12-01'
 
 /**
  * SDK package name and version, sent on every request via the `X-Gusto-SDK-Version`

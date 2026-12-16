@@ -21,6 +21,9 @@ const mockAccount = {
   hidden_account_number: 'XXXX4087',
   verification_status: 'awaiting_deposits',
   verification_type: 'bank_deposits',
+  reverse_wire_enabled: false,
+  funding_method_uuid: 'funding-method-1',
+  default: true,
   name: 'Employer Funding Account',
 }
 describe('BankAccounts', () => {
@@ -46,6 +49,21 @@ describe('BankAccounts', () => {
     await waitFor(() => {
       expect(screen.getByText('851070439')).toBeInTheDocument()
     })
+  })
+
+  it('displays the marked default account when it is second', async () => {
+    server.use(
+      handleGetCompanyBankAccounts(() =>
+        HttpResponse.json([
+          { ...mockAccount, default: false, hidden_account_number: 'XXXX1111' },
+          { ...mockAccount, uuid: 'default-bank', hidden_account_number: 'XXXX2222' },
+        ]),
+      ),
+    )
+
+    renderBankAccountList()
+
+    expect(await screen.findByText('XXXX2222')).toBeInTheDocument()
   })
 
   it('renders verification pending alert', async () => {

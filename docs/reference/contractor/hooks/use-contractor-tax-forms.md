@@ -105,4 +105,4 @@ Ready-state shape returned by [useContractorTaxForms](#usecontractortaxforms) on
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/contractors/:contractorUuid/forms`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor-forms) |
+| GET | [`/v1/contractors/:contractorUuid/forms`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractor-forms) |

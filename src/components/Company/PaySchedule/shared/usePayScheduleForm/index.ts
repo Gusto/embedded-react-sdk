@@ -23,7 +23,7 @@ export type {
   CustomTwicePerMonthFieldProps,
   AnchorPayDateFieldProps,
   AnchorEndOfPayPeriodFieldProps,
-  Day1FieldProps,
-  Day2FieldProps,
+  FirstPayPeriodPayDayFieldProps,
+  SecondPayPeriodPayDayFieldProps,
   WorkweekStartDayFieldProps,
 } from './fields'

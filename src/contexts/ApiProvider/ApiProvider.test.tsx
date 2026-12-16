@@ -160,7 +160,7 @@ describe('ApiProvider', () => {
     })
   })
 
-  test('always sets API version header to 2025-06-15', () => {
+  test('always sets API version header to 2026-12-01', () => {
     render(
       <ApiProvider url="https://api.example.com">
         <div>Test</div>
@@ -179,7 +179,7 @@ describe('ApiProvider', () => {
 
     const modifiedRequest = apiVersionHook.beforeRequest(mockContext, mockRequest)
 
-    expect(modifiedRequest.headers.get('X-Gusto-API-Version')).toBe('2026-06-15')
+    expect(modifiedRequest.headers.get('X-Gusto-API-Version')).toBe('2026-12-01')
   })
 
   test('always registers the built-in response hooks', () => {

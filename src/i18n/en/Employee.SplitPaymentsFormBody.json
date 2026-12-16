@@ -11,7 +11,7 @@
   "saveCta": "Save",
   "validations": {
     "percentageErrorWithTotal": "Splits must total 100%. Currently {{total}}%.",
-    "amountError": "Please enter valid amount",
+    "amountError": "Enter an amount of $0 or more with up to 2 decimal places.",
     "percentageAmountError": "Percentage should be a whole number between 0 and 100"
   }
 }

@@ -198,6 +198,8 @@ import { PayrollCreditBlockerUnblockOptionSubmitWire } from '@gusto/embedded-api
 import { PayrollCreditBlockerUnblockOptionSubmitWireMetadata } from '@gusto/embedded-api/models/components/payrollcreditblockerunblockoptionsubmitwire';
 import { PayrollCreditBlockerUnblockOptionWaitForReverseWire } from '@gusto/embedded-api/models/components/payrollcreditblockerunblockoptionwaitforreversewire';
 import { PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata } from '@gusto/embedded-api/models/components/payrollcreditblockerunblockoptionwaitforreversewire';
+import { PayrollEligibleFundingMethodType } from '@gusto/embedded-api/models/components/payrolleligiblefundingmethodtype';
+import { PayrollEligibleFundingMethodTypeType } from '@gusto/embedded-api/models/components/payrolleligiblefundingmethodtype';
 import { PayrollEmployeeCompensationsType } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype';
 import { PayrollEmployeeCompensationsTypeAmountType } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype';
 import { PayrollEmployeeCompensationsTypeBreakdowns } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype';
@@ -324,6 +326,7 @@ import { TimeOffPolicyEmployees } from '@gusto/embedded-api/models/components/ti
 import { TimeOffPolicyRequest } from '@gusto/embedded-api/models/components/timeoffpolicyrequest';
 import { TimeOffPolicyRequestPolicyType } from '@gusto/embedded-api/models/components/timeoffpolicyrequest';
 import { Totals } from '@gusto/embedded-api/models/components/contractorpaymentgrouppreview';
+import { TreasuryTippedOccupationCodes } from '@gusto/embedded-api/models/components/job';
 import { Type } from '@gusto/embedded-api/models/components/taxrequirementmetadata';
 import { UnblockOptions } from '@gusto/embedded-api/models/components/payrollsubmissionblockertype';
 import { UnprocessedTerminationPayPeriod } from '@gusto/embedded-api/models/components/unprocessedterminationpayperiod';
@@ -611,6 +614,7 @@ declare namespace APIModels {
         InformationRequest,
         InformationRequestStatus,
         ResponseType_2 as ResponseType,
+        TreasuryTippedOccupationCodes,
         Job,
         Location_2 as Location,
         MetadataWithMultipleEntities,
@@ -635,6 +639,8 @@ declare namespace APIModels {
         PayrollCreditBlockerUnblockOptionSubmitWire,
         PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata,
         PayrollCreditBlockerUnblockOptionWaitForReverseWire,
+        PayrollEligibleFundingMethodType,
+        PayrollEligibleFundingMethodTypeType,
         Breakdowns,
         Deductions,
         FixedCompensations,
@@ -2794,12 +2800,6 @@ export interface DateStateTaxQuestion extends SharedQuestionMetadata {
 }
 
 // @public
-export type Day1FieldProps = HookFieldProps<NumberInputHookFieldProps<DayValidation>>;
-
-// @public
-export type Day2FieldProps = HookFieldProps<NumberInputHookFieldProps<DayValidation>>;
-
-// @public
 export type DayValidation = (typeof PayScheduleErrorCodes)['REQUIRED' | 'DAY_RANGE'];
 
 // @public
@@ -3488,6 +3488,9 @@ export type FipsCodeFieldProps = HookFieldProps<SelectHookFieldProps<ChildSuppor
 
 // @public
 export type FirstNameFieldProps = HookFieldProps<TextInputHookFieldProps<NameValidation>>;
+
+// @public
+export type FirstPayPeriodPayDayFieldProps = HookFieldProps<NumberInputHookFieldProps<DayValidation>>;
 
 // @public
 export type FlsaStatusFieldProps = HookFieldProps<SelectHookFieldProps<CompensationRequiredValidation, FlsaStatusType>>;
@@ -4837,6 +4840,11 @@ interface PayrollListBlockProps extends BaseComponentInterface<never> {
 }
 
 // @public
+export interface PayrollListDeleteResult extends PayrollListActionResult {
+    status: 'deleted' | 'delete-requested';
+}
+
+// @public
 export interface PayrollLoadingProps {
     description?: ReactNode;
     title: ReactNode;
@@ -4919,7 +4927,7 @@ interface PayScheduleCreateFormProps extends Omit<BaseComponentInterface<'Compan
 
 // @public
 type PayScheduleDefaultFields = {
-    [K in keyof Pick<PayScheduleFormData, 'anchorPayDate' | 'anchorEndOfPayPeriod' | 'day1' | 'day2' | 'customName' | 'frequency' | 'workweekStartDay'>]: NonNullable<PayScheduleFormData[K]>;
+    [K in keyof Pick<PayScheduleFormData, 'anchorPayDate' | 'anchorEndOfPayPeriod' | 'firstPayPeriodPayDay' | 'secondPayPeriodPayDay' | 'firstPayPeriodEndDay' | 'secondPayPeriodEndDay' | 'customName' | 'frequency' | 'workweekStartDay'>]: NonNullable<PayScheduleFormData[K]>;
 };
 
 // @public
@@ -4954,10 +4962,10 @@ export const PayScheduleErrorCodes: {
 };
 
 // @public
-export type PayScheduleField = "anchorEndOfPayPeriod" | "anchorPayDate" | "customName" | "customTwicePerMonth" | "day1" | "day2" | "frequency" | "workweekStartDay";
+export type PayScheduleField = "anchorEndOfPayPeriod" | "anchorPayDate" | "customName" | "customTwicePerMonth" | "firstPayPeriodEndDay" | "firstPayPeriodPayDay" | "frequency" | "secondPayPeriodEndDay" | "secondPayPeriodPayDay" | "workweekStartDay";
 
 // @public
-export type PayScheduleFieldsMetadata = { customName: FieldMetadata; frequency: FieldMetadataWithOptions<"Every other week" | "Every week" | "Monthly" | "Twice per month">; customTwicePerMonth: FieldMetadataWithOptions<string>; anchorPayDate: FieldMetadata; anchorEndOfPayPeriod: FieldMetadata; day1: FieldMetadata; day2: FieldMetadata; workweekStartDay: FieldMetadataWithOptions<WorkweekStartDay>; };
+export type PayScheduleFieldsMetadata = { customName: FieldMetadata; frequency: FieldMetadataWithOptions<"Every other week" | "Every week" | "Monthly" | "Twice per month">; customTwicePerMonth: FieldMetadataWithOptions<string>; anchorPayDate: FieldMetadata; anchorEndOfPayPeriod: FieldMetadata; firstPayPeriodPayDay: FieldMetadata; secondPayPeriodPayDay: FieldMetadata; firstPayPeriodEndDay: FieldMetadata; secondPayPeriodEndDay: FieldMetadata; workweekStartDay: FieldMetadataWithOptions<WorkweekStartDay>; };
 
 // @alpha
 const PayScheduleFlow: (input: PayScheduleFlowProps) => JSX;
@@ -4971,7 +4979,7 @@ interface PayScheduleFlowProps extends Omit<BaseComponentInterface<'Company.Mana
 }
 
 // @public
-export type PayScheduleFormData = { customName: string; frequency: "Every other week" | "Every week" | "Monthly" | "Twice per month"; customTwicePerMonth: string; anchorPayDate: string | null; anchorEndOfPayPeriod: string | null; day1: number; day2: number; workweekStartDay: "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | null; };
+export type PayScheduleFormData = { customName: string; frequency: "Every other week" | "Every week" | "Monthly" | "Twice per month"; customTwicePerMonth: string; anchorPayDate: string | null; anchorEndOfPayPeriod: string | null; firstPayPeriodPayDay: number; secondPayPeriodPayDay: number; firstPayPeriodEndDay: number; secondPayPeriodEndDay: number; workweekStartDay: "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | null; };
 
 // @public
 export interface PayScheduleFormFields {
@@ -4979,9 +4987,9 @@ export interface PayScheduleFormFields {
     AnchorPayDate: ComponentType<AnchorPayDateFieldProps>;
     CustomName: ComponentType<CustomNameFieldProps>;
     CustomTwicePerMonth: ComponentType<CustomTwicePerMonthFieldProps> | undefined;
-    Day1: ComponentType<Day1FieldProps> | undefined;
-    Day2: ComponentType<Day2FieldProps> | undefined;
+    FirstPayPeriodPayDay: ComponentType<FirstPayPeriodPayDayFieldProps> | undefined;
     Frequency: ComponentType<FrequencyFieldProps>;
+    SecondPayPeriodPayDay: ComponentType<SecondPayPeriodPayDayFieldProps> | undefined;
     WorkweekStartDay: ComponentType<WorkweekStartDayFieldProps> | undefined;
 }
 
@@ -4989,7 +4997,7 @@ export interface PayScheduleFormFields {
 export type PayScheduleFrequency = "Every other week" | "Every week" | "Monthly" | "Twice per month";
 
 // @public
-export type PayScheduleOptionalFieldsToRequire = { create?: ("customTwicePerMonth" | "day1" | "day2" | "workweekStartDay")[] | undefined; update?: ("customTwicePerMonth" | "day1" | "day2" | "workweekStartDay")[] | undefined; };
+export type PayScheduleOptionalFieldsToRequire = { create?: ("customTwicePerMonth" | "firstPayPeriodPayDay" | "secondPayPeriodPayDay" | "workweekStartDay")[] | undefined; update?: ("anchorEndOfPayPeriod" | "anchorPayDate" | "customTwicePerMonth" | "firstPayPeriodPayDay" | "secondPayPeriodPayDay" | "workweekStartDay")[] | undefined; };
 
 // @alpha
 const PayScheduleOverview: (input: PayScheduleOverviewProps) => JSX;
@@ -5740,6 +5748,9 @@ export interface SDKHooks {
     beforeCreateRequest?: BeforeCreateRequestHook[];
     beforeRequest?: BeforeRequestHook[];
 }
+
+// @public
+export type SecondPayPeriodPayDayFieldProps = HookFieldProps<NumberInputHookFieldProps<DayValidation>>;
 
 // @public
 export interface SelectHookFieldProps<TErrorCode extends string = never, TEntry = unknown> extends BaseFieldProps, Pick<SelectProps, 'portalContainer'> {
@@ -7362,10 +7373,11 @@ export interface UsePayrollListReady extends BaseHookReady<{
     hasUnprocessedTransitions: boolean;
     skippingPayrollId: string | null;
     deletingPayrollId: string | null;
+    deletionTimedOut: boolean;
 }> {
     actions: {
         onSkip: (payrollId: string) => Promise<HookSubmitResult<PayrollListActionResult> | undefined>;
-        onDelete: (payrollId: string) => Promise<HookSubmitResult<PayrollListActionResult> | undefined>;
+        onDelete: (payrollId: string) => Promise<HookSubmitResult<PayrollListDeleteResult> | undefined>;
     };
     dateRangeFilter: UseDateRangeFilterResult;
     pagination: PaginationControlProps;
