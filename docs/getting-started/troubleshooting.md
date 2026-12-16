@@ -31,7 +31,7 @@ We strongly recommend forwarding `X-Gusto-SDK-Version`. It lets Gusto see which 
 **Fix:**
 
 1. Make sure your proxy forwards the SDK's `X-Gusto-API-Version` and doesn't replace it.
-2. Upgrade to the latest SDK.
+2. Look up the API version your SDK release sends in [API version by SDK release](../guides/integration-guide/api-version-history.md). If it's older than your application's minimum, upgrade to a release that sends a version at or above that minimum.
 3. If the error continues, contact your Gusto solutions architect.
 
 ### CORS errors after an SDK upgrade

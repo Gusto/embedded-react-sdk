@@ -31,6 +31,7 @@ npm run lint           # ESLint with --fix
 npm run format:check   # Prettier check
 npm run format         # Prettier with --write
 npm run derive:i18n   # Generate translation types
+npm run derive:api-versions  # Regenerate the API version history docs table from release tags
 npm run derive         # Regenerate all derived files (runs build first; standalone)
                        # Prerequisite: cd typedoc && npm ci (if typedoc deps not yet installed)
 ```

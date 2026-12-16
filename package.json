@@ -33,7 +33,9 @@
   ],
   "scripts": {
     "build": "npm run build:clean && vite build",
-    "derive": "npm run derive:models && npm run derive:i18n && npm run derive:sdk-app-props && npm run build && npm run derive:endpoints && npm run derive:api-report && npm run derive:reference-docs",
+    "derive": "npm run derive:models && npm run derive:i18n && npm run derive:sdk-app-props && npm run build && npm run derive:endpoints && npm run derive:api-report && npm run derive:reference-docs && npm run derive:api-versions",
+    "derive:api-versions": "npx tsx ./build/deriveApiVersionHistory.ts",
+    "derive:api-versions:verify": "npx tsx ./build/deriveApiVersionHistory.ts --verify",
     "derive:api-report": "api-extractor run --local --config .reports/config/api-extractor.json && node ./build/collapseApiReportTranslations.mjs",
     "derive:endpoints": "npx tsx ./build/deriveEndpointInventory.ts",
     "derive:endpoints:verify": "npx tsx ./build/deriveEndpointInventory.ts --verify",
