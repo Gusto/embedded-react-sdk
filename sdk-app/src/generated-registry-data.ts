@@ -20,6 +20,7 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.FederalTaxesEditForm': ['companyId'],
   'CompanyManagement.IndustryCard': ['companyId'],
   'CompanyManagement.IndustryEditForm': ['companyId'],
+  'CompanyManagement.LocationAddForm': ['companyId'],
   'CompanyManagement.LocationForm': ['companyId'],
   'CompanyManagement.LocationsCard': ['companyId'],
   'CompanyManagement.LocationsFlow': ['companyId'],
