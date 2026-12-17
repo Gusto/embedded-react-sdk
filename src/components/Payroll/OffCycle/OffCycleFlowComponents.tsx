@@ -13,6 +13,7 @@ import type { OnEventType } from '@/components/Base/useBase'
 import type { EventType } from '@/shared/constants'
 import { ensureRequired } from '@/helpers/ensureRequired'
 import { BaseComponent } from '@/components/Base/Base'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Flow context shared across the off-cycle payroll flow steps.
@@ -44,6 +45,12 @@ export interface OffCycleFlowProps {
   onEvent: OnEventType<EventType, unknown>
   /** Optional flag to show/hide reimbursement fields throughout the flow. Defaults to true. */
   withReimbursements?: boolean
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /** @internal */
