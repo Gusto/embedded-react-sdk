@@ -616,7 +616,7 @@ describe('Company DashboardFlow', () => {
     expect(await screen.findByRole('tab', { name: 'Taxes' })).toBeInTheDocument()
   }, 20000)
 
-  it("opens one state's tax rate history from the State taxes card menu and returns to the cards on its Back button", async () => {
+  it("opens one state's tax rate history from the State taxes card menu and returns to the cards from the spoke header, with no second back button", async () => {
     const user = userEvent.setup()
     renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
       unstableFeatures,
@@ -626,7 +626,9 @@ describe('Company DashboardFlow', () => {
     await user.click(await screen.findByRole('button', { name: 'Actions for California' }))
     await user.click(await screen.findByRole('menuitem', { name: 'Manage tax rates' }))
 
-    await user.click(await screen.findByRole('button', { name: 'Back to states' }))
+    const headerBack = await screen.findByRole('button', { name: 'Back to company settings' })
+    expect(screen.queryByRole('button', { name: 'Back to states' })).toBeNull()
+    await user.click(headerBack)
 
     expect(await screen.findByRole('tab', { name: 'Taxes' })).toBeInTheDocument()
     expect(screen.queryByText('State tax settings updated')).toBeNull()

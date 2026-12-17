@@ -94,7 +94,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * | `company/management/stateTaxes/ratesRequested` | Fired when "Manage tax rates" is chosen from a state's menu on the State taxes card; that state's tax rate history opens | `{ companyId: string, state: string }` |
  * | `company/stateTaxes/edit` | Fired when a state is selected for editing on the manage screen; the manage screen stays open | `{ state: string }` |
  * | `company/stateTaxes/manageRates` | Fired when a state's tax rate history is opened; the manage screen stays open | `{ state: string }` |
- * | `company/stateTaxes/updated` | Fired after a state's requirements are saved; the manage screen stays open | — |
+ * | `company/stateTaxes/updated` | Fired after a state's requirements are saved; the manage screen stays open | The saved state and requirement sets, echoed because the API returns no body |
  * | `company/stateTaxes/rateScheduled` | Fired after a future-dated tax rate is scheduled from a state's tax rate history; the manage screen stays open | `{ state: string, key: string, effectiveFrom: string, requirements: { key: string, value: string }[] }` |
  * | `company/management/stateTaxes/updated` | Fired after a state's requirements are saved or a rate is scheduled; the manage screen stays open | The same payload as the event it accompanies |
  * | `company/management/taxPayments/editRequested` | Fired when "Manage" is clicked on the Tax payments card | `{ companyId: string }` |

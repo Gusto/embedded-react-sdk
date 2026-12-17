@@ -57,8 +57,8 @@ function StateTaxesManagementActions() {
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
- * | `company/stateTaxes/updated` | The requirements were saved, raised by the form itself | Response from the update state tax requirements API |
- * | `company/management/stateTaxes/updated` | The requirements were saved, raised alongside `company/stateTaxes/updated` | Response from the update state tax requirements API |
+ * | `company/stateTaxes/updated` | The requirements were saved, raised by the form itself. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, requirementSets: { state: string, key: string, effectiveFrom?: string | null, requirements: { key: string, value: string }[] }[] }` |
+ * | `company/management/stateTaxes/updated` | The requirements were saved, raised alongside `company/stateTaxes/updated` | The same payload |
  *
  * @param props - See {@link StateTaxesEditFormProps}.
  * @returns The rendered state taxes edit form.

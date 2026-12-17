@@ -171,9 +171,9 @@ export function StateTaxesEditContextual() {
  * The tax rate history of one state, opened from the State taxes card.
  *
  * @remarks
- * The history's own Back button raises the generic `CANCEL`, which the dashboard deliberately
- * does not transition on, so it is mapped to the dashboard's back event here. Scheduling a rate is
- * reported as the management update the dashboard acts on.
+ * The history's own Back button is hidden, since the spoke header already returns to the cards and
+ * the dashboard deliberately does not transition on the generic `CANCEL` it would raise.
+ * Scheduling a rate is reported as the management update the dashboard acts on.
  *
  * @internal
  */
@@ -183,8 +183,8 @@ export function StateTaxesRatesContextual() {
     <TaxRateManagement
       companyId={ensureRequired(companyId)}
       state={ensureRequired(stateTaxesState)}
+      hideBackButton
       onEvent={translateEvents(onEvent, {
-        [componentEvents.CANCEL]: componentEvents.COMPANY_DASHBOARD_BACK,
         [componentEvents.COMPANY_STATE_TAX_RATE_SCHEDULED]:
           componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
       })}

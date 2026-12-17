@@ -59,10 +59,13 @@ describe('CompanyManagement.StateTaxesEditForm', () => {
     await waitFor(() => {
       expect(onEvent).toHaveBeenCalledWith(
         componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
-        undefined,
+        expect.objectContaining({ state: 'CA' }),
       )
     })
-    expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_STATE_TAX_UPDATED, undefined)
+    expect(onEvent).toHaveBeenCalledWith(
+      companyEvents.COMPANY_STATE_TAX_UPDATED,
+      expect.objectContaining({ state: 'CA', requirementSets: expect.any(Array) }),
+    )
     expect(updateResolver).toHaveBeenCalledTimes(1)
   })
 })
