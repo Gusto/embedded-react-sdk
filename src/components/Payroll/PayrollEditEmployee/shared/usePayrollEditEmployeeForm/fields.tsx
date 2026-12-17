@@ -23,9 +23,52 @@ import { stripLeadingZeros } from '@/helpers/formattedStrings'
  * form paths or hardcoding which rule each field can fail. Partial: a missing
  * code falls back to the raw error code.
  *
+ * @remarks
+ * `MAX_PAY_PERIOD_HOURS` also accepts a function. It receives the pay period's
+ * worked-hours cap, so the copy can name the limit.
+ *
  * @public
  */
-export type PayrollEditEmployeeErrorMessages = Partial<Record<PayrollEditEmployeeErrorCode, string>>
+export type PayrollEditEmployeeErrorMessages = Partial<
+  Record<Exclude<PayrollEditEmployeeErrorCode, 'MAX_PAY_PERIOD_HOURS'>, string>
+> & {
+  /** Copy for `MAX_PAY_PERIOD_HOURS`, or a function of the cap in hours that returns it. */
+  MAX_PAY_PERIOD_HOURS?: string | ((maxHours: number) => string)
+}
+
+/**
+ * {@link PayrollEditEmployeeErrorMessages} with every entry resolved to a
+ * string, ready to bake into the bound fields.
+ *
+ * @internal
+ */
+export type ResolvedPayrollEditEmployeeErrorMessages = Partial<
+  Record<PayrollEditEmployeeErrorCode, string>
+>
+
+/**
+ * Resolves `MAX_PAY_PERIOD_HOURS` copy supplied as a function against the pay
+ * period's cap, leaving every other entry as given.
+ *
+ * @param errorMessages - The consumer's error copy, if any.
+ * @param maxPayPeriodHours - The pay period's worked-hours cap, once known.
+ * @returns String-only copy for the bound fields.
+ * @internal
+ */
+export function resolvePayrollEditEmployeeErrorMessages(
+  errorMessages: PayrollEditEmployeeErrorMessages | undefined,
+  maxPayPeriodHours: number | undefined,
+): ResolvedPayrollEditEmployeeErrorMessages | undefined {
+  if (!errorMessages) return undefined
+  const { MAX_PAY_PERIOD_HOURS: maxPayPeriodHoursMessage, ...messages } = errorMessages
+  const resolvedMaxPayPeriodHoursMessage =
+    typeof maxPayPeriodHoursMessage === 'function' && maxPayPeriodHours !== undefined
+      ? maxPayPeriodHoursMessage(maxPayPeriodHours)
+      : maxPayPeriodHoursMessage
+  return typeof resolvedMaxPayPeriodHoursMessage === 'string'
+    ? { ...messages, MAX_PAY_PERIOD_HOURS: resolvedMaxPayPeriodHoursMessage }
+    : messages
+}
 
 /**
  * Presentation props accepted by a bound numeric field in the payroll editor.
@@ -302,7 +345,7 @@ export function isSplitByWorkweek<TEntry>(
 
 function createNumberField(
   name: string,
-  errorMessages?: PayrollEditEmployeeErrorMessages,
+  errorMessages?: ResolvedPayrollEditEmployeeErrorMessages,
   max?: number,
 ): PayrollEditEmployeeFieldComponent {
   return function BoundNumberField(props: PayrollEditEmployeeFieldProps) {
@@ -352,7 +395,7 @@ function createTextField(name: string): ComponentType<ReimbursementDescriptionFi
  * @internal
  */
 export function createReimbursementDraftFields(
-  errorMessages?: PayrollEditEmployeeErrorMessages,
+  errorMessages?: ResolvedPayrollEditEmployeeErrorMessages,
 ): ReimbursementDraftFields {
   return {
     Description: createTextField('reimbursementDraft.description'),
@@ -388,7 +431,7 @@ export interface CreatePayrollEditEmployeeFieldsOptions {
   /** Accrual balance by time-off policy name, for the remaining-balance display. */
   timeOffAccrualByName: Map<string, string>
   /** Copy for each validation error code, baked into every bound field so it self-resolves. */
-  errorMessages?: PayrollEditEmployeeErrorMessages
+  errorMessages?: ResolvedPayrollEditEmployeeErrorMessages
 }
 
 /**
@@ -416,7 +459,7 @@ function buildBreakdownSection(
   pathPrefix: 'hours' | 'overtimeIncludedEarnings',
   isOvertimeEligible: boolean,
   withOvertime: boolean,
-  errorMessages: PayrollEditEmployeeErrorMessages | undefined,
+  errorMessages: ResolvedPayrollEditEmployeeErrorMessages | undefined,
 ): HourEntry[] | Record<string, HourEntry[]> {
   const rows = compensations.filter(
     (compensation): compensation is { jobUuid: string; name: string } =>

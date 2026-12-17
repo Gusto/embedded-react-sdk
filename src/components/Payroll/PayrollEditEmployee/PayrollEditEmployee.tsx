@@ -10,7 +10,7 @@ import { usePayrollsGetSuspense } from '@gusto/embedded-api/react-query/payrolls
 import { usePreparedPayrollData } from '../usePreparedPayrollData'
 import { PREPARE_QUERY_KEY } from '../PayrollConfiguration/usePayrollConfigurationData'
 import { derivePayrollCategory, isOffCyclePayroll, PayrollCategory } from '../payrollTypes'
-import { cleanupReimbursements } from '../helpers'
+import { cleanupReimbursements, getMaxPayPeriodHours } from '../helpers'
 import { RropPayrollEditEmployee } from '../RropPayrollEditEmployee/RropPayrollEditEmployee'
 import { PayrollEditEmployeePresentation } from './PayrollEditEmployeePresentation'
 import { useInternalSetting } from '@/contexts/InternalSettingsProvider/useInternalSetting'
@@ -214,6 +214,7 @@ const Root = ({
       employeeCompensation={employeeCompensation}
       fixedCompensationTypes={preparedPayroll?.fixedCompensationTypes || []}
       payPeriodStartDate={preparedPayroll?.payPeriod?.startDate ?? undefined}
+      maxPayPeriodHours={getMaxPayPeriodHours(preparedPayroll?.payPeriod)}
       paySchedule={paySchedule}
       payrollCategory={payrollCategory}
       withReimbursements={withReimbursements}
