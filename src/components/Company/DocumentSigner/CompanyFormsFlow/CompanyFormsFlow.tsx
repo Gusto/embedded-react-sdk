@@ -12,7 +12,7 @@ import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent } from '@/components/Base'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
-import { useComponentDictionary } from '@/i18n/I18n'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
 /**
@@ -86,8 +86,9 @@ import { componentEvents } from '@/shared/constants'
  * }
  * ```
  */
-export const CompanyFormsFlow = (props: CompanyFormsFlowProps) => {
+export const CompanyFormsFlow = ({ dictionary, ...props }: CompanyFormsFlowProps) => {
   useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
+  useFlowDictionary(dictionary)
 
   return (
     <BaseComponent {...props}>
@@ -100,9 +101,7 @@ function CompanyFormsFlowRoot({
   companyId,
   viewerSignatoryId,
   onEvent,
-  dictionary,
-}: CompanyFormsFlowProps) {
-  useComponentDictionary('Company.DocumentList', dictionary)
+}: Omit<CompanyFormsFlowProps, 'dictionary'>) {
   const {
     data: { signatories },
   } = useSignatoriesListSuspense({ companyUuid: companyId })

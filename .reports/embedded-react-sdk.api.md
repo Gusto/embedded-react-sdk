@@ -826,11 +826,12 @@ interface BankAccountDetailProps extends BaseComponentInterface<'Company.BankAcc
 }
 
 // @alpha
-const BankAccountFlow: (props: BankAccountFlowProps) => JSX;
+const BankAccountFlow: (input: BankAccountFlowProps) => JSX;
 
 // @alpha
-interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @alpha
@@ -1175,11 +1176,12 @@ interface CompanyFormsCardProps {
 }
 
 // @alpha
-const CompanyFormsFlow: (props: CompanyFormsFlowProps) => JSX;
+const CompanyFormsFlow: (input: CompanyFormsFlowProps) => JSX;
 
 // @alpha
-interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     viewerSignatoryId?: string;
 }
 
@@ -2693,8 +2695,9 @@ interface DashboardFlowProps extends BaseComponentInterface<never> {
 }
 
 // @alpha
-interface DashboardFlowProps_2 extends BaseComponentInterface<never> {
+interface DashboardFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     enableAutoPilot?: boolean;
     enableMultipleSchedules?: boolean;
     viewerSignatoryId?: string;
@@ -4132,8 +4135,9 @@ interface LocationsCardProps {
 const LocationsFlow: (input: LocationsFlowProps) => JSX;
 
 // @alpha
-interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent' | 'dictionary'> {
+interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -6125,7 +6129,7 @@ const StateTaxesFlow: (input: StateTaxesFlowProps) => JSX;
 // @alpha
 interface StateTaxesFlowProps extends Pick<BaseComponentInterface<'Company.StateTaxes'>, 'onEvent'> {
     companyId: string;
-    dictionary?: ResourceDictionary<'Company.StateTaxes'>;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -6307,8 +6311,9 @@ interface TaxPaymentsCardProps {
 const TaxPaymentsFlow: (input: TaxPaymentsFlowProps) => JSX;
 
 // @alpha
-interface TaxPaymentsFlowProps extends BaseComponentInterface<never> {
+interface TaxPaymentsFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @alpha
