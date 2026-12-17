@@ -458,14 +458,18 @@ const Root = ({
       employeeId: employeeCompensation.employeeUuid,
     })
     await baseSubmitHandler({}, async () => {
-      const transformedCompensation = transformEmployeeCompensation(employeeCompensation)
       const result = await updatePayroll({
         request: {
           companyId,
           payrollId,
           payrollUpdate: {
             employeeCompensations: [
-              { ...transformedCompensation, excluded: !transformedCompensation.excluded },
+              {
+                employeeUuid: employeeCompensation.employeeUuid,
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- generated client types `version` as `any`
+                version: employeeCompensation.version,
+                excluded: !employeeCompensation.excluded,
+              },
             ],
           },
         },
