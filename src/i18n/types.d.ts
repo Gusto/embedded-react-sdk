@@ -8634,6 +8634,10 @@ export namespace Translations {
         /** @defaultValue `"Please try calculating again."` */
         message: string
       }
+      /** @defaultValue `"Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}."` */
+      processingDeadline: string
+      /** @defaultValue `"Submit before the deadline to allow time for bank processing."` */
+      processingDeadlineText: string
     }
     /** @defaultValue `"Preparing payroll..."` */
     loadingTitle: string
@@ -9088,6 +9092,10 @@ export namespace Translations {
       wireDetailsSubmittedTitle: string
       /** @defaultValue `"Once we receive the funds from your bank we'll pay your team on {{checkDate}}"` */
       wireDetailsSubmittedMessage: string
+      /** @defaultValue `"Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}."` */
+      processingDeadline: string
+      /** @defaultValue `"Submit before the deadline to allow time for bank processing."` */
+      processingDeadlineText: string
     }
     /** @defaultValue `"Payroll Summary"` */
     payrollSummaryTitle: string
