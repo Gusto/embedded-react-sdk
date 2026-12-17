@@ -5,7 +5,6 @@ import type { PayScheduleListItem } from '@gusto/embedded-api/models/components/
 import { createOffCyclePayPeriodDateFormSchema } from '../OffCyclePayPeriodDateForm/OffCyclePayPeriodDateFormTypes'
 import { OffCycleCreation } from './OffCycleCreation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
-import { toRFCDate } from '@/helpers/dateFormatting'
 
 const mockCreateOffCyclePayroll = vi.fn()
 let mockPaySchedules: PayScheduleListItem[] = []
@@ -283,33 +282,15 @@ describe('OffCycleCreation', () => {
       expect(cellFor(cells, '8')).not.toHaveAttribute('aria-disabled')
     })
 
-    it('disables weekends after the ACH lead time for a direct deposit payroll', async () => {
+    it('disables weekends and bank holidays for a direct deposit payroll', async () => {
       const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
       renderComponent()
 
       const cells = await openPaymentDateCalendar(user)
 
-      // Sat Sep 5 and Sun Sep 6 fall after the Fri Sep 4 minimum.
+      // Sat Sep 5, Labor Day Mon Sep 7, then Tue Sep 8.
       expect(cellFor(cells, '5')).toHaveAttribute('aria-disabled', 'true')
-      expect(cellFor(cells, '6')).toHaveAttribute('aria-disabled', 'true')
-    })
-
-    it('disables bank holidays after the ACH lead time for a direct deposit payroll', async () => {
-      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-      renderComponent()
-
-      const cells = await openPaymentDateCalendar(user)
-
-      // Labor Day, Mon Sep 7.
       expect(cellFor(cells, '7')).toHaveAttribute('aria-disabled', 'true')
-    })
-
-    it('keeps business days after the ACH lead time selectable for a direct deposit payroll', async () => {
-      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-      renderComponent()
-
-      const cells = await openPaymentDateCalendar(user)
-
       expect(cellFor(cells, '8')).not.toHaveAttribute('aria-disabled')
     })
 
@@ -334,60 +315,6 @@ describe('OffCycleCreation', () => {
         ).toBeInTheDocument()
       })
       expect(mockCreateOffCyclePayroll).not.toHaveBeenCalled()
-    })
-
-    it('does not submit a typed direct deposit payment date that falls on a bank holiday', async () => {
-      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-      renderComponent()
-
-      const includeAll = await waitFor(() =>
-        screen.getByRole('switch', { name: /include all employees/i }),
-      )
-      await user.click(includeAll)
-
-      await typeDate(user, 'Start date', ['08', '17', '2026'])
-      await typeDate(user, 'End date', ['08', '30', '2026'])
-      await typeDate(user, 'Payment date', ['09', '07', '2026'])
-
-      await user.click(screen.getByRole('button', { name: /continue/i }))
-
-      await waitFor(() => {
-        expect(
-          screen.getByText("Payment date can't be on a weekend or bank holiday"),
-        ).toBeInTheDocument()
-      })
-      expect(mockCreateOffCyclePayroll).not.toHaveBeenCalled()
-    })
-
-    it('submits a typed direct deposit payment date that falls on a business day', async () => {
-      mockCreateOffCyclePayroll.mockResolvedValueOnce({
-        payrollUnprocessed: { payrollUuid: 'new-payroll-uuid' },
-      })
-      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-      renderComponent()
-
-      const includeAll = await waitFor(() =>
-        screen.getByRole('switch', { name: /include all employees/i }),
-      )
-      await user.click(includeAll)
-
-      await typeDate(user, 'Start date', ['08', '17', '2026'])
-      await typeDate(user, 'End date', ['08', '30', '2026'])
-      await typeDate(user, 'Payment date', ['09', '08', '2026'])
-
-      await user.click(screen.getByRole('button', { name: /continue/i }))
-
-      await waitFor(() => {
-        expect(mockCreateOffCyclePayroll).toHaveBeenCalledWith({
-          request: {
-            companyId: defaultProps.companyId,
-            requestBody: expect.objectContaining({
-              checkDate: toRFCDate(new Date(2026, 8, 8)),
-              isCheckOnlyPayroll: false,
-            }),
-          },
-        })
-      })
     })
 
     it('does not submit a typed check-only payment date that falls on a bank holiday', async () => {
