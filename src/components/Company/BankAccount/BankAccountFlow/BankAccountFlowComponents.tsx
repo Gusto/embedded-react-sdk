@@ -3,6 +3,7 @@ import type { BankAccountContextInterface } from '../shared/bankAccountComponent
 import { useFlow } from '@/components/Flow/useFlow'
 import type { BaseComponentInterface } from '@/components/Base'
 import { ensureRequired } from '@/helpers/ensureRequired'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props for {@link BankAccountFlow}.
@@ -11,10 +12,16 @@ import { ensureRequired } from '@/helpers/ensureRequired'
  */
 export interface BankAccountFlowProps extends Pick<
   BaseComponentInterface<'Company.BankAccount'>,
-  'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'
+  'onEvent' | 'LoaderComponent' | 'FallbackComponent'
 > {
   /** Identifier of the company whose bank account is managed. */
   companyId: string
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
