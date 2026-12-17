@@ -220,19 +220,9 @@ describe('CompensationCard (standalone)', () => {
       )
     })
 
-    it('hides the View history CTA when the compensationHistory flag is off', async () => {
-      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
-
-      await screen.findByText('My Job')
-
-      expect(screen.queryByRole('button', { name: 'View history' })).toBeNull()
-    })
-
     it('emits CARD_HISTORY_REQUESTED when the View history CTA is clicked', async () => {
       const user = userEvent.setup()
-      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />, {
-        unstableFeatures: { compensationHistory: true },
-      })
+      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
 
       await user.click(await screen.findByRole('button', { name: 'View history' }))
 
@@ -247,9 +237,7 @@ describe('CompensationCard (standalone)', () => {
     it('omits the View history CTA when the employee has no jobs', async () => {
       server.use(handleGetEmployeeJobs(() => HttpResponse.json([])))
 
-      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />, {
-        unstableFeatures: { compensationHistory: true },
-      })
+      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
 
       await screen.findByText('No compensation')
 

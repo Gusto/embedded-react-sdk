@@ -2002,9 +2002,7 @@ describe('Dashboard', () => {
       ),
     )
 
-    renderWithProviders(<DashboardFlow employeeId="employee-123" onEvent={onEvent} />, {
-      unstableFeatures: { compensationHistory: true },
-    })
+    renderWithProviders(<DashboardFlow employeeId="employee-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Job and pay' }))
     await user.click(await screen.findByRole('button', { name: 'View history' }))

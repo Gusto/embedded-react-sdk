@@ -1439,10 +1439,10 @@ export interface CompensationFormFields {
     Title: ComponentType<CompensationTitleFieldProps>;
 }
 
-// @alpha
+// @public
 function CompensationHistory(input: CompensationHistoryProps): JSX;
 
-// @alpha
+// @public
 interface CompensationHistoryProps {
     employeeId: string;
     LoaderComponent?: LoaderComponentType;
@@ -6559,7 +6559,6 @@ export interface UnorderedListProps extends BaseListProps {
 // @alpha
 export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
-    compensationHistory?: boolean;
     contractorPaymentHistory?: boolean;
     taxPayments?: boolean;
 }
