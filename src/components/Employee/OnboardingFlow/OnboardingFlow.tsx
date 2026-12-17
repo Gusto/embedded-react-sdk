@@ -7,15 +7,16 @@ import {
   EmployeeListContextual,
 } from './OnboardingFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import type { BaseComponentInterface } from '@/components/Base'
-import type { RequireAtLeastOne } from '@/types/Helpers'
+import type { GlobalResourceDictionary, RequireAtLeastOne } from '@/types/Helpers'
 
 /**
  * Props for {@link OnboardingFlow}.
  *
  * @public
  */
-export interface OnboardingFlowProps extends BaseComponentInterface<never> {
+export interface OnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
   companyId: string
   /** Default values for individual flow step components. */
@@ -39,6 +40,12 @@ export interface OnboardingFlowProps extends BaseComponentInterface<never> {
    * @defaultValue `false`
    */
   showContinueButton?: boolean
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
@@ -96,7 +103,9 @@ export const OnboardingFlow = ({
   defaultValues,
   withEmployeeI9 = false,
   showContinueButton = false,
+  dictionary,
 }: OnboardingFlowProps) => {
+  useFlowDictionary(dictionary)
   const manageEmployees = useMemo(
     () =>
       createMachine(

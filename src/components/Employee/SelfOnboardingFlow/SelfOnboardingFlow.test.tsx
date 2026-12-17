@@ -1,9 +1,10 @@
-import { beforeEach, describe, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SelfOnboardingFlow } from './SelfOnboardingFlow'
 import { server } from '@/test/mocks/server'
 import { GustoProvider } from '@/contexts'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 import { API_BASE_URL } from '@/test/constants'
 import { fillDate } from '@/test/reactAriaUserEvent'
 import {
@@ -67,6 +68,29 @@ describe('EmployeeSelfOnboardingFlow', () => {
         getEmployeeOnboardingStatus,
         updateEmployeeOnboardingStatus,
       )
+    })
+
+    describe('dictionary', () => {
+      afterEach(() => {
+        SDKI18next.removeResourceBundle('en', 'Employee.Landing')
+      })
+
+      it('overrides an interpolated string on the landing step', async () => {
+        render(
+          <GustoProvider config={{ baseUrl: API_BASE_URL }}>
+            <SelfOnboardingFlow
+              companyId="123"
+              employeeId="456"
+              onEvent={() => {}}
+              dictionary={{
+                en: { 'Employee.Landing': { landingSubtitle: 'Welcome aboard, {{firstName}}' } },
+              }}
+            />
+          </GustoProvider>,
+        )
+
+        expect(await screen.findByText('Welcome aboard, Isom')).toBeInTheDocument()
+      })
     })
 
     it('succeeds', async () => {
