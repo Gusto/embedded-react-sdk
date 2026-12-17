@@ -110,7 +110,7 @@ Standalone "Compensation" management card that displays an employee's current jo
 
 ### Remarks
 
-The card owns its own data fetch, the pending-change alerts and review modal, and the delete-job confirm dialog. With the `compensationHistory` unstable feature flag enabled it also renders a "View history" CTA, which the consumer routes to `EmployeeManagement.CompensationHistory`. It does not render the compensation edit or add-job forms — instead, it emits a distinct request event for each action, and the consumer routes those to [CompensationEditForm](#compensationeditform), [CompensationAddJobForm](#compensationaddjobform), or [CompensationAddAnotherJobForm](#compensationaddanotherjobform) and renders any post-save success alerts. [DashboardFlow](dashboard-flow.md) wires this routing for you.
+The card owns its own data fetch, the pending-change alerts and review modal, and the delete-job confirm dialog. When the employee has at least one job it also renders a "View history" CTA, which the consumer routes to `EmployeeManagement.CompensationHistory`. It does not render the compensation edit or add-job forms — instead, it emits a distinct request event for each action, and the consumer routes those to [CompensationEditForm](#compensationeditform), [CompensationAddJobForm](#compensationaddjobform), or [CompensationAddAnotherJobForm](#compensationaddanotherjobform) and renders any post-save success alerts. [DashboardFlow](dashboard-flow.md) wires this routing for you.
 
 <br />
 
@@ -137,7 +137,7 @@ Props for [CompensationCard](#compensationcard).
 | `employee/management/compensation/card/addAnotherRequested` | Fired when the "Add another job" CTA is clicked | `{ employeeId: string }` |
 | `employee/management/compensation/card/jobDeleted` | Fired after a non-primary job is deleted via the card's confirm dialog | `{ employeeId: string, jobId: string }` |
 | `employee/management/compensation/card/changeCancelled` | Fired after a scheduled future-dated change is cancelled from the card | `{ employeeId: string, compensationId: string }` |
-| `employee/management/compensation/card/historyRequested` | Fired when the "View history" CTA is clicked. Only rendered when the `compensationHistory` unstable feature flag is enabled and the employee has at least one job | `{ employeeId: string }` |
+| `employee/management/compensation/card/historyRequested` | Fired when the "View history" CTA is clicked. Only rendered when the employee has at least one job | `{ employeeId: string }` |
 
 <br />
 
@@ -207,6 +207,55 @@ _Inherits `children`, `className`, `defaultValues` from [CommonComponentInterfac
 
 ***
 
+<a id="compensationhistory"></a>
+
+## CompensationHistory
+
+Standalone read-only view of an employee's compensation history across all of their jobs, listing every past, current, and upcoming pay rate with its effective date.
+
+### Remarks
+
+Each job renders as its own section with a table of that job's compensations,
+newest effective date first. The compensation in effect today is badged
+"Current" and any future-dated change is badged "Upcoming"; past rows are
+unbadged. A job the employee has not started yet has no current row.
+
+The view performs no mutations — it emits a close event rather than owning
+navigation, so the consumer decides where "Back" leads. [DashboardFlow](dashboard-flow.md)
+routes to this view from [CompensationCard](#compensationcard).
+
+<br />
+
+### CompensationHistoryProps
+
+<a id="compensationhistoryprops"></a>
+
+Props for [CompensationHistory](#compensationhistory).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `employeeId` | `string` | The associated employee identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the component emits an event. See the events table on [CompensationHistory](#compensationhistory) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `employee/management/compensation/history/closed` | Fired when the "Back" CTA is clicked | `{ employeeId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/employees/:employeeId/jobs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-jobs) |
+
+***
+
 <a id="dashboard"></a>
 
 ## Dashboard
@@ -219,8 +268,8 @@ Renders a tabbed overview of the employee, wrapped in the SDK's standard error a
 boundaries. The active tab may be controlled via `selectedTab` or left uncontrolled, in which
 case it defaults to basic details. Each tab composes the read-only section cards listed below.
 
-With the `compensationHistory` unstable feature flag enabled, the compensation card on the Job
-and pay tab also offers a "View history" CTA. The card emits
+When the employee has at least one job, the compensation card on the Job and pay tab also offers
+a "View history" CTA. The card emits
 `employee/management/compensation/card/historyRequested` for it; rendering
 `EmployeeManagement.CompensationHistory` in response is the consumer's job, which
 [DashboardFlow](dashboard-flow.md) does.

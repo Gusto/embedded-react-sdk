@@ -13,7 +13,6 @@ import { parseRate } from '../../shared/parseRate'
 import styles from './CompensationCard.module.scss'
 import { Flex } from '@/components/Common/Flex/Flex'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { DataView, useDataView, EmptyData, Loading, VisuallyHidden } from '@/components/Common'
 import { HamburgerMenu } from '@/components/Common/HamburgerMenu'
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
@@ -45,7 +44,7 @@ export interface CompensationCardProps {
  * Standalone "Compensation" management card that displays an employee's current jobs and compensation, surfaces pending future-dated changes, and exposes edit, add, and delete affordances.
  *
  * @remarks
- * The card owns its own data fetch, the pending-change alerts and review modal, and the delete-job confirm dialog. With the `compensationHistory` unstable feature flag enabled it also renders a "View history" CTA, which the consumer routes to `EmployeeManagement.CompensationHistory`. It does not render the compensation edit or add-job forms — instead, it emits a distinct request event for each action, and the consumer routes those to {@link CompensationEditForm}, {@link CompensationAddJobForm}, or {@link CompensationAddAnotherJobForm} and renders any post-save success alerts. {@link DashboardFlow} wires this routing for you.
+ * The card owns its own data fetch, the pending-change alerts and review modal, and the delete-job confirm dialog. When the employee has at least one job it also renders a "View history" CTA, which the consumer routes to `EmployeeManagement.CompensationHistory`. It does not render the compensation edit or add-job forms — instead, it emits a distinct request event for each action, and the consumer routes those to {@link CompensationEditForm}, {@link CompensationAddJobForm}, or {@link CompensationAddAnotherJobForm} and renders any post-save success alerts. {@link DashboardFlow} wires this routing for you.
  *
  * @events
  * | Event | Description | Data |
@@ -55,7 +54,7 @@ export interface CompensationCardProps {
  * | `employee/management/compensation/card/addAnotherRequested` | Fired when the "Add another job" CTA is clicked | `{ employeeId: string }` |
  * | `employee/management/compensation/card/jobDeleted` | Fired after a non-primary job is deleted via the card's confirm dialog | `{ employeeId: string, jobId: string }` |
  * | `employee/management/compensation/card/changeCancelled` | Fired after a scheduled future-dated change is cancelled from the card | `{ employeeId: string, compensationId: string }` |
- * | `employee/management/compensation/card/historyRequested` | Fired when the "View history" CTA is clicked. Only rendered when the `compensationHistory` unstable feature flag is enabled and the employee has at least one job | `{ employeeId: string }` |
+ * | `employee/management/compensation/card/historyRequested` | Fired when the "View history" CTA is clicked. Only rendered when the employee has at least one job | `{ employeeId: string }` |
  *
  * @param props - See {@link CompensationCardProps}.
  * @returns The rendered compensation card.
@@ -165,7 +164,7 @@ function CompensationCardReady({
     ) ?? false
   const canAddAnotherJob =
     jobs.length >= 1 && primaryFlsaStatus === FlsaStatus.NONEXEMPT && !hasFutureNonNonexemptComp
-  const canViewHistory = useUnstableFeature('compensationHistory') && jobs.length > 0
+  const canViewHistory = jobs.length > 0
   const singleJobNumericRate = singleJob ? parseRate(singleJob.rate) : null
   const singleJobCurrentComp = singleJob?.compensations?.find(
     c => c.uuid === singleJob.currentCompensationUuid,
