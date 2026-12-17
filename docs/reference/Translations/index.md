@@ -1056,18 +1056,23 @@ Translation keys for the `Company.Management.StateTaxes` i18n namespace.
 | Property |
 | ------ |
 | <a id="property-companymanagementstatetaxescard"></a> `card` |
+| `card.continueSetupCta` |
 | `card.defaultRatesApplied` |
+| `card.editCta` |
 | `card.emptyState` |
 | `card.emptyState.description` |
 | `card.emptyState.title` |
+| `card.hamburgerTitle` |
 | `card.listLabel` |
 | `card.manageAriaLabel` |
 | `card.manageCta` |
+| `card.manageRatesCta` |
 | `card.readyToRunPayroll` |
 | `card.setupStatus` |
 | `card.setupStatus.complete` |
 | `card.setupStatus.inProgress` |
 | `card.setupStatus.notStarted` |
+| `card.startSetupCta` |
 | `card.stateColumn` |
 | `card.statusColumn` |
 | `card.title` |
