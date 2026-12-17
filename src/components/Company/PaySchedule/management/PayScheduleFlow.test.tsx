@@ -53,7 +53,6 @@ const renderPaySchedule = ({
       enableMultipleSchedules={enableMultipleSchedules}
       dictionary={dictionary}
     />,
-    { unstableFeatures: { managePaySchedules: true } },
   )
   return { onEvent }
 }

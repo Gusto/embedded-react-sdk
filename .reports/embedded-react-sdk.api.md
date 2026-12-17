@@ -1238,6 +1238,8 @@ declare namespace CompanyManagement {
         BankAccountVerifyFormProps,
         StateTaxesCard_2 as StateTaxesCard,
         StateTaxesCardProps_2 as StateTaxesCardProps,
+        StateTaxesEditForm_2 as StateTaxesEditForm,
+        StateTaxesEditFormProps_2 as StateTaxesEditFormProps,
         StateTaxesFlow,
         StateTaxesFlowProps,
         StateTaxesList,
@@ -1718,6 +1720,8 @@ export const componentEvents: {
     readonly COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED: "company/management/bankAccount/updated";
     readonly COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED: "company/management/paySchedule/editRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: "company/management/stateTaxes/editRequested";
+    readonly COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED: "company/management/stateTaxes/stateEditRequested";
+    readonly COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED: "company/management/stateTaxes/ratesRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_UPDATED: "company/management/stateTaxes/updated";
     readonly COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED: "company/management/taxPayments/editRequested";
     readonly COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED: "company/management/signatory/editRequested";
@@ -4881,7 +4885,7 @@ interface PayrollReceiptsProps extends BaseComponentInterface<'Payroll.PayrollRe
 // @public
 const PaySchedule: (input: PayScheduleProps) => JSX;
 
-// @alpha
+// @public
 type PayScheduleAssignmentDefaultValues = {
     departments?: {
         departmentUuid: string;
@@ -4896,32 +4900,32 @@ type PayScheduleAssignmentDefaultValues = {
     salariedPayScheduleUuid?: string;
 };
 
-// @alpha
+// @public
 const PayScheduleAssignmentForm: (input: PayScheduleAssignmentFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     assignmentType?: PayScheduleAssignmentMode;
     companyId: string;
     defaultValues?: PayScheduleAssignmentDefaultValues;
 }
 
-// @alpha
+// @public
 type PayScheduleAssignmentMode = Extract<PayScheduleAssignmentBodyType, 'single' | 'hourly_salaried' | 'by_department' | 'by_employee'>;
 
-// @alpha
+// @public
 const PayScheduleAssignmentTypeSelect: (input: PayScheduleAssignmentTypeSelectProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     companyId: string;
     defaultType?: PayScheduleAssignmentMode;
 }
 
-// @alpha
+// @public
 const PayScheduleCreateForm: (input: PayScheduleCreateFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleCreateFormProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -4936,7 +4940,7 @@ type PayScheduleDefaultFields = {
 // @public
 type PayScheduleDefaultValues = RequireAtLeastOne<Partial<PayScheduleDefaultFields>>;
 
-// @alpha
+// @public
 type PayScheduleDictionary = {
     [Lang in SupportedLanguages]?: {
         'Company.Management.PaySchedule'?: DeepPartial<Resources['Company.Management.PaySchedule']>;
@@ -4945,10 +4949,10 @@ type PayScheduleDictionary = {
     };
 };
 
-// @alpha
+// @public
 const PayScheduleEditForm: (input: PayScheduleEditFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleEditFormProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -4970,10 +4974,10 @@ export type PayScheduleField = "anchorEndOfPayPeriod" | "anchorPayDate" | "custo
 // @public
 export type PayScheduleFieldsMetadata = { customName: FieldMetadata; frequency: FieldMetadataWithOptions<"Every other week" | "Every week" | "Monthly" | "Twice per month">; customTwicePerMonth: FieldMetadataWithOptions<string>; anchorPayDate: FieldMetadata; anchorEndOfPayPeriod: FieldMetadata; day1: FieldMetadata; day2: FieldMetadata; workweekStartDay: FieldMetadataWithOptions<WorkweekStartDay>; };
 
-// @alpha
+// @public
 const PayScheduleFlow: (input: PayScheduleFlowProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleFlowProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
@@ -5002,10 +5006,10 @@ export type PayScheduleFrequency = "Every other week" | "Every week" | "Monthly"
 // @public
 export type PayScheduleOptionalFieldsToRequire = { create?: ("customTwicePerMonth" | "day1" | "day2" | "workweekStartDay")[] | undefined; update?: ("customTwicePerMonth" | "day1" | "day2" | "workweekStartDay")[] | undefined; };
 
-// @alpha
+// @public
 const PayScheduleOverview: (input: PayScheduleOverviewProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleOverviewProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -6101,9 +6105,18 @@ interface StateTaxesCardProps_2 {
 // @public
 function StateTaxesEditForm(input: StateTaxesEditFormProps): JSX;
 
+// @alpha
+function StateTaxesEditForm_2(input: StateTaxesEditFormProps_2): JSX;
+
 // @public
 interface StateTaxesEditFormProps extends BaseComponentInterface<'Employee.Management.StateTaxes'> {
     employeeId: string;
+}
+
+// @alpha
+interface StateTaxesEditFormProps_2 extends Omit<BaseComponentInterface<'Company.StateTaxes'>, 'children' | 'defaultValues'> {
+    companyId: string;
+    state: string;
 }
 
 // @alpha
@@ -6312,6 +6325,7 @@ function TaxRateManagement(props: TaxRateManagementProps): JSX;
 // @public
 interface TaxRateManagementProps extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
+    hideBackButton?: boolean;
     state: string;
 }
 
@@ -6546,7 +6560,6 @@ export interface UnorderedListProps extends BaseListProps {
 export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
     contractorPaymentHistory?: boolean;
-    managePaySchedules?: boolean;
     taxPayments?: boolean;
 }
 

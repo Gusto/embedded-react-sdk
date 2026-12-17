@@ -47,7 +47,7 @@ export interface StateTaxesFormProps extends BaseComponentInterface<'Company.Sta
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
- * | `company/stateTaxes/updated` | State tax requirements were saved successfully | Response from the update state tax requirements API |
+ * | `company/stateTaxes/updated` | State tax requirements were saved successfully. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, requirementSets: { state: string, key: string, effectiveFrom?: string | null, requirements: { key: string, value: string }[] }[] }` |
  * | `CANCEL` | The user cancelled editing | — |
  *
  * @param props - {@link StateTaxesFormProps}
@@ -233,7 +233,7 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
           'api_error',
         )
       }
-      onEvent(componentEvents.COMPANY_STATE_TAX_UPDATED)
+      onEvent(componentEvents.COMPANY_STATE_TAX_UPDATED, { state, requirementSets })
     })
   }
 

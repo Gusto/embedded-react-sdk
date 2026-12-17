@@ -1560,6 +1560,16 @@ export namespace Translations {
       manageCta: string
       /** @defaultValue `"Manage state taxes"` */
       manageAriaLabel: string
+      /** @defaultValue `"Actions for {{state}}"` */
+      hamburgerTitle: string
+      /** @defaultValue `"Start setup"` */
+      startSetupCta: string
+      /** @defaultValue `"Continue setup"` */
+      continueSetupCta: string
+      /** @defaultValue `"Edit tax settings"` */
+      editCta: string
+      /** @defaultValue `"Manage tax rates"` */
+      manageRatesCta: string
       /** @defaultValue `"State"` */
       stateColumn: string
       /** @defaultValue `"Setup status"` */

@@ -13,7 +13,6 @@ import type { BaseComponentKeys } from '@/components/Base/Base'
 import { useI18n } from '@/i18n'
 import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { Flow } from '@/components/Flow/Flow'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import type {
   DeepPartial,
   GlobalResourceDictionary,
@@ -29,7 +28,7 @@ import type {
  * `Company.Management.PayScheduleAssignment`. {@link PayScheduleFlow} takes a
  * {@link GlobalResourceDictionary} instead.
  *
- * @alpha
+ * @public
  */
 export type PayScheduleDictionary = {
   [Lang in SupportedLanguages]?: {
@@ -46,7 +45,7 @@ export type PayScheduleDictionary = {
 /**
  * Props for {@link PayScheduleFlow}.
  *
- * @alpha
+ * @public
  */
 export interface PayScheduleFlowProps extends Omit<
   BaseComponentInterface<'Company.Management.PaySchedule'>,
@@ -85,8 +84,6 @@ export interface PayScheduleFlowProps extends Omit<
  *
  * Events emitted by the blocks bubble up through the single `onEvent` handler.
  *
- * Requires the `managePaySchedules` unstable feature flag; mounting it without the flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -115,7 +112,7 @@ export interface PayScheduleFlowProps extends Omit<
  *
  * @param props - See {@link PayScheduleFlowProps}.
  * @returns The pay schedule surface.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
@@ -123,7 +120,7 @@ export interface PayScheduleFlowProps extends Omit<
  *
  * function MyApp() {
  *   return (
- *     <GustoProvider config={{ baseUrl: '/api/gusto/' }} unstableFeatures={{ managePaySchedules: true }}>
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }}>
  *       <CompanyManagement.PayScheduleFlow
  *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
  *         enableMultipleSchedules
@@ -141,8 +138,6 @@ export const PayScheduleFlow = ({
   dictionary,
   ...props
 }: PayScheduleFlowProps) => {
-  useUnstableFeature('managePaySchedules', { throwIfDisabled: true })
-
   return (
     <BaseComponent {...props}>
       <Root

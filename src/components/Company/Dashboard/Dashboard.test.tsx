@@ -26,10 +26,6 @@ import { componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 const unstableFeatures = { companySettingsDashboard: true }
-const unstableFeaturesWithPaySchedules = {
-  companySettingsDashboard: true,
-  managePaySchedules: true,
-}
 const unstableFeaturesWithTaxPayments = {
   companySettingsDashboard: true,
   taxPayments: true,
@@ -199,19 +195,7 @@ describe('Company Dashboard', () => {
     expect(await screen.findByRole('heading', { name: 'Bank account' })).toBeInTheDocument()
   })
 
-  it('renders the Pay schedules card on the Pay tab when managePaySchedules is also on', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures: unstableFeaturesWithPaySchedules,
-    })
-
-    await user.click(await screen.findByRole('tab', { name: 'Pay' }))
-
-    expect(await screen.findByRole('heading', { name: 'Pay schedules' })).toBeInTheDocument()
-    expect(await screen.findByText('Biweekly')).toBeInTheDocument()
-  })
-
-  it('omits the Pay schedules card without managePaySchedules, leaving the rest of the tab intact', async () => {
+  it('renders the Pay schedules card on the Pay tab', async () => {
     const user = userEvent.setup()
     renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
       unstableFeatures,
@@ -219,10 +203,8 @@ describe('Company Dashboard', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))
 
-    // The card is omitted rather than throwing: the dashboard still renders, and the
-    // rest of the Pay tab is unaffected.
-    expect(await screen.findByRole('heading', { name: 'Bank account' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Pay schedules' })).toBeNull()
+    expect(await screen.findByRole('heading', { name: 'Pay schedules' })).toBeInTheDocument()
+    expect(await screen.findByText('Biweekly')).toBeInTheDocument()
   })
 
   it('stacks the Federal and State taxes cards on the Taxes tab', async () => {
@@ -555,7 +537,7 @@ describe('Company DashboardFlow', () => {
   it('routes the Pay schedules card Manage CTA to the PaySchedule spoke', async () => {
     const user = userEvent.setup()
     renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures: unstableFeaturesWithPaySchedules,
+      unstableFeatures,
     })
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))
@@ -588,6 +570,50 @@ describe('Company DashboardFlow', () => {
       await screen.findByRole('button', { name: /Actions for California/i }),
     ).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
+  })
+
+  it("opens one state's requirements form from the State taxes card menu and returns with an alert after saving", async () => {
+    const user = userEvent.setup()
+    server.use(
+      http.put(`${API_BASE_URL}/v1/companies/:company_id/tax_requirements/:state`, () =>
+        HttpResponse.json({}),
+      ),
+    )
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
+    await user.click(await screen.findByRole('button', { name: 'Actions for California' }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Edit tax settings' }))
+
+    expect(
+      await screen.findByRole('button', { name: 'Back to company settings' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
+
+    await user.click(await screen.findByRole('button', { name: 'Save' }))
+
+    expect(await screen.findByText('State tax settings updated')).toBeInTheDocument()
+    expect(await screen.findByRole('tab', { name: 'Taxes' })).toBeInTheDocument()
+  }, 20000)
+
+  it("opens one state's tax rate history from the State taxes card menu and returns to the cards from the spoke header, with no second back button", async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
+      unstableFeatures,
+    })
+
+    await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
+    await user.click(await screen.findByRole('button', { name: 'Actions for California' }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Manage tax rates' }))
+
+    const headerBack = await screen.findByRole('button', { name: 'Back to company settings' })
+    expect(screen.queryByRole('button', { name: 'Back to states' })).toBeNull()
+    await user.click(headerBack)
+
+    expect(await screen.findByRole('tab', { name: 'Taxes' })).toBeInTheDocument()
+    expect(screen.queryByText('State tax settings updated')).toBeNull()
   })
 
   it('routes the Tax payments card Manage CTA to the TaxPayments spoke', async () => {

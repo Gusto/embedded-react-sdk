@@ -3782,9 +3782,11 @@
         "CompanyManagement.SignatoryCard",
         "CompanyManagement.SignatoryEditForm",
         "CompanyManagement.StateTaxesCard",
+        "CompanyManagement.StateTaxesEditForm",
         "CompanyManagement.StateTaxesFlow",
         "CompanyManagement.TaxPaymentsCard",
-        "CompanyManagement.TaxPaymentsFlow"
+        "CompanyManagement.TaxPaymentsFlow",
+        "CompanyManagement.TaxRateManagement"
       ]
     },
     "CompanyManagement.LocationsFlow": {

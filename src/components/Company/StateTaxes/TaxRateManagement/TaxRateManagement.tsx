@@ -24,6 +24,11 @@ export interface TaxRateManagementProps extends BaseComponentInterface<'Company.
   companyId: string
   /** Two-letter code of the state whose tax rate history is managed. */
   state: string
+  /**
+   * Hides the view's own back button, for a surface that supplies its own way back. `CANCEL` is
+   * not raised while it is hidden.
+   */
+  hideBackButton?: boolean
 }
 
 /**
@@ -44,7 +49,7 @@ export interface TaxRateManagementProps extends BaseComponentInterface<'Company.
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
  * | `company/stateTaxes/rateScheduled` | A new effective-dated rate was saved. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, key: string, effectiveFrom: string, requirements: { key: string, value: string }[] }` |
- * | `CANCEL` | The user navigated back to the state tax list | — |
+ * | `CANCEL` | The user navigated back to the state tax list. Not raised when `hideBackButton` is set | — |
  *
  * @param props - {@link TaxRateManagementProps}
  * @returns The rendered tax rate history/scheduling view.
@@ -73,7 +78,7 @@ export function TaxRateManagement(props: TaxRateManagementProps) {
   )
 }
 
-function Root({ companyId, state, className, children }: TaxRateManagementProps) {
+function Root({ companyId, state, className, children, hideBackButton }: TaxRateManagementProps) {
   useI18n('Company.StateTaxes')
   const { t } = useTranslation('Company.StateTaxes', { keyPrefix: 'manageRates' })
   const { t: statesHash } = useTranslation('common', { keyPrefix: 'statesHash' })
@@ -158,6 +163,9 @@ function Root({ companyId, state, className, children }: TaxRateManagementProps)
 
   const singleGroup = groups.length === 1 ? groups[0] : undefined
 
+  const backNavigation: { onBack: () => void; backLabel: string } | Record<string, never> =
+    hideBackButton ? {} : { onBack: handleCancel, backLabel: t('backCta') }
+
   return (
     <TaxRateManagementProvider
       value={{ state, groups, isPendingUpdate, handleCancel, handleAddRate }}
@@ -176,8 +184,7 @@ function Root({ companyId, state, className, children }: TaxRateManagementProps)
           className={className}
           title={t('title', { state: statesHash(state as (typeof STATES_ABBR)[number]) })}
           subtitle={t('subtitle')}
-          onBack={handleCancel}
-          backLabel={t('backCta')}
+          {...backNavigation}
           actions={singleGroup && <AddRateAction state={state} group={singleGroup} />}
         >
           <Flex flexDirection="column" gap={32} alignItems="stretch">

@@ -36,6 +36,7 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.SignatoryEditForm': ['companyId'],
   'CompanyManagement.SignatureForm': ['companyId'],
   'CompanyManagement.StateTaxesCard': ['companyId'],
+  'CompanyManagement.StateTaxesEditForm': ['companyId'],
   'CompanyManagement.StateTaxesFlow': ['companyId'],
   'CompanyManagement.StateTaxesForm': ['companyId'],
   'CompanyManagement.StateTaxesList': ['companyId'],
@@ -200,6 +201,7 @@ export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
   'CompanyManagement.BankAccountVerifyForm': ['bankAccountId'],
   'CompanyManagement.PayScheduleEditForm': ['payScheduleId'],
   'CompanyManagement.SignatureForm': ['formId'],
+  'CompanyManagement.StateTaxesEditForm': ['state'],
   'CompanyManagement.StateTaxesForm': ['state'],
   'CompanyManagement.TaxPaymentDetail': ['taxPaymentId'],
   'CompanyManagement.TaxRateManagement': ['state'],
@@ -237,7 +239,6 @@ export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
 export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {
   companySettingsDashboard: false,
   contractorPaymentHistory: false,
-  managePaySchedules: false,
   taxPayments: false,
 }
 

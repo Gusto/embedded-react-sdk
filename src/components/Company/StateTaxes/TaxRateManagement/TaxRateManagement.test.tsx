@@ -48,6 +48,19 @@ describe('TaxRateManagement', () => {
     expect(onEvent).toHaveBeenCalledWith(componentEvents.CANCEL)
   })
 
+  it('hides the back button and raises no CANCEL when hideBackButton is set', async () => {
+    setupApiTestMocks()
+    const onEvent = vi.fn()
+    render(
+      <GustoTestProvider>
+        <TaxRateManagement companyId="company-123" state="GA" onEvent={onEvent} hideBackButton />
+      </GustoTestProvider>,
+    )
+
+    expect(await screen.findByRole('heading', { name: 'Tax Rates' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Back to states' })).toBeNull()
+  })
+
   describe('when the state has exactly one effective-dated key', () => {
     function renderSingleGroup(onEvent = vi.fn()) {
       return renderTaxRateManagement(onEvent, [

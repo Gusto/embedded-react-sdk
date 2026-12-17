@@ -217,6 +217,9 @@ export const companyEvents = {
   COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED: 'company/management/bankAccount/updated',
   COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED: 'company/management/paySchedule/editRequested',
   COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: 'company/management/stateTaxes/editRequested',
+  COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED:
+    'company/management/stateTaxes/stateEditRequested',
+  COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED: 'company/management/stateTaxes/ratesRequested',
   COMPANY_MANAGEMENT_STATE_TAXES_UPDATED: 'company/management/stateTaxes/updated',
   COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED: 'company/management/taxPayments/editRequested',
   COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED: 'company/management/signatory/editRequested',
