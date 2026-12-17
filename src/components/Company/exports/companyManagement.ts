@@ -55,6 +55,10 @@ export {
   type BankAccountVerifyFormProps,
 } from '../BankAccount/BankAccountVerifyForm'
 export { StateTaxesCard, type StateTaxesCardProps } from '../StateTaxes/management/StateTaxesCard'
+export {
+  StateTaxesEditForm,
+  type StateTaxesEditFormProps,
+} from '../StateTaxes/management/StateTaxesEditForm'
 export { StateTaxesFlow, type StateTaxesFlowProps } from '../StateTaxes/StateTaxesFlow'
 export { StateTaxesList, type StateTaxesListProps } from '../StateTaxes/StateTaxesList'
 export { StateTaxesForm, type StateTaxesFormProps } from '../StateTaxes/StateTaxesForm'

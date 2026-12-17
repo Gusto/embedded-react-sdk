@@ -36,7 +36,7 @@ import { componentEvents } from '@/shared/constants'
  * | ----- | ----------- | ---- |
  * | `company/stateTaxes/edit` | A state was chosen for editing; its requirements form opens | `{ state: string }` |
  * | `company/stateTaxes/manageRates` | A state's tax rate history was chosen; it opens | `{ state: string }` |
- * | `company/stateTaxes/updated` | A state's requirements were saved; the list returns | — |
+ * | `company/stateTaxes/updated` | A state's requirements were saved; the list returns. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, requirementSets: { state: string, key: string, effectiveFrom?: string | null, requirements: { key: string, value: string }[] }[] }` |
  * | `company/stateTaxes/rateScheduled` | A future-dated tax rate was scheduled; the rate history stays open | The scheduled requirement set |
  * | `company/management/stateTaxes/updated` | A state was saved or a rate scheduled, raised alongside the two events above | The same payload |
  * | `cancel` | The requirements form or the rate history was left; the list returns | — |

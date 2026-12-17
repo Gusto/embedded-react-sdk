@@ -1238,6 +1238,8 @@ declare namespace CompanyManagement {
         BankAccountVerifyFormProps,
         StateTaxesCard_2 as StateTaxesCard,
         StateTaxesCardProps_2 as StateTaxesCardProps,
+        StateTaxesEditForm_2 as StateTaxesEditForm,
+        StateTaxesEditFormProps_2 as StateTaxesEditFormProps,
         StateTaxesFlow,
         StateTaxesFlowProps,
         StateTaxesList,
@@ -1718,6 +1720,8 @@ export const componentEvents: {
     readonly COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED: "company/management/bankAccount/updated";
     readonly COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED: "company/management/paySchedule/editRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: "company/management/stateTaxes/editRequested";
+    readonly COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED: "company/management/stateTaxes/stateEditRequested";
+    readonly COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED: "company/management/stateTaxes/ratesRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_UPDATED: "company/management/stateTaxes/updated";
     readonly COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED: "company/management/taxPayments/editRequested";
     readonly COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED: "company/management/signatory/editRequested";
@@ -6101,9 +6105,18 @@ interface StateTaxesCardProps_2 {
 // @public
 function StateTaxesEditForm(input: StateTaxesEditFormProps): JSX;
 
+// @alpha
+function StateTaxesEditForm_2(input: StateTaxesEditFormProps_2): JSX;
+
 // @public
 interface StateTaxesEditFormProps extends BaseComponentInterface<'Employee.Management.StateTaxes'> {
     employeeId: string;
+}
+
+// @alpha
+interface StateTaxesEditFormProps_2 extends Omit<BaseComponentInterface<'Company.StateTaxes'>, 'children' | 'defaultValues'> {
+    companyId: string;
+    state: string;
 }
 
 // @alpha
@@ -6312,6 +6325,7 @@ function TaxRateManagement(props: TaxRateManagementProps): JSX;
 // @public
 interface TaxRateManagementProps extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
+    hideBackButton?: boolean;
     state: string;
 }
 

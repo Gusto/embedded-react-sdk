@@ -59,12 +59,15 @@ describe('CompanyManagement.StateTaxesFlow', () => {
     await waitFor(() => {
       expect(onEvent).toHaveBeenCalledWith(
         componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
-        undefined,
+        expect.objectContaining({ state: 'CA' }),
       )
     })
     // The wrapper adds a signal rather than replacing one, so a partner listening for the
     // onboarding event keeps hearing it.
-    expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_STATE_TAX_UPDATED, undefined)
+    expect(onEvent).toHaveBeenCalledWith(
+      companyEvents.COMPANY_STATE_TAX_UPDATED,
+      expect.objectContaining({ state: 'CA' }),
+    )
     expect(await screen.findByRole('heading', { name: 'State taxes' })).toBeInTheDocument()
   })
 

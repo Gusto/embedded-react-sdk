@@ -90,6 +90,8 @@ import { componentEvents, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
 | `COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED` | `"company/management/signatory/editRequested"` |
 | `COMPANY_MANAGEMENT_SIGNATORY_UPDATED` | `"company/management/signatory/updated"` |
 | `COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED` | `"company/management/stateTaxes/editRequested"` |
+| `COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED` | `"company/management/stateTaxes/ratesRequested"` |
+| `COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED` | `"company/management/stateTaxes/stateEditRequested"` |
 | `COMPANY_MANAGEMENT_STATE_TAXES_UPDATED` | `"company/management/stateTaxes/updated"` |
 | `COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED` | `"company/management/taxPayments/editRequested"` |
 | `COMPANY_OVERVIEW_CONTINUE` | `"company/overview/continue"` |
