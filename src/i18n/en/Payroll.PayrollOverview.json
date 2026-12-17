@@ -46,7 +46,9 @@
     "recalculationFailedMessage": "Edit the payroll and calculate it again before you submit.",
     "recalculationFailedCtaLabel": "Edit payroll",
     "wireDetailsSubmittedTitle": "Wire details submitted",
-    "wireDetailsSubmittedMessage": "Once we receive the funds from your bank we'll pay your team on {{checkDate}}"
+    "wireDetailsSubmittedMessage": "Once we receive the funds from your bank we'll pay your team on {{checkDate}}",
+    "processingDeadline": "Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}.",
+    "processingDeadlineText": "Submit before the deadline to allow time for bank processing."
   },
   "payrollSummaryTitle": "Payroll Summary",
   "payrollSummaryTitleWire": "Payroll summary (Wire funds)",

@@ -39,6 +39,29 @@ describe('PayrollConfiguration', () => {
   })
 
   describe('initial render', () => {
+    it.each(['check-only', 'mixed'])(
+      'uses payment-neutral deadline copy for a %s payroll',
+      async paymentMix => {
+        currentPayrollData = {
+          ...buildPayrollData(),
+          employee_compensations: allCompensations.map((compensation, index) => ({
+            ...compensation,
+            payment_method: paymentMix === 'mixed' && index === 1 ? 'Direct Deposit' : 'Check',
+          })),
+        }
+
+        renderWithProviders(<PayrollConfiguration {...defaultProps} />)
+
+        expect(await screen.findByText(/Payroll processing deadline:/)).toBeInTheDocument()
+        expect(
+          screen.getByText('Submit before the deadline to allow time for bank processing.'),
+        ).toBeInTheDocument()
+        expect(
+          screen.queryByText(/To pay your employees with direct deposit by/),
+        ).not.toBeInTheDocument()
+      },
+    )
+
     it('shows a prepare validation failure instead of an empty employee list', async () => {
       server.use(
         http.put(`${API_BASE_URL}/v1/companies/:company_id/payrolls/:payroll_id/prepare`, () =>
@@ -438,9 +461,7 @@ describe('PayrollConfiguration', () => {
       renderWithProviders(<PayrollConfiguration {...defaultProps} />)
 
       expect(
-        await screen.findByText(
-          /To pay your employees with direct deposit by Mon, Nov 2,.*Thu, Oct 29/,
-        ),
+        await screen.findByText(/Payroll processing deadline:.*Thu, Oct 29.*Pay date: Mon, Nov 2/),
       ).toBeInTheDocument()
       expect(screen.queryByText(/direct deposit by Wed, Oct 28/)).not.toBeInTheDocument()
     })
@@ -460,7 +481,7 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      expect(screen.getByText(/To pay your employees with direct deposit by/i)).toBeInTheDocument()
+      expect(screen.getByText(/Payroll processing deadline:/i)).toBeInTheDocument()
     })
   })
 

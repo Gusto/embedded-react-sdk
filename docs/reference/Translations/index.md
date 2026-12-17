@@ -5735,6 +5735,8 @@ Translation keys for the `Payroll.PayrollConfiguration` i18n namespace.
 | `alerts.payrollDeadline.message` | `"To pay your employees with direct deposit by the check date, you'll need to run payroll by the deadline."` |
 | `alerts.payrollLate` | `"Your original pay date was {{initialCheckDate}}"` |
 | `alerts.payrollLateText` | `"Run payroll before {{time}} on {{date}} to pay your employees on {{newCheckDate}}."` |
+| `alerts.processingDeadline` | `"Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}."` |
+| `alerts.processingDeadlineText` | `"Submit before the deadline to allow time for bank processing."` |
 | `alerts.processingFailed` | |
 | `alerts.processingFailed.label` | `"This payroll couldn't be calculated"` |
 | `alerts.processingFailed.message` | `"Please try calculating again."` |
@@ -6026,6 +6028,8 @@ Translation keys for the `Payroll.PayrollOverview` i18n namespace.
 | `alerts.payrollProcessingFailedCtaLabel` | `"Recalculate payroll"` |
 | `alerts.payrollProcessingFailedTitle` | `"There was an error submitting payroll"` |
 | `alerts.paystubPdfError` | `"There was an issue generating the paystub PDF. Please try again later."` |
+| `alerts.processingDeadline` | `"Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}."` |
+| `alerts.processingDeadlineText` | `"Submit before the deadline to allow time for bank processing."` |
 | `alerts.recalculatedMessage` | `"This payroll's calculation was out of date, so we recalculated it. Review the updated totals, then submit again."` |
 | `alerts.recalculatedTitle` | `"Payroll recalculated"` |
 | `alerts.recalculatedTotalChangedMessage` | `"This payroll's calculation was out of date, so we recalculated it. Total payroll changed from {{previousTotal}} to {{newTotal}}. Review the updated totals, then submit again."` |

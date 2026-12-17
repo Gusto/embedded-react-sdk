@@ -49,7 +49,9 @@
     "processingFailed": {
       "label": "This payroll couldn't be calculated",
       "message": "Please try calculating again."
-    }
+    },
+    "processingDeadline": "Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}.",
+    "processingDeadlineText": "Submit before the deadline to allow time for bank processing."
   },
   "loadingTitle": "Preparing payroll...",
   "loadingDescription": "This may take a minute or two. You can navigate away while this happens.",

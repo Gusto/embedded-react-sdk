@@ -290,7 +290,44 @@ describe('PayrollOverview polling', () => {
     expect(screen.queryByText(/we'll pay your team on Oct 28, 2026/)).not.toBeInTheDocument()
   })
 
-  it('pairs expected pay and debit dates in the dismissal payroll deadline banner', async () => {
+  it.each(['check-only', 'mixed'])(
+    'uses payment-neutral deadline copy for a %s payroll',
+    async paymentMix => {
+      mockPayrollData = {
+        ...basePayrollData,
+        employeeCompensations: [
+          {
+            employeeUuid: 'emp-1',
+            firstName: 'Jane',
+            lastName: 'Doe',
+            paymentMethod: 'Check',
+            excluded: false,
+          },
+          {
+            employeeUuid: 'emp-2',
+            firstName: 'John',
+            lastName: 'Smith',
+            paymentMethod: paymentMix === 'mixed' ? 'Direct Deposit' : 'Check',
+            excluded: false,
+          },
+        ],
+      }
+
+      renderWithProviders(
+        <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={mockOnEvent} />,
+      )
+
+      expect(await screen.findByText(/Payroll processing deadline:/)).toBeInTheDocument()
+      expect(
+        screen.getByText('Submit before the deadline to allow time for bank processing.'),
+      ).toBeInTheDocument()
+      expect(
+        screen.queryByText(/To pay your employees with direct deposit by/),
+      ).not.toBeInTheDocument()
+    },
+  )
+
+  it('shows the expected processing deadline without promising a payment method', async () => {
     mockPayrollData = {
       ...basePayrollData,
       checkDate: '2026-10-28',
@@ -308,9 +345,7 @@ describe('PayrollOverview polling', () => {
     )
 
     expect(
-      await screen.findByText(
-        /To pay your employees with direct deposit by Mon, Nov 2,.*Thu, Oct 29/,
-      ),
+      await screen.findByText(/Payroll processing deadline:.*Thu, Oct 29.*Pay date: Mon, Nov 2/),
     ).toBeInTheDocument()
   })
 
@@ -454,7 +489,7 @@ describe('PayrollOverview polling', () => {
     // The deadline alert is suppressed while `isPolling` is true (see `deadlineAlert` in
     // PayrollOverview.tsx), so waiting for it is a deterministic signal that the mount poll's
     // rejecting first read has already settled -- more reliable than a fixed real-time sleep.
-    await screen.findByText(/Make sure to submit before the deadline/i)
+    await screen.findByText(/Submit before the deadline to allow time for bank processing/i)
 
     expect(mockOnEvent).not.toHaveBeenCalledWith(componentEvents.RUN_PAYROLL_PROCESSING_FAILED)
   })
