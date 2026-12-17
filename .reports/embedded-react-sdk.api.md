@@ -2688,7 +2688,8 @@ const DashboardFlow_2: (input: DashboardFlowProps_2) => JSX;
 const DashboardFlow_3: (input: DashboardFlowProps_3) => JSX;
 
 // @public
-interface DashboardFlowProps extends BaseComponentInterface<never> {
+interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
 }
 
@@ -2939,6 +2940,7 @@ function DismissalFlow(input: DismissalFlowProps): JSX;
 // @public
 interface DismissalFlowProps {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId?: string;
     onEvent: OnEventType<EventType, unknown>;
     payrollId?: string;
@@ -3135,8 +3137,9 @@ function EmployeeList(input: EmployeeListProps): JSX;
 const EmployeeListFlow: (input: EmployeeListFlowProps) => JSX;
 
 // @public
-interface EmployeeListFlowProps extends BaseComponentInterface<never> {
+interface EmployeeListFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     withEmployeeI9?: boolean;
 }
 
@@ -4357,6 +4360,7 @@ function OffCycleFlow(input: OffCycleFlowProps): JSX;
 // @public
 interface OffCycleFlowProps {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     onEvent: OnEventType<EventType, unknown>;
     payrollType?: OffCycleReason;
     withReimbursements?: boolean;
@@ -4779,12 +4783,13 @@ interface PayrollEditEmployeeProps extends BaseComponentInterface<'Payroll.Payro
 }
 
 // @public
-function PayrollExecutionFlow(props: PayrollExecutionFlowProps): JSX;
+function PayrollExecutionFlow(input: PayrollExecutionFlowProps): JSX;
 
 // @public
 interface PayrollExecutionFlowProps {
     companyId: string;
     ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType;
+    dictionary?: Partial<GlobalResourceDictionary>;
     initialPayPeriod?: PayrollPayPeriodType;
     initialState?: PayrollExecutionInitialState;
     isDismissalPayroll?: boolean;
@@ -4809,9 +4814,10 @@ type PayrollFlowAlert = {
 };
 
 // @public
-interface PayrollFlowProps extends BaseComponentInterface<never> {
+interface PayrollFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType;
+    dictionary?: Partial<GlobalResourceDictionary>;
     withOffcyclePayroll?: boolean;
     withReimbursements?: boolean;
 }
@@ -6342,8 +6348,9 @@ interface TerminateEmployeeProps extends BaseComponentInterface<'Employee.Termin
 const TerminationFlow: (input: TerminationFlowProps) => JSX;
 
 // @public
-interface TerminationFlowProps extends BaseComponentInterface<never> {
+interface TerminationFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
 }
 
