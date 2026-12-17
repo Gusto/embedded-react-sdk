@@ -3,16 +3,24 @@ import { useMemo } from 'react'
 import { dashboardStateMachine } from './dashboardStateMachine'
 import { type DashboardContextInterface, DashboardViewContextual } from './DashboardComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import type { BaseComponentInterface } from '@/components/Base'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props for {@link DashboardFlow}.
  *
  * @public
  */
-export interface DashboardFlowProps extends BaseComponentInterface<never> {
+export interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated contractor identifier. */
   contractorId: string
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
@@ -96,7 +104,8 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * }
  * ```
  */
-export const DashboardFlow = ({ contractorId, onEvent }: DashboardFlowProps) => {
+export const DashboardFlow = ({ contractorId, onEvent, dictionary }: DashboardFlowProps) => {
+  useFlowDictionary(dictionary)
   const dashboardMachine = useMemo(
     () =>
       createMachine(

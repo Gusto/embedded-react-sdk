@@ -15,15 +15,22 @@ import type { BaseComponentInterface } from '@/components/Base'
 import { Flex } from '@/components/Common'
 import { ensureRequired } from '@/helpers/ensureRequired'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props for {@link TimeOffFlow}.
  *
  * @public
  */
-export interface TimeOffFlowProps extends BaseComponentInterface<never> {
+export interface TimeOffFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
   companyId: string
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /** @internal */

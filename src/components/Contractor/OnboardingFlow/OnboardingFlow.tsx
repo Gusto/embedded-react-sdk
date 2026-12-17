@@ -7,6 +7,7 @@ import {
   type OnboardingFlowContextInterface,
 } from './OnboardingFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Guided flow for admins to onboard a contractor to the company.
@@ -78,7 +79,13 @@ import { Flow } from '@/components/Flow/Flow'
  * }
  * ```
  */
-export const OnboardingFlow = ({ companyId, onEvent, defaultValues }: OnboardingFlowProps) => {
+export const OnboardingFlow = ({
+  companyId,
+  onEvent,
+  defaultValues,
+  dictionary,
+}: OnboardingFlowProps) => {
+  useFlowDictionary(dictionary)
   const onboardingFlow = useMemo(
     () =>
       createMachine(
