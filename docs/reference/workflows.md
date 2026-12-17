@@ -16,6 +16,7 @@ Full multi-step user experiences as a single component — the fastest path to a
 
 | Component | Description |
 | --- | --- |
+| [CompanyManagement.PayScheduleFlow](company/management/pay-schedule-flow) | The pay schedule overview, schedule forms and employee assignment screens as a single management surface. |
 | [CompanyOnboarding.OnboardingFlow](company/onboarding/onboarding-flow) | Guided flow to onboard a company to Gusto. |
 | [ContractorManagement.ContractorListFlow](contractor/management/contractor-list-flow) | Hub for viewing and managing a company's contractors, including onboarding new ones. |
 | [ContractorManagement.CreatePaymentFlow](contractor/management/create-payment-flow) | Guided flow to create a contractor payment and review the resulting summary. |

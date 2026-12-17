@@ -16,6 +16,11 @@ Individual form and UI components with SDK logic built in — use these for cust
 
 | Component | Description |
 | --- | --- |
+| [CompanyManagement.PayScheduleAssignmentForm](company/management/blocks#payscheduleassignmentform) | Picks the pay schedule for each group of employees, then reviews and submits the assignment. |
+| [CompanyManagement.PayScheduleAssignmentTypeSelect](company/management/blocks#payscheduleassignmenttypeselect) | First step of assigning employees to pay schedules: choosing how they are grouped. |
+| [CompanyManagement.PayScheduleCreateForm](company/management/blocks#payschedulecreateform) | Form for creating a pay schedule. |
+| [CompanyManagement.PayScheduleEditForm](company/management/blocks#payscheduleeditform) | Form for editing an existing pay schedule. |
+| [CompanyManagement.PayScheduleOverview](company/management/blocks#payscheduleoverview) | A company's pay schedules, how employees are assigned to them, and the actions to change either. |
 | [CompanyOnboarding.AssignSignatory](company/onboarding/blocks#assignsignatory) | Lets a user either create a new signatory with full details or invite someone else to become the signatory. |
 | [CompanyOnboarding.BankAccount](company/onboarding/blocks#bankaccount) | Manages a company's bank account — adding, viewing, and verifying it. |
 | [CompanyOnboarding.CreateSignatory](company/onboarding/blocks#createsignatory) | Standalone form for creating or editing a company signatory, including name, contact details, SSN, date of birth, and home address. |
@@ -242,6 +247,8 @@ shape mixed into every public SDK feature component.
 - [`AssignSignatoryProps`](company/onboarding/blocks.md#assignsignatoryprops)
 - [`CreateSignatoryProps`](company/onboarding/blocks.md#createsignatoryprops)
 - [`InviteSignatoryProps`](company/onboarding/blocks.md#invitesignatoryprops)
+- [`PayScheduleAssignmentTypeSelectProps`](company/management/blocks.md#payscheduleassignmenttypeselectprops)
+- [`PayScheduleAssignmentFormProps`](company/management/blocks.md#payscheduleassignmentformprops)
 - [`OnboardingFlowProps`](contractor/onboarding/onboarding-flow.md#onboardingflowprops)
 - [`SelfOnboardingFlowProps`](contractor/onboarding/self-onboarding-flow.md#selfonboardingflowprops)
 - [`LandingProps`](contractor/onboarding/blocks.md#landingprops)

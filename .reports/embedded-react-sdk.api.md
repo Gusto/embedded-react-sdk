@@ -4885,7 +4885,7 @@ interface PayrollReceiptsProps extends BaseComponentInterface<'Payroll.PayrollRe
 // @public
 const PaySchedule: (input: PayScheduleProps) => JSX;
 
-// @alpha
+// @public
 type PayScheduleAssignmentDefaultValues = {
     departments?: {
         departmentUuid: string;
@@ -4900,32 +4900,32 @@ type PayScheduleAssignmentDefaultValues = {
     salariedPayScheduleUuid?: string;
 };
 
-// @alpha
+// @public
 const PayScheduleAssignmentForm: (input: PayScheduleAssignmentFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     assignmentType?: PayScheduleAssignmentMode;
     companyId: string;
     defaultValues?: PayScheduleAssignmentDefaultValues;
 }
 
-// @alpha
+// @public
 type PayScheduleAssignmentMode = Extract<PayScheduleAssignmentBodyType, 'single' | 'hourly_salaried' | 'by_department' | 'by_employee'>;
 
-// @alpha
+// @public
 const PayScheduleAssignmentTypeSelect: (input: PayScheduleAssignmentTypeSelectProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     companyId: string;
     defaultType?: PayScheduleAssignmentMode;
 }
 
-// @alpha
+// @public
 const PayScheduleCreateForm: (input: PayScheduleCreateFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleCreateFormProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -4940,7 +4940,7 @@ type PayScheduleDefaultFields = {
 // @public
 type PayScheduleDefaultValues = RequireAtLeastOne<Partial<PayScheduleDefaultFields>>;
 
-// @alpha
+// @public
 type PayScheduleDictionary = {
     [Lang in SupportedLanguages]?: {
         'Company.Management.PaySchedule'?: DeepPartial<Resources['Company.Management.PaySchedule']>;
@@ -4949,10 +4949,10 @@ type PayScheduleDictionary = {
     };
 };
 
-// @alpha
+// @public
 const PayScheduleEditForm: (input: PayScheduleEditFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleEditFormProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -4974,10 +4974,10 @@ export type PayScheduleField = "anchorEndOfPayPeriod" | "anchorPayDate" | "custo
 // @public
 export type PayScheduleFieldsMetadata = { customName: FieldMetadata; frequency: FieldMetadataWithOptions<"Every other week" | "Every week" | "Monthly" | "Twice per month">; customTwicePerMonth: FieldMetadataWithOptions<string>; anchorPayDate: FieldMetadata; anchorEndOfPayPeriod: FieldMetadata; day1: FieldMetadata; day2: FieldMetadata; workweekStartDay: FieldMetadataWithOptions<WorkweekStartDay>; };
 
-// @alpha
+// @public
 const PayScheduleFlow: (input: PayScheduleFlowProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleFlowProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
@@ -5006,10 +5006,10 @@ export type PayScheduleFrequency = "Every other week" | "Every week" | "Monthly"
 // @public
 export type PayScheduleOptionalFieldsToRequire = { create?: ("customTwicePerMonth" | "day1" | "day2" | "workweekStartDay")[] | undefined; update?: ("customTwicePerMonth" | "day1" | "day2" | "workweekStartDay")[] | undefined; };
 
-// @alpha
+// @public
 const PayScheduleOverview: (input: PayScheduleOverviewProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleOverviewProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -6560,7 +6560,6 @@ export interface UnorderedListProps extends BaseListProps {
 export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
     compensationHistory?: boolean;
-    managePaySchedules?: boolean;
     taxPayments?: boolean;
 }
 

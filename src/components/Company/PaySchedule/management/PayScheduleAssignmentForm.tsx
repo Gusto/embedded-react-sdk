@@ -12,14 +12,13 @@ import type {
 } from './assignment/assignmentTypes'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import type { BaseComponentKeys } from '@/components/Base/Base'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { useComponentDictionary } from '@/i18n/I18n'
 
 /**
  * Props for {@link PayScheduleAssignmentForm}.
  *
- * @alpha
+ * @public
  */
 export interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
   /** The associated company identifier. */
@@ -50,8 +49,6 @@ export interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'
  * so they can be passed back as `defaultValues` after the schedule exists. Refreshing during
  * review lands back on choosing schedules.
  *
- * Requires the `managePaySchedules` unstable feature flag; mounting it without the flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -61,7 +58,7 @@ export interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'
  *
  * @param props - See {@link PayScheduleAssignmentFormProps}.
  * @returns The assignment form.
- * @alpha
+ * @public
  */
 export const PayScheduleAssignmentForm = ({
   companyId,
@@ -70,8 +67,6 @@ export const PayScheduleAssignmentForm = ({
   dictionary,
   ...props
 }: PayScheduleAssignmentFormProps) => {
-  useUnstableFeature('managePaySchedules', { throwIfDisabled: true })
-
   return (
     <BaseComponent {...props}>
       <Root
