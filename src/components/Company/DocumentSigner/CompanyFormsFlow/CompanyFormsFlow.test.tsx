@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse } from 'msw'
@@ -9,6 +9,7 @@ import { handleGetAllSignatories } from '@/test/mocks/apis/company_signatories'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
 const COMPANY_ID = 'company-123'
 const VIEWER_SIGNATORY_ID = 'signatory-1'
@@ -53,6 +54,25 @@ describe('CompanyManagement.CompanyFormsFlow', () => {
     expect(screen.queryByText(unsignedForm.title)).toBeNull()
 
     consoleErrorSpy.mockRestore()
+  })
+
+  describe('dictionary', () => {
+    afterEach(() => {
+      SDKI18next.removeResourceBundle('en', 'Company.DocumentList')
+    })
+
+    it('overrides text on the document list', async () => {
+      renderWithProviders(
+        <CompanyFormsFlow
+          companyId={COMPANY_ID}
+          onEvent={onEvent}
+          dictionary={{ en: { 'Company.DocumentList': { documentListTitle: 'Paperwork' } } }}
+        />,
+        { unstableFeatures },
+      )
+
+      expect(await screen.findByRole('heading', { name: 'Paperwork' })).toBeInTheDocument()
+    })
   })
 
   it('opens on the document list without an onboarding Continue', async () => {
