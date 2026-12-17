@@ -8,6 +8,7 @@ import {
   type PayrollFlowContextInterface,
 } from './PayrollFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
 
 /**
@@ -67,7 +68,9 @@ export const PayrollFlow = ({
   withReimbursements = true,
   withOffcyclePayroll = true,
   ConfirmWireDetailsComponent,
+  dictionary,
 }: PayrollFlowProps) => {
+  useFlowDictionary(dictionary)
   const payrollFlow = useMemo(
     () =>
       createMachine(
