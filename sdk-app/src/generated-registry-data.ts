@@ -238,7 +238,6 @@ export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {
   companySettingsDashboard: false,
   compensationHistory: false,
   contractorPaymentHistory: false,
-  taxPayments: false,
 }
 
 export const FEATURES_VALUES: Required<Features> = {

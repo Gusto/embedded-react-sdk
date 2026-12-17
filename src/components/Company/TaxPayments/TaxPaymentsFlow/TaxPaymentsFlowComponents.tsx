@@ -7,7 +7,7 @@ import { ensureRequired } from '@/helpers/ensureRequired'
 /**
  * Props for {@link TaxPaymentsFlow}.
  *
- * @alpha
+ * @public
  */
 export interface TaxPaymentsFlowProps extends BaseComponentInterface<never> {
   /** Identifier of the company whose tax payments are shown. */
