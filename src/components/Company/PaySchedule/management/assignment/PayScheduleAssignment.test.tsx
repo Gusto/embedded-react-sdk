@@ -506,9 +506,7 @@ describe('PayScheduleAssignment', () => {
       })
       const user = userEvent.setup()
       const onEvent = vi.fn()
-      renderWithProviders(<PayScheduleAssignmentForm companyId="123" onEvent={onEvent} />, {
-        unstableFeatures: { managePaySchedules: true },
-      })
+      renderWithProviders(<PayScheduleAssignmentForm companyId="123" onEvent={onEvent} />)
 
       await user.click(await screen.findByRole('button', { name: /continue/i }))
 

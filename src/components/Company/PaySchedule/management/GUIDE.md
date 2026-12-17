@@ -32,7 +32,6 @@ If you build your own navigation around these blocks, pass the picks from the `p
 
 ## Current limitations <!-- slot: appendix -->
 
-While this flow is in alpha, note the following:
+Note the following:
 
-- **Requires the `managePaySchedules` unstable feature flag.**
 - **AutoPilot and the Manage action are opt-in.** Pass `enableAutoPilot` and `enableMultipleSchedules` to show them.

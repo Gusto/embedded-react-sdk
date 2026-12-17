@@ -3,7 +3,6 @@ import { PayScheduleForm } from '../PayScheduleForm'
 import type { PayScheduleDictionary } from './PayScheduleFlow'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import type { BaseComponentKeys } from '@/components/Base/Base'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { useComponentDictionary } from '@/i18n/I18n'
 import { pickNamespaceDictionary } from '@/i18n/pickNamespaceDictionary'
@@ -11,7 +10,7 @@ import { pickNamespaceDictionary } from '@/i18n/pickNamespaceDictionary'
 /**
  * Props for {@link PayScheduleEditForm}.
  *
- * @alpha
+ * @public
  */
 export interface PayScheduleEditFormProps extends Omit<
   BaseComponentInterface<'Company.Management.PaySchedule'>,
@@ -28,9 +27,6 @@ export interface PayScheduleEditFormProps extends Omit<
 /**
  * Form for editing an existing pay schedule.
  *
- * @remarks
- * Requires the `managePaySchedules` unstable feature flag; mounting it without the flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -39,7 +35,7 @@ export interface PayScheduleEditFormProps extends Omit<
  *
  * @param props - See {@link PayScheduleEditFormProps}.
  * @returns The pay schedule edit form.
- * @alpha
+ * @public
  */
 export const PayScheduleEditForm = ({
   companyId,
@@ -47,8 +43,6 @@ export const PayScheduleEditForm = ({
   dictionary,
   ...props
 }: PayScheduleEditFormProps) => {
-  useUnstableFeature('managePaySchedules', { throwIfDisabled: true })
-
   return (
     <BaseComponent {...props}>
       <Root companyId={companyId} payScheduleId={payScheduleId} dictionary={dictionary} />

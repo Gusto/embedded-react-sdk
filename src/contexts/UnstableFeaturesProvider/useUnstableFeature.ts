@@ -30,17 +30,6 @@ export interface UnstableFeatures {
    */
   contractorPaymentHistory?: boolean
   /**
-   * Managing pay schedules and their employee assignments after onboarding.
-   *
-   * When `true`, `CompanyManagement.PayScheduleFlow` can be mounted.
-   *
-   * When `false`, the component throws when mounted. `CompanyOnboarding.PaySchedule` is not
-   * affected.
-   *
-   * @defaultValue `false`
-   */
-  managePaySchedules?: boolean
-  /**
    * Reviewing a company's tax payments and their liabilities.
    *
    * When `true`, `CompanyManagement.TaxPaymentsFlow`, `CompanyManagement.TaxPaymentsList`, and
@@ -64,9 +53,9 @@ export interface UnstableFeatures {
    * flows their actions open: `CompanyManagement.IndustryEditForm`,
    * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm`,
    * `CompanyManagement.LocationsFlow`, `CompanyManagement.BankAccountFlow`,
-   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`. The Pay schedules and Tax payments cards additionally
-   * require `managePaySchedules` and `taxPayments` respectively, and are omitted from the
-   * dashboard when their flag is off; every other card renders regardless.
+   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`. The Tax payments card
+   * additionally requires `taxPayments` and is omitted from the dashboard when that flag is off;
+   * every other card renders regardless.
    *
    * When `false`, each of them throws when mounted. The individual company components the
    * dashboard routes to, such as `CompanyOnboarding.Industry` and `CompanyOnboarding.Locations`,
