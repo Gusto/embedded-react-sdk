@@ -40,10 +40,11 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * This is a hub-and-spoke surface with no terminal step, so it can stay mounted indefinitely. A
  * card's Edit or Manage CTA opens that section's destination beneath a "Back to company settings"
  * header, which is the reliable way back: the single-form destinations —
- * {@link IndustryEditForm}, {@link FederalTaxesEditForm} and {@link SignatoryEditForm} — are
- * submit-only, and the others open directly into a form when there is no record yet. The other
- * destinations are {@link LocationsFlow}, {@link BankAccountFlow}, {@link StateTaxesFlow},
- * {@link CompanyFormsFlow}, {@link TaxPaymentsFlow} and `CompanyManagement.PayScheduleFlow`.
+ * {@link IndustryEditForm}, {@link FederalTaxesEditForm}, {@link LocationAddForm} and
+ * {@link SignatoryEditForm} — are submit-only, and the others open directly into a form when
+ * there is no record yet. The other destinations are {@link LocationsFlow},
+ * {@link BankAccountFlow}, {@link StateTaxesFlow}, {@link CompanyFormsFlow},
+ * {@link TaxPaymentsFlow} and `CompanyManagement.PayScheduleFlow`.
  *
  * Every card is also exported on its own (see the components below), as are the destinations
  * listed above and the tabbed {@link Dashboard} layout without the navigation. Cards own no
@@ -62,6 +63,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * | `company/industry/selected` | Fired after an industry is saved, immediately before `company/management/industry/updated` | The updated `industry` |
  * | `company/management/industry/updated` | Fired after an industry is saved; the dashboard returns to the cards and surfaces the "Industry updated" alert | The updated `industry` |
  * | `company/management/locations/editRequested` | Fired when "Manage" is clicked on the Locations card | `{ companyId: string }` |
+ * | `company/management/locations/addRequested` | Fired when "Add address" is clicked on the Locations card; the add address form opens | `{ companyId: string }` |
  * | `company/location/add` | Fired when "Add location" is clicked on the manage screen; the manage screen stays open | — |
  * | `company/location/add/done` | Fired after a new location is created; the manage screen stays open | Created `Location` entity |
  * | `company/location/edit` | Fired when a location's "Edit" menu item is chosen; the manage screen stays open | — |
@@ -118,6 +120,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * - {@link IndustryEditForm}
  * - {@link LocationsCard}
  * - {@link LocationsFlow}
+ * - {@link LocationAddForm}
  * - {@link BankAccountCard}
  * - {@link BankAccountFlow}
  * - {@link PaySchedulesCard}

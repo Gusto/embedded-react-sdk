@@ -282,7 +282,7 @@ function CreateRoot({ companyId, policyType, defaultValues, className }: CreateR
         })
 
         onEvent(componentEvents.TIME_OFF_POLICY_DETAILS_DONE, {
-          policyId: response.timeOffPolicy!.uuid,
+          policyId: response.timeOffPolicy?.uuid,
           accrualMethod: requestBody.accrualMethod,
         })
       })

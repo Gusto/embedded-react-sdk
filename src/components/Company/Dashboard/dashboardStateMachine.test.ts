@@ -124,6 +124,44 @@ describe('dashboardStateMachine — locations', () => {
   })
 })
 
+describe('dashboardStateMachine — locationAdd', () => {
+  it('opens the add address spoke from the card with its own back header', () => {
+    const service = createService('index')
+    send(service, componentEvents.COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED)
+
+    expect(service.machine.current).toBe('locationAdd')
+    expect(service.context.header).toMatchObject({
+      type: 'minimal',
+      back: { event: componentEvents.COMPANY_DASHBOARD_BACK },
+    })
+  })
+
+  it('returns to the cards with "Locations updated" once the address is saved', () => {
+    const service = createService('locationAdd')
+    send(service, componentEvents.COMPANY_MANAGEMENT_LOCATIONS_UPDATED)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBe('locationsUpdated')
+    expect(service.context.header).toBeNull()
+  })
+
+  it('returns without an alert on the back header', () => {
+    const service = createService('locationAdd')
+    send(service, componentEvents.COMPANY_DASHBOARD_BACK)
+
+    expect(service.machine.current).toBe('index')
+    expect(service.context.successAlert).toBeNull()
+  })
+
+  it('stays put on a generic CANCEL and the onboarding create event, which LocationAddForm translates', () => {
+    const service = createService('locationAdd')
+    send(service, componentEvents.CANCEL)
+    send(service, componentEvents.COMPANY_LOCATION_CREATED)
+
+    expect(service.machine.current).toBe('locationAdd')
+  })
+})
+
 describe('dashboardStateMachine — bankAccount', () => {
   it('opens the bank account spoke from the card with its own back header', () => {
     const service = createService('index')

@@ -964,10 +964,10 @@ export namespace Translations {
     filingAddress: string
     /** @defaultValue `"Mailing Address"` */
     mailingAddress: string
-    /** @defaultValue `"Location actions"` */
-    hamburgerTitle: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit {{address}}"` */
+    editAriaLabel: string
     /** @defaultValue `"No addresses"` */
     emptyTableTitle: string
     /** @defaultValue `"Once you’ve added addresses they will appear here"` */
@@ -1245,6 +1245,10 @@ export namespace Translations {
       manageCta: string
       /** @defaultValue `"Manage locations"` */
       manageAriaLabel: string
+      /** @defaultValue `"Add address"` */
+      addCta: string
+      /** @defaultValue `"Add address to locations"` */
+      addAriaLabel: string
       /** @defaultValue `"Company locations"` */
       listLabel: string
       /** @defaultValue `"Address"` */

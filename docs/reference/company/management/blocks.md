@@ -367,10 +367,12 @@ The assignment types supported by the management flow.
 
 > **PayScheduleDictionary** = `{ [Lang in SupportedLanguages]?: { Company.Management.AutoPilotDialog?: DeepPartial<Resources["Company.Management.AutoPilotDialog"]>; Company.Management.PaySchedule?: DeepPartial<Resources["Company.Management.PaySchedule"]>; Company.Management.PayScheduleAssignment?: DeepPartial<Resources["Company.Management.PayScheduleAssignment"]> } }`
 
-Translation overrides for [PayScheduleFlow](pay-schedule-flow.md), covering its own namespace,
-`Company.Management.AutoPilotDialog` — the AutoPilot dialog is rendered by the overview
-and has no standalone `dictionary` prop of its own — and
-`Company.Management.PayScheduleAssignment`.
+Translation overrides for the pay schedule management blocks ([PayScheduleOverview](#payscheduleoverview),
+[PayScheduleCreateForm](#payschedulecreateform) and [PayScheduleEditForm](#payscheduleeditform)). Covers
+`Company.Management.PaySchedule`, `Company.Management.AutoPilotDialog` (the AutoPilot dialog
+is rendered by the overview and has no standalone `dictionary` prop of its own) and
+`Company.Management.PayScheduleAssignment`. [PayScheduleFlow](pay-schedule-flow.md) takes a
+[GlobalResourceDictionary](../../Translations/index.md#globalresourcedictionary) instead.
 
 ***
 

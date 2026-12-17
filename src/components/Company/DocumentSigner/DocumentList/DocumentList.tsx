@@ -99,14 +99,14 @@ function Root({
   } = useCompanyFormsGetAllSuspense({
     companyId,
   })
-  const companyForms = forms!
+  const companyForms = forms ?? []
 
   const {
     data: { signatories: signatoryList },
   } = useSignatoriesListSuspense({
     companyUuid: companyId,
   })
-  const signatories = signatoryList!
+  const signatories = signatoryList ?? []
 
   // For now, this will only ever have one entry for the current signatory since companies can
   // only have one signatory. If that changes in the future, this UX will need to be revisited.

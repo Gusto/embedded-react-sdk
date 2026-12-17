@@ -29,13 +29,14 @@ Signing a company form requires knowing who is looking at the dashboard. Pass `v
 
 The dashboard is a hub: the `Dashboard` cards view is the resting state. A card's Edit or Manage CTA opens that section's management surface, and a "Back to company settings" header returns to the cards. A successful save shows a dismissible success alert.
 
-Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens. For example, `IndustryCard` opens `IndustryEditForm`, `LocationsCard` opens `LocationsFlow`, and `CompanyFormsCard` opens `CompanyFormsFlow`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
+Each section is built from exported pieces: a card, and the form or flow its Edit or Manage action opens. For example, `IndustryCard` opens `IndustryEditForm`, `LocationsCard` opens `LocationsFlow` from Manage and `LocationAddForm` from Add address, and `CompanyFormsCard` opens `CompanyFormsFlow`. Cards own no navigation, so a card's CTA routes within the dashboard, or whatever surface hosts the card, rather than opening a nested editor with its own back affordance.
 
 ```mermaid
 flowchart LR
   start@{ shape: sm-circ } --> Dashboard
   Dashboard <--> IndustryEditForm
   Dashboard <--> LocationsFlow
+  Dashboard <--> LocationAddForm
   Dashboard <--> BankAccountFlow
   Dashboard <--> PayScheduleFlow
   Dashboard <--> FederalTaxesEditForm
@@ -45,14 +46,14 @@ flowchart LR
   Dashboard <--> CompanyFormsFlow
 
   class LocationsFlow,BankAccountFlow,PayScheduleFlow,StateTaxesFlow,TaxPaymentsFlow,CompanyFormsFlow flow
-  linkStyle 1,2,3,4,5,6,7,8,9 stroke-width:2.5px
+  linkStyle 1,2,3,4,5,6,7,8,9,10 stroke-width:2.5px
 ```
 
 Each spoke is a complete surface rather than a single form, so it may have screens of its own — Locations, for example, has its own address list with add and edit screens.
 
 Every spoke raises a `company/management/<section>/updated` event when something is saved, and the dashboard acts only on that. The underlying screens keep raising their own events too (`company/location/add/done`, `company/bankAccount/created`, `company/bankAccount/verified`, `company/federalTaxes/updated`, `company/industry/selected`, `company/stateTaxes/updated`, `company/stateTaxes/rateScheduled`, `company/forms/sign/signForm`, and so on), so anything already listening for them keeps working — they simply no longer drive navigation.
 
-For the single-form sections — Industry, Federal taxes and Signatory — a save returns to the cards with an alert. For the sections where several records are edited in one visit — Locations, Bank account, State taxes and Documents — a save keeps the spoke open and the alert surfaces once you leave, since a company rarely stops after one address, one state or one form.
+For the single-form sections — Industry, Federal taxes, Signatory and the Locations card's Add address form — a save returns to the cards with an alert. For the sections where several records are edited in one visit — Locations, Bank account, State taxes and Documents — a save keeps the spoke open and the alert surfaces once you leave, since a company rarely stops after one address, one state or one form.
 
 The documents spoke is a hub too, and the one case where a spoke contains a screen the dashboard also reaches directly: changing the signatory from the document list opens its own assign-signatory screen, which raises the same `company/signatory/assignSignatory/done` the Signatory spoke's screens raise. Only saves made through the Signatory spoke raise `company/management/signatory/updated`, so changing the signatory mid-review returns you to the document list rather than to the cards. Signing is the same: a company signs its forms one at a time, so each signature keeps the screen open and the "Documents signed" alert surfaces only once you leave.
 

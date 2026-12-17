@@ -114,7 +114,6 @@ describe('CompanyManagement.LocationsFlow', () => {
       unstableFeatures,
     })
 
-    await user.click(await screen.findByRole('button', { name: 'Location actions' }))
     await user.click(await screen.findByTestId('edit-location'))
     await screen.findByLabelText('Street 1')
     await user.click(await screen.findByTestId('location-submit'))

@@ -3,6 +3,8 @@
     "title": "Locations",
     "manageCta": "Manage",
     "manageAriaLabel": "Manage locations",
+    "addCta": "Add address",
+    "addAriaLabel": "Add address to locations",
     "listLabel": "Company locations",
     "addressColumn": "Address",
     "designationsColumn": "Designations",

@@ -53,10 +53,9 @@ describe('LocationsList', () => {
     expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_LOCATION_CREATE)
   })
 
-  it('fires edit location event when "edit" is clicked', async () => {
-    const hamburger = await screen.findByRole('button', { name: /Location Actions/i })
-    await user.click(hamburger)
+  it('fires edit location event when the row Edit button is clicked', async () => {
     const editButton = await screen.findByTestId('edit-location')
+    expect(editButton).toHaveAccessibleName(/^Edit .+/)
     await user.click(editButton)
 
     expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_LOCATION_EDIT, {
