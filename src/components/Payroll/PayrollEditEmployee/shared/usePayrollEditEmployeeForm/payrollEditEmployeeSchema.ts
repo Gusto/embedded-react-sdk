@@ -1,5 +1,9 @@
 import { z } from 'zod'
 import { PayrollUpdatePaymentMethod } from '@gusto/embedded-api/models/components/payrollupdate'
+import {
+  getEntriesExceedingMaxPayPeriodHours,
+  isWorkedHoursCompensationName,
+} from '@/components/Payroll/helpers'
 
 /**
  * Payment-method option values, in display order. The hook publishes these on
@@ -24,6 +28,7 @@ export const PAYMENT_METHOD_OPTIONS = PAYMENT_METHOD_VALUES.map(value => ({ valu
 export const PayrollEditEmployeeErrorCodes = {
   NEGATIVE_AMOUNT: 'NEGATIVE_AMOUNT',
   MAX_HOURS: 'MAX_HOURS',
+  MAX_PAY_PERIOD_HOURS: 'MAX_PAY_PERIOD_HOURS',
   REIMBURSEMENT_AMOUNT: 'REIMBURSEMENT_AMOUNT',
   MAX_REIMBURSEMENT_AMOUNT: 'MAX_REIMBURSEMENT_AMOUNT',
   REQUIRED_WORKWEEK: 'REQUIRED_WORKWEEK',
@@ -132,6 +137,40 @@ function addRequiredWorkweekIssues(
   }
 }
 
+function addMaxPayPeriodHoursIssues(
+  ctx: z.RefinementCtx,
+  hours: Record<string, Record<string, Record<string, string>>>,
+  maxPayPeriodHours: number,
+): void {
+  const workedHours = Object.entries(hours).flatMap(([jobUuid, names]) =>
+    Object.entries(names)
+      .filter(([name]) => isWorkedHoursCompensationName(name))
+      .flatMap(([name, weekMap]) =>
+        Object.entries(weekMap).map(([workweekStart, value]) => ({
+          path: ['hours', jobUuid, name, workweekStart],
+          hours: value,
+        })),
+      ),
+  )
+
+  for (const { path } of getEntriesExceedingMaxPayPeriodHours(workedHours, maxPayPeriodHours)) {
+    ctx.addIssue({
+      code: 'custom',
+      message: PayrollEditEmployeeErrorCodes.MAX_PAY_PERIOD_HOURS,
+      path,
+    })
+  }
+}
+
+/** @internal */
+export interface CreatePayrollEditEmployeeSchemaOptions {
+  /**
+   * The pay period's worked-hours cap (see `getMaxPayPeriodHours`). Omit it to
+   * skip the check, e.g. before the payroll is prepared.
+   */
+  maxPayPeriodHours?: number
+}
+
 /**
  * Builds the Zod schema for the payroll edit-employee form.
  *
@@ -153,10 +192,19 @@ function addRequiredWorkweekIssues(
  * row happens to have, which is why a collapsed row (always exactly one key)
  * can never trigger it.
  *
+ * When `maxPayPeriodHours` is set, the same `superRefine` also caps worked
+ * hours: once the employee's regular, overtime, and double-overtime hours across
+ * every job and workweek add up to more than the cap, every cell holding hours is
+ * flagged with {@link PayrollEditEmployeeErrorCodes.MAX_PAY_PERIOD_HOURS}. Time
+ * off doesn't count toward it.
+ *
+ * @param options - Optional pay-period context for the worked-hours cap.
  * @returns The Zod schema validating {@link PayrollEditEmployeeFormData}.
  * @internal
  */
-export function createPayrollEditEmployeeSchema() {
+export function createPayrollEditEmployeeSchema({
+  maxPayPeriodHours,
+}: CreatePayrollEditEmployeeSchemaOptions = {}) {
   return z
     .object({
       hours: z.record(z.string(), z.record(z.string(), z.record(z.string(), nonNegativeHours))),
@@ -177,6 +225,9 @@ export function createPayrollEditEmployeeSchema() {
     .superRefine((data, ctx) => {
       addRequiredWorkweekIssues(ctx, data.hours, 'hours')
       addRequiredWorkweekIssues(ctx, data.overtimeIncludedEarnings, 'overtimeIncludedEarnings')
+      if (maxPayPeriodHours !== undefined) {
+        addMaxPayPeriodHoursIssues(ctx, data.hours, maxPayPeriodHours)
+      }
     })
 }
 

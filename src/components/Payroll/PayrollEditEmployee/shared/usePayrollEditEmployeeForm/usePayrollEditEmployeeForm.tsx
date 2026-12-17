@@ -42,6 +42,7 @@ import {
   computeTimeOffRemaining,
   createPayrollEditEmployeeFields,
   createReimbursementDraftFields,
+  resolvePayrollEditEmployeeErrorMessages,
   type PayrollEditEmployeeErrorMessages,
   type PayrollEditEmployeeFields,
   type ReimbursementDraftFields,
@@ -56,6 +57,7 @@ import {
 import { PREPARE_QUERY_KEY } from '@/components/Payroll/PayrollConfiguration/usePayrollConfigurationData'
 import {
   createPayrollAlreadySubmittedError,
+  getMaxPayPeriodHours,
   isOvertimeEligibleFlsaStatus,
   isPayrollSubmitted,
 } from '@/components/Payroll/helpers'
@@ -110,7 +112,8 @@ export interface UsePayrollEditEmployeeFormProps {
    * Display copy for each validation error code, baked into every bound field so
    * it resolves and renders its own message. Supply it once, keyed by
    * {@link PayrollEditEmployeeErrorCodes}; a missing code falls back to the raw
-   * code. Omit it to render raw codes.
+   * code. Omit it to render raw codes. `MAX_PAY_PERIOD_HOURS` copy can be a
+   * function of the pay period's worked-hours cap, so the message can name it.
    */
   errorMessages?: PayrollEditEmployeeErrorMessages
 }
@@ -434,7 +437,17 @@ export function usePayrollEditEmployeeForm({
     return balances
   }, [employee])
 
-  const schema = useMemo(() => createPayrollEditEmployeeSchema(), [])
+  const maxPayPeriodHours = getMaxPayPeriodHours(preparedPayroll?.payPeriod)
+
+  const schema = useMemo(
+    () => createPayrollEditEmployeeSchema({ maxPayPeriodHours }),
+    [maxPayPeriodHours],
+  )
+
+  const resolvedErrorMessages = useMemo(
+    () => resolvePayrollEditEmployeeErrorMessages(errorMessages, maxPayPeriodHours),
+    [errorMessages, maxPayPeriodHours],
+  )
 
   const resolvedDefaults = useMemo(
     () =>
@@ -494,8 +507,8 @@ export function usePayrollEditEmployeeForm({
   const [isAddingReimbursement, setIsAddingReimbursement] = useState(false)
 
   const reimbursementDraftFields = useMemo<ReimbursementDraftFields>(
-    () => createReimbursementDraftFields(errorMessages),
-    [errorMessages],
+    () => createReimbursementDraftFields(resolvedErrorMessages),
+    [resolvedErrorMessages],
   )
 
   // Committed rows for the consumer's table. A removed existing row (one with a
@@ -575,7 +588,7 @@ export function usePayrollEditEmployeeForm({
         withOvertime,
         jobTitlesByUuid,
         timeOffAccrualByName,
-        errorMessages,
+        errorMessages: resolvedErrorMessages,
       }),
     [
       employeeCompensation,
@@ -588,7 +601,7 @@ export function usePayrollEditEmployeeForm({
       withOvertime,
       jobTitlesByUuid,
       timeOffAccrualByName,
-      errorMessages,
+      resolvedErrorMessages,
     ],
   )
 

@@ -229,6 +229,24 @@ describe('PayrollEditEmployee', () => {
     expect(sentHourlyCompensation).not.toHaveProperty('breakdowns')
   })
 
+  test('blocks Save and names the cap when worked hours exceed the pay period', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<PayrollEditEmployee {...defaultProps} />, legacyEditorOptions)
+
+    // The 15-day pay period (Jan 1-15) allows 15 x 24 hours.
+    const regularHours = await screen.findByLabelText(/^Regular Hours\b/)
+    await user.clear(regularHours)
+    await user.type(regularHours, '361')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(
+      await screen.findByText(
+        'Total worked hours must be less than or equal to 360 for this pay period',
+      ),
+    ).toBeInTheDocument()
+    expect(mockMutateAsync).not.toHaveBeenCalled()
+  })
+
   test('passes isTransitionPayroll through to usePreparedPayrollData for a transition payroll', async () => {
     mockUsePayrollsGetSuspense.mockReturnValue({
       data: { payrollShow: { offCycle: true, offCycleReason: PayrollCategory.Transition } },

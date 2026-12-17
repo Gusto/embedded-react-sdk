@@ -95,6 +95,39 @@ function exemptSingleWorkweekPrepare() {
   }
 }
 
+function oneWeekPrepare(jobUuids: string[] = ['job-1']) {
+  return {
+    payroll_uuid: 'payroll-1',
+    uuid: 'payroll-1',
+    off_cycle: false,
+    external: false,
+    pay_period: { start_date: '2024-01-01', end_date: '2024-01-07' },
+    workweeks: [{ start_date: '2024-01-01', end_date: '2024-01-07' }],
+    fixed_compensation_types: [],
+    employee_compensations: [
+      {
+        employee_uuid: 'emp-1',
+        gross_pay: '1000.00',
+        version: 'comp-v1',
+        payment_method: 'Direct Deposit',
+        hourly_compensations: jobUuids.map(jobUuid => ({
+          job_uuid: jobUuid,
+          name: 'Regular Hours',
+          hours: '40',
+          flsa_status: 'Nonexempt',
+        })),
+        fixed_compensations: [],
+        paid_time_off: [{ name: 'Vacation Hours', hours: '0' }],
+        reimbursements: [],
+      },
+    ],
+  }
+}
+
+// A 7-day pay period allows 7 x 24 hours.
+const ONE_WEEK_HOURS_CAP_MESSAGE =
+  'Total worked hours must be less than or equal to 168 for this pay period'
+
 const PROPS = { employeeId: 'emp-1', companyId: 'company-1', payrollId: 'payroll-1' }
 
 describe('RropPayrollEditEmployee', () => {
@@ -378,6 +411,118 @@ describe('RropPayrollEditEmployee', () => {
 
     expect(await screen.findByLabelText('Direct deposit')).toBeChecked()
     expect(screen.getByLabelText('Check')).not.toBeChecked()
+  })
+
+  describe('pay period hours cap', () => {
+    it('blocks Save and names the cap when worked hours exceed the pay period', async () => {
+      const updateResolver = vi.fn<HttpResponseResolver>(() => HttpResponse.json(oneWeekPrepare()))
+      server.use(
+        handlePayrollsPrepare(() => HttpResponse.json(oneWeekPrepare())),
+        handlePayrollsUpdate(updateResolver),
+      )
+      const user = userEvent.setup()
+      renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+      const regularHours = await screen.findByRole('spinbutton', { name: /^Regular Hours/ })
+      fireEvent.change(regularHours, { target: { value: '169' } })
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+
+      expect(await screen.findByText(ONE_WEEK_HOURS_CAP_MESSAGE)).toBeInTheDocument()
+      expect(updateResolver).not.toHaveBeenCalled()
+    })
+
+    it('saves worked hours equal to the pay period cap', async () => {
+      let updateBody: unknown = null
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        updateBody = await request.json()
+        return HttpResponse.json(oneWeekPrepare())
+      })
+      server.use(
+        handlePayrollsPrepare(() => HttpResponse.json(oneWeekPrepare())),
+        handlePayrollsUpdate(updateResolver),
+      )
+      const user = userEvent.setup()
+      renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+      const regularHours = await screen.findByRole('spinbutton', { name: /^Regular Hours/ })
+      fireEvent.change(regularHours, { target: { value: '168' } })
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+
+      await waitFor(() => {
+        expect(updateResolver).toHaveBeenCalledTimes(1)
+      })
+      expect(updateBody).toMatchObject({
+        employee_compensations: [
+          { hourly_compensations: [{ job_uuid: 'job-1', name: 'Regular Hours', hours: '168' }] },
+        ],
+      })
+    })
+
+    it('does not count time off toward the pay period cap', async () => {
+      let updateBody: unknown = null
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        updateBody = await request.json()
+        return HttpResponse.json(oneWeekPrepare())
+      })
+      server.use(
+        handlePayrollsPrepare(() => HttpResponse.json(oneWeekPrepare())),
+        handlePayrollsUpdate(updateResolver),
+      )
+      const user = userEvent.setup()
+      renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+      const regularHours = await screen.findByRole('spinbutton', { name: /^Regular Hours/ })
+      fireEvent.change(regularHours, { target: { value: '168' } })
+      const vacationHours = screen.getByRole('spinbutton', { name: /^Vacation Hours/ })
+      fireEvent.change(vacationHours, { target: { value: '8' } })
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+
+      await waitFor(() => {
+        expect(updateResolver).toHaveBeenCalledTimes(1)
+      })
+      expect(updateBody).toMatchObject({
+        employee_compensations: [
+          {
+            hourly_compensations: [{ name: 'Regular Hours', hours: '168' }],
+            paid_time_off: [{ name: 'Vacation Hours', hours: '8' }],
+          },
+        ],
+      })
+    })
+
+    it('sums worked hours across every job toward the pay period cap', async () => {
+      const updateResolver = vi.fn<HttpResponseResolver>(() =>
+        HttpResponse.json(oneWeekPrepare(['job-1', 'job-2'])),
+      )
+      server.use(
+        handleGetEmployee(() =>
+          HttpResponse.json({
+            ...EMPLOYEE_RESPONSE,
+            jobs: [
+              { uuid: 'job-1', title: 'Engineer', primary: true },
+              { uuid: 'job-2', title: 'Designer', primary: false },
+            ],
+          }),
+        ),
+        handlePayrollsPrepare(() => HttpResponse.json(oneWeekPrepare(['job-1', 'job-2']))),
+        handlePayrollsUpdate(updateResolver),
+      )
+      const user = userEvent.setup()
+      renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+      const [engineerHours, designerHours] = await screen.findAllByRole('spinbutton', {
+        name: /^Regular Hours/,
+      })
+      if (!engineerHours || !designerHours) {
+        throw new Error('Expected a Regular Hours input for each job')
+      }
+      fireEvent.change(engineerHours, { target: { value: '100' } })
+      fireEvent.change(designerHours, { target: { value: '69' } })
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+
+      expect(await screen.findAllByText(ONE_WEEK_HOURS_CAP_MESSAGE)).toHaveLength(2)
+      expect(updateResolver).not.toHaveBeenCalled()
+    })
   })
 })
 

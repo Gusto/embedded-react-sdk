@@ -225,6 +225,8 @@ const Root = ({
     () => ({
       [PayrollEditEmployeeErrorCodes.NEGATIVE_AMOUNT]: t('validations.negativeAmount'),
       [PayrollEditEmployeeErrorCodes.MAX_HOURS]: t('validations.maxHours'),
+      [PayrollEditEmployeeErrorCodes.MAX_PAY_PERIOD_HOURS]: (maxHours: number) =>
+        t('validations.maxPayPeriodHours', { maxHours }),
       [PayrollEditEmployeeErrorCodes.REQUIRED_WORKWEEK]: t('validations.requiredWorkweek'),
       [PayrollEditEmployeeErrorCodes.REIMBURSEMENT_AMOUNT]: t('validations.reimbursementAmount'),
       [PayrollEditEmployeeErrorCodes.MAX_REIMBURSEMENT_AMOUNT]: t(

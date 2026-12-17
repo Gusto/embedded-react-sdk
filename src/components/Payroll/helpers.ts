@@ -20,8 +20,8 @@ import type { PayrollType } from './PayrollList/types'
 import { PayrollCategory, isOffCyclePayroll } from './payrollTypes'
 import { formatPayRate } from '@/helpers/formattedStrings'
 import { useLocale } from '@/contexts/LocaleProvider/useLocale'
-import { FlsaStatus, PAYROLL_PROCESSING_STATUS } from '@/shared/constants'
-import { MS_PER_HOUR } from '@/helpers/dateFormatting'
+import { FlsaStatus, HOURS_COMPENSATION_NAMES, PAYROLL_PROCESSING_STATUS } from '@/shared/constants'
+import { MS_PER_HOUR, normalizeToDate } from '@/helpers/dateFormatting'
 import { SDKInternalError } from '@/types/sdkError'
 import type { useDateFormatter } from '@/hooks/useDateFormatter'
 const REGULAR_HOURS_NAME = 'regular hours'
@@ -959,6 +959,76 @@ export const isPayrollSubmitted = (
 ): boolean =>
   payroll?.processed === true ||
   payroll?.processingRequest?.status === PAYROLL_PROCESSING_STATUS.submit_success
+
+const HOURS_PER_DAY = 24
+const MICRO_HOURS_PER_HOUR = 1_000_000
+const WORKED_HOURS_COMPENSATION_NAMES: ReadonlySet<string> = new Set(
+  HOURS_COMPENSATION_NAMES.map(name => name.toLowerCase()),
+)
+
+/**
+ * Whether an hourly compensation line counts as worked hours toward the pay
+ * period cap (regular, overtime, and double-overtime hours). Paid time off is
+ * tracked separately and never counts.
+ *
+ * @param name - The hourly compensation name, matched case-insensitively.
+ * @returns `true` when the line's hours count toward {@link getMaxPayPeriodHours}.
+ * @internal
+ */
+export const isWorkedHoursCompensationName = (name: string): boolean =>
+  WORKED_HOURS_COMPENSATION_NAMES.has(name.toLowerCase())
+
+/**
+ * The most hours an employee can work in a pay period: 24 for each day the
+ * period spans, counting both the start and end dates.
+ *
+ * @remarks
+ * Mirrors the Gusto Embedded API, which rejects a payroll update when one
+ * employee's regular, overtime, and double-overtime hours, summed across all of
+ * their jobs, exceed this cap. Paid time off doesn't count toward it. Both dates
+ * parse to local midnight, so the day count rounds to absorb a daylight saving shift.
+ *
+ * @param payPeriod - The prepared payroll's pay period, with `YYYY-MM-DD` boundaries.
+ * @returns The cap in hours, or `undefined` when a boundary is missing or unparseable.
+ * @internal
+ */
+export const getMaxPayPeriodHours = (
+  payPeriod: { startDate?: string | null; endDate?: string | null } | undefined,
+): number | undefined => {
+  const start = normalizeToDate(payPeriod?.startDate)
+  const end = normalizeToDate(payPeriod?.endDate)
+  if (!start || !end) return undefined
+  const days = Math.round((end.getTime() - start.getTime()) / (MS_PER_HOUR * HOURS_PER_DAY)) + 1
+  return days > 0 ? days * HOURS_PER_DAY : undefined
+}
+
+/**
+ * Finds the worked-hours entries to flag when one employee's entries add up to
+ * more than the pay period cap.
+ *
+ * @remarks
+ * Sums in whole millionths of an hour so decimal inputs add exactly. Adding the
+ * floats directly can drift past the cap (`6.4 + 9.8 + 7.8` comes out above `24`).
+ * Blank, zero, and non-numeric values count as zero and are never flagged.
+ *
+ * @typeParam TEntry - An entry carrying one worked-hours input, plus whatever the caller needs to flag it.
+ * @param entries - Every worked-hours entry for the employee, across all jobs and workweeks.
+ * @param maxHours - The cap from {@link getMaxPayPeriodHours}.
+ * @returns Every entry holding hours when the total is over the cap, otherwise an empty array.
+ * @internal
+ */
+export const getEntriesExceedingMaxPayPeriodHours = <TEntry extends { hours?: string | null }>(
+  entries: TEntry[],
+  maxHours: number,
+): TEntry[] => {
+  const toMicroHours = (hours: string | null | undefined) => {
+    const parsed = parseFloat(hours ?? '')
+    return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed * MICRO_HOURS_PER_HOUR) : 0
+  }
+  const totalMicroHours = entries.reduce((total, entry) => total + toMicroHours(entry.hours), 0)
+  if (totalMicroHours <= maxHours * MICRO_HOURS_PER_HOUR) return []
+  return entries.filter(entry => toMicroHours(entry.hours) > 0)
+}
 
 /**
  * Builds the error shown when a payroll is already submitted, in place of calling prepare.
