@@ -1019,7 +1019,7 @@ Form values collected by the [OffCycleCreation](#offcyclecreation) component.
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
-| `checkDate` | `Date` \| `null` | Date employees will be paid; must be at least the company's ACH lead time of business days from today for direct deposit, unless `isCheckOnly` is true. |
+| `checkDate` | `Date` \| `null` | Date employees will be paid; must be a bank business day. For direct deposit it must also be at least the company's ACH lead time of business days from today; when `isCheckOnly` is true it may be today. |
 | `endDate` | `Date` \| `null` | End of the pay period; required unless `isCheckOnly` is true, and must be on or after `startDate`. |
 | `includeAllEmployees` | `boolean` | When `true`, every onboarded active employee is included in the payroll. |
 | `isCheckOnly` | `boolean` | When true, all employees are paid by check rather than direct deposit; start and end dates become optional and the check date may be today or any future bank business day. |
@@ -1058,7 +1058,7 @@ Pay-period date selections collected for an off-cycle payroll.
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
-| `checkDate` | `Date` \| `null` | Date employees will be paid; must be at least the company's ACH lead time of business days from today for direct deposit, unless `isCheckOnly` is true. |
+| `checkDate` | `Date` \| `null` | Date employees will be paid; must be a bank business day. For direct deposit it must also be at least the company's ACH lead time of business days from today; when `isCheckOnly` is true it may be today. |
 | `endDate` | `Date` \| `null` | End of the pay period; required unless `isCheckOnly` is true, and must be on or after `startDate`. |
 | `isCheckOnly` | `boolean` | When true, all employees are paid by check rather than direct deposit; start and end dates become optional and the check date may be today or any future bank business day. |
 | `startDate` | `Date` \| `null` | Beginning of the pay period; required unless `isCheckOnly` is true, and must be on or before `endDate`. |
