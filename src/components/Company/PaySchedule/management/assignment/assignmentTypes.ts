@@ -30,7 +30,7 @@ export type PayScheduleAssignmentDefaultValues = {
 /**
  * Picks plus the type they were made under, as carried by the `create` and `back` events.
  *
- * @public
+ * @internal
  */
 export type AssignmentDraft = PayScheduleAssignmentDefaultValues & {
   assignmentType?: PayScheduleAssignmentMode
