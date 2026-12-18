@@ -1,6 +1,6 @@
 import { createMachine } from 'robot3'
 import { useSignatoriesListSuspense } from '@gusto/embedded-api/react-query/signatoriesList'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { AssignSignatory } from '../shared/documentSignerComponents'
 import { createDocumentSignerMachine } from '../shared/documentSignerMachine'
 import type { DocumentSignerContextInterface } from '../shared/useDocumentSigner'
@@ -45,21 +45,49 @@ function DocumentSignerFlow({
   const signatories = signatoryList ?? []
   const doesSignatoryExist = signatories.length > 0
 
-  const documentSigner = useMemo(
-    () =>
-      createMachine(
-        doesSignatoryExist ? 'documentList' : 'index',
-        createDocumentSignerMachine(DocumentListContextual),
-        (initialContext: DocumentSignerContextInterface) => ({
-          ...initialContext,
-          component: doesSignatoryExist ? DocumentListContextual : AssignSignatory,
-          companyId,
-          signatoryId,
-          adoptsAssignedSignatory,
-        }),
-      ),
+  // Remount and reset all state if companyId ever changes. `signatoryId` and `doesSignatoryExist`
+  // are deliberately not part of the key: they change as the user assigns a signatory mid-flow.
+  return (
+    <DocumentSignerFlowMachine
+      key={companyId}
+      companyId={companyId}
+      signatoryId={signatoryId}
+      doesSignatoryExist={doesSignatoryExist}
+      adoptsAssignedSignatory={adoptsAssignedSignatory}
+      onEvent={onEvent}
+    />
+  )
+}
 
-    [companyId], // Only companyId - prevents recreation when signatoryId/doesSignatoryExist change
+interface DocumentSignerFlowMachineProps extends Pick<
+  DocumentSignerFlowProps,
+  'companyId' | 'signatoryId' | 'adoptsAssignedSignatory' | 'onEvent'
+> {
+  doesSignatoryExist: boolean
+}
+
+function DocumentSignerFlowMachine({
+  companyId,
+  signatoryId,
+  doesSignatoryExist,
+  adoptsAssignedSignatory,
+  onEvent,
+}: DocumentSignerFlowMachineProps) {
+  // Built once via a lazy useState initializer, from whether a signatory existed at mount.
+  // Assigning one from the first screen refetches the signatory list, and a machine rebuilt on
+  // that change would reset the flow to its first screen mid-visit.
+  const [documentSigner] = useState(() =>
+    createMachine(
+      doesSignatoryExist ? 'documentList' : 'index',
+      createDocumentSignerMachine(DocumentListContextual),
+      (initialContext: DocumentSignerContextInterface) => ({
+        ...initialContext,
+        component: doesSignatoryExist ? DocumentListContextual : AssignSignatory,
+        companyId,
+        signatoryId,
+        adoptsAssignedSignatory,
+      }),
+    ),
   )
   return <Flow machine={documentSigner} onEvent={onEvent} />
 }
