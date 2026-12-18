@@ -10,6 +10,639 @@ generated_by: typedoc
 custom_edit_url: null
 ---
 
+<a id="bankaccountcard"></a>
+
+## BankAccountCard
+
+Standalone "Bank account" card summarizing a company's funding account.
+
+### Remarks
+
+Owns its own data fetch and emits
+`company/management/bankAccount/editRequested` when the Manage or Add button
+is clicked. Gusto supports a single default company bank account, so the card
+reports one account rather than a list. The account number is only ever
+available masked. The card renders no alerts: alert presentation is the
+surrounding surface's responsibility.
+
+<br />
+
+### BankAccountCardProps
+
+<a id="bankaccountcardprops"></a>
+
+Props for [BankAccountCard](#bankaccountcard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [BankAccountCard](#bankaccountcard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/bankAccount/editRequested` | Fired when "Manage" or "Add bank account" is clicked | `{ companyId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-bank-accounts) |
+
+***
+
+<a id="bankaccountdetail"></a>
+
+## BankAccountDetail
+
+The company's default bank account and its verification status.
+
+### Remarks
+
+Shows the account name, masked account number, routing number and account type, a prompt to
+verify the account's micro-deposits while verification is pending, and a Change action. Gusto
+supports a single default company bank account, so this is one account rather than a list. It
+throws when the company has no account on file, so render [BankAccountForm](#bankaccountform) first in that
+case.
+
+<br />
+
+### BankAccountDetailProps
+
+<a id="bankaccountdetailprops"></a>
+
+Props for [BankAccountDetail](#bankaccountdetail).
+
+| Property | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `companyId` | `string` | | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyBankAccount`](../../Translations/index.md#companybankaccount)\>\> | | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| `showContinueButton?` | `boolean` | `true` | Controls visibility of the Continue button below the account details. When `false`, hides the Continue button and leaves only the change action. Use this when the view is a resting screen with nothing to continue to, rather than one step in a setup flow. |
+| `showVerifiedMessage?` | `boolean` | | Whether to show a success banner confirming the account's micro-deposits were verified. |
+
+_Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/bankAccount/verify` | The user chose to verify the account's micro-deposits | The [APIModels.CompanyBankAccount](../../APIModels/index.md#companybankaccount) being verified |
+| `company/bankAccount/change` | The user chose to change the bank account | — |
+| `company/bankAccount/done` | The user chose to proceed to the next step. Not raised when `showContinueButton` is `false` | — |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-bank-accounts) |
+
+***
+
+<a id="bankaccountform"></a>
+
+## BankAccountForm
+
+Collects the routing and account number for the company's bank account.
+
+### Remarks
+
+Creates a checking account for the company. A new account starts with micro-deposit
+verification pending, which [BankAccountVerifyForm](#bankaccountverifyform) completes.
+
+<br />
+
+### BankAccountFormProps
+
+<a id="bankaccountformprops"></a>
+
+Props for [BankAccountForm](#bankaccountform).
+
+| Property | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `companyId` | `string` | | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyBankAccount`](../../Translations/index.md#companybankaccount)\>\> | | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| `isEditing?` | `boolean` | `false` | Whether the form replaces an existing account. When `true`, a Cancel button is shown that raises `company/bankAccount/cancel`. |
+
+_Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/bankAccount/created` | The bank account was created | The created [APIModels.CompanyBankAccount](../../APIModels/index.md#companybankaccount) |
+| `company/bankAccount/cancel` | The user cancelled while replacing an existing account. Only raised when `isEditing` is `true` | — |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| POST | [`/v1/companies/:companyId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-bank-accounts) |
+
+***
+
+<a id="bankaccountverifyform"></a>
+
+## BankAccountVerifyForm
+
+Verifies a company bank account by confirming its two micro-deposit amounts.
+
+<br />
+
+### BankAccountVerifyFormProps
+
+<a id="bankaccountverifyformprops"></a>
+
+Props for [BankAccountVerifyForm](#bankaccountverifyform).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `bankAccountId` | `string` | Identifier of the bank account whose micro-deposits are being verified. |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyBankAccount`](../../Translations/index.md#companybankaccount)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+
+_Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/bankAccount/verified` | The micro-deposits were confirmed | The verified [APIModels.CompanyBankAccount](../../APIModels/index.md#companybankaccount) |
+| `cancel` | The user left the form without verifying | — |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| PUT | [`/v1/companies/:companyId/bank_accounts/:bankAccountUuid/verify`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-bank-accounts-verify) |
+
+***
+
+<a id="companyformscard"></a>
+
+## CompanyFormsCard
+
+Standalone "Documents" card summarizing a company's forms and what still needs signing.
+
+### Remarks
+
+Owns its own data fetch and emits
+`company/management/companyForms/editRequested` when the Manage button is
+clicked. The card reports how many forms await signature, names them, and
+gives the size of the company's document set; it does not list the set
+itself, which grows with every tax filing.
+
+A form carries no signed-on date — the API models signing state as a
+`requires_signing` flag that flips once the form is signed — so the card
+reports what is outstanding rather than a signing history.
+
+<br />
+
+### CompanyFormsCardProps
+
+<a id="companyformscardprops"></a>
+
+Props for [CompanyFormsCard](#companyformscard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [CompanyFormsCard](#companyformscard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/companyForms/editRequested` | Fired when "Manage" is clicked | `{ companyId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/forms`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-forms) |
+
+***
+
+<a id="dashboard"></a>
+
+## Dashboard
+
+Company settings dashboard summarizing a company's details, pay setup, taxes, and documents.
+
+### Remarks
+
+Renders a tabbed overview of the company, wrapped in the SDK's standard error and suspense
+boundaries. The active tab may be controlled via `selectedTab` or left uncontrolled, in which
+case it defaults to company details. Each tab composes the read-only section cards listed below.
+
+Every section card loads its own data and reports its own failures, so one card erroring leaves
+the rest of the dashboard usable. The company name heading behaves the same way: if it cannot be
+loaded the heading is omitted and the tabs and cards still render.
+
+<br />
+
+### DashboardProps
+
+<a id="dashboardprops"></a>
+
+Props for [Dashboard](#dashboard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyDashboard`](../../Translations/index.md#companydashboard)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| `selectedTab?` | [`DashboardTab`](#dashboardtab) | The currently active tab. Defaults to `'companyDetails'` when uncontrolled. |
+
+_Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
+
+<br />
+
+### Components
+
+- [IndustryCard](#industrycard)
+- [LocationsCard](#locationscard)
+- [BankAccountCard](#bankaccountcard)
+- [PaySchedulesCard](#payschedulescard)
+- [FederalTaxesCard](#federaltaxescard)
+- [StateTaxesCard](#statetaxescard)
+- [TaxPaymentsCard](#taxpaymentscard)
+- [SignatoryCard](#signatorycard)
+- [CompanyFormsCard](#companyformscard)
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies) |
+
+***
+
+<a id="federaltaxescard"></a>
+
+## FederalTaxesCard
+
+Standalone "Federal taxes" card summarizing a company's federal tax details.
+
+### Remarks
+
+Owns its own data fetch and emits
+`company/management/federalTaxes/editRequested` when the Edit button is
+clicked. The EIN itself is never returned by the API, so the card reports
+only whether one is on file and whether it has been verified. The card
+renders no alerts: alert presentation is the surrounding surface's
+responsibility.
+
+<br />
+
+### FederalTaxesCardProps
+
+<a id="federaltaxescardprops"></a>
+
+Props for [FederalTaxesCard](#federaltaxescard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [FederalTaxesCard](#federaltaxescard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/federalTaxes/editRequested` | Fired when "Edit" is clicked | `{ companyId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/federal_tax_details`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-federal_tax_details) |
+
+***
+
+<a id="federaltaxeseditform"></a>
+
+## FederalTaxesEditForm
+
+The company federal tax details form for a management surface.
+
+### Remarks
+
+Renders the onboarding federal tax form with a Save button in place of its Continue, since a
+management edit has no next step. The form is submit-only, so the surface hosting it supplies
+the way back. `CompanyManagement.DashboardFlow` does this with its "Back to company settings"
+header.
+
+Pair it with [FederalTaxesCard](#federaltaxescard), which raises
+`company/management/federalTaxes/editRequested` to ask for it.
+
+<br />
+
+### Example
+
+```tsx
+import { CompanyManagement } from '@gusto/embedded-react-sdk'
+
+function MyComponent() {
+  return (
+    <CompanyManagement.FederalTaxesEditForm
+      companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
+      onEvent={() => {}}
+    />
+  )
+}
+```
+
+<br />
+
+### FederalTaxesEditFormProps
+
+<a id="federaltaxeseditformprops"></a>
+
+Props for [FederalTaxesEditForm](#federaltaxeseditform).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyFederalTaxes`](../../Translations/index.md#companyfederaltaxes)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+
+_Inherits `className`, `FallbackComponent`, `LoaderComponent` from Omit._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/federalTaxes/updated` | The details were saved, raised by the form itself | The updated [APIModels.FederalTaxDetails](../../APIModels/index.md#federaltaxdetails) |
+| `company/federalTaxes/done` | The form finished saving, raised by the form itself right after the event above | — |
+| `company/management/federalTaxes/updated` | The details were saved, raised alongside `company/federalTaxes/updated` | The updated [APIModels.FederalTaxDetails](../../APIModels/index.md#federaltaxdetails) |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/federal_tax_details`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-federal_tax_details) |
+| PUT | [`/v1/companies/:companyId/federal_tax_details`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-federal_tax_details) |
+
+***
+
+<a id="industrycard"></a>
+
+## IndustryCard
+
+Standalone "Industry" card summarizing a company's industry classification.
+
+### Remarks
+
+Owns its own data fetch and emits
+`company/management/industry/editRequested` when the Edit button is clicked.
+The card does not render success alerts itself — alert presentation is the
+surrounding surface's responsibility.
+
+<br />
+
+### IndustryCardProps
+
+<a id="industrycardprops"></a>
+
+Props for [IndustryCard](#industrycard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [IndustryCard](#industrycard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/industry/editRequested` | Fired when "Edit" is clicked | `{ companyId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/industry_selection`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-industry) |
+
+***
+
+<a id="industryeditform"></a>
+
+## IndustryEditForm
+
+The company industry form for a management surface.
+
+### Remarks
+
+Renders the onboarding industry form with a Save button in place of its Continue, since a
+management edit has no next step. The form is submit-only, so the surface hosting it supplies
+the way back. `CompanyManagement.DashboardFlow` does this with its "Back to company settings"
+header.
+
+Pair it with [IndustryCard](#industrycard), which raises `company/management/industry/editRequested`
+to ask for it.
+
+<br />
+
+### Example
+
+```tsx
+import { CompanyManagement } from '@gusto/embedded-react-sdk'
+
+function MyComponent() {
+  return (
+    <CompanyManagement.IndustryEditForm
+      companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
+      onEvent={() => {}}
+    />
+  )
+}
+```
+
+<br />
+
+### IndustryEditFormProps
+
+<a id="industryeditformprops"></a>
+
+Props for [IndustryEditForm](#industryeditform).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyIndustry`](../../Translations/index.md#companyindustry)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+
+_Inherits `className`, `FallbackComponent`, `LoaderComponent` from Omit._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/industry/selected` | The classification was saved, raised by the form itself | The updated [APIModels.Industry](../../APIModels/index.md#industry) |
+| `company/management/industry/updated` | The classification was saved, raised alongside the event above | The updated [APIModels.Industry](../../APIModels/index.md#industry) |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/industry_selection`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-industry) |
+| PUT | [`/v1/companies/:companyId/industry_selection`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-company-industry) |
+
+***
+
+<a id="locationaddform"></a>
+
+## LocationAddForm
+
+The form for adding a company address, for a management surface.
+
+### Remarks
+
+Renders the address form with a Save button in place of its Cancel and Save pair. The form is
+submit-only, so the surface hosting it supplies the way back. `CompanyManagement.DashboardFlow`
+does this with its "Back to company settings" header.
+
+Pair it with [LocationsCard](#locationscard), which raises `company/management/locations/addRequested`
+to ask for it.
+
+<br />
+
+### Example
+
+```tsx
+import { CompanyManagement } from '@gusto/embedded-react-sdk'
+
+function MyComponent() {
+  return (
+    <CompanyManagement.LocationAddForm
+      companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
+      onEvent={() => {}}
+    />
+  )
+}
+```
+
+<br />
+
+### LocationAddFormProps
+
+<a id="locationaddformprops"></a>
+
+Props for [LocationAddForm](#locationaddform).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyLocations`](../../Translations/index.md#companylocations)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+
+_Inherits `className`, `FallbackComponent`, `LoaderComponent` from Omit._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/location/add/done` | The address was created, raised by the form itself | The created [APIModels.Location](../../APIModels/index.md#location) |
+| `company/management/locations/updated` | The address was created, raised alongside `company/location/add/done` | The created [APIModels.Location](../../APIModels/index.md#location) |
+
+***
+
+<a id="locationscard"></a>
+
+## LocationsCard
+
+Standalone "Locations" card listing a company's work addresses.
+
+### Remarks
+
+Owns its own data fetch and emits
+`company/management/locations/editRequested` when the Manage button is
+clicked, or `company/management/locations/addRequested` when Add address is
+clicked. The card is read-only — adding and editing addresses happens in the
+screen the parent routes to — and renders no alerts: alert presentation is
+the surrounding surface's responsibility.
+
+<br />
+
+### LocationsCardProps
+
+<a id="locationscardprops"></a>
+
+Props for [LocationsCard](#locationscard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [LocationsCard](#locationscard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/locations/editRequested` | Fired when "Manage" is clicked | `{ companyId: string }` |
+| `company/management/locations/addRequested` | Fired when "Add address" is clicked | `{ companyId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/locations`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-locations) |
+
+***
+
 <a id="payscheduleassignmentform"></a>
 
 ## PayScheduleAssignmentForm
@@ -281,6 +914,301 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 
 ***
 
+<a id="payschedulescard"></a>
+
+## PaySchedulesCard
+
+Standalone "Pay schedules" card listing a company's pay schedules.
+
+### Remarks
+
+Owns its own data fetch and emits
+`company/management/paySchedule/editRequested` when the Manage or Add button
+is clicked. The card is read-only — editing schedules and their employee
+assignments happens in the screen the parent routes to — and renders no
+alerts: alert presentation is the surrounding surface's responsibility.
+
+Names the assignment mode rather than the per-employee or per-department
+mapping, which needs the company's full roster to resolve. AutoPilot status
+is deliberately absent: it is only meaningful when the surrounding
+integration has enabled it, which this card cannot see.
+
+<br />
+
+### PaySchedulesCardProps
+
+<a id="payschedulescardprops"></a>
+
+Props for [PaySchedulesCard](#payschedulescard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [PaySchedulesCard](#payschedulescard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/paySchedule/editRequested` | Fired when "Manage" or "Add pay schedule" is clicked | `{ companyId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/pay_schedules`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules) |
+| GET | [`/v1/companies/:companyId/pay_schedules/assignments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-assignments) |
+
+***
+
+<a id="signatorycard"></a>
+
+## SignatoryCard
+
+Standalone "Signatory" card summarizing the person authorized to sign a company's forms.
+
+### Remarks
+
+Owns its own data fetch and emits `company/management/signatory/editRequested`
+when the Edit or Assign button is clicked. A company has at most one
+signatory, so the card reports one person rather than a list. The event
+carries the current signatory's identifier alongside the company's, which is
+what lets an edit screen amend the existing record instead of replacing it.
+The card renders no alerts: alert presentation is the surrounding surface's
+responsibility.
+
+Identity verification is what determines whether the signatory can sign at
+all, so the card reports it: verified, failed, awaiting completion, or
+requiring a wet signature on Form 8655.
+
+<br />
+
+### SignatoryCardProps
+
+<a id="signatorycardprops"></a>
+
+Props for [SignatoryCard](#signatorycard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [SignatoryCard](#signatorycard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/signatory/editRequested` | Fired when "Edit" or "Assign signatory" is clicked | `{ companyId: string, signatoryId?: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyUuid/signatories`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-signatories) |
+
+***
+
+<a id="signatoryeditform"></a>
+
+## SignatoryEditForm
+
+The company signatory form for a management surface.
+
+### Remarks
+
+Renders the assign-signatory screens, where a user either enters the signatory's details or
+invites someone else to become the signatory. The screens are submit-only, so the surface
+hosting them supplies the way back. `CompanyManagement.DashboardFlow` does this with its
+"Back to company settings" header.
+
+Pair it with [SignatoryCard](#signatorycard), which raises `company/management/signatory/editRequested`
+with the current `signatoryId` to ask for it.
+
+The management event is raised here rather than inside `CreateSignatory` and `InviteSignatory`
+so that a save on this surface is not mistaken for someone else's. `DocumentSigner`'s own
+assign-signatory step also raises `company/signatory/assignSignatory/done`, but it does not go
+through this component, so it raises no management event.
+
+<br />
+
+### Example
+
+```tsx
+import { CompanyManagement } from '@gusto/embedded-react-sdk'
+
+function MyComponent() {
+  return (
+    <CompanyManagement.SignatoryEditForm
+      companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
+      signatoryId="b6a1d5c0-3d6b-4e0e-9a43-0c1c8f1d2c11"
+      onEvent={() => {}}
+    />
+  )
+}
+```
+
+<br />
+
+### SignatoryEditFormProps
+
+<a id="signatoryeditformprops"></a>
+
+Props for [SignatoryEditForm](#signatoryeditform).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyAssignSignatory`](../../Translations/index.md#companyassignsignatory)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| `signatoryId?` | `string` | The signatory being amended. Leave unset to assign someone new. Without it, saving the create form deletes the existing signatory before creating a replacement. |
+
+_Inherits `className`, `FallbackComponent`, `LoaderComponent` from Omit._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/signatory/assignSignatory/modeUpdated` | The user switched between entering details and inviting | The selected mode string (`'createSignatory'` or `'inviteSignatory'`) |
+| `company/signatory/created` | A signatory was created | Response from the create signatory API request |
+| `company/signatory/updated` | The existing signatory was updated | Response from the update signatory API request |
+| `company/signatory/invited` | A signatory invitation was sent | Response from the invite signatory API request |
+| `company/signatory/assignSignatory/done` | The assignment finished, raised by the form itself | — |
+| `company/management/signatory/updated` | The assignment finished, raised alongside the event above | — |
+
+***
+
+<a id="statetaxescard"></a>
+
+## StateTaxesCard
+
+Standalone "State taxes" card listing the states a company has tax requirements in.
+
+### Remarks
+
+Owns its own data fetch and emits
+`company/management/stateTaxes/editRequested` when the Manage button is
+clicked. Each state row also has an actions menu that asks for that one state's
+requirements form or tax rate history directly, with
+`company/management/stateTaxes/stateEditRequested` or
+`company/management/stateTaxes/ratesRequested`. The card itself is read-only —
+completing a state's requirements and managing its tax rates happens in the
+screen the parent routes to, which `DashboardFlow` renders as
+[StateTaxesFlow](state-taxes-flow.md), [StateTaxesEditForm](#statetaxeseditform) or [TaxRateManagement](../onboarding/blocks.md#taxratemanagement) —
+and renders no alerts: alert presentation is the surrounding surface's
+responsibility.
+
+A state's requirements are reported as a setup status rather than field by
+field: which fields a state asks for varies by state, and a company is not
+finished until every one of them is answered.
+
+<br />
+
+### StateTaxesCardProps
+
+<a id="statetaxescardprops"></a>
+
+Props for [StateTaxesCard](#statetaxescard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [StateTaxesCard](#statetaxescard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/stateTaxes/editRequested` | Fired when "Manage" is clicked | `{ companyId: string }` |
+| `company/management/stateTaxes/stateEditRequested` | Fired when a state's setup action (start, continue or edit) is chosen from its menu | `{ companyId: string, state: string }` |
+| `company/management/stateTaxes/ratesRequested` | Fired when "Manage tax rates" is chosen from a state's menu | `{ companyId: string, state: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyUuid/tax_requirements`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-tax_requirements) |
+
+***
+
+<a id="statetaxeseditform"></a>
+
+## StateTaxesEditForm
+
+One state's tax requirements form for a management surface.
+
+### Remarks
+
+Renders the state tax requirements form with a Save button and no Cancel, since a management
+edit opened from a card has no list to return to. The form is submit-only, so the surface
+hosting it supplies the way back. `CompanyManagement.DashboardFlow` does this with its "Back to
+company settings" header.
+
+Pair it with [StateTaxesCard](#statetaxescard), whose state menu raises
+`company/management/stateTaxes/stateEditRequested` to ask for it.
+
+<br />
+
+### Example
+
+```tsx
+import { CompanyManagement } from '@gusto/embedded-react-sdk'
+
+function MyComponent() {
+  return (
+    <CompanyManagement.StateTaxesEditForm
+      companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
+      state="CA"
+      onEvent={() => {}}
+    />
+  )
+}
+```
+
+<br />
+
+### StateTaxesEditFormProps
+
+<a id="statetaxeseditformprops"></a>
+
+Props for [StateTaxesEditForm](#statetaxeseditform).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `state` | `string` | Two-letter code of the state whose tax requirements are edited. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyStateTaxes`](../../Translations/index.md#companystatetaxes)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+
+_Inherits `className`, `FallbackComponent`, `LoaderComponent` from Omit._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/stateTaxes/updated` | The requirements were saved, raised by the form itself. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, requirementSets: { state: string, key: string, effectiveFrom?: string | null, requirements: { key: string, value: string }[] }[] }` |
+| `company/management/stateTaxes/updated` | The requirements were saved, raised alongside `company/stateTaxes/updated` | The same payload |
+
+***
+
 <a id="taxpaymentdetail"></a>
 
 ## TaxPaymentDetail
@@ -331,6 +1259,58 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 
 ***
 
+<a id="taxpaymentscard"></a>
+
+## TaxPaymentsCard
+
+Standalone "Tax payments" card reporting what a company still owes its tax
+agencies.
+
+### Remarks
+
+Owns its own data fetch and emits
+`company/management/taxPayments/editRequested` when the Manage button is
+clicked. The card is read-only and renders no alerts: alert presentation is
+the surrounding surface's responsibility.
+
+Reports the count of overdue payments and the next one coming due rather than
+listing the ledger — the full searchable history lives in the screen the
+parent routes to. The API returns no status field, so overdue is derived from
+each payment's amounts and dates; see `useCompanyTaxPaymentsSummary` for the
+windows that derivation reads.
+
+<br />
+
+### TaxPaymentsCardProps
+
+<a id="taxpaymentscardprops"></a>
+
+Props for [TaxPaymentsCard](#taxpaymentscard).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | The associated company identifier. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the card emits an event. See the events table on [TaxPaymentsCard](#taxpaymentscard) for the available event types and payloads. |
+| `LoaderComponent?` | [`LoaderComponentType`](../../blocks.md#loadercomponenttype) | Custom loading indicator rendered while this component's async data is fetching. Overrides the indicator configured on `GustoProvider` for this instance only. |
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/management/taxPayments/editRequested` | Fired when "Manage" is clicked | `{ companyId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyUuid/tax_payments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-tax-payments) |
+
+***
+
 <a id="taxpaymentslist"></a>
 
 ## TaxPaymentsList
@@ -378,6 +1358,16 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 ***
 
 ## Utility types
+
+<a id="dashboardtab"></a>
+
+### DashboardTab
+
+> **DashboardTab** = `"companyDetails"` \| `"pay"` \| `"taxes"` \| `"documents"`
+
+Identifiers for the tabs rendered by [Dashboard](#dashboard).
+
+***
 
 <a id="documentlist"></a>
 

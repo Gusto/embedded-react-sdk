@@ -8,7 +8,7 @@ import type { GlobalResourceDictionary } from '@/types/Helpers'
 /**
  * Props for {@link BankAccountFlow}.
  *
- * @alpha
+ * @public
  */
 export interface BankAccountFlowProps extends Pick<
   BaseComponentInterface<'Company.BankAccount'>,

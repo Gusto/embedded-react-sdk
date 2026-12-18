@@ -10,8 +10,6 @@ import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
-const unstableFeatures = { companySettingsDashboard: true }
-
 describe('CompanyManagement.LocationAddForm', () => {
   const onEvent = vi.fn()
 
@@ -20,20 +18,8 @@ describe('CompanyManagement.LocationAddForm', () => {
     onEvent.mockClear()
   })
 
-  it('renders the SDK error card instead of the form without the companySettingsDashboard flag', async () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<LocationAddForm companyId="company-123" onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it('offers Save without Cancel', async () => {
-    renderWithProviders(<LocationAddForm companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<LocationAddForm companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByRole('button', { name: 'Save' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
@@ -58,9 +44,7 @@ describe('CompanyManagement.LocationAddForm', () => {
       )
     })
     server.use(http.post(`${API_BASE_URL}/v1/companies/:company_id/locations`, createResolver))
-    renderWithProviders(<LocationAddForm companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<LocationAddForm companyId="company-123" onEvent={onEvent} />)
 
     await user.type(await screen.findByLabelText('Street 1'), '1 Test Way')
     await user.type(screen.getByLabelText('City'), 'Testville')

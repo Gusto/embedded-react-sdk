@@ -16,7 +16,6 @@ import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 const COMPANY_ID = 'company-123'
-const unstableFeatures = { companySettingsDashboard: true }
 
 /**
  * The list's add button, which reads "+ Add another address" — onboarding-flavoured copy
@@ -40,21 +39,8 @@ describe('CompanyManagement.LocationsFlow', () => {
     )
   })
 
-  it('renders the SDK error card instead of the flow without the companySettingsDashboard flag', async () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: ADD_ADDRESS_CTA })).toBeNull()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it('opens on the address list without an onboarding Continue', async () => {
-    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     expect(await screen.findByRole('button', { name: ADD_ADDRESS_CTA })).toBeInTheDocument()
     // The list is a resting screen, so the onboarding Continue that advances the setup flow
@@ -64,9 +50,7 @@ describe('CompanyManagement.LocationsFlow', () => {
 
   it('returns an address form to the list on cancel', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: ADD_ADDRESS_CTA }))
     await screen.findByLabelText('Street 1')
@@ -85,9 +69,7 @@ describe('CompanyManagement.LocationsFlow', () => {
         HttpResponse.json({ ...basicLocation, uuid: 'new-location-uuid' }, { status: 201 }),
       ),
     )
-    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: ADD_ADDRESS_CTA }))
     await user.type(await screen.findByLabelText('Street 1'), '123 Main Street')
@@ -110,9 +92,7 @@ describe('CompanyManagement.LocationsFlow', () => {
 
   it('keeps the list open on save and raises the onboarding and management events', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<LocationsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await user.click(await screen.findByTestId('edit-location'))
     await screen.findByLabelText('Street 1')

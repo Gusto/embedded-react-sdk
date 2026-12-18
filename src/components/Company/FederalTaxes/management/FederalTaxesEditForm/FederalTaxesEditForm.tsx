@@ -6,14 +6,13 @@ import { useFederalTaxes } from '../../onboarding/useFederalTaxes'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { ActionsLayout } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { componentEvents } from '@/shared/constants'
 import type { BaseComponentInterface } from '@/components/Base'
 
 /**
  * Props for {@link FederalTaxesEditForm}.
  *
- * @alpha
+ * @public
  */
 export interface FederalTaxesEditFormProps extends Omit<
   BaseComponentInterface<'Company.FederalTaxes'>,
@@ -49,9 +48,6 @@ function FederalTaxesManagementActions() {
  * Pair it with {@link FederalTaxesCard}, which raises
  * `company/management/federalTaxes/editRequested` to ask for it.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -61,7 +57,7 @@ function FederalTaxesManagementActions() {
  *
  * @param props - See {@link FederalTaxesEditFormProps}.
  * @returns The rendered federal taxes edit form.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx
@@ -78,8 +74,6 @@ function FederalTaxesManagementActions() {
  * ```
  */
 export function FederalTaxesEditForm({ onEvent, ...props }: FederalTaxesEditFormProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <FederalTaxes
       {...props}

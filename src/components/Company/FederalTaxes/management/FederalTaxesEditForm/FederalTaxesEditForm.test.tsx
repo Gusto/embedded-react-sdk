@@ -24,8 +24,6 @@ const fixtureFederalTaxes = {
   legal_name: 'foobarbaz',
 }
 
-const unstableFeatures = { companySettingsDashboard: true }
-
 describe('CompanyManagement.FederalTaxesEditForm', () => {
   const onEvent = vi.fn()
 
@@ -39,24 +37,9 @@ describe('CompanyManagement.FederalTaxesEditForm', () => {
     )
   })
 
-  it('renders the SDK error card instead of the form without the companySettingsDashboard flag', async () => {
-    // The flag check throws above BaseBoundaries; GustoProvider's top-level ErrorBoundary
-    // catches it and renders InternalError in place of the form.
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<FederalTaxesEditForm companyId={COMPANY_ID} onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it('saves with Save instead of Continue and raises both the onboarding and management events', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<FederalTaxesEditForm companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<FederalTaxesEditForm companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await screen.findByText('Federal Tax Information')
     await user.click(screen.getByRole('button', { name: 'Save' }))

@@ -10,8 +10,6 @@ import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
-const unstableFeatures = { companySettingsDashboard: true }
-
 describe('CompanyManagement.StateTaxesFlow', () => {
   const onEvent = vi.fn()
 
@@ -20,20 +18,8 @@ describe('CompanyManagement.StateTaxesFlow', () => {
     onEvent.mockClear()
   })
 
-  it('renders the SDK error card instead of the flow without the companySettingsDashboard flag', async () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it('opens on a steady-state list without the Continue button', async () => {
-    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByRole('heading', { name: 'State taxes' })).toBeInTheDocument()
     expect(
@@ -56,7 +42,6 @@ describe('CompanyManagement.StateTaxesFlow', () => {
             en: { 'Company.Management.StateTaxes': { manage: { title: 'Tax setup by state' } } },
           }}
         />,
-        { unstableFeatures },
       )
 
       expect(await screen.findByRole('heading', { name: 'Tax setup by state' })).toBeInTheDocument()
@@ -70,9 +55,7 @@ describe('CompanyManagement.StateTaxesFlow', () => {
         HttpResponse.json({}),
       ),
     )
-    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /Actions for California/i }))
     await user.click(await screen.findByTestId('edit-state-tax'))
@@ -100,9 +83,7 @@ describe('CompanyManagement.StateTaxesFlow', () => {
         HttpResponse.json({}),
       ),
     )
-    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /Actions for California/i }))
     await user.click(await screen.findByTestId('manage-tax-rates'))
@@ -131,9 +112,7 @@ describe('CompanyManagement.StateTaxesFlow', () => {
 
   it("returns a state's requirements form to the list on cancel", async () => {
     const user = userEvent.setup()
-    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /Actions for California/i }))
     await user.click(await screen.findByTestId('edit-state-tax'))
@@ -148,9 +127,7 @@ describe('CompanyManagement.StateTaxesFlow', () => {
 
   it("returns a state's tax rate history to the list on cancel", async () => {
     const user = userEvent.setup()
-    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<StateTaxesFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /Actions for California/i }))
     await user.click(await screen.findByTestId('manage-tax-rates'))

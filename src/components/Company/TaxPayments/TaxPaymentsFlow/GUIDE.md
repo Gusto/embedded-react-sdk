@@ -17,7 +17,7 @@ The flow has no terminal step. Unmount it when you no longer need it.
 
 ## Current limitations <!-- slot: appendix -->
 
-While this flow is in alpha, note the following:
+Note the following:
 
 - **Requires the `tax_payments:read` OAuth scope.** Without it every request returns an authorization
   error.

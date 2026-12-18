@@ -8,7 +8,7 @@ import type { GlobalResourceDictionary } from '@/types/Helpers'
 /**
  * Props for {@link LocationsFlow}.
  *
- * @alpha
+ * @public
  */
 export interface LocationsFlowProps extends Pick<
   BaseComponentInterface<'Company.Locations'>,

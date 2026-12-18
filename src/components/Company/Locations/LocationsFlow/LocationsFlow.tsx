@@ -5,7 +5,6 @@ import type { LocationsContextInterface } from '../shared/locationsComponents'
 import { LocationsFlowListContextual, type LocationsFlowProps } from './LocationsFlowComponents'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { Flow } from '@/components/Flow/Flow'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
@@ -13,9 +12,8 @@ import { componentEvents } from '@/shared/constants'
  * Hub for adding and editing a company's work addresses.
  *
  * @remarks
- * Requires the `companySettingsDashboard` flag in {@link UnstableFeatures}. Starts on the
- * address list. Adding an address or choosing one to edit opens the address form, and saving or
- * cancelling returns to the list.
+ * Starts on the address list. Adding an address or choosing one to edit opens the address form, and
+ * saving or cancelling returns to the list.
  *
  * A save keeps the list open: a company usually adds several addresses in one visit. The list has
  * no Continue button, so the surface hosting the flow supplies the way out.
@@ -42,7 +40,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * @param props - See {@link LocationsFlowProps}.
  * @returns The addresses hub.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
@@ -50,10 +48,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * function MyApp() {
  *   return (
- *     <GustoProvider
- *       config={{ baseUrl: '/api/gusto/' }}
- *       unstableFeatures={{ companySettingsDashboard: true }}
- *     >
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }}>
  *       <CompanyManagement.LocationsFlow
  *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
  *         onEvent={() => {}}
@@ -64,7 +59,6 @@ import { componentEvents } from '@/shared/constants'
  * ```
  */
 export const LocationsFlow = ({ companyId, onEvent, dictionary }: LocationsFlowProps) => {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
   useFlowDictionary(dictionary)
 
   // Remount and reset all state if companyId ever changes.

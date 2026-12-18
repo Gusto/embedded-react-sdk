@@ -805,39 +805,39 @@ export interface BadgeProps extends Pick<HTMLAttributes<HTMLSpanElement>, 'class
 // @public
 function BankAccount(props: BankAccountProps): JSX;
 
-// @alpha
+// @public
 function BankAccountCard(props: BankAccountCardProps): JSX;
 
-// @alpha
+// @public
 interface BankAccountCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 function BankAccountDetail(props: BankAccountDetailProps): JSX;
 
-// @alpha
+// @public
 interface BankAccountDetailProps extends BaseComponentInterface<'Company.BankAccount'> {
     companyId: string;
     showContinueButton?: boolean;
     showVerifiedMessage?: boolean;
 }
 
-// @alpha
+// @public
 const BankAccountFlow: (input: BankAccountFlowProps) => JSX;
 
-// @alpha
+// @public
 interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
 }
 
-// @alpha
+// @public
 function BankAccountForm(props: BankAccountFormProps): JSX;
 
-// @alpha
+// @public
 interface BankAccountFormProps extends BaseComponentInterface<'Company.BankAccount'> {
     companyId: string;
     isEditing?: boolean;
@@ -848,10 +848,10 @@ interface BankAccountProps extends BaseComponentInterface<'Company.BankAccount'>
     companyId: string;
 }
 
-// @alpha
+// @public
 function BankAccountVerifyForm(props: BankAccountVerifyFormProps): JSX;
 
-// @alpha
+// @public
 interface BankAccountVerifyFormProps extends BaseComponentInterface<'Company.BankAccount'> {
     bankAccountId: string;
     companyId: string;
@@ -1165,20 +1165,20 @@ export interface CommonComponentInterface<TResourceKey extends keyof Resources =
     dictionary?: ResourceDictionary<TResourceKey>;
 }
 
-// @alpha
+// @public
 function CompanyFormsCard(props: CompanyFormsCardProps): JSX;
 
-// @alpha
+// @public
 interface CompanyFormsCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 const CompanyFormsFlow: (input: CompanyFormsFlowProps) => JSX;
 
-// @alpha
+// @public
 interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
@@ -2674,7 +2674,7 @@ export type CustomTwicePerMonthFieldProps = HookFieldProps<RadioGroupHookFieldPr
 // @public
 function Dashboard(input: DashboardProps): JSX;
 
-// @alpha
+// @public
 function Dashboard_2(input: DashboardProps_2): JSX;
 
 // @public
@@ -2683,7 +2683,7 @@ function Dashboard_3(input: DashboardProps_3): JSX;
 // @public
 const DashboardFlow: (input: DashboardFlowProps) => JSX;
 
-// @alpha
+// @public
 const DashboardFlow_2: (input: DashboardFlowProps_2) => JSX;
 
 // @public
@@ -2695,7 +2695,7 @@ interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictio
     employeeId: string;
 }
 
-// @alpha
+// @public
 interface DashboardFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
@@ -2715,7 +2715,7 @@ interface DashboardProps extends BaseComponentInterface<'Employee.Dashboard'> {
     selectedTab?: DashboardTab;
 }
 
-// @alpha
+// @public
 interface DashboardProps_2 extends BaseComponentInterface<'Company.Dashboard'> {
     companyId: string;
     selectedTab?: DashboardTab_2;
@@ -2730,7 +2730,7 @@ interface DashboardProps_3 extends BaseComponentInterface<'Contractor.Dashboard'
 // @public (undocumented)
 type DashboardTab = 'basicDetails' | 'jobAndPay' | 'taxes' | 'documents';
 
-// @alpha
+// @public
 type DashboardTab_2 = 'companyDetails' | 'pay' | 'taxes' | 'documents';
 
 // @public (undocumented)
@@ -3352,7 +3352,7 @@ function FederalTaxes_2(props: FederalTaxesProps_2): JSX;
 // @public
 function FederalTaxesCard(props: FederalTaxesCardProps): JSX;
 
-// @alpha
+// @public
 function FederalTaxesCard_2(props: FederalTaxesCardProps_2): JSX;
 
 // @public
@@ -3362,7 +3362,7 @@ interface FederalTaxesCardProps {
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 interface FederalTaxesCardProps_2 {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
@@ -3379,7 +3379,7 @@ type FederalTaxesDefaultValues = RequireAtLeastOne<{
 // @public
 function FederalTaxesEditForm(input: FederalTaxesEditFormProps): JSX;
 
-// @alpha
+// @public
 function FederalTaxesEditForm_2(input: FederalTaxesEditFormProps_2): JSX;
 
 // @public
@@ -3388,7 +3388,7 @@ interface FederalTaxesEditFormProps extends BaseComponentInterface<'Employee.Man
     employeeId: string;
 }
 
-// @alpha
+// @public
 interface FederalTaxesEditFormProps_2 extends Omit<BaseComponentInterface<'Company.FederalTaxes'>, 'children' | 'defaultValues'> {
     companyId: string;
 }
@@ -3839,20 +3839,20 @@ interface I9SignatureFormProps extends BaseComponentInterface<'Employee.I9Signat
 // @public
 function Industry_2(input: IndustryProps): JSX;
 
-// @alpha
+// @public
 function IndustryCard(props: IndustryCardProps): JSX;
 
-// @alpha
+// @public
 interface IndustryCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 function IndustryEditForm(input: IndustryEditFormProps): JSX;
 
-// @alpha
+// @public
 interface IndustryEditFormProps extends Omit<BaseComponentInterface<'Company.Industry'>, 'children' | 'defaultValues'> {
     companyId: string;
 }
@@ -4101,10 +4101,10 @@ export interface LoadingSpinnerProps extends Pick<HTMLAttributes<HTMLDivElement>
     style?: 'inline' | 'block';
 }
 
-// @alpha
+// @public
 function LocationAddForm(input: LocationAddFormProps): JSX;
 
-// @alpha
+// @public
 interface LocationAddFormProps extends Omit<BaseComponentInterface<'Company.Locations'>, 'children' | 'defaultValues'> {
     companyId: string;
 }
@@ -4124,20 +4124,20 @@ interface LocationFormProps extends BaseComponentInterface<'Company.Locations'> 
 // @public
 function Locations(input: LocationsProps): JSX;
 
-// @alpha
+// @public
 function LocationsCard(props: LocationsCardProps): JSX;
 
-// @alpha
+// @public
 interface LocationsCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 const LocationsFlow: (input: LocationsFlowProps) => JSX;
 
-// @alpha
+// @public
 interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
@@ -5036,10 +5036,10 @@ interface PayScheduleProps extends BaseComponentInterface<'Company.PaySchedule'>
 // @public
 export type PayScheduleRequiredValidation = typeof PayScheduleErrorCodes.REQUIRED;
 
-// @alpha
+// @public
 function PaySchedulesCard(props: PaySchedulesCardProps): JSX;
 
-// @alpha
+// @public
 interface PaySchedulesCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
@@ -5856,20 +5856,20 @@ export interface SharedQuestionMetadata {
     questionId: string;
 }
 
-// @alpha
+// @public
 function SignatoryCard(props: SignatoryCardProps): JSX;
 
-// @alpha
+// @public
 interface SignatoryCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 function SignatoryEditForm(input: SignatoryEditFormProps): JSX;
 
-// @alpha
+// @public
 interface SignatoryEditFormProps extends Omit<BaseComponentInterface<'Company.AssignSignatory'>, 'children' | 'defaultValues'> {
     companyId: string;
     signatoryId?: string;
@@ -6095,7 +6095,7 @@ function StateTaxes_2(input: StateTaxesProps_2): JSX;
 // @public
 function StateTaxesCard(input: StateTaxesCardProps): JSX;
 
-// @alpha
+// @public
 function StateTaxesCard_2(props: StateTaxesCardProps_2): JSX;
 
 // @public
@@ -6105,7 +6105,7 @@ interface StateTaxesCardProps {
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 interface StateTaxesCardProps_2 {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
@@ -6115,7 +6115,7 @@ interface StateTaxesCardProps_2 {
 // @public
 function StateTaxesEditForm(input: StateTaxesEditFormProps): JSX;
 
-// @alpha
+// @public
 function StateTaxesEditForm_2(input: StateTaxesEditFormProps_2): JSX;
 
 // @public
@@ -6123,16 +6123,16 @@ interface StateTaxesEditFormProps extends BaseComponentInterface<'Employee.Manag
     employeeId: string;
 }
 
-// @alpha
+// @public
 interface StateTaxesEditFormProps_2 extends Omit<BaseComponentInterface<'Company.StateTaxes'>, 'children' | 'defaultValues'> {
     companyId: string;
     state: string;
 }
 
-// @alpha
+// @public
 const StateTaxesFlow: (input: StateTaxesFlowProps) => JSX;
 
-// @alpha
+// @public
 interface StateTaxesFlowProps extends Pick<BaseComponentInterface<'Company.StateTaxes'>, 'onEvent'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
@@ -6303,10 +6303,10 @@ interface TaxPaymentDetailProps extends BaseComponentInterface<'Company.Manageme
     taxPaymentId: string;
 }
 
-// @alpha
+// @public
 function TaxPaymentsCard(props: TaxPaymentsCardProps): JSX;
 
-// @alpha
+// @public
 interface TaxPaymentsCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
@@ -6570,7 +6570,6 @@ export interface UnorderedListProps extends BaseListProps {
 
 // @alpha
 export interface UnstableFeatures {
-    companySettingsDashboard?: boolean;
 }
 
 // @public
