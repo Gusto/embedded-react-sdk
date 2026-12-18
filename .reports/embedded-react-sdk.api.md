@@ -2326,7 +2326,7 @@ export type ContractorPayHourlyRateFieldProps = HookFieldProps<NumberInputHookFi
 // @public
 export type ContractorPayMaxHourlyRateValidation = typeof ContractorPayErrorCodes.MAX_HOURLY_RATE;
 
-// @alpha
+// @public
 export type ContractorPaymentHistoryEntry = NonNullable<GetV1ContractorsContractorUuidPaymentsResponse['contractorPaymentListings']>[number];
 
 // @public
@@ -4415,6 +4415,7 @@ function OnboardingExecutionFlow(input: OnboardingExecutionFlowProps): JSX;
 interface OnboardingExecutionFlowProps {
     companyId: string;
     defaultValues?: OnboardingDefaultValues;
+    dictionary?: Partial<GlobalResourceDictionary>;
     initialEmployeeId?: string;
     initialOnboardingStatus?: (typeof EmployeeOnboardingStatus)[keyof typeof EmployeeOnboardingStatus];
     initialState?: OnboardingExecutionInitialState;
@@ -4448,17 +4449,19 @@ type OnboardingFlowDefaultValues_2 = RequireAtLeastOne<{
 }>;
 
 // @public
-interface OnboardingFlowProps extends BaseComponentInterface<never> {
+interface OnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingDefaultValues>;
+    dictionary?: Partial<GlobalResourceDictionary>;
     showContinueButton?: boolean;
     withEmployeeI9?: boolean;
 }
 
 // @public
-interface OnboardingFlowProps_2 extends BaseComponentInterface<never> {
+interface OnboardingFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingFlowDefaultValues>;
+    dictionary?: Partial<GlobalResourceDictionary>;
     signatoryId?: string;
 }
 
@@ -4659,10 +4662,10 @@ export type PaymentMethodType = (typeof PAYMENT_METHOD_TYPES)[number];
 // @public
 export type PaymentPeriodFieldProps = HookFieldProps<SelectHookFieldProps<ChildSupportGarnishmentRequiredValidation, PaymentPeriod>>;
 
-// @alpha
+// @public
 function PaymentsCard(input: PaymentsCardProps): JSX;
 
-// @alpha
+// @public
 interface PaymentsCardProps {
     contractorId: string;
     LoaderComponent?: LoaderComponentType;
@@ -5831,8 +5834,9 @@ const SelfOnboardingFlow: (input: SelfOnboardingFlowProps) => JSX;
 const SelfOnboardingFlow_2: (input: SelfOnboardingFlowProps_2) => JSX;
 
 // @public
-interface SelfOnboardingFlowProps extends BaseComponentInterface<never> {
+interface SelfOnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
     withEmployeeI9?: boolean;
 }
@@ -6301,10 +6305,10 @@ export interface TabsProps {
     tabs: TabProps[];
 }
 
-// @alpha
+// @public
 function TaxPaymentDetail(props: TaxPaymentDetailProps): JSX;
 
-// @alpha
+// @public
 interface TaxPaymentDetailProps extends BaseComponentInterface<'Company.Management.TaxPaymentDetail'> {
     companyId: string;
     taxPaymentId: string;
@@ -6320,19 +6324,19 @@ interface TaxPaymentsCardProps {
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 const TaxPaymentsFlow: (input: TaxPaymentsFlowProps) => JSX;
 
-// @alpha
+// @public
 interface TaxPaymentsFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
 }
 
-// @alpha
+// @public
 function TaxPaymentsList(props: TaxPaymentsListProps): JSX;
 
-// @alpha
+// @public
 interface TaxPaymentsListProps extends BaseComponentInterface<'Company.Management.TaxPaymentsList'> {
     companyId: string;
 }
@@ -6579,8 +6583,6 @@ export interface UnorderedListProps extends BaseListProps {
 // @alpha
 export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
-    contractorPaymentHistory?: boolean;
-    taxPayments?: boolean;
 }
 
 // @public
@@ -6935,16 +6937,16 @@ export interface UseContractorPaymentMethodSummaryReady extends BaseHookReady<{
 // @public
 export type UseContractorPaymentMethodSummaryResult = HookLoadingResult | UseContractorPaymentMethodSummaryReady;
 
-// @alpha
+// @public
 export function useContractorPaymentsList(input: UseContractorPaymentsListParams): UseContractorPaymentsListResult;
 
-// @alpha
+// @public
 export interface UseContractorPaymentsListParams {
     contractorId: string;
     defaultItemsPerPage?: PaginationItemsPerPage;
 }
 
-// @alpha
+// @public
 export interface UseContractorPaymentsListReady extends BaseHookReady<{
     payments: ContractorPaymentHistoryEntry[];
 }, {
@@ -6955,7 +6957,7 @@ export interface UseContractorPaymentsListReady extends BaseHookReady<{
     };
 }
 
-// @alpha
+// @public
 export type UseContractorPaymentsListResult = HookLoadingResult | UseContractorPaymentsListReady;
 
 // @public

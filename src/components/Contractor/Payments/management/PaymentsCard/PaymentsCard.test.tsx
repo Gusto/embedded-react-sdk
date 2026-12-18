@@ -13,9 +13,7 @@ describe('PaymentsCard', () => {
   const onEvent = vi.fn()
 
   const renderCard = () =>
-    renderWithProviders(<PaymentsCard contractorId="contractor-123" onEvent={onEvent} />, {
-      unstableFeatures: { contractorPaymentHistory: true },
-    })
+    renderWithProviders(<PaymentsCard contractorId="contractor-123" onEvent={onEvent} />)
 
   beforeEach(() => {
     setupApiTestMocks()

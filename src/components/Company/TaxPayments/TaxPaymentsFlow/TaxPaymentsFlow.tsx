@@ -7,14 +7,13 @@ import {
   type TaxPaymentsFlowProps,
 } from './TaxPaymentsFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Hub for reviewing a company's tax payments and the payroll tax liabilities behind each one.
  *
  * @remarks
- * Requires the `taxPayments` flag in {@link UnstableFeatures}. Starts on the tax payments list,
+ * Starts on the tax payments list,
  * where the user can search, filter by jurisdiction or status, and jump to overdue payments.
  * Selecting a payment opens its detail view; the back button returns to the list.
  *
@@ -32,7 +31,7 @@ import { useFlowDictionary } from '@/i18n/useFlowDictionary'
  *
  * @param props - See {@link TaxPaymentsFlowProps}.
  * @returns The tax payments hub.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
@@ -40,7 +39,7 @@ import { useFlowDictionary } from '@/i18n/useFlowDictionary'
  *
  * function MyApp() {
  *   return (
- *     <GustoProvider config={{ baseUrl: '/api/gusto/' }} unstableFeatures={{ taxPayments: true }}>
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }}>
  *       <CompanyManagement.TaxPaymentsFlow
  *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
  *         onEvent={() => {}}
@@ -51,7 +50,6 @@ import { useFlowDictionary } from '@/i18n/useFlowDictionary'
  * ```
  */
 export const TaxPaymentsFlow = ({ companyId, onEvent, dictionary }: TaxPaymentsFlowProps) => {
-  useUnstableFeature('taxPayments', { throwIfDisabled: true })
   useFlowDictionary(dictionary)
 
   // Remount and reset all state if companyId ever changes.

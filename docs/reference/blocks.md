@@ -21,6 +21,8 @@ Individual form and UI components with SDK logic built in — use these for cust
 | [CompanyManagement.PayScheduleCreateForm](company/management/blocks#payschedulecreateform) | Form for creating a pay schedule. |
 | [CompanyManagement.PayScheduleEditForm](company/management/blocks#payscheduleeditform) | Form for editing an existing pay schedule. |
 | [CompanyManagement.PayScheduleOverview](company/management/blocks#payscheduleoverview) | A company's pay schedules, how employees are assigned to them, and the actions to change either. |
+| [CompanyManagement.TaxPaymentDetail](company/management/blocks#taxpaymentdetail) | Displays a single tax payment: its agency, status, jurisdiction, period, due date, amounts, and the payroll tax liabilities that make it up. |
+| [CompanyManagement.TaxPaymentsList](company/management/blocks#taxpaymentslist) | Lists a company's tax payments with search, jurisdiction and status filters, and an alert for overdue payments. |
 | [CompanyOnboarding.AssignSignatory](company/onboarding/blocks#assignsignatory) | Lets a user either create a new signatory with full details or invite someone else to become the signatory. |
 | [CompanyOnboarding.BankAccount](company/onboarding/blocks#bankaccount) | Manages a company's bank account — adding, viewing, and verifying it. |
 | [CompanyOnboarding.CreateSignatory](company/onboarding/blocks#createsignatory) | Standalone form for creating or editing a company signatory, including name, contact details, SSN, date of birth, and home address. |
@@ -56,6 +58,7 @@ Individual form and UI components with SDK logic built in — use these for cust
 | [ContractorManagement.PaymentMethod](contractor/management/blocks#paymentmethod) | Management surface for viewing and editing a contractor's payment method after onboarding. |
 | [ContractorManagement.PaymentMethodCard](contractor/management/blocks#paymentmethodcard) | Standalone "Payment" card showing a contractor's payment method. |
 | [ContractorManagement.PaymentMethodEditForm](contractor/management/blocks#paymentmethodeditform) | Standalone bank-account form for a contractor's payment method. |
+| [ContractorManagement.PaymentsCard](contractor/management/blocks#paymentscard) | Standalone read-only "Recent payments" card for a single contractor. |
 | [ContractorManagement.PaymentsList](contractor/management/blocks#paymentslist) | Displays a list of contractor payment groups for a company. |
 | [ContractorManagement.PaymentStatement](contractor/management/blocks#paymentstatement) | Displays a single contractor's payment statement within a payment group, including wage breakdown, bonuses, reimbursements, and a receipt card for funded direct-deposit payments. |
 | [ContractorManagement.PaymentSummary](contractor/management/blocks#paymentsummary) | Displays a summary of a created contractor payment group, including payment totals, debit information, contractor details, and wire transfer instructions when required. |
@@ -194,8 +197,6 @@ shape mixed into every public SDK feature component.
 - [`ViewHolidayPolicyDetailsProps`](time-off/blocks.md#viewholidaypolicydetailsprops)
 - [`ViewHolidayScheduleProps`](time-off/blocks.md#viewholidayscheduleprops)
 - [`TimeOffPolicyDetailProps`](time-off/blocks.md#timeoffpolicydetailprops)
-- [`OnboardingFlowProps`](employee/onboarding/onboarding-flow.md#onboardingflowprops)
-- [`SelfOnboardingFlowProps`](employee/onboarding/self-onboarding-flow.md#selfonboardingflowprops)
 - [`EmployeeListProps`](employee/onboarding/blocks.md#employeelistprops)
 - [`OnboardingSummaryProps`](employee/onboarding/blocks.md#onboardingsummaryprops)
 - [`LandingProps`](employee/onboarding/blocks.md#landingprops)
@@ -223,7 +224,6 @@ shape mixed into every public SDK feature component.
 - [`DeductionsEditFormProps`](employee/management/blocks.md#deductionseditformprops)
 - [`TerminateEmployeeProps`](employee/management/blocks.md#terminateemployeeprops)
 - [`TerminationSummaryProps`](employee/management/blocks.md#terminationsummaryprops)
-- [`OnboardingFlowProps`](company/onboarding/onboarding-flow.md#onboardingflowprops)
 - [`OnboardingOverviewProps`](company/onboarding/blocks.md#onboardingoverviewprops)
 - [`DocumentSignerProps`](company/onboarding/blocks.md#documentsignerprops)
 - [`DocumentListProps`](company/onboarding/blocks.md#documentlistprops)
@@ -244,6 +244,8 @@ shape mixed into every public SDK feature component.
 - [`InviteSignatoryProps`](company/onboarding/blocks.md#invitesignatoryprops)
 - [`PayScheduleAssignmentTypeSelectProps`](company/management/blocks.md#payscheduleassignmenttypeselectprops)
 - [`PayScheduleAssignmentFormProps`](company/management/blocks.md#payscheduleassignmentformprops)
+- [`TaxPaymentsListProps`](company/management/blocks.md#taxpaymentslistprops)
+- [`TaxPaymentDetailProps`](company/management/blocks.md#taxpaymentdetailprops)
 - [`LandingProps`](contractor/onboarding/blocks.md#landingprops)
 - [`OnboardingSummaryProps`](contractor/onboarding/blocks.md#onboardingsummaryprops)
 - [`ContractorListProps`](contractor/onboarding/blocks.md#contractorlistprops)
