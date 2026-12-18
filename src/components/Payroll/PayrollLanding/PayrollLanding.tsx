@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { createMachine } from 'robot3'
 import type { ConfirmWireDetailsComponentType } from '../ConfirmWireDetails/ConfirmWireDetails'
 import { payrollLandingMachine, payrollLandingBreadcrumbNodes } from './payrollLandingStateMachine'
@@ -86,44 +86,43 @@ export function PayrollLanding(props: PayrollLandingProps) {
   )
 }
 
-function PayrollLandingFlow({
+function PayrollLandingFlow({ dictionary, ...props }: PayrollLandingFlowProps) {
+  useComponentDictionary('Payroll.PayrollLanding', dictionary)
+
+  // Remount and reset all state if companyId ever changes.
+  return <PayrollLandingMachine key={props.companyId} {...props} />
+}
+
+function PayrollLandingMachine({
   companyId,
   onEvent,
-  dictionary,
   withReimbursements = true,
   withOffcyclePayroll = true,
   ConfirmWireDetailsComponent,
   showPayrollCancelledAlert,
-}: PayrollLandingFlowProps) {
-  useComponentDictionary('Payroll.PayrollLanding', dictionary)
-
-  const machine = useMemo(
-    () =>
-      createMachine(
-        'tabs',
-        payrollLandingMachine,
-        (initialContext: PayrollLandingFlowContextInterface) => ({
-          ...initialContext,
-          component: PayrollLandingTabsContextual,
-          companyId,
-          selectedTab: 'run-payroll',
-          withReimbursements,
-          withOffcyclePayroll,
-          ConfirmWireDetailsComponent,
-          header: {
-            type: 'breadcrumbs' as const,
-            breadcrumbs: buildBreadcrumbs(payrollLandingBreadcrumbNodes),
-          },
-          showPayrollCancelledAlert,
-        }),
-      ),
-    [
-      companyId,
-      withReimbursements,
-      withOffcyclePayroll,
-      ConfirmWireDetailsComponent,
-      showPayrollCancelledAlert,
-    ],
+}: Omit<PayrollLandingFlowProps, 'dictionary'>) {
+  // Built once via a lazy useState initializer. Everything but `companyId` only seeds the initial
+  // context: a fresh `ConfirmWireDetailsComponent` reference on every render would otherwise
+  // rebuild the machine and drop the user back to the first tab.
+  const [machine] = useState(() =>
+    createMachine(
+      'tabs',
+      payrollLandingMachine,
+      (initialContext: PayrollLandingFlowContextInterface) => ({
+        ...initialContext,
+        component: PayrollLandingTabsContextual,
+        companyId,
+        selectedTab: 'run-payroll',
+        withReimbursements,
+        withOffcyclePayroll,
+        ConfirmWireDetailsComponent,
+        header: {
+          type: 'breadcrumbs' as const,
+          breadcrumbs: buildBreadcrumbs(payrollLandingBreadcrumbNodes),
+        },
+        showPayrollCancelledAlert,
+      }),
+    ),
   )
 
   return <Flow onEvent={onEvent} machine={machine} />
