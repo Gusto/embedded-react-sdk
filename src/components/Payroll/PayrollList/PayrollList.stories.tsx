@@ -571,3 +571,73 @@ export const ConnectedDeletePayroll = {
     await expect(canvas.findByText('Payroll cancelled')).resolves.toBeVisible()
   },
 }
+
+export const WithDescriptivePayrollActions = () => {
+  const [lastAction, setLastAction] = useState('None')
+  return (
+    <>
+      <PayrollListPresentation
+        payrolls={[
+          {
+            payrollUuid: 'run-weekly',
+            checkDate: '2025-09-12',
+            payPeriod: {
+              startDate: '2025-09-01',
+              endDate: '2025-09-07',
+              payScheduleUuid: 'weekly',
+            },
+          },
+          {
+            payrollUuid: 'run-managers',
+            checkDate: '2025-09-12',
+            payPeriod: {
+              startDate: '2025-09-01',
+              endDate: '2025-09-07',
+              payScheduleUuid: 'managers',
+            },
+          },
+          {
+            payrollUuid: 'submit-weekly',
+            checkDate: '2025-09-19',
+            calculatedAt: new Date('2025-09-15'),
+            payPeriod: {
+              startDate: '2025-09-08',
+              endDate: '2025-09-14',
+              payScheduleUuid: 'weekly',
+            },
+          },
+          {
+            payrollUuid: 'submit-offcycle',
+            checkDate: '2025-09-20',
+            calculatedAt: new Date('2025-09-15'),
+            offCycle: true,
+            offCycleReason: 'Bonus',
+          },
+        ]}
+        paySchedules={[
+          { uuid: 'weekly', version: '1', customName: 'Weekly Schedule' },
+          { uuid: 'managers', version: '1', customName: "Manager's Schedule" },
+        ]}
+        onRunPayroll={({ payrollUuid }) => {
+          setLastAction(`Run: ${payrollUuid}`)
+        }}
+        onSubmitPayroll={({ payrollUuid }) => {
+          setLastAction(`Review: ${payrollUuid}`)
+        }}
+        onSkipPayroll={skipPayrollAction}
+        onDeletePayroll={deletePayrollAction}
+        onRunOffCyclePayroll={runOffCyclePayrollAction}
+        showSkipSuccessAlert={false}
+        onDismissSkipSuccessAlert={dismissAlertAction}
+        showDeleteSuccessAlert={false}
+        onDismissDeleteSuccessAlert={dismissAlertAction}
+        blockers={[]}
+        skippingPayrollId={null}
+        deletingPayrollId={null}
+        wireInRequests={[]}
+        dateRangeFilter={mockDateRangeFilter}
+      />
+      <output aria-label="Last payroll action">{lastAction}</output>
+    </>
+  )
+}

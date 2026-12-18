@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import type { ApiPayrollBlocker } from '../PayrollBlocker/payrollHelpers'
 import { PayrollStatusBadges } from '../PayrollStatusBadges'
-import { getPayrollTypeLabel } from '../helpers'
+import { getPayPeriodOrCheckDateLabel, getPayrollTypeLabel } from '../helpers'
 import styles from './PayrollListPresentation.module.scss'
 import type { PaginationControlProps } from '@/components/Common/PaginationControl/PaginationControlTypes'
 import {
@@ -213,6 +213,18 @@ export const PayrollListPresentation = ({
       return null
     }
 
+    const paySchedule = paySchedules.find(schedule => schedule.uuid === payPeriod?.payScheduleUuid)
+    const payrollContext = [
+      getPayPeriodOrCheckDateLabel(payroll, dateFormatter),
+      getPayrollTypeLabel(payroll),
+      paySchedule?.name || paySchedule?.customName,
+    ]
+      .filter(Boolean)
+      .join(', ')
+    const actionLabelOptions = {
+      payPeriod: payrollContext,
+      interpolation: { escapeValue: false },
+    }
     const isProcessingSkipPayroll = skippingPayrollId === payrollUuid
     const isRegular = !payroll.offCycle
     const isDisabledByTransition = isRegular && hasUnprocessedTransitions
@@ -225,6 +237,7 @@ export const PayrollListPresentation = ({
           onSubmitPayroll({ payrollUuid, payPeriod })
         }}
         title={t('submitPayrollCta')}
+        aria-label={t('submitPayrollLabel', actionLabelOptions)}
         variant="secondary"
       >
         {t('submitPayrollCta')}
@@ -237,9 +250,7 @@ export const PayrollListPresentation = ({
           onRunPayroll({ payrollUuid, payPeriod })
         }}
         title={t('runPayrollTitle')}
-        aria-label={t('runPayrollLabel', {
-          payPeriod: formatPayPeriod(payPeriod?.startDate, payPeriod?.endDate).fullPeriod,
-        })}
+        aria-label={t('runPayrollLabel', actionLabelOptions)}
         variant="secondary"
       >
         {t('runPayrollTitle')}

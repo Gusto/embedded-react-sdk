@@ -1,4 +1,6 @@
 {
+  "runPayrollLabel": "Ejecutar nómina - {{payPeriod}}",
+  "submitPayrollLabel": "Revisar y enviar - {{payPeriod}}",
   "dateFilter": {
     "apply": "Aplicar",
     "endDate": "Para",
