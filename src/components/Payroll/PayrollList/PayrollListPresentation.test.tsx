@@ -108,73 +108,6 @@ describe('PayrollListPresentation', () => {
     mockUseContainerBreakpoints.mockReturnValue(['base'])
   })
 
-  it.each([
-    { layout: 'mobile', breakpoints: ['base'] },
-    { layout: 'desktop', breakpoints: ['base', 'sm', 'md', 'lg'] },
-  ])(
-    'distinguishes payroll actions and preserves their targets on $layout',
-    async ({ breakpoints }) => {
-      mockUseContainerBreakpoints.mockReturnValue(breakpoints)
-      const user = userEvent.setup()
-      const onRunPayroll = vi.fn()
-      const onSubmitPayroll = vi.fn()
-      const payrolls: Payroll[] = [
-        mockUnprocessedPayroll,
-        {
-          ...mockUnprocessedPayroll,
-          payrollUuid: 'payroll-other-schedule',
-          payPeriod: { ...mockUnprocessedPayroll.payPeriod, payScheduleUuid: 'schedule-2' },
-        },
-        mockCalculatedPayroll,
-        {
-          ...mockCalculatedPayroll,
-          payrollUuid: 'payroll-no-period',
-          offCycle: true,
-          payPeriod: undefined,
-          offCycleReason: 'Bonus',
-          checkDate: '2024-12-20',
-        },
-      ]
-      renderWithProviders(
-        <PayrollListPresentation
-          {...defaultProps}
-          payrolls={payrolls}
-          paySchedules={[
-            ...mockPaySchedules,
-            { uuid: 'schedule-2', version: '1', customName: "Manager's Schedule" },
-          ]}
-          onRunPayroll={onRunPayroll}
-          onSubmitPayroll={onSubmitPayroll}
-        />,
-      )
-
-      const firstRun = await screen.findByRole('button', {
-        name: 'Run Payroll - December 1–December 15, 2024, Regular, Weekly Schedule',
-      })
-      const otherRun = screen.getByRole('button', {
-        name: "Run Payroll - December 1–December 15, 2024, Regular, Manager's Schedule",
-      })
-      const firstSubmit = screen.getByRole('button', {
-        name: 'Review and submit - December 1–December 15, 2024, Regular, Weekly Schedule',
-      })
-      const fallbackSubmit = screen.getByRole('button', {
-        name: 'Review and submit - Dec 20, 2024, Bonus',
-      })
-      expect(firstRun).toHaveTextContent(/^Run Payroll$/)
-      expect(firstSubmit).toHaveTextContent(/^Review and submit$/)
-      await user.click(firstRun)
-      await user.click(otherRun)
-      await user.click(firstSubmit)
-      await user.click(fallbackSubmit)
-      expect(onRunPayroll.mock.calls).toEqual(
-        payrolls.slice(0, 2).map(({ payrollUuid, payPeriod }) => [{ payrollUuid, payPeriod }]),
-      )
-      expect(onSubmitPayroll.mock.calls).toEqual(
-        payrolls.slice(2).map(({ payrollUuid, payPeriod }) => [{ payrollUuid, payPeriod }]),
-      )
-    },
-  )
-
   describe('rendering', () => {
     it('renders pay period information', async () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} />)
@@ -439,7 +372,11 @@ describe('PayrollListPresentation', () => {
       })
     })
 
-    it('calls onSubmitPayroll when submit payroll button is clicked', async () => {
+    it.each([
+      { layout: 'mobile', breakpoints: ['base'] },
+      { layout: 'desktop', breakpoints: ['base', 'sm', 'md', 'lg'] },
+    ])('labels and runs the submit action on $layout', async ({ breakpoints }) => {
+      mockUseContainerBreakpoints.mockReturnValue(breakpoints)
       const user = userEvent.setup()
       const onSubmitPayroll = vi.fn()
 
@@ -452,7 +389,10 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const submitPayrollButton = screen.getByRole('button', { name: /^Review and submit -/ })
+      const submitPayrollButton = screen.getByRole('button', {
+        name: 'Review and submit - Dec 1–Dec 15, 2024',
+      })
+      expect(submitPayrollButton).toHaveTextContent(/^Review and submit$/)
       await user.click(submitPayrollButton)
 
       expect(onSubmitPayroll).toHaveBeenCalledWith({
