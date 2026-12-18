@@ -7,7 +7,7 @@ import type {
   EmployeeCompensations as EmployeeBreakdownItem,
 } from '@gusto/embedded-api/models/components/payrollreceipt'
 import styles from './PayrollReceiptsPresentation.module.scss'
-import { DataView, DataTable, Flex } from '@/components/Common'
+import { DataView, DataTable, Flex, VisuallyHidden } from '@/components/Common'
 import type { DescriptionListItem } from '@/components/Common/UI/DescriptionList/DescriptionListTypes'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { formatNumberAsCurrency, formatPhoneNumber } from '@/helpers/formattedStrings'
@@ -115,9 +115,9 @@ export const PayrollReceiptsPresentation = ({
             <Text size="sm" variant="supporting">
               {t('receipt.totalLabel')}
             </Text>
-            <Heading as="h1" styledAs="h2" className={styles.totalAmount}>
+            <Text as="p" weight="semibold" className={styles.totalAmount}>
               {formatNumberAsCurrency(parseFloat(receiptData.totals?.companyDebit || '0'))}
-            </Heading>
+            </Text>
           </Flex>
         </Flex>
 
@@ -296,6 +296,9 @@ export const PayrollReceiptsPresentation = ({
   return (
     <div className={classNames(styles.container, className)} ref={containerRef}>
       <Flex flexDirection="column" gap={24}>
+        <VisuallyHidden>
+          <Heading as="h1">{t('title')}</Heading>
+        </VisuallyHidden>
         {renderReceiptHeader()}
         {renderBreakdownSection()}
         {renderTaxBreakdown()}
