@@ -11,6 +11,7 @@ import { handleGetEmployee, handleGetEmployeeJobs } from '@/test/mocks/apis/empl
 import { handleDeleteCompensation } from '@/test/mocks/apis/compensations'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { FlsaStatus } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 type ReadyResult = Extract<UseCompensationManagementResult, { isLoading: false }>
 
@@ -29,12 +30,12 @@ type JobFixture = Record<string, unknown>
 const ONE_YEAR_AHEAD = (() => {
   const d = new Date()
   d.setFullYear(d.getFullYear() + 1)
-  return d.toISOString().split('T')[0]!
+  return requireDefined(d.toISOString().split('T')[0])
 })()
 const TWO_YEARS_AHEAD = (() => {
   const d = new Date()
   d.setFullYear(d.getFullYear() + 2)
-  return d.toISOString().split('T')[0]!
+  return requireDefined(d.toISOString().split('T')[0])
 })()
 
 const buildEmployee = (overrides: Record<string, unknown> = {}) => ({
@@ -214,7 +215,7 @@ describe('useCompensationManagement', () => {
     })
     assertReady(result.current)
     expect(result.current.data.pendingChanges).toHaveLength(1)
-    const change = result.current.data.pendingChanges[0]!
+    const change = requireDefined(result.current.data.pendingChanges[0])
     const { cancelPendingChange } = result.current.actions
 
     let submitResult: unknown
@@ -260,7 +261,7 @@ describe('useCompensationManagement', () => {
     })
     assertReady(result.current)
     expect(result.current.data.pendingChanges).toHaveLength(1)
-    const change = result.current.data.pendingChanges[0]!
+    const change = requireDefined(result.current.data.pendingChanges[0])
     const { cancelPendingChange } = result.current.actions
 
     let submitResult: unknown = 'unset'

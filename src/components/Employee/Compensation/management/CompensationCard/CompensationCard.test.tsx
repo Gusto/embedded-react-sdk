@@ -13,6 +13,7 @@ import {
   buildJob,
 } from '@/test/factories/jobsAndCompensations'
 import { componentEvents } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('CompensationCard (standalone)', () => {
   const onEvent = vi.fn()
@@ -196,7 +197,7 @@ describe('CompensationCard (standalone)', () => {
 
     // Open the secondary job's action menu and delete it.
     const menus = screen.getAllByRole('button', { name: 'Job actions' })
-    await user.click(menus[menus.length - 1]!)
+    await user.click(requireDefined(menus[menus.length - 1]))
     await user.click(await screen.findByRole('menuitem', { name: 'Delete' }))
 
     const dialog = await screen.findByRole('dialog')

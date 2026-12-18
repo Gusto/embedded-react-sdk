@@ -1,6 +1,7 @@
 import { fn } from 'storybook/test'
 import type { ApiPayrollBlocker } from '../payrollHelpers'
 import { PayrollBlockerAlerts } from './PayrollBlockerAlerts'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const mockBlockers: ApiPayrollBlocker[] = [
   {
@@ -74,7 +75,7 @@ export const EmptyBlockers = () => {
 
 export const WithDifferentContent = () => {
   const customBlocker: ApiPayrollBlocker = {
-    ...mockBlockers[0]!,
+    ...ensureRequired(mockBlockers[0]),
     key: 'custom_blocker',
     message: 'Bank account verification required',
   }

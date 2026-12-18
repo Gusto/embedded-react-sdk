@@ -10,6 +10,7 @@ import { Form } from '@/components/Common/Form'
 import { ActionsLayout } from '@/components/Common/ActionsLayout'
 import { Flex, RadioGroupField, SelectField } from '@/components/Common'
 import { componentEvents, STATES_ABBR } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const NewHireReportSchema = z.union([
   z.object({
@@ -50,7 +51,7 @@ function Root({
   const {
     data: { contractorShow: contractor },
   } = useContractorsGetSuspense({ contractorUuid: contractorId })
-  const contractorDetails = contractor!
+  const contractorDetails = ensureRequired(contractor)
 
   const { mutateAsync: updateContractor, isPending } = useContractorsUpdateMutation()
 
@@ -79,7 +80,7 @@ function Root({
             selfOnboarding,
             fileNewHireReport: payload.fileNewHireReport,
             workState: 'state' in payload ? payload.state : null,
-            version: contractorDetails.version!,
+            version: ensureRequired(contractorDetails.version),
           },
         },
       })

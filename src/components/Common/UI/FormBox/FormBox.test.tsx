@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import { describe, test, expect, it } from 'vitest'
 import { FormBox } from './FormBox'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('FormBox Component', () => {
   test('renders content correctly', () => {
@@ -32,11 +33,11 @@ describe('FormBox Component', () => {
 
   test('renders default and flush content with different classes', () => {
     const { rerender } = renderWithProviders(<FormBox>Default Content</FormBox>)
-    const defaultWrapper = screen.getByText('Default Content').closest('div')!
+    const defaultWrapper = requireDefined(screen.getByText('Default Content').closest('div'))
     const defaultClassName = defaultWrapper.className
 
     rerender(<FormBox withPadding={false}>Flush Content</FormBox>)
-    const flushWrapper = screen.getByText('Flush Content').closest('div')!
+    const flushWrapper = requireDefined(screen.getByText('Flush Content').closest('div'))
     expect(defaultClassName).not.toBe(flushWrapper.className)
   })
 

@@ -11,6 +11,7 @@ import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import { API_BASE_URL } from '@/test/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('HolidaySelectionForm', () => {
   const onEvent = vi.fn()
@@ -115,7 +116,7 @@ describe('HolidaySelectionForm', () => {
       })
 
       const checkboxes = screen.getAllByRole('checkbox')
-      await user.click(checkboxes[1]!)
+      await user.click(requireDefined(checkboxes[1]))
 
       expect(checkboxes[1]).not.toBeChecked()
     })
@@ -201,7 +202,7 @@ describe('HolidaySelectionForm', () => {
       })
 
       const checkboxes = screen.getAllByRole('checkbox')
-      await user.click(checkboxes[1]!)
+      await user.click(requireDefined(checkboxes[1]))
 
       await user.click(screen.getByRole('button', { name: 'Continue' }))
 

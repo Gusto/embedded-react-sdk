@@ -11,6 +11,7 @@ import { componentEvents } from '@/shared/constants'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { Flex } from '@/components/Common'
 import { API_QUERY_NAMESPACE } from '@/contexts/ApiProvider/apiVersion'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export type WizardStep = 'profile' | 'address' | 'paymentMethod' | 'newHireReport' | 'submit'
 
@@ -103,13 +104,23 @@ export function AddContractorWizard({
           />
         )
       case 'address':
-        return <ContractorAddress contractorId={contractorId!} onEvent={handleEvent} />
+        return (
+          <ContractorAddress
+            contractorId={ensureRequired(contractorId ?? undefined)}
+            onEvent={handleEvent}
+          />
+        )
       case 'paymentMethod':
-        return <ContractorPaymentMethod contractorId={contractorId!} onEvent={handleEvent} />
+        return (
+          <ContractorPaymentMethod
+            contractorId={ensureRequired(contractorId ?? undefined)}
+            onEvent={handleEvent}
+          />
+        )
       case 'newHireReport':
         return (
           <ContractorNewHireReport
-            contractorId={contractorId!}
+            contractorId={ensureRequired(contractorId ?? undefined)}
             selfOnboarding={selfOnboarding}
             onEvent={handleEvent}
           />
@@ -117,7 +128,7 @@ export function AddContractorWizard({
       case 'submit':
         return (
           <ContractorSubmit
-            contractorId={contractorId!}
+            contractorId={ensureRequired(contractorId ?? undefined)}
             selfOnboarding={selfOnboarding}
             onEvent={handleEvent}
           />

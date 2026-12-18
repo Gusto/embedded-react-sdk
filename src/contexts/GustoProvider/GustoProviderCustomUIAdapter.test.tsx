@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { sanitizeError } from '../ObservabilityProvider/sanitization'
 import type { ObservabilityError, ObservabilityHook } from '@/types/observability'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('GustoProviderCustomUIAdapter', () => {
   describe('Top-level ErrorBoundary sanitization', () => {
@@ -131,8 +132,8 @@ describe('GustoProviderCustomUIAdapter', () => {
 
       const sanitized = sanitizeError(unsanitizedError, { enabled: true })
 
-      expect(sanitized.fieldErrors[0]!.message).toBe('[EMAIL-REDACTED] is not valid')
-      expect(sanitized.fieldErrors[0]!.metadata).toEqual({ ssn: '[REDACTED]' })
+      expect(requireDefined(sanitized.fieldErrors[0]).message).toBe('[EMAIL-REDACTED] is not valid')
+      expect(requireDefined(sanitized.fieldErrors[0]).metadata).toEqual({ ssn: '[REDACTED]' })
     })
   })
 })
