@@ -9037,7 +9037,7 @@ export namespace Translations {
     declineCancelCta: string
     /** @defaultValue `"View payroll receipt"` */
     payrollReceiptCta: string
-    /** @defaultValue `"Download paystub pdf"` */
+    /** @defaultValue `"Download paystub PDF for {{name}}"` */
     downloadPaystubLabel: string
     /** @defaultValue `"Generating paystub…"` */
     downloadLoadingMessage: string
