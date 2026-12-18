@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { onboardingMachine } from './onboardingStateMachine'
 import type { OnboardingFlowProps } from './OnboardingFlowComponents'
 import {
@@ -79,20 +79,40 @@ export const OnboardingFlow = ({
   dictionary,
 }: OnboardingFlowProps) => {
   useFlowDictionary(dictionary)
-  const onboardingFlow = useMemo(
-    () =>
-      createMachine(
-        'overview',
-        onboardingMachine,
-        (initialContext: OnboardingFlowContextInterface) => ({
-          ...initialContext,
-          component: OnboardingOverviewContextual,
-          companyId,
-          signatoryId,
-          defaultValues,
-        }),
-      ),
-    [companyId, signatoryId, defaultValues],
+
+  // Remount and reset all state if companyId ever changes.
+  return (
+    <OnboardingFlowMachine
+      key={companyId}
+      companyId={companyId}
+      signatoryId={signatoryId}
+      onEvent={onEvent}
+      defaultValues={defaultValues}
+    />
+  )
+}
+
+function OnboardingFlowMachine({
+  companyId,
+  signatoryId,
+  onEvent,
+  defaultValues,
+}: Omit<OnboardingFlowProps, 'dictionary'>) {
+  // Built once via a lazy useState initializer. `signatoryId` and `defaultValues` only seed the
+  // initial context: a partner that passes a fresh `defaultValues` object on every render would
+  // otherwise rebuild the machine and restart onboarding from the overview.
+  const [onboardingFlow] = useState(() =>
+    createMachine(
+      'overview',
+      onboardingMachine,
+      (initialContext: OnboardingFlowContextInterface) => ({
+        ...initialContext,
+        component: OnboardingOverviewContextual,
+        companyId,
+        signatoryId,
+        defaultValues,
+      }),
+    ),
   )
   return <Flow machine={onboardingFlow} onEvent={onEvent} />
 }
