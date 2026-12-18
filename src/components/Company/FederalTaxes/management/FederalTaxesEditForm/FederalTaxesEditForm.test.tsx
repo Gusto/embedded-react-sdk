@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { HttpResponse } from 'msw'
+import { HttpResponse, type HttpResponseResolver } from 'msw'
 import { FederalTaxesEditForm } from './FederalTaxesEditForm'
 import { server } from '@/test/mocks/server'
 import {
@@ -57,5 +57,40 @@ describe('CompanyManagement.FederalTaxesEditForm', () => {
       expect.anything(),
     )
     expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_FEDERAL_TAXES_DONE, undefined)
+  })
+
+  it('shows the legal entity name and EIN as read-only, and saves without changing them', async () => {
+    const user = userEvent.setup()
+    let updateBody: Record<string, unknown> | null = null
+    const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      updateBody = (await request.json()) as Record<string, unknown>
+      return HttpResponse.json(fixtureFederalTaxes)
+    })
+    server.use(handleUpdateCompanyFederalTaxes(updateResolver))
+    renderWithProviders(<FederalTaxesEditForm companyId={COMPANY_ID} onEvent={onEvent} />)
+
+    const legalName = await screen.findByLabelText(/Legal entity name/)
+    expect(legalName).toBeDisabled()
+    expect(legalName).toHaveValue('foobarbaz')
+    expect(screen.getByLabelText(/Federal EIN/)).toBeDisabled()
+    expect(
+      screen.getByText("The EIN can't be changed after onboarding. Contact support to update it."),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        "The legal entity name can't be changed after onboarding. Contact support to update it.",
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByLabelText(/Filing form|Federal filing form/)).toBeEnabled()
+
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() => {
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+    })
+    expect(updateBody).toMatchObject({
+      legal_name: 'foobarbaz',
+      version: fixtureFederalTaxes.version,
+    })
   })
 })

@@ -870,6 +870,8 @@ export namespace Translations {
     entityTypeAndLegalNameIntro: string
     /** @defaultValue `"Federal EIN"` */
     federalEinLabel: string
+    /** @defaultValue `"The EIN can't be changed after onboarding. Contact support to update it."` */
+    federalEinLockedDescription: string
     /** @defaultValue `"Your company's Federal Employer Identification Number (EIN). If you don't have one, please <applyLink>apply online.</applyLink>"` */
     federalEinDescription: string
     /** @defaultValue `"Taxpayer type"` */
@@ -888,6 +890,8 @@ export namespace Translations {
     legalEntityNameLabel: string
     /** @defaultValue `"Make sure this is the legal name of the company, not your DBA."` */
     legalEntityNameDescription: string
+    /** @defaultValue `"The legal entity name can't be changed after onboarding. Contact support to update it."` */
+    legalEntityNameLockedDescription: string
     /** @defaultValue `"Legal entity name is required"` */
     legalEntityNameError: string
     taxPayerType: {

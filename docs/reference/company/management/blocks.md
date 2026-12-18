@@ -361,8 +361,9 @@ The company federal tax details form for a management surface.
 ### Remarks
 
 Renders the onboarding federal tax form with a Save button in place of its Continue, since a
-management edit has no next step. The form is submit-only, so the surface hosting it supplies
-the way back. `CompanyManagement.DashboardFlow` does this with its "Back to company settings"
+management edit has no next step. The legal entity name, and the EIN once one is on file, are
+shown read-only: the API rejects changes to either after onboarding. The form is submit-only,
+so the surface hosting it supplies the way back. `CompanyManagement.DashboardFlow` does this with its "Back to company settings"
 header.
 
 Pair it with [FederalTaxesCard](#federaltaxescard), which raises
