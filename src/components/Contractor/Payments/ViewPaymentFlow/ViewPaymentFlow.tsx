@@ -7,6 +7,7 @@ import {
   type ViewPaymentFlowProps,
 } from './ViewPaymentFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import type { FlowBreadcrumb } from '@/components/Common/FlowBreadcrumbs/FlowBreadcrumbsTypes'
 import { buildBreadcrumbs, updateBreadcrumbs } from '@/helpers/breadcrumbHelpers'
 
@@ -91,7 +92,9 @@ function ViewPaymentFlowMachine({
   paymentId,
   onEvent,
   prefixBreadcrumbs = EMPTY_BREADCRUMBS,
+  dictionary,
 }: ViewPaymentInternalFlowProps) {
+  useFlowDictionary(dictionary)
   // Built once via a lazy useState initializer. If the paymentId ever changes,
   // remount the entire component to reset all state, not just the state machine.
   const [viewPaymentFlow] = useState(() => {

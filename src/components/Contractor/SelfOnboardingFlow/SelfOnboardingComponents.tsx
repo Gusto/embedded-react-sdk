@@ -8,17 +8,24 @@ import { Address as AddressComponent } from '@/components/Contractor/Address/onb
 import { PaymentMethod as PaymentMethodComponent } from '@/components/Contractor/PaymentMethod/onboarding/PaymentMethod'
 import { DocumentSigner as DocumentSignerComponent } from '@/components/Contractor/Documents/onboarding/DocumentSigner'
 import { OnboardingSummary as OnboardingSummaryComponent } from '@/components/Contractor/OnboardingSummary'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props for {@link SelfOnboardingFlow}.
  *
  * @public
  */
-export interface SelfOnboardingFlowProps extends BaseComponentInterface<never> {
+export interface SelfOnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
   companyId: string
   /** The associated contractor identifier. */
   contractorId: string
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /** @internal */
