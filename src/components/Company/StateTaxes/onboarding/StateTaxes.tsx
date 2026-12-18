@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { createStateTaxesMachine } from '../shared/stateTaxesMachine'
 import { StateTaxesListContextual } from '../shared/stateTaxesComponents'
 import { Flow } from '@/components/Flow/Flow'
@@ -50,16 +50,25 @@ export interface StateTaxesProps extends BaseComponentInterface<'Company.StateTa
  * @returns The rendered state taxes flow.
  * @public
  */
-export function StateTaxes({
-  companyId,
-  onEvent,
-  dictionary,
-  showContinueButton = true,
-}: StateTaxesProps) {
+export function StateTaxes({ showContinueButton = true, dictionary, ...props }: StateTaxesProps) {
   useComponentDictionary('Company.StateTaxes', dictionary)
-  const manageStateTaxes = useMemo(
-    () => createStateTaxesMachine(StateTaxesListContextual, { companyId, showContinueButton }),
-    [companyId, showContinueButton],
+
+  return (
+    <StateTaxesMachine
+      key={`${props.companyId}:${String(showContinueButton)}`}
+      showContinueButton={showContinueButton}
+      {...props}
+    />
+  )
+}
+
+function StateTaxesMachine({
+  companyId,
+  showContinueButton,
+  onEvent,
+}: Omit<StateTaxesProps, 'dictionary'>) {
+  const [manageStateTaxes] = useState(() =>
+    createStateTaxesMachine(StateTaxesListContextual, { companyId, showContinueButton }),
   )
   return <Flow machine={manageStateTaxes} onEvent={onEvent} />
 }

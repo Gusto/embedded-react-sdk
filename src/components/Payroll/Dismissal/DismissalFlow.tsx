@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { createMachine } from 'robot3'
 import { dismissalMachine, dismissalBreadcrumbsNodes } from './dismissalStateMachine'
 import {
@@ -58,15 +58,23 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * }
  * ```
  */
-export function DismissalFlow({
+export function DismissalFlow({ dictionary, ...props }: DismissalFlowProps) {
+  useFlowDictionary(dictionary)
+  return (
+    <DismissalFlowMachine
+      key={`${props.companyId}:${props.employeeId ?? ''}:${props.payrollId ?? ''}`}
+      {...props}
+    />
+  )
+}
+
+function DismissalFlowMachine({
   companyId,
   employeeId,
   onEvent,
   payrollId,
-  dictionary,
-}: DismissalFlowProps) {
-  useFlowDictionary(dictionary)
-  const dismissalFlowMachine = useMemo(() => {
+}: Omit<DismissalFlowProps, 'dictionary'>) {
+  const [dismissalFlowMachine] = useState(() => {
     const shouldAutoAdvance = Boolean(payrollId) && Boolean(employeeId)
     const initialState = shouldAutoAdvance ? 'execution' : 'payPeriodSelection'
     const initialComponent = shouldAutoAdvance
@@ -89,7 +97,7 @@ export function DismissalFlow({
         },
       }),
     )
-  }, [companyId, employeeId, payrollId])
+  })
 
   return (
     <BaseComponent onEvent={onEvent}>
