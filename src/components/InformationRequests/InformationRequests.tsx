@@ -9,8 +9,10 @@ import { BaseBoundaries, type BaseComponentInterface } from '@/components/Base'
 import { Flex } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { FlowContext } from '@/components/Flow/useFlow'
-import { useComponentDictionary, useI18n } from '@/i18n'
+import { useI18n } from '@/i18n'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { informationRequestEvents, type EventType } from '@/shared/constants'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 interface SubmissionAlert {
   id: number
@@ -25,12 +27,10 @@ const ALERT_TYPE = 'informationRequestResponded' as const
 
 function InformationRequestsFlowRoot({
   companyId,
-  dictionary,
   withAlert = true,
   onEvent = () => {},
   LoaderComponent,
-}: InformationRequestsFlowProps) {
-  useComponentDictionary('InformationRequests', dictionary)
+}: Omit<InformationRequestsFlowProps, 'dictionary'>) {
   useI18n('InformationRequests')
   const { t } = useTranslation('InformationRequests')
   const { Modal, LoadingSpinner, Alert, Text } = useComponentContext()
@@ -139,7 +139,7 @@ function InformationRequestsFlowRoot({
  */
 export interface InformationRequestsFlowProps extends Omit<
   BaseComponentInterface<'InformationRequests'>,
-  'onEvent'
+  'onEvent' | 'dictionary'
 > {
   /** The associated company identifier. */
   companyId: string
@@ -150,6 +150,12 @@ export interface InformationRequestsFlowProps extends Omit<
   withAlert?: boolean
   /** Callback invoked when the flow or its blocks emit an event. */
   onEvent?: BaseComponentInterface['onEvent']
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
@@ -200,8 +206,10 @@ export interface InformationRequestsFlowProps extends Omit<
 export function InformationRequestsFlow({
   FallbackComponent,
   LoaderComponent,
+  dictionary,
   ...props
 }: InformationRequestsFlowProps) {
+  useFlowDictionary(dictionary)
   return (
     <BaseBoundaries
       componentName="InformationRequests"
