@@ -44,7 +44,7 @@
   "declineCancelCta": "No, regresar",
   "directDepositLabel": "Depósitos directos",
   "downloadLoadingMessage": "Generando recibo de pago…",
-  "downloadPaystubLabel": "Descargar recibo de pago en PDF",
+  "downloadPaystubLabel": "Descargar recibo de pago en PDF de {{name}}",
   "garnishmentsLabel": "Embargos",
   "loadingDescription": "Esto puede tomar uno o dos minutos. Puedes navegar a otra página mientras tanto.",
   "loadingTitle": "Enviando nómina...",
