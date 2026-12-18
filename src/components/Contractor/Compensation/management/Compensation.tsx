@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { CardContextual, type CompensationContextInterface } from './CompensationComponents'
 import { compensationStateMachine } from './compensationStateMachine'
 import { Flow } from '@/components/Flow/Flow'
@@ -17,19 +17,25 @@ export interface CompensationProps extends BaseComponentInterface<'Contractor.Ma
   contractorId: string
 }
 
-function CompensationFlow({ contractorId, onEvent, LoaderComponent }: CompensationProps) {
+function CompensationFlow(props: CompensationProps) {
   useI18n('Contractor.Management.Compensation')
 
-  const machine = useMemo(
-    () =>
-      createMachine('card', compensationStateMachine, (ctx: CompensationContextInterface) => ({
-        ...ctx,
-        component: CardContextual,
-        contractorId,
-        successAlert: null,
-        LoaderComponent,
-      })),
-    [contractorId, LoaderComponent],
+  // Remount and reset all state if contractorId ever changes.
+  return <CompensationFlowMachine key={props.contractorId} {...props} />
+}
+
+function CompensationFlowMachine({ contractorId, onEvent, LoaderComponent }: CompensationProps) {
+  // Built once via a lazy useState initializer. `LoaderComponent` only seeds the initial context:
+  // a partner passing a fresh component reference on every render would otherwise rebuild the
+  // machine and drop the user back to the read-view card.
+  const [machine] = useState(() =>
+    createMachine('card', compensationStateMachine, (ctx: CompensationContextInterface) => ({
+      ...ctx,
+      component: CardContextual,
+      contractorId,
+      successAlert: null,
+      LoaderComponent,
+    })),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />

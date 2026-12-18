@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { CardContextual, type ProfileContextInterface } from './ProfileComponents'
 import { profileStateMachine } from './profileStateMachine'
 import { Flow } from '@/components/Flow/Flow'
@@ -17,19 +17,25 @@ export interface ProfileProps extends BaseComponentInterface<'Contractor.Managem
   contractorId: string
 }
 
-function ProfileFlow({ contractorId, onEvent, LoaderComponent }: ProfileProps) {
+function ProfileFlow(props: ProfileProps) {
   useI18n('Contractor.Management.Profile')
 
-  const machine = useMemo(
-    () =>
-      createMachine('card', profileStateMachine, (ctx: ProfileContextInterface) => ({
-        ...ctx,
-        component: CardContextual,
-        contractorId,
-        successAlert: null,
-        LoaderComponent,
-      })),
-    [contractorId, LoaderComponent],
+  // Remount and reset all state if contractorId ever changes.
+  return <ProfileFlowMachine key={props.contractorId} {...props} />
+}
+
+function ProfileFlowMachine({ contractorId, onEvent, LoaderComponent }: ProfileProps) {
+  // Built once via a lazy useState initializer. `LoaderComponent` only seeds the initial context:
+  // a partner passing a fresh component reference on every render would otherwise rebuild the
+  // machine and drop the user back to the read-view card.
+  const [machine] = useState(() =>
+    createMachine('card', profileStateMachine, (ctx: ProfileContextInterface) => ({
+      ...ctx,
+      component: CardContextual,
+      contractorId,
+      successAlert: null,
+      LoaderComponent,
+    })),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />
