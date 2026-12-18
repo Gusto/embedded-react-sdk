@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { useEmployeesGetSuspense } from '@gusto/embedded-api/react-query/employeesGet'
 import { useEmployeeFormsListSuspense } from '@gusto/embedded-api/react-query/employeeFormsList'
 import {
@@ -79,19 +79,39 @@ function Root({ employeeId, onEvent, dictionary, withEmployeeI9 = false }: Docum
   const needsI9Form =
     withEmployeeI9 && employeeHasI9Enabled && (!i9Form || i9Form.requiresSigning === true)
 
-  const machine = useMemo(
-    () =>
-      createMachine(
-        needsI9Form ? 'employmentEligibility' : 'index',
-        documentSignerMachine,
-        (initialContext: DocumentSignerContextInterface) => ({
-          ...initialContext,
-          component: needsI9Form ? EmploymentEligibilityContextual : DocumentListContextual,
-          employeeId,
-          withEmployeeI9,
-        }),
-      ),
-    [employeeId, withEmployeeI9],
+  return (
+    <DocumentSignerMachine
+      key={`${employeeId}:${String(withEmployeeI9)}`}
+      employeeId={employeeId}
+      withEmployeeI9={withEmployeeI9}
+      needsI9Form={needsI9Form}
+      onEvent={onEvent}
+    />
+  )
+}
+
+interface DocumentSignerMachineProps extends Pick<DocumentSignerProps, 'employeeId' | 'onEvent'> {
+  withEmployeeI9: boolean
+  needsI9Form: boolean
+}
+
+function DocumentSignerMachine({
+  employeeId,
+  withEmployeeI9,
+  needsI9Form,
+  onEvent,
+}: DocumentSignerMachineProps) {
+  const [machine] = useState(() =>
+    createMachine(
+      needsI9Form ? 'employmentEligibility' : 'index',
+      documentSignerMachine,
+      (initialContext: DocumentSignerContextInterface) => ({
+        ...initialContext,
+        component: needsI9Form ? EmploymentEligibilityContextual : DocumentListContextual,
+        employeeId,
+        withEmployeeI9,
+      }),
+    ),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />
