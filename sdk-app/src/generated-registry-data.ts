@@ -238,7 +238,6 @@ export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
 
 export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {
   companySettingsDashboard: false,
-  taxPayments: false,
 }
 
 export const FEATURES_VALUES: Required<Features> = {

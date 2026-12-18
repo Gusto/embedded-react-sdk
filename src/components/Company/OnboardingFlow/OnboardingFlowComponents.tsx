@@ -9,7 +9,7 @@ import type { FederalTaxesDefaultValues } from '../FederalTaxes/onboarding/useFe
 import type { PayScheduleDefaultValues } from '../PaySchedule'
 import { Locations } from '@/components/Company/Locations'
 import { useFlow, type FlowContextInterface } from '@/components/Flow/useFlow'
-import type { RequireAtLeastOne } from '@/types/Helpers'
+import type { GlobalResourceDictionary, RequireAtLeastOne } from '@/types/Helpers'
 import type { BaseComponentInterface } from '@/components/Base'
 import { ensureRequired } from '@/helpers/ensureRequired'
 import { OnboardingFlow as EmployeeOnboardingFlow } from '@/components/Employee/OnboardingFlow/OnboardingFlow'
@@ -36,7 +36,7 @@ export type OnboardingFlowDefaultValues = RequireAtLeastOne<{
  *
  * @public
  */
-export interface OnboardingFlowProps extends BaseComponentInterface<never> {
+export interface OnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
   companyId: string
   /**
@@ -48,6 +48,12 @@ export interface OnboardingFlowProps extends BaseComponentInterface<never> {
   signatoryId?: string
   /** Default values applied to individual flow step components (federal taxes, pay schedule). */
   defaultValues?: RequireAtLeastOne<OnboardingFlowDefaultValues>
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 /** @internal */
 export interface OnboardingFlowContextInterface extends FlowContextInterface {

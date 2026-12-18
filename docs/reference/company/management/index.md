@@ -26,6 +26,7 @@ import { CompanyManagement } from '@gusto/embedded-react-sdk'
 | Component | Description |
 | --------- | ----------- |
 | [PayScheduleFlow](pay-schedule-flow.md) | The pay schedule overview, schedule forms and employee assignment screens as a single management surface. |
+| [TaxPaymentsFlow](tax-payments-flow.md) | Hub for reviewing a company's tax payments and the payroll tax liabilities behind each one. |
 
 ## 🧩 Blocks
 
@@ -36,3 +37,5 @@ import { CompanyManagement } from '@gusto/embedded-react-sdk'
 | [PayScheduleCreateForm](blocks.md#payschedulecreateform) | Form for creating a pay schedule. |
 | [PayScheduleEditForm](blocks.md#payscheduleeditform) | Form for editing an existing pay schedule. |
 | [PayScheduleOverview](blocks.md#payscheduleoverview) | A company's pay schedules, how employees are assigned to them, and the actions to change either. |
+| [TaxPaymentDetail](blocks.md#taxpaymentdetail) | Displays a single tax payment: its agency, status, jurisdiction, period, due date, amounts, and the payroll tax liabilities that make it up. |
+| [TaxPaymentsList](blocks.md#taxpaymentslist) | Lists a company's tax payments with search, jurisdiction and status filters, and an alert for overdue payments. |

@@ -13,6 +13,6 @@
     "checkDateAchLeadTime_one": "Payment date must be at least {{count}} business day from today for direct deposit",
     "checkDateAchLeadTime_other": "Payment date must be at least {{count}} business days from today for direct deposit",
     "checkDateNotPast": "Payment date must be today or a future date",
-    "checkDateBusinessDay": "Payment date for a check-only payroll can't be on a weekend or bank holiday"
+    "checkDateBusinessDay": "Payment date can't be on a weekend or bank holiday"
   }
 }

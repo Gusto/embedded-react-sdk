@@ -8,7 +8,7 @@ import type { GlobalResourceDictionary } from '@/types/Helpers'
 /**
  * Props for {@link TaxPaymentsFlow}.
  *
- * @alpha
+ * @public
  */
 export interface TaxPaymentsFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** Identifier of the company whose tax payments are shown. */

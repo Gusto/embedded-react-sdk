@@ -15,8 +15,6 @@ import {
 import { handleGetPayrolls, handleGetPayroll } from '@/test/mocks/apis/payrolls'
 import { requireDefined } from '@/test-utils/assertions'
 
-const enabledFlag = { unstableFeatures: { taxPayments: true } }
-
 const payrollListResponse = [
   {
     payroll_uuid: 'payroll-1',
@@ -38,7 +36,7 @@ describe('TaxPaymentsFlow', () => {
   })
 
   it('lists tax payments and flags overdue ones', async () => {
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByRole('heading', { name: 'Tax payments' })).toBeInTheDocument()
     expect(
@@ -61,7 +59,7 @@ describe('TaxPaymentsFlow', () => {
     })
     server.use(handleGetTaxPayments(listResolver))
 
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByText('No tax payments yet')).toBeInTheDocument()
     expect(listResolver).toHaveBeenCalledTimes(1)
@@ -71,7 +69,7 @@ describe('TaxPaymentsFlow', () => {
   })
 
   it('filters by search query', async () => {
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.type(await screen.findByRole('searchbox'), 'internal')
 
@@ -87,7 +85,7 @@ describe('TaxPaymentsFlow', () => {
   // Narrowing a filter and then widening it again has to round-trip: the "all" entries previously
   // used an empty-string value, which the select treated as "no selection" and never emitted.
   it('can filter by jurisdiction and then return to all jurisdictions', async () => {
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     const rowAgencies = () =>
       screen
@@ -119,13 +117,13 @@ describe('TaxPaymentsFlow', () => {
       ),
     )
 
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByText('No tax payments yet')).toBeInTheDocument()
   })
 
   it('opens a payment, shows its liabilities by pay period, and returns to the list', async () => {
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(
       await screen.findByRole('button', { name: 'View Internal Revenue Service tax payment' }),
@@ -149,7 +147,7 @@ describe('TaxPaymentsFlow', () => {
   // embedded component legitimately starts at h2. These assert the levels within this flow are
   // still contiguous, which that blanket exemption would otherwise hide.
   it('keeps a contiguous heading order on the list', async () => {
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByRole('heading', { name: 'Tax payments' })).toBeInTheDocument()
     await expectNoAxeViolations(document.body, {
@@ -159,7 +157,7 @@ describe('TaxPaymentsFlow', () => {
   })
 
   it('keeps a contiguous heading order on the detail view', async () => {
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(
       await screen.findByRole('button', { name: 'View Internal Revenue Service tax payment' }),
@@ -197,7 +195,7 @@ describe('TaxPaymentsFlow', () => {
       }),
     )
 
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(
       await screen.findByRole('button', { name: 'View Internal Revenue Service tax payment' }),
@@ -226,7 +224,7 @@ describe('TaxPaymentsFlow', () => {
     const payrollShowResolver = vi.fn<HttpResponseResolver>(() => HttpResponse.json({}))
     server.use(handleGetPayrolls(payrollsListResolver), handleGetPayroll(payrollShowResolver))
 
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(
       await screen.findByRole('button', { name: 'View Internal Revenue Service tax payment' }),
