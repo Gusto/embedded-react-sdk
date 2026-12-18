@@ -6294,10 +6294,10 @@ export interface TabsProps {
     tabs: TabProps[];
 }
 
-// @alpha
+// @public
 function TaxPaymentDetail(props: TaxPaymentDetailProps): JSX;
 
-// @alpha
+// @public
 interface TaxPaymentDetailProps extends BaseComponentInterface<'Company.Management.TaxPaymentDetail'> {
     companyId: string;
     taxPaymentId: string;
@@ -6313,19 +6313,19 @@ interface TaxPaymentsCardProps {
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 const TaxPaymentsFlow: (input: TaxPaymentsFlowProps) => JSX;
 
-// @alpha
+// @public
 interface TaxPaymentsFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     dictionary?: Partial<GlobalResourceDictionary>;
 }
 
-// @alpha
+// @public
 function TaxPaymentsList(props: TaxPaymentsListProps): JSX;
 
-// @alpha
+// @public
 interface TaxPaymentsListProps extends BaseComponentInterface<'Company.Management.TaxPaymentsList'> {
     companyId: string;
 }
@@ -6571,7 +6571,6 @@ export interface UnorderedListProps extends BaseListProps {
 // @alpha
 export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
-    taxPayments?: boolean;
 }
 
 // @public

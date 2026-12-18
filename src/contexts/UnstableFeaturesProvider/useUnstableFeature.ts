@@ -17,18 +17,6 @@ import { createContext, useContext } from 'react'
  */
 export interface UnstableFeatures {
   /**
-   * Reviewing a company's tax payments and their liabilities.
-   *
-   * When `true`, `CompanyManagement.TaxPaymentsFlow`, `CompanyManagement.TaxPaymentsList`, and
-   * `CompanyManagement.TaxPaymentDetail` can be mounted, and the company settings dashboard
-   * includes its Tax payments card.
-   *
-   * When `false`, all three components throw when mounted and the dashboard omits the card.
-   *
-   * @defaultValue `false`
-   */
-  taxPayments?: boolean
-  /**
    * The centralized company settings dashboard.
    *
    * When `true`, `CompanyManagement.Dashboard` and `CompanyManagement.DashboardFlow` can be
@@ -40,9 +28,7 @@ export interface UnstableFeatures {
    * flows their actions open: `CompanyManagement.IndustryEditForm`,
    * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm`,
    * `CompanyManagement.LocationsFlow`, `CompanyManagement.BankAccountFlow`,
-   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`. The Tax payments card
-   * additionally requires `taxPayments` and is omitted from the dashboard when that flag is off;
-   * every other card renders regardless.
+   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`.
    *
    * When `false`, each of them throws when mounted. The individual company components the
    * dashboard routes to, such as `CompanyOnboarding.Industry` and `CompanyOnboarding.Locations`,

@@ -281,6 +281,102 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 
 ***
 
+<a id="taxpaymentdetail"></a>
+
+## TaxPaymentDetail
+
+Displays a single tax payment: its agency, status, jurisdiction, period, due date, amounts, and
+the payroll tax liabilities that make it up.
+
+### Remarks
+
+Each liability is labeled with the
+pay period of the payroll it came from, resolved through a single payroll lookup windowed around
+the payment's tax period rather than one request per payroll.
+
+<br />
+
+### TaxPaymentDetailProps
+
+<a id="taxpaymentdetailprops"></a>
+
+Props for [TaxPaymentDetail](#taxpaymentdetail).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | Identifier of the company the tax payment belongs to. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `taxPaymentId` | `string` | Identifier of the tax payment to display. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyManagementTaxPaymentDetail`](../../Translations/index.md#companymanagementtaxpaymentdetail)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+
+_Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/taxPayments/back` | Fired when the user clicks the back button | — |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyId/payrolls`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-payrolls) |
+| GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-payrolls-payroll_id) |
+| GET | [`/v1/companies/:companyUuid/tax_payments/:uuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-tax-payment) |
+
+***
+
+<a id="taxpaymentslist"></a>
+
+## TaxPaymentsList
+
+Lists a company's tax payments with search, jurisdiction and status filters, and an alert for
+overdue payments.
+
+### Remarks
+
+Status is derived from each
+payment's amounts and dates: `Paid`, `Scheduled`, `Overdue`, or `Refund / Credit`.
+
+<br />
+
+### TaxPaymentsListProps
+
+<a id="taxpaymentslistprops"></a>
+
+Props for [TaxPaymentsList](#taxpaymentslist).
+
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| `companyId` | `string` | Identifier of the company whose tax payments are listed. |
+| `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyManagementTaxPaymentsList`](../../Translations/index.md#companymanagementtaxpaymentslist)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+
+_Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
+
+<br />
+
+### Events
+
+| Event | Description | Data |
+| ----- | ----------- | ---- |
+| `company/taxPayments/view` | Fired when the user selects a tax payment to view | `{ taxPaymentId: string }` |
+
+<br />
+
+### Endpoints
+
+| Method | Path |
+| --- | --- |
+| GET | [`/v1/companies/:companyUuid/tax_payments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-tax-payments) |
+
+***
+
 ## Utility types
 
 <a id="documentlist"></a>

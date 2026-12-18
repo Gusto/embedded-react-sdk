@@ -27,10 +27,6 @@ import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
 const unstableFeatures = { companySettingsDashboard: true }
-const unstableFeaturesWithTaxPayments = {
-  companySettingsDashboard: true,
-  taxPayments: true,
-}
 
 const fixtureSignatory = {
   uuid: 'signatory-1',
@@ -221,19 +217,7 @@ describe('Company Dashboard', () => {
     expect(await screen.findByText('Wyoming')).toBeInTheDocument()
   })
 
-  it('renders the Tax payments card on the Taxes tab when taxPayments is also on', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures: unstableFeaturesWithTaxPayments,
-    })
-
-    await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
-
-    expect(await screen.findByRole('heading', { name: 'Tax payments' })).toBeInTheDocument()
-    expect(await screen.findByRole('button', { name: 'Manage tax payments' })).toBeInTheDocument()
-  })
-
-  it('omits the Tax payments card without taxPayments, leaving the rest of the tab intact', async () => {
+  it('renders the Tax payments card on the Taxes tab', async () => {
     const user = userEvent.setup()
     renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
       unstableFeatures,
@@ -241,11 +225,8 @@ describe('Company Dashboard', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
 
-    // The card is omitted rather than throwing: the dashboard still renders, and the
-    // rest of the Taxes tab is unaffected.
-    expect(await screen.findByRole('heading', { name: 'Federal taxes' })).toBeInTheDocument()
-    expect(await screen.findByRole('heading', { name: 'State taxes' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Tax payments' })).toBeNull()
+    expect(await screen.findByRole('heading', { name: 'Tax payments' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Manage tax payments' })).toBeInTheDocument()
   })
 
   it('switches to the Documents tab and renders the signatory card', async () => {
@@ -654,7 +635,7 @@ describe('Company DashboardFlow', () => {
   it('routes the Tax payments card Manage CTA to the TaxPayments spoke', async () => {
     const user = userEvent.setup()
     renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures: unstableFeaturesWithTaxPayments,
+      unstableFeatures,
     })
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
