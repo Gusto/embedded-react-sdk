@@ -5489,7 +5489,7 @@ Translation keys for the `Payroll.OffCyclePayPeriodDateForm` i18n namespace.
 | <a id="property-payrolloffcyclepayperioddateformvalidations"></a> `validations` | |
 | `validations.checkDateAchLeadTime_one` | `"Payment date must be at least {{count}} business day from today for direct deposit"` |
 | `validations.checkDateAchLeadTime_other` | `"Payment date must be at least {{count}} business days from today for direct deposit"` |
-| `validations.checkDateBusinessDay` | `"Payment date for a check-only payroll can't be on a weekend or bank holiday"` |
+| `validations.checkDateBusinessDay` | `"Payment date can't be on a weekend or bank holiday"` |
 | `validations.checkDateNotPast` | `"Payment date must be today or a future date"` |
 | `validations.checkDateRequired` | `"Payment date is required"` |
 | `validations.endDateAfterStart` | `"End date must be on or after start date"` |

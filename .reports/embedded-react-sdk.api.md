@@ -4411,6 +4411,7 @@ function OnboardingExecutionFlow(input: OnboardingExecutionFlowProps): JSX;
 interface OnboardingExecutionFlowProps {
     companyId: string;
     defaultValues?: OnboardingDefaultValues;
+    dictionary?: Partial<GlobalResourceDictionary>;
     initialEmployeeId?: string;
     initialOnboardingStatus?: (typeof EmployeeOnboardingStatus)[keyof typeof EmployeeOnboardingStatus];
     initialState?: OnboardingExecutionInitialState;
@@ -4444,17 +4445,19 @@ type OnboardingFlowDefaultValues_2 = RequireAtLeastOne<{
 }>;
 
 // @public
-interface OnboardingFlowProps extends BaseComponentInterface<never> {
+interface OnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingDefaultValues>;
+    dictionary?: Partial<GlobalResourceDictionary>;
     showContinueButton?: boolean;
     withEmployeeI9?: boolean;
 }
 
 // @public
-interface OnboardingFlowProps_2 extends BaseComponentInterface<never> {
+interface OnboardingFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingFlowDefaultValues>;
+    dictionary?: Partial<GlobalResourceDictionary>;
     signatoryId?: string;
 }
 
@@ -5825,8 +5828,9 @@ const SelfOnboardingFlow: (input: SelfOnboardingFlowProps) => JSX;
 const SelfOnboardingFlow_2: (input: SelfOnboardingFlowProps_2) => JSX;
 
 // @public
-interface SelfOnboardingFlowProps extends BaseComponentInterface<never> {
+interface SelfOnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
     withEmployeeI9?: boolean;
 }
