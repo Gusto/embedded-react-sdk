@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { paymentFlowBreadcrumbsNodes, paymentMachine } from './paymentStateMachine'
 import {
   PaymentListContextual,
@@ -69,20 +69,22 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * }
  * ```
  */
-export const PaymentFlow = ({ companyId, onEvent, dictionary }: PaymentFlowProps) => {
+export const PaymentFlow = ({ dictionary, ...props }: PaymentFlowProps) => {
   useFlowDictionary(dictionary)
-  const paymentFlow = useMemo(
-    () =>
-      createMachine('landing', paymentMachine, (initialContext: PaymentFlowContextInterface) => ({
-        ...initialContext,
-        component: PaymentListContextual,
-        companyId,
-        header: {
-          type: 'breadcrumbs' as const,
-          breadcrumbs: buildBreadcrumbs(paymentFlowBreadcrumbsNodes),
-        },
-      })),
-    [companyId],
+  return <PaymentFlowMachine key={props.companyId} {...props} />
+}
+
+function PaymentFlowMachine({ companyId, onEvent }: Omit<PaymentFlowProps, 'dictionary'>) {
+  const [paymentFlow] = useState(() =>
+    createMachine('landing', paymentMachine, (initialContext: PaymentFlowContextInterface) => ({
+      ...initialContext,
+      component: PaymentListContextual,
+      companyId,
+      header: {
+        type: 'breadcrumbs' as const,
+        breadcrumbs: buildBreadcrumbs(paymentFlowBreadcrumbsNodes),
+      },
+    })),
   )
   return <Flow machine={paymentFlow} onEvent={onEvent} />
 }
