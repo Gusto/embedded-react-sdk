@@ -1,4 +1,5 @@
 {
+  "submitPayrollLabel": "Review and submit - {{payPeriod}}",
   "emptyState": {
     "default": {
       "title": "All payrolls have been processed"
