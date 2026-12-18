@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   categorizedRegistry as previewRegistry,
   CATEGORIES as PREVIEW_CATEGORIES,
@@ -202,6 +202,65 @@ function CategorySection({
   )
 }
 
+const TIME_TRACKING_PATH = '/tools/time-tracking-review'
+const TIME_TRACKING_SHORTCUTS = [
+  { name: 'Timesheets', tab: 'review' },
+  { name: 'Overtime policies', tab: 'overtime' },
+  { name: 'Break policies', tab: 'break' },
+  { name: 'People', tab: 'people' },
+]
+
+function TimeTrackingShortcuts({ searchQuery }: { searchQuery: string }) {
+  const [collapsed, setCollapsed] = useState(false)
+  const { pathname, search } = useLocation()
+  const q = searchQuery.toLowerCase()
+  const items = TIME_TRACKING_SHORTCUTS.filter(
+    item => !q || item.name.toLowerCase().includes(q) || 'time tracking'.includes(q),
+  )
+  if (items.length === 0) return null
+  const currentTab =
+    pathname === TIME_TRACKING_PATH ? (new URLSearchParams(search).get('tab') ?? 'review') : null
+
+  return (
+    <div className={styles.category}>
+      <div
+        className={styles.categoryHeader}
+        onClick={() => {
+          setCollapsed(!collapsed)
+        }}
+        role="button"
+        tabIndex={0}
+        onKeyDown={e => {
+          if (e.key === 'Enter' || e.key === ' ') setCollapsed(!collapsed)
+        }}
+      >
+        <div className={styles.categoryTitle}>
+          <ChevronRightIcon
+            className={`${styles.categoryArrow} ${collapsed ? styles.categoryArrowCollapsed : ''}`}
+          />
+          Time tracking
+        </div>
+        <span className={styles.categoryCount}>{items.length}</span>
+      </div>
+      {!collapsed && (
+        <ul className={styles.items}>
+          {items.map(item => (
+            <li key={item.tab} className={styles.item}>
+              <Link
+                to={`${TIME_TRACKING_PATH}?tab=${item.tab}`}
+                className={currentTab === item.tab ? 'active' : ''}
+                aria-current={currentTab === item.tab ? 'page' : undefined}
+              >
+                {item.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 export function Sidebar({ mode, searchQuery, onSearchChange, isOpen, onToggle }: SidebarProps) {
   const placeholder = mode === 'design' ? 'Search prototypes...' : 'Search components...'
 
@@ -245,6 +304,7 @@ export function Sidebar({ mode, searchQuery, onSearchChange, isOpen, onToggle }:
         </div>
       </div>
       <div className={styles.list}>
+        {mode === 'preview' && <TimeTrackingShortcuts searchQuery={searchQuery} />}
         {mode === 'preview'
           ? PREVIEW_CATEGORIES.map(category => {
               const items = previewRegistry[category]
