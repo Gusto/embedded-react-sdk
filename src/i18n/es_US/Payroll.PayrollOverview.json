@@ -1,4 +1,5 @@
 {
+  "editCtaLabel": "Editar nómina",
   "alerts": {
     "directDepositDeadline": "Para pagar a tus empleados con depósito directo para el {{payDate}}, deberás ejecutar la nómina antes de las {{time}} del {{date}}",
     "directDepositDeadlineText": "Asegúrate de enviarlo antes de la fecha límite para garantizar pagos puntuales.",
