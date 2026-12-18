@@ -7,6 +7,7 @@ import {
   type TaxPaymentsFlowProps,
 } from './TaxPaymentsFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Hub for reviewing a company's tax payments and the payroll tax liabilities behind each one.
@@ -48,12 +49,17 @@ import { Flow } from '@/components/Flow/Flow'
  * }
  * ```
  */
-export const TaxPaymentsFlow = ({ companyId, onEvent }: TaxPaymentsFlowProps) => {
+export const TaxPaymentsFlow = ({ companyId, onEvent, dictionary }: TaxPaymentsFlowProps) => {
+  useFlowDictionary(dictionary)
+
   // Remount and reset all state if companyId ever changes.
   return <TaxPaymentsFlowMachine key={companyId} companyId={companyId} onEvent={onEvent} />
 }
 
-function TaxPaymentsFlowMachine({ companyId, onEvent }: TaxPaymentsFlowProps) {
+function TaxPaymentsFlowMachine({
+  companyId,
+  onEvent,
+}: Pick<TaxPaymentsFlowProps, 'companyId' | 'onEvent'>) {
   // Built once via a lazy useState initializer. `useMemo` is a performance hint React is free to
   // discard, and a new machine reference makes `useMachine` tear down the interpreter and restart
   // from the initial state, which would silently drop the user back to the list.

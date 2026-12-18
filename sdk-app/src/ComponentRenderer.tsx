@@ -260,7 +260,7 @@ export function ComponentRenderer({ entities, chromeHidden = false }: ComponentR
       componentProps[prop] === '',
   )
 
-  const providerKey = `${category}/${componentName}/${entry.requiredEntityIds.map(id => entities[id as keyof EntityIds] || '').join('/')}/${resetKey}`
+  const providerKey = `${category}/${componentName}/${entry.requiredEntityIds.map(id => entities[id as keyof EntityIds] || '').join('/')}/${resetKey}/${JSON.stringify(unstableFeatures)}`
 
   return (
     <>
@@ -316,6 +316,7 @@ export function ComponentRenderer({ entities, chromeHidden = false }: ComponentR
         <div className={styles.componentContainer}>
           <div className={styles.contentBody}>
             <ComponentErrorBoundary
+              key={providerKey}
               onReset={() => {
                 setResetKey(k => k + 1)
               }}

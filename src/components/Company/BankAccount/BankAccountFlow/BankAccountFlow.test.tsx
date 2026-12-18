@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse } from 'msw'
@@ -13,6 +13,7 @@ import {
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
 const COMPANY_ID = 'company-123'
 const unstableFeatures = { companySettingsDashboard: true }
@@ -88,6 +89,25 @@ describe('CompanyManagement.BankAccountFlow', () => {
     expect(screen.queryByRole('button', { name: /Change bank account/i })).toBeNull()
 
     consoleErrorSpy.mockRestore()
+  })
+
+  describe('dictionary', () => {
+    afterEach(() => {
+      SDKI18next.removeResourceBundle('en', 'Company.BankAccount')
+    })
+
+    it('overrides text on the account details', async () => {
+      renderWithProviders(
+        <BankAccountFlow
+          companyId={COMPANY_ID}
+          onEvent={onEvent}
+          dictionary={{ en: { 'Company.BankAccount': { changeBankAccountCta: 'Switch account' } } }}
+        />,
+        { unstableFeatures },
+      )
+
+      expect(await screen.findByRole('button', { name: 'Switch account' })).toBeInTheDocument()
+    })
   })
 
   it('opens on the account details without an onboarding Continue', async () => {

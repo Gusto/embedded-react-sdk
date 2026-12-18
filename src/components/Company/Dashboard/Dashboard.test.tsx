@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
@@ -24,6 +24,7 @@ import { handleGetAllCompanyForms } from '@/test/mocks/apis/company_forms'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
 const unstableFeatures = { companySettingsDashboard: true }
 
@@ -322,6 +323,40 @@ describe('Company DashboardFlow', () => {
       handleGetAllSignatories(() => HttpResponse.json([fixtureSignatory])),
       handleGetAllCompanyForms(() => HttpResponse.json([fixtureUnsignedForm])),
     )
+  })
+
+  describe('dictionary', () => {
+    afterEach(() => {
+      SDKI18next.removeResourceBundle('en', 'Company.Management.Industry')
+      SDKI18next.removeResourceBundle('en', 'Company.Industry')
+    })
+
+    it('overrides text on a card and on the spoke it opens', async () => {
+      const user = userEvent.setup()
+      renderWithProviders(
+        <DashboardFlow
+          companyId="company-123"
+          onEvent={onEvent}
+          dictionary={{
+            en: {
+              'Company.Management.Industry': { card: { title: 'Business type' } },
+              'Company.Industry': { label: 'Pick a business type' },
+            },
+          }}
+        />,
+        { unstableFeatures },
+      )
+
+      expect(await screen.findByRole('heading', { name: 'Business type' })).toBeInTheDocument()
+      await waitFor(() => {
+        expect(screen.getByRole('button', { name: 'Edit industry' })).toBeEnabled()
+      })
+      await user.click(screen.getByRole('button', { name: 'Edit industry' }))
+
+      expect(
+        await screen.findByRole('combobox', { name: /Pick a business type/i }),
+      ).toBeInTheDocument()
+    })
   })
 
   it('routes the Industry card Edit CTA to the Industry spoke and back again', async () => {

@@ -4,7 +4,7 @@ import { StateTaxesFlowListContextual, type StateTaxesFlowProps } from './StateT
 import { Flow } from '@/components/Flow/Flow'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
-import { useComponentDictionary } from '@/i18n/I18n'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
 /**
@@ -71,7 +71,7 @@ import { componentEvents } from '@/shared/constants'
  */
 export const StateTaxesFlow = ({ companyId, onEvent, dictionary }: StateTaxesFlowProps) => {
   useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-  useComponentDictionary('Company.StateTaxes', dictionary)
+  useFlowDictionary(dictionary)
 
   // Remount and reset all state if companyId ever changes.
   return <StateTaxesFlowMachine key={companyId} companyId={companyId} onEvent={onEvent} />

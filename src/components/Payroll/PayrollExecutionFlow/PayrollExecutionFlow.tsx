@@ -13,10 +13,12 @@ import {
   getPayrollExecutionBreadcrumbsNodes,
 } from './payrollExecutionMachine'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import type { FlowBreadcrumb } from '@/components/Common/FlowBreadcrumbs/FlowBreadcrumbsTypes'
 import { buildBreadcrumbs, updateBreadcrumbs } from '@/helpers/breadcrumbHelpers'
 import type { OnEventType } from '@/components/Base/useBase'
 import type { EventType } from '@/shared/constants'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 const EMPTY_BREADCRUMBS: FlowBreadcrumb[] = []
 
@@ -60,6 +62,12 @@ export interface PayrollExecutionFlowProps {
    * screen (e.g. resuming an already-calculated payroll). Defaults to `'configuration'`.
    */
   initialState?: PayrollExecutionInitialState
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
@@ -146,7 +154,8 @@ const INITIAL_NAMESPACE_MAP = {
  * }
  * ```
  */
-export function PayrollExecutionFlow(props: PayrollExecutionFlowProps) {
+export function PayrollExecutionFlow({ dictionary, ...props }: PayrollExecutionFlowProps) {
+  useFlowDictionary(dictionary)
   return <PayrollExecutionInternalFlow {...props} />
 }
 
