@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import {
   DeductionsListContextual,
   type DeductionsContextInterface,
@@ -70,19 +70,25 @@ export function Deductions({ employeeId, dictionary, onEvent, LoaderComponent }:
   )
 }
 
-function DeductionsRoot({ employeeId, dictionary, onEvent, LoaderComponent }: DeductionsProps) {
-  useComponentDictionary('Employee.Deductions', dictionary)
+function DeductionsRoot(props: DeductionsProps) {
+  useComponentDictionary('Employee.Deductions', props.dictionary)
   useI18n('Employee.Deductions')
 
-  const machine = useMemo(
-    () =>
-      createMachine('list', deductionsMachine, (initialContext: DeductionsContextInterface) => ({
-        ...initialContext,
-        component: DeductionsListContextual,
-        employeeId,
-        LoaderComponent,
-      })),
-    [employeeId, LoaderComponent],
+  // Remount and reset all state if employeeId ever changes.
+  return <DeductionsFlowMachine key={props.employeeId} {...props} />
+}
+
+function DeductionsFlowMachine({ employeeId, onEvent, LoaderComponent }: DeductionsProps) {
+  // Built once via a lazy useState initializer. `LoaderComponent` only seeds the initial context:
+  // a fresh component reference on every render would otherwise rebuild the machine and drop the
+  // user back to the deductions list.
+  const [machine] = useState(() =>
+    createMachine('list', deductionsMachine, (initialContext: DeductionsContextInterface) => ({
+      ...initialContext,
+      component: DeductionsListContextual,
+      employeeId,
+      LoaderComponent,
+    })),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />

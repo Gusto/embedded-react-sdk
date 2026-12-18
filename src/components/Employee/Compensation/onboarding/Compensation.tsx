@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { createMachine } from 'robot3'
 import { useTranslation } from 'react-i18next'
 import { useJobsAndCompensationsGetJobsSuspense } from '@gusto/embedded-api/react-query/jobsAndCompensationsGetJobs'
@@ -150,38 +150,54 @@ function CompensationFlow({
 
   const { data: jobsData } = useJobsAndCompensationsGetJobsSuspense({ employeeId })
 
-  // Capture the routing decision from the first jobsData snapshot only. Suspense
-  // guarantees that snapshot is fresh on first render. Subsequent refetches (e.g.
-  // the getJobs invalidation that fires between EditCompensation's awaited job +
-  // compensation mutations) must NOT re-seat the machine and reset the user's
-  // place in the flow. Callers needing to re-derive routing for a different
-  // employee should remount via `key`, matching the contract used by
-  // OnboardingFlow / PayrollExecutionFlow / DismissalFlow.
-  const [{ initialState, currentJobId }] = useState<InitialFlowConfig>(() =>
-    deriveInitialFlowConfig(jobsData.jobs ?? []),
+  // Remount and reset all state if the employee or start date ever changes.
+  return (
+    <CompensationFlowMachine
+      key={`${employeeId}:${startDate}`}
+      employeeId={employeeId}
+      startDate={startDate}
+      defaultValues={defaultValues}
+      jobs={jobsData.jobs ?? []}
+      onEvent={onEvent}
+    />
   )
+}
 
-  const manageCompensation = useMemo(
-    () =>
-      createMachine(
-        initialState,
-        compensationStateMachine,
-        (initialContext: CompensationFlowContextInterface) => ({
-          ...initialContext,
-          component: INITIAL_COMPONENT_BY_STATE[initialState],
-          employeeId,
-          startDate,
-          partnerDefaultValues: defaultValues,
-          currentJobId,
-        }),
-      ),
-    // `defaultValues` is intentionally omitted: a partner-supplied prop that may
-    // arrive as a fresh object reference each render and only seeds the form
-    // once. `initialState` and `currentJobId` are stable values from useState
-    // above, so they're listed here as honest deps but never trigger recompute.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [employeeId, startDate, initialState, currentJobId],
-  )
+interface CompensationFlowMachineProps extends Pick<
+  CompensationProps,
+  'employeeId' | 'startDate' | 'defaultValues' | 'onEvent'
+> {
+  jobs: Job[]
+}
+
+function CompensationFlowMachine({
+  employeeId,
+  startDate,
+  defaultValues,
+  jobs,
+  onEvent,
+}: CompensationFlowMachineProps) {
+  // Built once via a lazy useState initializer, with the routing decision taken from the jobs
+  // snapshot at mount. Suspense guarantees that snapshot is fresh on first render. Later refetches
+  // (e.g. the getJobs invalidation between EditCompensation's awaited job and compensation
+  // mutations) must not rebuild the machine and reset the user's place in the flow.
+  // `defaultValues` is partner-supplied and may arrive as a fresh object each render, so it only
+  // seeds the form once.
+  const [manageCompensation] = useState(() => {
+    const { initialState, currentJobId } = deriveInitialFlowConfig(jobs)
+    return createMachine(
+      initialState,
+      compensationStateMachine,
+      (initialContext: CompensationFlowContextInterface) => ({
+        ...initialContext,
+        component: INITIAL_COMPONENT_BY_STATE[initialState],
+        employeeId,
+        startDate,
+        partnerDefaultValues: defaultValues,
+        currentJobId,
+      }),
+    )
+  })
 
   return <Flow machine={manageCompensation} onEvent={onEvent} />
 }
