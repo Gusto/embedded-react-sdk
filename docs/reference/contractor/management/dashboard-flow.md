@@ -77,8 +77,9 @@ Props for DashboardFlow.
 | ------ | ------ | ------ |
 | `contractorId` | `string` | The associated contractor identifier. |
 | `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Partial`\<[`GlobalResourceDictionary`](../../Translations/index.md#globalresourcedictionary)\> | Overrides for the text in this flow, keyed by language and then namespace. Takes the same shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every language key is optional; a language left out keeps the SDK's default text. |
 
-_Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
+_Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from Omit._
 
 ## Events
 

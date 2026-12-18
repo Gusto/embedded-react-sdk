@@ -4,6 +4,7 @@ import { timeOffMachine } from './timeOffStateMachine'
 import type { TimeOffFlowProps, TimeOffFlowContextInterface } from './TimeOffFlowComponents'
 import { PolicyListContextual } from './TimeOffFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Hub for creating and managing a company's time off policies.
@@ -71,7 +72,8 @@ import { Flow } from '@/components/Flow/Flow'
  * }
  * ```
  */
-export const TimeOffFlow = ({ companyId, onEvent }: TimeOffFlowProps) => {
+export const TimeOffFlow = ({ companyId, onEvent, dictionary }: TimeOffFlowProps) => {
+  useFlowDictionary(dictionary)
   const timeOffFlow = useMemo(
     () =>
       createMachine(
