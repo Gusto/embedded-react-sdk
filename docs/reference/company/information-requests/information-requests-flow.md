@@ -22,6 +22,21 @@ On successful submit, a dismissible success alert appears at the top of the list
 Information requests can also block payroll processing; in that case they are surfaced inline within
 `Payroll.PayrollBlockerList`, which embeds this flow with `withAlert={false}` so the blocker list owns the alert UX.
 
+The `dictionary` prop is keyed by language and then namespace, so it can reach the list and the
+response form as well as the submission alert. Earlier versions took the `InformationRequests`
+keys directly under the language. To keep an existing override, nest it under the
+`InformationRequests` namespace key:
+
+```tsx
+// Before
+dictionary={{ en: { alerts: { informationRequestResponded: { title: 'Thanks' } } } }}
+
+// After
+dictionary={{
+  en: { InformationRequests: { alerts: { informationRequestResponded: { title: 'Thanks' } } } },
+}}
+```
+
 ## Example
 
 ```tsx title="App.tsx"
