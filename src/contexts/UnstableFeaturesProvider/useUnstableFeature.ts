@@ -17,19 +17,6 @@ import { createContext, useContext } from 'react'
  */
 export interface UnstableFeatures {
   /**
-   * Reviewing a single contractor's payment history.
-   *
-   * When `true`, `ContractorManagement.PaymentsCard` can be mounted, and the contractor
-   * dashboard's Pay tab shows a "Recent payments" card.
-   *
-   * When `false`, the card is hidden on the Pay tab and throws when mounted directly. Gated
-   * because the underlying endpoint reports a cancelled payment's status as `Funded` or
-   * `Unfunded` with no field distinguishing it, so a cancelled payment can be shown as paid.
-   *
-   * @defaultValue `false`
-   */
-  contractorPaymentHistory?: boolean
-  /**
    * Reviewing a company's tax payments and their liabilities.
    *
    * When `true`, `CompanyManagement.TaxPaymentsFlow`, `CompanyManagement.TaxPaymentsList`, and

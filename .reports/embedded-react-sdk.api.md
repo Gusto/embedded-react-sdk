@@ -2325,7 +2325,7 @@ export type ContractorPayHourlyRateFieldProps = HookFieldProps<NumberInputHookFi
 // @public
 export type ContractorPayMaxHourlyRateValidation = typeof ContractorPayErrorCodes.MAX_HOURLY_RATE;
 
-// @alpha
+// @public
 export type ContractorPaymentHistoryEntry = NonNullable<GetV1ContractorsContractorUuidPaymentsResponse['contractorPaymentListings']>[number];
 
 // @public
@@ -4653,10 +4653,10 @@ export type PaymentMethodType = (typeof PAYMENT_METHOD_TYPES)[number];
 // @public
 export type PaymentPeriodFieldProps = HookFieldProps<SelectHookFieldProps<ChildSupportGarnishmentRequiredValidation, PaymentPeriod>>;
 
-// @alpha
+// @public
 function PaymentsCard(input: PaymentsCardProps): JSX;
 
-// @alpha
+// @public
 interface PaymentsCardProps {
     contractorId: string;
     LoaderComponent?: LoaderComponentType;
@@ -6571,7 +6571,6 @@ export interface UnorderedListProps extends BaseListProps {
 // @alpha
 export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
-    contractorPaymentHistory?: boolean;
     taxPayments?: boolean;
 }
 
@@ -6927,16 +6926,16 @@ export interface UseContractorPaymentMethodSummaryReady extends BaseHookReady<{
 // @public
 export type UseContractorPaymentMethodSummaryResult = HookLoadingResult | UseContractorPaymentMethodSummaryReady;
 
-// @alpha
+// @public
 export function useContractorPaymentsList(input: UseContractorPaymentsListParams): UseContractorPaymentsListResult;
 
-// @alpha
+// @public
 export interface UseContractorPaymentsListParams {
     contractorId: string;
     defaultItemsPerPage?: PaginationItemsPerPage;
 }
 
-// @alpha
+// @public
 export interface UseContractorPaymentsListReady extends BaseHookReady<{
     payments: ContractorPaymentHistoryEntry[];
 }, {
@@ -6947,7 +6946,7 @@ export interface UseContractorPaymentsListReady extends BaseHookReady<{
     };
 }
 
-// @alpha
+// @public
 export type UseContractorPaymentsListResult = HookLoadingResult | UseContractorPaymentsListReady;
 
 // @public
