@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { employeeListStateMachine } from './employeeListStateMachine'
 import {
   EmployeeListContextual,
@@ -49,30 +49,31 @@ import { useFlowDictionary } from '@/i18n/useFlowDictionary'
  * }
  * ```
  */
-export const EmployeeListFlow = ({
+export const EmployeeListFlow = ({ dictionary, ...props }: EmployeeListFlowProps) => {
+  useFlowDictionary(dictionary)
+
+  // Remount and reset all state if companyId ever changes.
+  return <EmployeeListFlowMachine key={props.companyId} {...props} />
+}
+
+function EmployeeListFlowMachine({
   companyId,
   onEvent,
   withEmployeeI9,
-  dictionary,
-}: EmployeeListFlowProps) => {
-  useFlowDictionary(dictionary)
-  const machine = useMemo(
-    () =>
-      createMachine(
-        'list',
-        employeeListStateMachine,
-        (initialContext: EmployeeListFlowContextInterface) => ({
-          ...initialContext,
-          component: EmployeeListContextual,
-          companyId,
-          withEmployeeI9,
-        }),
-      ),
-    // `withEmployeeI9` is intentionally omitted: it only
-    // seeds the initial context once, and reacting to a later change would discard the
-    // machine's current navigation state (see Compensation.tsx for the same pattern).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [companyId],
+}: Omit<EmployeeListFlowProps, 'dictionary'>) {
+  // Built once via a lazy useState initializer. `withEmployeeI9` only seeds the initial context:
+  // reacting to a later change would rebuild the machine and discard the user's navigation state.
+  const [machine] = useState(() =>
+    createMachine(
+      'list',
+      employeeListStateMachine,
+      (initialContext: EmployeeListFlowContextInterface) => ({
+        ...initialContext,
+        component: EmployeeListContextual,
+        companyId,
+        withEmployeeI9,
+      }),
+    ),
   )
   return <Flow machine={machine} onEvent={onEvent} />
 }
