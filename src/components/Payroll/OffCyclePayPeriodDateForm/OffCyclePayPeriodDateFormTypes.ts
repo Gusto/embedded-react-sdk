@@ -25,7 +25,7 @@ export interface OffCyclePayPeriodDateFormData {
   startDate: Date | null
   /** End of the pay period; required unless `isCheckOnly` is true, and must be on or after `startDate`. */
   endDate: Date | null
-  /** Date employees will be paid; must be at least the company's ACH lead time of business days from today for direct deposit, unless `isCheckOnly` is true. */
+  /** Date employees will be paid; must be a bank business day. For direct deposit it must also be at least the company's ACH lead time of business days from today; when `isCheckOnly` is true it may be today. */
   checkDate: Date | null
 }
 
@@ -87,7 +87,7 @@ export const createOffCyclePayPeriodDateFormSchema = (
               ? t('validations.checkDateNotPast')
               : t('validations.checkDateAchLeadTime', { count: paymentSpeedDays ?? 2 }),
           })
-        } else if (data.isCheckOnly && !isBankBusinessDay(data.checkDate)) {
+        } else if (!isBankBusinessDay(data.checkDate)) {
           ctx.addIssue({
             code: 'custom',
             path: ['checkDate'],
