@@ -3,16 +3,24 @@ import { useMemo } from 'react'
 import { dashboardStateMachine } from './dashboardStateMachine'
 import { type DashboardContextInterface, DashboardViewContextual } from './DashboardComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import type { BaseComponentInterface } from '@/components/Base'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props for {@link DashboardFlow}.
  *
  * @public
  */
-export interface DashboardFlowProps extends BaseComponentInterface<never> {
+export interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated employee identifier. */
   employeeId: string
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
@@ -38,8 +46,8 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * complete, current set of events observable from `DashboardFlow`, grouped by
  * the tab that emits them.
  *
- * With the `compensationHistory` unstable feature flag enabled, the compensation card offers a
- * "View history" CTA and the flow swaps in `EmployeeManagement.CompensationHistory`, a read-only
+ * When the employee has at least one job, the compensation card offers a "View history" CTA and
+ * the flow swaps in `EmployeeManagement.CompensationHistory`, a read-only
  * table of every past, current, and upcoming pay rate per job, returning to the cards on "Back".
  *
  * @events
@@ -63,7 +71,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * | `employee/management/compensation/card/addAnotherRequested` | Fired when "Add another job" is clicked on the Compensation card | `{ employeeId: string }` |
  * | `employee/management/compensation/card/jobDeleted` | Fired after a non-primary job is deleted via the card's confirm dialog | `{ employeeId: string, jobId: string }` |
  * | `employee/management/compensation/card/changeCancelled` | Fired after a scheduled future-dated change is cancelled from the card | `{ employeeId: string, compensationId: string }` |
- * | `employee/management/compensation/card/historyRequested` | Fired when "View history" is clicked on the Compensation card; the dashboard swaps to the compensation history view. Requires the `compensationHistory` unstable feature flag | `{ employeeId: string }` |
+ * | `employee/management/compensation/card/historyRequested` | Fired when "View history" is clicked on the Compensation card; the dashboard swaps to the compensation history view | `{ employeeId: string }` |
  * | `employee/management/compensation/history/closed` | Fired when the user clicks Back in the compensation history view; the dashboard returns to the cards | `{ employeeId: string }` |
  * | `employee/management/compensation/editForm/submitted` | Fired after an edit-compensation save completes; the dashboard returns to the cards | Updated `Compensation` entity |
  * | `employee/management/compensation/editForm/cancelled` | Fired when the user cancels the edit-compensation form; the dashboard returns to the cards | — |
@@ -131,7 +139,8 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * }
  * ```
  */
-export const DashboardFlow = ({ employeeId, onEvent }: DashboardFlowProps) => {
+export const DashboardFlow = ({ employeeId, onEvent, dictionary }: DashboardFlowProps) => {
+  useFlowDictionary(dictionary)
   const dashboardMachine = useMemo(
     () =>
       createMachine(

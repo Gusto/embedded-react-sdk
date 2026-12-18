@@ -7,6 +7,7 @@ import type {
 } from './TerminationFlowComponents'
 import { TerminateEmployeeContextual } from './TerminationFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
 
 /**
@@ -71,7 +72,13 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * }
  * ```
  */
-export const TerminationFlow = ({ companyId, employeeId, onEvent }: TerminationFlowProps) => {
+export const TerminationFlow = ({
+  companyId,
+  employeeId,
+  onEvent,
+  dictionary,
+}: TerminationFlowProps) => {
+  useFlowDictionary(dictionary)
   const terminationFlow = useMemo(
     () =>
       createMachine(

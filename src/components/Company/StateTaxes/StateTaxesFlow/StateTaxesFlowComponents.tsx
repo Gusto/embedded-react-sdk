@@ -7,7 +7,7 @@ import type { BaseComponentInterface } from '@/components/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { ensureRequired } from '@/helpers/ensureRequired'
 import { useI18n } from '@/i18n'
-import type { ResourceDictionary } from '@/types/Helpers'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props for {@link StateTaxesFlow}.
@@ -21,15 +21,11 @@ export interface StateTaxesFlowProps extends Pick<
   /** Identifier of the company whose state taxes are managed. */
   companyId: string
   /**
-   * Translation overrides for the state list and the forms it opens, which read from the
-   * `Company.StateTaxes` namespace.
-   *
-   * @remarks
-   * The heading and description above the list belong to the management surface and live in the
-   * `Company.Management.StateTaxes` namespace, which this prop does not reach. Override them with
-   * the `dictionary` prop of {@link GustoProvider}.
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
    */
-  dictionary?: ResourceDictionary<'Company.StateTaxes'>
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**

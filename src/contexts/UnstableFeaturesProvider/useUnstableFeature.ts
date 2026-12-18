@@ -17,30 +17,6 @@ import { createContext, useContext } from 'react'
  */
 export interface UnstableFeatures {
   /**
-   * Reviewing a single contractor's payment history.
-   *
-   * When `true`, `ContractorManagement.PaymentsCard` can be mounted, and the contractor
-   * dashboard's Pay tab shows a "Recent payments" card.
-   *
-   * When `false`, the card is hidden on the Pay tab and throws when mounted directly. Gated
-   * because the underlying endpoint reports a cancelled payment's status as `Funded` or
-   * `Unfunded` with no field distinguishing it, so a cancelled payment can be shown as paid.
-   *
-   * @defaultValue `false`
-   */
-  contractorPaymentHistory?: boolean
-  /**
-   * Managing pay schedules and their employee assignments after onboarding.
-   *
-   * When `true`, `CompanyManagement.PayScheduleFlow` can be mounted.
-   *
-   * When `false`, the component throws when mounted. `CompanyOnboarding.PaySchedule` is not
-   * affected.
-   *
-   * @defaultValue `false`
-   */
-  managePaySchedules?: boolean
-  /**
    * Reviewing a company's tax payments and their liabilities.
    *
    * When `true`, `CompanyManagement.TaxPaymentsFlow`, `CompanyManagement.TaxPaymentsList`, and
@@ -64,9 +40,9 @@ export interface UnstableFeatures {
    * flows their actions open: `CompanyManagement.IndustryEditForm`,
    * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm`,
    * `CompanyManagement.LocationsFlow`, `CompanyManagement.BankAccountFlow`,
-   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`. The Pay schedules and Tax payments cards additionally
-   * require `managePaySchedules` and `taxPayments` respectively, and are omitted from the
-   * dashboard when their flag is off; every other card renders regardless.
+   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`. The Tax payments card
+   * additionally requires `taxPayments` and is omitted from the dashboard when that flag is off;
+   * every other card renders regardless.
    *
    * When `false`, each of them throws when mounted. The individual company components the
    * dashboard routes to, such as `CompanyOnboarding.Industry` and `CompanyOnboarding.Locations`,
@@ -75,18 +51,6 @@ export interface UnstableFeatures {
    * @defaultValue `false`
    */
   companySettingsDashboard?: boolean
-  /**
-   * Viewing an employee's past compensation alongside their current and upcoming pay.
-   *
-   * When `true`, `EmployeeManagement.CompensationHistory` can be mounted, and
-   * `EmployeeManagement.CompensationCard` shows a "View history" call to action that opens it.
-   *
-   * When `false`, the call to action is hidden and the component throws when mounted. Every other
-   * aspect of `EmployeeManagement.CompensationCard` is unaffected.
-   *
-   * @defaultValue `false`
-   */
-  compensationHistory?: boolean
 }
 
 /**

@@ -146,9 +146,8 @@ function DashboardHeader({ companyId }: { companyId: string }) {
  * loaded the heading is omitted and the tabs and cards still render.
  *
  * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws. Two cards additionally require their own flag and are omitted when it is off: the Pay
- * tab's Pay schedules card requires `managePaySchedules`, and the Taxes tab's Tax payments card
- * requires `taxPayments`. Both tabs still render their remaining cards.
+ * throws. The Taxes tab's Tax payments card additionally requires `taxPayments` and is omitted
+ * when it is off; the tab still renders its remaining cards.
  *
  * @components
  * - {@link IndustryCard}

@@ -196,9 +196,6 @@ describe('employee pay schedule assignment', () => {
     )
     renderWithProviders(
       <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
-      {
-        unstableFeatures: { managePaySchedules: true },
-      },
     )
     expect(await screen.findByRole('alert')).toHaveTextContent('compensations:read')
     expect(screen.getByRole('button', { name: /manage/i })).toBeEnabled()
@@ -513,7 +510,6 @@ describe('employee pay schedule assignment', () => {
       <BaseComponent onEvent={vi.fn()}>
         <Flow machine={machine} onEvent={vi.fn()} />
       </BaseComponent>,
-      { unstableFeatures: { managePaySchedules: true } },
     )
     await screen.findByRole('heading', { name: /add pay schedule/i })
     const user = userEvent.setup()
@@ -588,7 +584,6 @@ describe('employee pay schedule assignment', () => {
     const onEvent = vi.fn()
     renderWithProviders(
       <PayScheduleFlow companyId="123" onEvent={onEvent} enableAutoPilot enableMultipleSchedules />,
-      { unstableFeatures: { managePaySchedules: true } },
     )
     await screen.findByRole('grid', { name: /pay schedules by employee/i })
     expect(screen.getByText('6 employees')).toBeInTheDocument()
@@ -608,9 +603,6 @@ describe('employee pay schedule assignment', () => {
     )
     renderWithProviders(
       <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
-      {
-        unstableFeatures: { managePaySchedules: true },
-      },
     )
     expect(await screen.findByRole('alert')).toBeInTheDocument()
     expect(
@@ -650,12 +642,9 @@ describe('employee pay schedule assignment', () => {
         <BaseComponent onEvent={vi.fn()}>
           <Flow machine={machine} onEvent={vi.fn()} />
         </BaseComponent>,
-        { unstableFeatures: { managePaySchedules: true } },
       )
     } else {
-      renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />, {
-        unstableFeatures: { managePaySchedules: true },
-      })
+      renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />)
     }
     await waitFor(() => {
       expect(list).toHaveBeenCalledTimes(Number(delayedPage))
@@ -688,18 +677,13 @@ describe('employee pay schedule assignment', () => {
   })
 
   it('honors overview feature options and opens Manage on employee assignment', async () => {
-    const { unmount } = renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />, {
-      unstableFeatures: { managePaySchedules: true },
-    })
+    const { unmount } = renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />)
     await screen.findByRole('grid', { name: /pay schedules by employee/i })
     expect(screen.queryByRole('button', { name: /manage/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/autopilot/i)).not.toBeInTheDocument()
     unmount()
     renderWithProviders(
       <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableMultipleSchedules />,
-      {
-        unstableFeatures: { managePaySchedules: true },
-      },
     )
     const user = userEvent.setup()
     await user.click(await screen.findByRole('button', { name: /manage/i }))

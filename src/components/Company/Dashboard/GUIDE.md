@@ -13,7 +13,7 @@ The dashboard organizes a company's settings into tabs. Switching tabs emits `co
 
 The EIN itself is never returned by the API, so the Federal taxes card reports verification status rather than the number.
 
-The pay schedules card requires the `managePaySchedules` unstable feature flag in addition to `companySettingsDashboard`. With `managePaySchedules` off the card is omitted and the Pay tab shows the bank account alone. The card names the assignment mode — one schedule for all employees, separate hourly and salaried schedules, per employee, or per department — rather than the mapping itself, which needs the full employee roster to resolve.
+The pay schedules card names the assignment mode — one schedule for all employees, separate hourly and salaried schedules, per employee, or per department — rather than the mapping itself, which needs the full employee roster to resolve.
 
 The tax payments card requires the `taxPayments` unstable feature flag in addition to `companySettingsDashboard`. With `taxPayments` off the card is omitted and the Taxes tab shows the federal and state cards alone. The card reports how many payments are past due and the total they come to, then names the next payment still owing — its due date, agency, jurisdiction, and amount. It does not list the ledger; the full searchable history is behind its Manage action.
 
@@ -41,19 +41,21 @@ flowchart LR
   Dashboard <--> PayScheduleFlow
   Dashboard <--> FederalTaxesEditForm
   Dashboard <--> StateTaxesFlow
+  Dashboard <--> StateTaxesEditForm
+  Dashboard <--> TaxRateManagement
   Dashboard <--> TaxPaymentsFlow
   Dashboard <--> SignatoryEditForm
   Dashboard <--> CompanyFormsFlow
 
   class LocationsFlow,BankAccountFlow,PayScheduleFlow,StateTaxesFlow,TaxPaymentsFlow,CompanyFormsFlow flow
-  linkStyle 1,2,3,4,5,6,7,8,9,10 stroke-width:2.5px
+  linkStyle 1,2,3,4,5,6,7,8,9,10,11,12 stroke-width:2.5px
 ```
 
 Each spoke is a complete surface rather than a single form, so it may have screens of its own — Locations, for example, has its own address list with add and edit screens.
 
 Every spoke raises a `company/management/<section>/updated` event when something is saved, and the dashboard acts only on that. The underlying screens keep raising their own events too (`company/location/add/done`, `company/bankAccount/created`, `company/bankAccount/verified`, `company/federalTaxes/updated`, `company/industry/selected`, `company/stateTaxes/updated`, `company/stateTaxes/rateScheduled`, `company/forms/sign/signForm`, and so on), so anything already listening for them keeps working — they simply no longer drive navigation.
 
-For the single-form sections — Industry, Federal taxes, Signatory and the Locations card's Add address form — a save returns to the cards with an alert. For the sections where several records are edited in one visit — Locations, Bank account, State taxes and Documents — a save keeps the spoke open and the alert surfaces once you leave, since a company rarely stops after one address, one state or one form.
+For the single-form sections — Industry, Federal taxes, Signatory, the Locations card's Add address form and a single state's requirements, opened from that state's menu on the State taxes card — a save returns to the cards with an alert. A state's tax rate history, opened from the same menu, behaves like the multi-record sections below: scheduling a rate keeps it open, and the alert surfaces on leaving. For the sections where several records are edited in one visit — Locations, Bank account, State taxes and Documents — a save keeps the spoke open and the alert surfaces once you leave, since a company rarely stops after one address, one state or one form.
 
 The documents spoke is a hub too, and the one case where a spoke contains a screen the dashboard also reaches directly: changing the signatory from the document list opens its own assign-signatory screen, which raises the same `company/signatory/assignSignatory/done` the Signatory spoke's screens raise. Only saves made through the Signatory spoke raise `company/management/signatory/updated`, so changing the signatory mid-review returns you to the document list rather than to the cards. Signing is the same: a company signs its forms one at a time, so each signature keeps the screen open and the "Documents signed" alert surfaces only once you leave.
 

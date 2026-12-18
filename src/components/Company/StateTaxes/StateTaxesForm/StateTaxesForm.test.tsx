@@ -47,7 +47,10 @@ describe('StateTaxesForm', () => {
       await user.click(submitButton)
 
       await waitFor(() => {
-        expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_STATE_TAX_UPDATED)
+        expect(onEvent).toHaveBeenCalledWith(
+          componentEvents.COMPANY_STATE_TAX_UPDATED,
+          expect.objectContaining({ requirementSets: expect.any(Array) }),
+        )
       })
     })
 
@@ -122,7 +125,10 @@ describe('StateTaxesForm', () => {
       await user.keyboard('{Enter}')
 
       await waitFor(() => {
-        expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_STATE_TAX_UPDATED)
+        expect(onEvent).toHaveBeenCalledWith(
+          componentEvents.COMPANY_STATE_TAX_UPDATED,
+          expect.objectContaining({ requirementSets: expect.any(Array) }),
+        )
       })
       expect(onEvent).not.toHaveBeenCalledWith(componentEvents.CANCEL)
     })
@@ -176,7 +182,10 @@ describe('StateTaxesForm', () => {
       await user.click(submitButton)
 
       await waitFor(() => {
-        expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_STATE_TAX_UPDATED)
+        expect(onEvent).toHaveBeenCalledWith(
+          componentEvents.COMPANY_STATE_TAX_UPDATED,
+          expect.objectContaining({ requirementSets: expect.any(Array) }),
+        )
       })
     })
 
@@ -204,7 +213,10 @@ describe('StateTaxesForm', () => {
       await user.click(submitButton)
 
       await waitFor(() => {
-        expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_STATE_TAX_UPDATED)
+        expect(onEvent).toHaveBeenCalledWith(
+          componentEvents.COMPANY_STATE_TAX_UPDATED,
+          expect.objectContaining({ requirementSets: expect.any(Array) }),
+        )
       })
 
       const body = capturedBody as {
@@ -239,7 +251,10 @@ describe('StateTaxesForm', () => {
       await user.click(submitButton)
 
       await waitFor(() => {
-        expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_STATE_TAX_UPDATED)
+        expect(onEvent).toHaveBeenCalledWith(
+          componentEvents.COMPANY_STATE_TAX_UPDATED,
+          expect.objectContaining({ requirementSets: expect.any(Array) }),
+        )
       })
 
       const body = capturedBody as {
@@ -356,7 +371,10 @@ describe('StateTaxesForm', () => {
       await user.click(submitButton)
 
       await waitFor(() => {
-        expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_STATE_TAX_UPDATED)
+        expect(onEvent).toHaveBeenCalledWith(
+          componentEvents.COMPANY_STATE_TAX_UPDATED,
+          expect.objectContaining({ requirementSets: expect.any(Array) }),
+        )
       })
 
       const body = capturedBody as {
@@ -836,7 +854,10 @@ describe('StateTaxesForm', () => {
     async function save() {
       await user.click(await screen.findByRole('button', { name: /Save/i }))
       await waitFor(() => {
-        expect(onEvent).toHaveBeenCalledWith(componentEvents.COMPANY_STATE_TAX_UPDATED)
+        expect(onEvent).toHaveBeenCalledWith(
+          componentEvents.COMPANY_STATE_TAX_UPDATED,
+          expect.objectContaining({ requirementSets: expect.any(Array) }),
+        )
       })
     }
 

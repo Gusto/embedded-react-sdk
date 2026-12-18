@@ -6,7 +6,7 @@ import { LocationsFlowListContextual, type LocationsFlowProps } from './Location
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { Flow } from '@/components/Flow/Flow'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
-import { useComponentDictionary } from '@/i18n/I18n'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
 /**
@@ -65,7 +65,7 @@ import { componentEvents } from '@/shared/constants'
  */
 export const LocationsFlow = ({ companyId, onEvent, dictionary }: LocationsFlowProps) => {
   useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-  useComponentDictionary('Company.Locations', dictionary)
+  useFlowDictionary(dictionary)
 
   // Remount and reset all state if companyId ever changes.
   return <LocationsFlowMachine key={companyId} companyId={companyId} onEvent={onEvent} />

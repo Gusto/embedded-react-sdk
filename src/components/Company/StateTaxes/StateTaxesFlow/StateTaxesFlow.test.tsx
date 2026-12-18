@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
@@ -8,6 +8,7 @@ import { server } from '@/test/mocks/server'
 import { API_BASE_URL } from '@/test/constants'
 import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
 const unstableFeatures = { companySettingsDashboard: true }
 
@@ -41,6 +42,27 @@ describe('CompanyManagement.StateTaxesFlow', () => {
     expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
   })
 
+  describe('dictionary', () => {
+    afterEach(() => {
+      SDKI18next.removeResourceBundle('en', 'Company.Management.StateTaxes')
+    })
+
+    it('overrides the heading above the list, which reads the management namespace', async () => {
+      renderWithProviders(
+        <StateTaxesFlow
+          companyId="company-123"
+          onEvent={onEvent}
+          dictionary={{
+            en: { 'Company.Management.StateTaxes': { manage: { title: 'Tax setup by state' } } },
+          }}
+        />,
+        { unstableFeatures },
+      )
+
+      expect(await screen.findByRole('heading', { name: 'Tax setup by state' })).toBeInTheDocument()
+    })
+  })
+
   it('raises the onboarding and management events when a state is saved', async () => {
     const user = userEvent.setup()
     server.use(
@@ -59,12 +81,15 @@ describe('CompanyManagement.StateTaxesFlow', () => {
     await waitFor(() => {
       expect(onEvent).toHaveBeenCalledWith(
         componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
-        undefined,
+        expect.objectContaining({ state: 'CA' }),
       )
     })
     // The wrapper adds a signal rather than replacing one, so a partner listening for the
     // onboarding event keeps hearing it.
-    expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_STATE_TAX_UPDATED, undefined)
+    expect(onEvent).toHaveBeenCalledWith(
+      companyEvents.COMPANY_STATE_TAX_UPDATED,
+      expect.objectContaining({ state: 'CA' }),
+    )
     expect(await screen.findByRole('heading', { name: 'State taxes' })).toBeInTheDocument()
   })
 

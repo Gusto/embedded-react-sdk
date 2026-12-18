@@ -5,14 +5,13 @@ import { toSupportedType } from './assignment/currentAssignment'
 import type { PayScheduleAssignmentMode } from './assignment/assignmentTypes'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import type { BaseComponentKeys } from '@/components/Base/Base'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { useComponentDictionary } from '@/i18n/I18n'
 
 /**
  * Props for {@link PayScheduleAssignmentTypeSelect}.
  *
- * @alpha
+ * @public
  */
 export interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
   /** The associated company identifier. */
@@ -33,8 +32,6 @@ export interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInter
  * (`by_employee`). Departments and individual assignment are only offered when the company has
  * departments and employees the signed-in user can read.
  *
- * Requires the `managePaySchedules` unstable feature flag; mounting it without the flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -43,7 +40,7 @@ export interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInter
  *
  * @param props - See {@link PayScheduleAssignmentTypeSelectProps}.
  * @returns The assignment type step.
- * @alpha
+ * @public
  */
 export const PayScheduleAssignmentTypeSelect = ({
   companyId,
@@ -51,8 +48,6 @@ export const PayScheduleAssignmentTypeSelect = ({
   dictionary,
   ...props
 }: PayScheduleAssignmentTypeSelectProps) => {
-  useUnstableFeature('managePaySchedules', { throwIfDisabled: true })
-
   return (
     <BaseComponent {...props}>
       <Root companyId={companyId} defaultType={defaultType} dictionary={dictionary} />

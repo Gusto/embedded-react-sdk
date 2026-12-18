@@ -826,11 +826,12 @@ interface BankAccountDetailProps extends BaseComponentInterface<'Company.BankAcc
 }
 
 // @alpha
-const BankAccountFlow: (props: BankAccountFlowProps) => JSX;
+const BankAccountFlow: (input: BankAccountFlowProps) => JSX;
 
 // @alpha
-interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @alpha
@@ -1175,11 +1176,12 @@ interface CompanyFormsCardProps {
 }
 
 // @alpha
-const CompanyFormsFlow: (props: CompanyFormsFlowProps) => JSX;
+const CompanyFormsFlow: (input: CompanyFormsFlowProps) => JSX;
 
 // @alpha
-interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     viewerSignatoryId?: string;
 }
 
@@ -1238,6 +1240,8 @@ declare namespace CompanyManagement {
         BankAccountVerifyFormProps,
         StateTaxesCard_2 as StateTaxesCard,
         StateTaxesCardProps_2 as StateTaxesCardProps,
+        StateTaxesEditForm_2 as StateTaxesEditForm,
+        StateTaxesEditFormProps_2 as StateTaxesEditFormProps,
         StateTaxesFlow,
         StateTaxesFlowProps,
         StateTaxesList,
@@ -1437,10 +1441,10 @@ export interface CompensationFormFields {
     Title: ComponentType<CompensationTitleFieldProps>;
 }
 
-// @alpha
+// @public
 function CompensationHistory(input: CompensationHistoryProps): JSX;
 
-// @alpha
+// @public
 interface CompensationHistoryProps {
     employeeId: string;
     LoaderComponent?: LoaderComponentType;
@@ -1718,6 +1722,8 @@ export const componentEvents: {
     readonly COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED: "company/management/bankAccount/updated";
     readonly COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED: "company/management/paySchedule/editRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: "company/management/stateTaxes/editRequested";
+    readonly COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED: "company/management/stateTaxes/stateEditRequested";
+    readonly COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED: "company/management/stateTaxes/ratesRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_UPDATED: "company/management/stateTaxes/updated";
     readonly COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED: "company/management/taxPayments/editRequested";
     readonly COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED: "company/management/signatory/editRequested";
@@ -2319,7 +2325,7 @@ export type ContractorPayHourlyRateFieldProps = HookFieldProps<NumberInputHookFi
 // @public
 export type ContractorPayMaxHourlyRateValidation = typeof ContractorPayErrorCodes.MAX_HOURLY_RATE;
 
-// @alpha
+// @public
 export type ContractorPaymentHistoryEntry = NonNullable<GetV1ContractorsContractorUuidPaymentsResponse['contractorPaymentListings']>[number];
 
 // @public
@@ -2684,13 +2690,15 @@ const DashboardFlow_2: (input: DashboardFlowProps_2) => JSX;
 const DashboardFlow_3: (input: DashboardFlowProps_3) => JSX;
 
 // @public
-interface DashboardFlowProps extends BaseComponentInterface<never> {
+interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
 }
 
 // @alpha
-interface DashboardFlowProps_2 extends BaseComponentInterface<never> {
+interface DashboardFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     enableAutoPilot?: boolean;
     enableMultipleSchedules?: boolean;
     viewerSignatoryId?: string;
@@ -2935,6 +2943,7 @@ function DismissalFlow(input: DismissalFlowProps): JSX;
 // @public
 interface DismissalFlowProps {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId?: string;
     onEvent: OnEventType<EventType, unknown>;
     payrollId?: string;
@@ -3131,8 +3140,9 @@ function EmployeeList(input: EmployeeListProps): JSX;
 const EmployeeListFlow: (input: EmployeeListFlowProps) => JSX;
 
 // @public
-interface EmployeeListFlowProps extends BaseComponentInterface<never> {
+interface EmployeeListFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     withEmployeeI9?: boolean;
 }
 
@@ -4128,8 +4138,9 @@ interface LocationsCardProps {
 const LocationsFlow: (input: LocationsFlowProps) => JSX;
 
 // @alpha
-interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent' | 'dictionary'> {
+interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -4353,6 +4364,7 @@ function OffCycleFlow(input: OffCycleFlowProps): JSX;
 // @public
 interface OffCycleFlowProps {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     onEvent: OnEventType<EventType, unknown>;
     payrollType?: OffCycleReason;
     withReimbursements?: boolean;
@@ -4641,10 +4653,10 @@ export type PaymentMethodType = (typeof PAYMENT_METHOD_TYPES)[number];
 // @public
 export type PaymentPeriodFieldProps = HookFieldProps<SelectHookFieldProps<ChildSupportGarnishmentRequiredValidation, PaymentPeriod>>;
 
-// @alpha
+// @public
 function PaymentsCard(input: PaymentsCardProps): JSX;
 
-// @alpha
+// @public
 interface PaymentsCardProps {
     contractorId: string;
     LoaderComponent?: LoaderComponentType;
@@ -4775,12 +4787,13 @@ interface PayrollEditEmployeeProps extends BaseComponentInterface<'Payroll.Payro
 }
 
 // @public
-function PayrollExecutionFlow(props: PayrollExecutionFlowProps): JSX;
+function PayrollExecutionFlow(input: PayrollExecutionFlowProps): JSX;
 
 // @public
 interface PayrollExecutionFlowProps {
     companyId: string;
     ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType;
+    dictionary?: Partial<GlobalResourceDictionary>;
     initialPayPeriod?: PayrollPayPeriodType;
     initialState?: PayrollExecutionInitialState;
     isDismissalPayroll?: boolean;
@@ -4805,9 +4818,10 @@ type PayrollFlowAlert = {
 };
 
 // @public
-interface PayrollFlowProps extends BaseComponentInterface<never> {
+interface PayrollFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType;
+    dictionary?: Partial<GlobalResourceDictionary>;
     withOffcyclePayroll?: boolean;
     withReimbursements?: boolean;
 }
@@ -4881,7 +4895,7 @@ interface PayrollReceiptsProps extends BaseComponentInterface<'Payroll.PayrollRe
 // @public
 const PaySchedule: (input: PayScheduleProps) => JSX;
 
-// @alpha
+// @public
 type PayScheduleAssignmentDefaultValues = {
     departments?: {
         departmentUuid: string;
@@ -4896,32 +4910,32 @@ type PayScheduleAssignmentDefaultValues = {
     salariedPayScheduleUuid?: string;
 };
 
-// @alpha
+// @public
 const PayScheduleAssignmentForm: (input: PayScheduleAssignmentFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     assignmentType?: PayScheduleAssignmentMode;
     companyId: string;
     defaultValues?: PayScheduleAssignmentDefaultValues;
 }
 
-// @alpha
+// @public
 type PayScheduleAssignmentMode = Extract<PayScheduleAssignmentBodyType, 'single' | 'hourly_salaried' | 'by_department' | 'by_employee'>;
 
-// @alpha
+// @public
 const PayScheduleAssignmentTypeSelect: (input: PayScheduleAssignmentTypeSelectProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     companyId: string;
     defaultType?: PayScheduleAssignmentMode;
 }
 
-// @alpha
+// @public
 const PayScheduleCreateForm: (input: PayScheduleCreateFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleCreateFormProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -4936,7 +4950,7 @@ type PayScheduleDefaultFields = {
 // @public
 type PayScheduleDefaultValues = RequireAtLeastOne<Partial<PayScheduleDefaultFields>>;
 
-// @alpha
+// @public
 type PayScheduleDictionary = {
     [Lang in SupportedLanguages]?: {
         'Company.Management.PaySchedule'?: DeepPartial<Resources['Company.Management.PaySchedule']>;
@@ -4945,10 +4959,10 @@ type PayScheduleDictionary = {
     };
 };
 
-// @alpha
+// @public
 const PayScheduleEditForm: (input: PayScheduleEditFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleEditFormProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -4970,13 +4984,13 @@ export type PayScheduleField = "anchorEndOfPayPeriod" | "anchorPayDate" | "custo
 // @public
 export type PayScheduleFieldsMetadata = { customName: FieldMetadata; frequency: FieldMetadataWithOptions<"Every other week" | "Every week" | "Monthly" | "Twice per month">; customTwicePerMonth: FieldMetadataWithOptions<string>; anchorPayDate: FieldMetadata; anchorEndOfPayPeriod: FieldMetadata; day1: FieldMetadata; day2: FieldMetadata; workweekStartDay: FieldMetadataWithOptions<WorkweekStartDay>; };
 
-// @alpha
+// @public
 const PayScheduleFlow: (input: PayScheduleFlowProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleFlowProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
-    dictionary?: PayScheduleDictionary;
+    dictionary?: Partial<GlobalResourceDictionary>;
     enableAutoPilot?: boolean;
     enableMultipleSchedules?: boolean;
 }
@@ -5002,10 +5016,10 @@ export type PayScheduleFrequency = "Every other week" | "Every week" | "Monthly"
 // @public
 export type PayScheduleOptionalFieldsToRequire = { create?: ("customTwicePerMonth" | "day1" | "day2" | "workweekStartDay")[] | undefined; update?: ("customTwicePerMonth" | "day1" | "day2" | "workweekStartDay")[] | undefined; };
 
-// @alpha
+// @public
 const PayScheduleOverview: (input: PayScheduleOverviewProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleOverviewProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -6101,9 +6115,18 @@ interface StateTaxesCardProps_2 {
 // @public
 function StateTaxesEditForm(input: StateTaxesEditFormProps): JSX;
 
+// @alpha
+function StateTaxesEditForm_2(input: StateTaxesEditFormProps_2): JSX;
+
 // @public
 interface StateTaxesEditFormProps extends BaseComponentInterface<'Employee.Management.StateTaxes'> {
     employeeId: string;
+}
+
+// @alpha
+interface StateTaxesEditFormProps_2 extends Omit<BaseComponentInterface<'Company.StateTaxes'>, 'children' | 'defaultValues'> {
+    companyId: string;
+    state: string;
 }
 
 // @alpha
@@ -6112,7 +6135,7 @@ const StateTaxesFlow: (input: StateTaxesFlowProps) => JSX;
 // @alpha
 interface StateTaxesFlowProps extends Pick<BaseComponentInterface<'Company.StateTaxes'>, 'onEvent'> {
     companyId: string;
-    dictionary?: ResourceDictionary<'Company.StateTaxes'>;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -6294,8 +6317,9 @@ interface TaxPaymentsCardProps {
 const TaxPaymentsFlow: (input: TaxPaymentsFlowProps) => JSX;
 
 // @alpha
-interface TaxPaymentsFlowProps extends BaseComponentInterface<never> {
+interface TaxPaymentsFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @alpha
@@ -6312,6 +6336,7 @@ function TaxRateManagement(props: TaxRateManagementProps): JSX;
 // @public
 interface TaxRateManagementProps extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
+    hideBackButton?: boolean;
     state: string;
 }
 
@@ -6328,8 +6353,9 @@ interface TerminateEmployeeProps extends BaseComponentInterface<'Employee.Termin
 const TerminationFlow: (input: TerminationFlowProps) => JSX;
 
 // @public
-interface TerminationFlowProps extends BaseComponentInterface<never> {
+interface TerminationFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
 }
 
@@ -6545,9 +6571,6 @@ export interface UnorderedListProps extends BaseListProps {
 // @alpha
 export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
-    compensationHistory?: boolean;
-    contractorPaymentHistory?: boolean;
-    managePaySchedules?: boolean;
     taxPayments?: boolean;
 }
 
@@ -6903,16 +6926,16 @@ export interface UseContractorPaymentMethodSummaryReady extends BaseHookReady<{
 // @public
 export type UseContractorPaymentMethodSummaryResult = HookLoadingResult | UseContractorPaymentMethodSummaryReady;
 
-// @alpha
+// @public
 export function useContractorPaymentsList(input: UseContractorPaymentsListParams): UseContractorPaymentsListResult;
 
-// @alpha
+// @public
 export interface UseContractorPaymentsListParams {
     contractorId: string;
     defaultItemsPerPage?: PaginationItemsPerPage;
 }
 
-// @alpha
+// @public
 export interface UseContractorPaymentsListReady extends BaseHookReady<{
     payments: ContractorPaymentHistoryEntry[];
 }, {
@@ -6923,7 +6946,7 @@ export interface UseContractorPaymentsListReady extends BaseHookReady<{
     };
 }
 
-// @alpha
+// @public
 export type UseContractorPaymentsListResult = HookLoadingResult | UseContractorPaymentsListReady;
 
 // @public
