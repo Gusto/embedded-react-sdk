@@ -79,6 +79,7 @@ Individual form and UI components with SDK logic built in — use these for cust
 | [EmployeeManagement.CompensationAddJobForm](employee/management/blocks#compensationaddjobform) | Standalone form for adding an employee's first job and compensation from the management surface. |
 | [EmployeeManagement.CompensationCard](employee/management/blocks#compensationcard) | Standalone "Compensation" management card that displays an employee's current jobs and compensation, surfaces pending future-dated changes, and exposes edit, add, and delete affordances. |
 | [EmployeeManagement.CompensationEditForm](employee/management/blocks#compensationeditform) | Standalone form that edits the compensation for a single job, branching automatically between editing the current compensation and an already-scheduled future-dated change. |
+| [EmployeeManagement.CompensationHistory](employee/management/blocks#compensationhistory) | Standalone read-only view of an employee's compensation history across all of their jobs, listing every past, current, and upcoming pay rate with its effective date. |
 | [EmployeeManagement.Dashboard](employee/management/blocks#dashboard) | Employee self-service dashboard summarizing a single employee's basic details, job and pay, taxes, and documents. |
 | [EmployeeManagement.DeductionsCard](employee/management/blocks#deductionscard) | Standalone read-only card listing an employee's active deductions, with affordances to add, edit, or delete a deduction. |
 | [EmployeeManagement.DeductionsEditForm](employee/management/blocks#deductionseditform) | Standalone add/edit surface for a single employee deduction. |
@@ -177,7 +178,6 @@ shape mixed into every public SDK feature component.
 - [`PayrollListBlockProps`](payroll/blocks.md#payrolllistblockprops)
 - [`OffCycleReasonSelectionProps`](payroll/blocks.md#offcyclereasonselectionprops)
 - [`PayrollOverviewProps`](payroll/blocks.md#payrolloverviewprops)
-- [`PayrollFlowProps`](payroll/payroll-flow.md#payrollflowprops)
 - [`PayrollReceiptsProps`](payroll/blocks.md#payrollreceiptsprops)
 - [`ConfirmWireDetailsProps`](payroll/blocks.md#confirmwiredetailsprops)
 - [`PayrollBlockerListProps`](payroll/blocks.md#payrollblockerlistprops)
@@ -215,9 +215,7 @@ shape mixed into every public SDK feature component.
 - [`DeductionsProps`](employee/onboarding/blocks.md#deductionsprops)
 - [`PaymentMethodProps`](employee/onboarding/blocks.md#paymentmethodprops)
 - [`ManagementEmployeeListProps`](employee/management/blocks.md#managementemployeelistprops)
-- [`EmployeeListFlowProps`](employee/management/employee-list-flow.md#employeelistflowprops)
 - [`DocumentManagerProps`](employee/management/blocks.md#documentmanagerprops)
-- [`DashboardFlowProps`](employee/management/dashboard-flow.md#dashboardflowprops)
 - [`DashboardProps`](employee/management/blocks.md#dashboardprops)
 - [`HomeAddressEditFormProps`](employee/management/blocks.md#homeaddresseditformprops)
 - [`WorkAddressEditFormProps`](employee/management/blocks.md#workaddresseditformprops)
@@ -227,7 +225,6 @@ shape mixed into every public SDK feature component.
 - [`DeductionsEditFormProps`](employee/management/blocks.md#deductionseditformprops)
 - [`TerminateEmployeeProps`](employee/management/blocks.md#terminateemployeeprops)
 - [`TerminationSummaryProps`](employee/management/blocks.md#terminationsummaryprops)
-- [`TerminationFlowProps`](employee/management/termination-flow.md#terminationflowprops)
 - [`OnboardingFlowProps`](company/onboarding/onboarding-flow.md#onboardingflowprops)
 - [`OnboardingOverviewProps`](company/onboarding/blocks.md#onboardingoverviewprops)
 - [`DocumentSignerProps`](company/onboarding/blocks.md#documentsignerprops)

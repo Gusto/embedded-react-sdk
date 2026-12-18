@@ -34,6 +34,7 @@ import { EmployeeManagement } from '@gusto/embedded-react-sdk'
 | [CompensationAddJobForm](blocks.md#compensationaddjobform) | Standalone form for adding an employee's first job and compensation from the management surface. |
 | [CompensationCard](blocks.md#compensationcard) | Standalone "Compensation" management card that displays an employee's current jobs and compensation, surfaces pending future-dated changes, and exposes edit, add, and delete affordances. |
 | [CompensationEditForm](blocks.md#compensationeditform) | Standalone form that edits the compensation for a single job, branching automatically between editing the current compensation and an already-scheduled future-dated change. |
+| [CompensationHistory](blocks.md#compensationhistory) | Standalone read-only view of an employee's compensation history across all of their jobs, listing every past, current, and upcoming pay rate with its effective date. |
 | [Dashboard](blocks.md#dashboard) | Employee self-service dashboard summarizing a single employee's basic details, job and pay, taxes, and documents. |
 | [DeductionsCard](blocks.md#deductionscard) | Standalone read-only card listing an employee's active deductions, with affordances to add, edit, or delete a deduction. |
 | [DeductionsEditForm](blocks.md#deductionseditform) | Standalone add/edit surface for a single employee deduction. |

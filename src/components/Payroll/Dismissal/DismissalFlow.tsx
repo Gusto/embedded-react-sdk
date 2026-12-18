@@ -8,6 +8,7 @@ import {
   type DismissalFlowProps,
 } from './DismissalFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { BaseComponent } from '@/components/Base/Base'
 import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
 
@@ -57,7 +58,14 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * }
  * ```
  */
-export function DismissalFlow({ companyId, employeeId, onEvent, payrollId }: DismissalFlowProps) {
+export function DismissalFlow({
+  companyId,
+  employeeId,
+  onEvent,
+  payrollId,
+  dictionary,
+}: DismissalFlowProps) {
+  useFlowDictionary(dictionary)
   const dismissalFlowMachine = useMemo(() => {
     const shouldAutoAdvance = Boolean(payrollId) && Boolean(employeeId)
     const initialState = shouldAutoAdvance ? 'execution' : 'payPeriodSelection'

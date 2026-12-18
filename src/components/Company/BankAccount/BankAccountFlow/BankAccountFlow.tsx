@@ -15,7 +15,7 @@ import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent } from '@/components/Base'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
-import { useComponentDictionary } from '@/i18n/I18n'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
 /**
@@ -76,8 +76,9 @@ import { componentEvents } from '@/shared/constants'
  * }
  * ```
  */
-export const BankAccountFlow = (props: BankAccountFlowProps) => {
+export const BankAccountFlow = ({ dictionary, ...props }: BankAccountFlowProps) => {
   useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
+  useFlowDictionary(dictionary)
 
   return (
     <BaseComponent {...props}>
@@ -86,8 +87,7 @@ export const BankAccountFlow = (props: BankAccountFlowProps) => {
   )
 }
 
-function BankAccountFlowRoot({ companyId, onEvent, dictionary }: BankAccountFlowProps) {
-  useComponentDictionary('Company.BankAccount', dictionary)
+function BankAccountFlowRoot({ companyId, onEvent }: Omit<BankAccountFlowProps, 'dictionary'>) {
   const { data } = useBankAccountsGetSuspense({ companyId })
   // Gusto supports a single default company bank account, so this is one account rather than a
   // list.

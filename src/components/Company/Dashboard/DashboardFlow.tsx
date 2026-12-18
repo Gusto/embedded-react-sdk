@@ -5,14 +5,16 @@ import { type DashboardContextInterface, DashboardViewContextual } from './Dashb
 import { ViewerSignatoryContext } from './ViewerSignatoryContext'
 import { Flow } from '@/components/Flow/Flow'
 import type { BaseComponentInterface } from '@/components/Base'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Props for {@link DashboardFlow}.
  *
  * @alpha
  */
-export interface DashboardFlowProps extends BaseComponentInterface<never> {
+export interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
   companyId: string
   /**
@@ -27,6 +29,12 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
   enableAutoPilot?: boolean
   /** Shows the Manage action on the pay schedule screen, which opens employee assignment. */
   enableMultipleSchedules?: boolean
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
@@ -165,8 +173,10 @@ export const DashboardFlow = ({
   viewerSignatoryId,
   enableAutoPilot,
   enableMultipleSchedules,
+  dictionary,
 }: DashboardFlowProps) => {
   useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
+  useFlowDictionary(dictionary)
 
   const dashboardMachine = useMemo(
     () =>

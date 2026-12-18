@@ -826,11 +826,12 @@ interface BankAccountDetailProps extends BaseComponentInterface<'Company.BankAcc
 }
 
 // @alpha
-const BankAccountFlow: (props: BankAccountFlowProps) => JSX;
+const BankAccountFlow: (input: BankAccountFlowProps) => JSX;
 
 // @alpha
-interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @alpha
@@ -1175,11 +1176,12 @@ interface CompanyFormsCardProps {
 }
 
 // @alpha
-const CompanyFormsFlow: (props: CompanyFormsFlowProps) => JSX;
+const CompanyFormsFlow: (input: CompanyFormsFlowProps) => JSX;
 
 // @alpha
-interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     viewerSignatoryId?: string;
 }
 
@@ -1439,10 +1441,10 @@ export interface CompensationFormFields {
     Title: ComponentType<CompensationTitleFieldProps>;
 }
 
-// @alpha
+// @public
 function CompensationHistory(input: CompensationHistoryProps): JSX;
 
-// @alpha
+// @public
 interface CompensationHistoryProps {
     employeeId: string;
     LoaderComponent?: LoaderComponentType;
@@ -2688,13 +2690,15 @@ const DashboardFlow_2: (input: DashboardFlowProps_2) => JSX;
 const DashboardFlow_3: (input: DashboardFlowProps_3) => JSX;
 
 // @public
-interface DashboardFlowProps extends BaseComponentInterface<never> {
+interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
 }
 
 // @alpha
-interface DashboardFlowProps_2 extends BaseComponentInterface<never> {
+interface DashboardFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     enableAutoPilot?: boolean;
     enableMultipleSchedules?: boolean;
     viewerSignatoryId?: string;
@@ -2939,6 +2943,7 @@ function DismissalFlow(input: DismissalFlowProps): JSX;
 // @public
 interface DismissalFlowProps {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId?: string;
     onEvent: OnEventType<EventType, unknown>;
     payrollId?: string;
@@ -3135,8 +3140,9 @@ function EmployeeList(input: EmployeeListProps): JSX;
 const EmployeeListFlow: (input: EmployeeListFlowProps) => JSX;
 
 // @public
-interface EmployeeListFlowProps extends BaseComponentInterface<never> {
+interface EmployeeListFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     withEmployeeI9?: boolean;
 }
 
@@ -4132,8 +4138,9 @@ interface LocationsCardProps {
 const LocationsFlow: (input: LocationsFlowProps) => JSX;
 
 // @alpha
-interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent' | 'dictionary'> {
+interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -4357,6 +4364,7 @@ function OffCycleFlow(input: OffCycleFlowProps): JSX;
 // @public
 interface OffCycleFlowProps {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     onEvent: OnEventType<EventType, unknown>;
     payrollType?: OffCycleReason;
     withReimbursements?: boolean;
@@ -4779,12 +4787,13 @@ interface PayrollEditEmployeeProps extends BaseComponentInterface<'Payroll.Payro
 }
 
 // @public
-function PayrollExecutionFlow(props: PayrollExecutionFlowProps): JSX;
+function PayrollExecutionFlow(input: PayrollExecutionFlowProps): JSX;
 
 // @public
 interface PayrollExecutionFlowProps {
     companyId: string;
     ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType;
+    dictionary?: Partial<GlobalResourceDictionary>;
     initialPayPeriod?: PayrollPayPeriodType;
     initialState?: PayrollExecutionInitialState;
     isDismissalPayroll?: boolean;
@@ -4809,9 +4818,10 @@ type PayrollFlowAlert = {
 };
 
 // @public
-interface PayrollFlowProps extends BaseComponentInterface<never> {
+interface PayrollFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType;
+    dictionary?: Partial<GlobalResourceDictionary>;
     withOffcyclePayroll?: boolean;
     withReimbursements?: boolean;
 }
@@ -6125,7 +6135,7 @@ const StateTaxesFlow: (input: StateTaxesFlowProps) => JSX;
 // @alpha
 interface StateTaxesFlowProps extends Pick<BaseComponentInterface<'Company.StateTaxes'>, 'onEvent'> {
     companyId: string;
-    dictionary?: ResourceDictionary<'Company.StateTaxes'>;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -6307,8 +6317,9 @@ interface TaxPaymentsCardProps {
 const TaxPaymentsFlow: (input: TaxPaymentsFlowProps) => JSX;
 
 // @alpha
-interface TaxPaymentsFlowProps extends BaseComponentInterface<never> {
+interface TaxPaymentsFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @alpha
@@ -6342,8 +6353,9 @@ interface TerminateEmployeeProps extends BaseComponentInterface<'Employee.Termin
 const TerminationFlow: (input: TerminationFlowProps) => JSX;
 
 // @public
-interface TerminationFlowProps extends BaseComponentInterface<never> {
+interface TerminationFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
 }
 
@@ -6559,7 +6571,6 @@ export interface UnorderedListProps extends BaseListProps {
 // @alpha
 export interface UnstableFeatures {
     companySettingsDashboard?: boolean;
-    compensationHistory?: boolean;
     taxPayments?: boolean;
 }
 
