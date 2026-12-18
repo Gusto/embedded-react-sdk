@@ -7,6 +7,7 @@ import {
   type OnboardingFlowContextInterface,
 } from './OnboardingFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 export type { OnboardingFlowProps, OnboardingFlowDefaultValues } from './OnboardingFlowComponents'
 /**
@@ -75,7 +76,9 @@ export const OnboardingFlow = ({
   signatoryId,
   onEvent,
   defaultValues,
+  dictionary,
 }: OnboardingFlowProps) => {
+  useFlowDictionary(dictionary)
   const onboardingFlow = useMemo(
     () =>
       createMachine(
