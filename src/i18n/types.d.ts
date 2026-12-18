@@ -8172,7 +8172,7 @@ export namespace Translations {
       checkDateAchLeadTime_other: string
       /** @defaultValue `"Payment date must be today or a future date"` */
       checkDateNotPast: string
-      /** @defaultValue `"Payment date for a check-only payroll can't be on a weekend or bank holiday"` */
+      /** @defaultValue `"Payment date can't be on a weekend or bank holiday"` */
       checkDateBusinessDay: string
     }
   }
