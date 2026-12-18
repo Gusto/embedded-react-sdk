@@ -6070,6 +6070,7 @@ Translation keys for the `Payroll.PayrollOverview` i18n namespace.
 | <a id="property-payrollpayrolloverviewdownloadloadingmessage"></a> `downloadLoadingMessage` | `"Generating paystub…"` |
 | <a id="property-payrollpayrolloverviewdownloadpaystublabel"></a> `downloadPaystubLabel` | `"Download paystub pdf"` |
 | <a id="property-payrollpayrollovervieweditcta"></a> `editCta` | `"Edit"` |
+| <a id="property-payrollpayrollovervieweditctalabel"></a> `editCtaLabel` | `"Edit payroll"` |
 | <a id="property-payrollpayrolloverviewexitflowcta"></a> `exitFlowCta` | `"Save and exit"` |
 | <a id="property-payrollpayrolloverviewgarnishmentslabel"></a> `garnishmentsLabel` | `"Garnishments"` |
 | <a id="property-payrollpayrolloverviewloadingdescription"></a> `loadingDescription` | `"This may take a minute or two. You can navigate away while this happens."` |

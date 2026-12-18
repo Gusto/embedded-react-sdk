@@ -621,7 +621,12 @@ export const PayrollOverviewPresentation = ({
   ) : (
     <>
       {canEdit && (
-        <Button onClick={onEdit} variant="secondary" isDisabled={isLoading}>
+        <Button
+          onClick={onEdit}
+          variant="secondary"
+          isDisabled={isLoading}
+          aria-label={t('editCtaLabel')}
+        >
           {t('editCta')}
         </Button>
       )}

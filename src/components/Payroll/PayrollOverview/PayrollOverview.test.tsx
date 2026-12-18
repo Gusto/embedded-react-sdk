@@ -505,7 +505,7 @@ describe('PayrollOverview submit-in-progress overlay', () => {
     // action buttons are the load-bearing controls that the overlay would
     // otherwise replace.
     expect(await screen.findByRole('button', { name: 'Submit' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: 'Edit' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Edit payroll' })).toBeEnabled()
   })
 })
 
@@ -981,7 +981,7 @@ describe('PayrollOverview readOnly mode', () => {
     )
 
     expect(await screen.findByRole('button', { name: 'Submit' })).toBeEnabled()
-    expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Edit payroll' })).toBeNull()
 
     await user.click(screen.getByRole('button', { name: 'Submit' }))
 
@@ -1236,7 +1236,12 @@ describe('PayrollOverview out-of-date calculation on submit', () => {
     expect(await screen.findByText("We couldn't recalculate this payroll")).toBeInTheDocument()
     expect(screen.getByText('Tax setup changed')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Edit payroll' }))
+    await user.click(
+      within(screen.getByRole('alert', { name: "We couldn't recalculate this payroll" })).getByRole(
+        'button',
+        { name: 'Edit payroll' },
+      ),
+    )
 
     expect(mockOnEvent).toHaveBeenCalledWith(componentEvents.RUN_PAYROLL_EDIT)
   })

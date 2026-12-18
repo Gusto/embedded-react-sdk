@@ -106,6 +106,25 @@ const defaultProps = {
 }
 
 describe('PayrollOverviewPresentation', () => {
+  it.each([
+    { layout: 'mobile', breakpoints: ['base'] },
+    { layout: 'desktop', breakpoints: ['base', 'sm'] },
+  ])(
+    'provides a descriptive Edit name with unchanged visible text and keyboard action on $layout',
+    async ({ breakpoints }) => {
+      mockUseContainerBreakpoints.mockReturnValue(breakpoints)
+      const onEdit = vi.fn()
+      const user = userEvent.setup()
+      renderWithProviders(<PayrollOverviewPresentation {...defaultProps} onEdit={onEdit} />)
+
+      const editButton = await screen.findByRole('button', { name: 'Edit payroll' })
+      expect(editButton).toHaveTextContent(/^Edit$/)
+      editButton.focus()
+      await user.keyboard('{Enter}')
+      expect(onEdit).toHaveBeenCalledTimes(1)
+    },
+  )
+
   describe('off-cycle pay dates', () => {
     const dismissalPayroll: PayrollShow = {
       ...mockPayrollData,
@@ -162,7 +181,7 @@ describe('PayrollOverviewPresentation', () => {
       )
 
       const heading = await screen.findByRole('heading', { level: 1, name: /Review payroll/i })
-      const editButton = screen.getByRole('button', { name: /^Edit$/i })
+      const editButton = screen.getByRole('button', { name: /^Edit payroll$/i })
       const submitButton = screen.getByRole('button', { name: /^Submit$/i })
       const actionGrid = editButton.parentElement
 
@@ -189,7 +208,7 @@ describe('PayrollOverviewPresentation', () => {
       const submitButton = await screen.findByRole('button', { name: /^Submit$/i })
       const actionGrid = submitButton.parentElement
 
-      expect(screen.queryByRole('button', { name: /^Edit$/i })).toBeNull()
+      expect(screen.queryByRole('button', { name: /^Edit payroll$/i })).toBeNull()
       expect(actionGrid?.style.getPropertyValue('--g-grid-template-columns-base')).toBe('1fr')
     })
 
@@ -985,14 +1004,14 @@ describe('PayrollOverviewPresentation', () => {
 
       await screen.findByRole('button', { name: /View payroll receipt/i })
 
-      expect(screen.queryByRole('button', { name: /^Edit$/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /^Edit payroll$/i })).not.toBeInTheDocument()
       expect(screen.queryByRole('button', { name: /^Submit$/i })).not.toBeInTheDocument()
     })
 
     it('shows Edit and Submit buttons when payroll is not processed', async () => {
       renderWithProviders(<PayrollOverviewPresentation {...defaultProps} isProcessed={false} />)
 
-      expect(await screen.findByRole('button', { name: /^Edit$/i })).toBeInTheDocument()
+      expect(await screen.findByRole('button', { name: /^Edit payroll$/i })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: /^Submit$/i })).toBeInTheDocument()
     })
 
@@ -1002,7 +1021,7 @@ describe('PayrollOverviewPresentation', () => {
       )
 
       expect(await screen.findByRole('button', { name: /^Submit$/i })).toBeInTheDocument()
-      expect(screen.queryByRole('button', { name: /^Edit$/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /^Edit payroll$/i })).not.toBeInTheDocument()
     })
   })
 })
