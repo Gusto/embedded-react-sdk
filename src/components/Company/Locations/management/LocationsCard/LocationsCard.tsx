@@ -12,7 +12,6 @@ import {
 } from '@/components/Common'
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { componentEvents, type EventType } from '@/shared/constants'
 import { formatStreetForDisplay, getCityStateZip } from '@/helpers/formattedStrings'
@@ -22,7 +21,7 @@ import type { LoaderComponentType } from '@/components/Base'
 /**
  * Props for {@link LocationsCard}.
  *
- * @alpha
+ * @public
  */
 export interface LocationsCardProps {
   /** The associated company identifier. */
@@ -44,9 +43,6 @@ export interface LocationsCardProps {
  * screen the parent routes to — and renders no alerts: alert presentation is
  * the surrounding surface's responsibility.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the
- * flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -55,11 +51,9 @@ export interface LocationsCardProps {
  *
  * @param props - See {@link LocationsCardProps}.
  * @returns The locations summary card.
- * @alpha
+ * @public
  */
 export function LocationsCard(props: LocationsCardProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <BaseBoundaries
       componentName="Company.Management.Locations"

@@ -8,7 +8,7 @@ import type { GlobalResourceDictionary } from '@/types/Helpers'
 /**
  * Props for {@link CompanyFormsFlow}.
  *
- * @alpha
+ * @public
  */
 export interface CompanyFormsFlowProps extends Pick<
   BaseComponentInterface<'Company.DocumentList'>,

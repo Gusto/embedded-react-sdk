@@ -236,9 +236,7 @@ export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
   ],
 }
 
-export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {
-  companySettingsDashboard: false,
-}
+export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {}
 
 export const FEATURES_VALUES: Required<Features> = {
   employeeSelfOnboarding: true,

@@ -12,6 +12,7 @@ Workflows are pre-built UI experiences you can use to quickly and easily incorpo
 | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | [Company onboarding](../reference/company/onboarding/onboarding-flow.md)                       | Guided flow to onboard a company to Gusto.                                 |
 | [Information requests](../reference/company/information-requests/information-requests-flow.md) | Hub for responding to outstanding requests from Gusto.                     |
+| [Company settings dashboard](../reference/company/management/dashboard-flow.md)                | Hub for viewing and managing a company's settings.                         |
 | [Employee onboarding](../reference/employee/onboarding/onboarding-flow.md)                     | Guided flow to onboard multiple employees, one at a time.                  |
 | [Employee self-onboarding](../reference/employee/onboarding/self-onboarding-flow.md)           | Guided flow for employee self-onboarding.                                  |
 | [Employee dashboard](../reference/employee/management/dashboard-flow.md)                       | Hub for viewing and managing an employee's details.                        |

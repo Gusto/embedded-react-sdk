@@ -5,7 +5,6 @@ import { Loading } from '@/components/Common'
 import { EmptyData } from '@/components/Common/EmptyData/EmptyData'
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { componentEvents, type EventType } from '@/shared/constants'
 import type { OnEventType } from '@/components/Base/useBase'
@@ -14,7 +13,7 @@ import type { LoaderComponentType } from '@/components/Base'
 /**
  * Props for {@link BankAccountCard}.
  *
- * @alpha
+ * @public
  */
 export interface BankAccountCardProps {
   /** The associated company identifier. */
@@ -42,9 +41,6 @@ const VERIFICATION_BADGE_STATUS = {
  * available masked. The card renders no alerts: alert presentation is the
  * surrounding surface's responsibility.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the
- * flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -52,11 +48,9 @@ const VERIFICATION_BADGE_STATUS = {
  *
  * @param props - See {@link BankAccountCardProps}.
  * @returns The bank account summary card.
- * @alpha
+ * @public
  */
 export function BankAccountCard(props: BankAccountCardProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <BaseBoundaries
       componentName="Company.Management.BankAccount"

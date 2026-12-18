@@ -9,8 +9,6 @@ import { API_BASE_URL } from '@/test/constants'
 import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
-const unstableFeatures = { companySettingsDashboard: true }
-
 describe('CompanyManagement.StateTaxesEditForm', () => {
   const onEvent = vi.fn()
 
@@ -19,23 +17,8 @@ describe('CompanyManagement.StateTaxesEditForm', () => {
     onEvent.mockClear()
   })
 
-  it('renders the SDK error card instead of the form without the companySettingsDashboard flag', async () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<StateTaxesEditForm companyId="company-123" state="CA" onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it('offers Save without Cancel', async () => {
-    renderWithProviders(
-      <StateTaxesEditForm companyId="company-123" state="CA" onEvent={onEvent} />,
-      {
-        unstableFeatures,
-      },
-    )
+    renderWithProviders(<StateTaxesEditForm companyId="company-123" state="CA" onEvent={onEvent} />)
 
     expect(await screen.findByRole('button', { name: 'Save' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
@@ -47,12 +30,7 @@ describe('CompanyManagement.StateTaxesEditForm', () => {
     server.use(
       http.put(`${API_BASE_URL}/v1/companies/:company_id/tax_requirements/:state`, updateResolver),
     )
-    renderWithProviders(
-      <StateTaxesEditForm companyId="company-123" state="CA" onEvent={onEvent} />,
-      {
-        unstableFeatures,
-      },
-    )
+    renderWithProviders(<StateTaxesEditForm companyId="company-123" state="CA" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: 'Save' }))
 

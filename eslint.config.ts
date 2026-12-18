@@ -188,9 +188,12 @@ export default [
       'src/contexts/UnstableFeaturesProvider/useUnstableFeature.ts',
       'src/contexts/UnstableFeaturesProvider/WithUnstableFeature.tsx',
       'src/contexts/FeaturesProvider/useFeature.ts',
+      'sdk-app/src/DemoSettingsPanel.tsx',
+      'sdk-app/src/generated-registry-data.ts',
     ],
     rules: {
       '@typescript-eslint/no-empty-object-type': 'off',
+      '@typescript-eslint/no-generated-empty-object-type': 'off',
       '@typescript-eslint/no-unnecessary-condition': 'off',
     },
   },

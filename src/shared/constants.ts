@@ -534,7 +534,7 @@ export const printChecksEvents = {
  * `onEvent` handler of a tax payments component and compare against the
  * value of an entry on this object.
  *
- * @alpha
+ * @public
  */
 export const taxPaymentEvents = {
   TAX_PAYMENT_VIEW: 'company/taxPayments/view',

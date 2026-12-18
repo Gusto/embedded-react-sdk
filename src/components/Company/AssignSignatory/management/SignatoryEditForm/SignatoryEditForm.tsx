@@ -1,13 +1,12 @@
 import { AssignSignatory } from '../../onboarding'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { componentEvents } from '@/shared/constants'
 import type { BaseComponentInterface } from '@/components/Base'
 
 /**
  * Props for {@link SignatoryEditForm}.
  *
- * @alpha
+ * @public
  */
 export interface SignatoryEditFormProps extends Omit<
   BaseComponentInterface<'Company.AssignSignatory'>,
@@ -39,9 +38,6 @@ export interface SignatoryEditFormProps extends Omit<
  * assign-signatory step also raises `company/signatory/assignSignatory/done`, but it does not go
  * through this component, so it raises no management event.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -54,7 +50,7 @@ export interface SignatoryEditFormProps extends Omit<
  *
  * @param props - See {@link SignatoryEditFormProps}.
  * @returns The rendered signatory edit form.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx
@@ -72,8 +68,6 @@ export interface SignatoryEditFormProps extends Omit<
  * ```
  */
 export function SignatoryEditForm({ onEvent, ...props }: SignatoryEditFormProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <AssignSignatory
       {...props}

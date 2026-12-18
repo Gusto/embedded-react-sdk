@@ -28,8 +28,6 @@ const OTHER_INDUSTRY = {
   comboBoxLabel: 'Orange Groves',
 }
 
-const unstableFeatures = { companySettingsDashboard: true }
-
 function industryBody(naicsCode: string, title: string) {
   return { company_uuid: COMPANY_ID, naics_code: naicsCode, title, sic_codes: ['7371'] }
 }
@@ -52,26 +50,11 @@ describe('CompanyManagement.IndustryEditForm', () => {
     )
   })
 
-  it('renders the SDK error card instead of the form without the companySettingsDashboard flag', async () => {
-    // The flag check throws above BaseBoundaries; GustoProvider's top-level ErrorBoundary
-    // catches it and renders InternalError in place of the form.
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<IndustryEditForm companyId={COMPANY_ID} onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it(
     'saves with Save instead of Continue and raises both the onboarding and management events',
     async () => {
       const user = userEvent.setup()
-      renderWithProviders(<IndustryEditForm companyId={COMPANY_ID} onEvent={onEvent} />, {
-        unstableFeatures,
-      })
+      renderWithProviders(<IndustryEditForm companyId={COMPANY_ID} onEvent={onEvent} />)
 
       const comboBox = await screen.findByRole('combobox', {
         name: "Select your company's industry",

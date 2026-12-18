@@ -6,14 +6,13 @@ import { useLocationsForm } from '../../LocationForm/useLocationForm'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { ActionsLayout } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { componentEvents } from '@/shared/constants'
 import type { BaseComponentInterface } from '@/components/Base'
 
 /**
  * Props for {@link LocationAddForm}.
  *
- * @alpha
+ * @public
  */
 export interface LocationAddFormProps extends Omit<
   BaseComponentInterface<'Company.Locations'>,
@@ -48,9 +47,6 @@ function LocationAddActions() {
  * Pair it with {@link LocationsCard}, which raises `company/management/locations/addRequested`
  * to ask for it.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -59,7 +55,7 @@ function LocationAddActions() {
  *
  * @param props - See {@link LocationAddFormProps}.
  * @returns The rendered add address form.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx
@@ -76,8 +72,6 @@ function LocationAddActions() {
  * ```
  */
 export function LocationAddForm({ onEvent, ...props }: LocationAddFormProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <LocationForm
       {...props}

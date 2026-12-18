@@ -3,7 +3,6 @@ import { createStateTaxesMachine } from '../shared/stateTaxesMachine'
 import { StateTaxesFlowListContextual, type StateTaxesFlowProps } from './StateTaxesFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
@@ -11,11 +10,10 @@ import { componentEvents } from '@/shared/constants'
  * Hub for reviewing a company's state tax setup and scheduling upcoming tax rate changes.
  *
  * @remarks
- * Requires the `companySettingsDashboard` flag in {@link UnstableFeatures}. Starts on the list of
- * states the company has tax requirements in. From each state's actions menu the user either
- * edits that state's requirements or opens its tax rate history, where current, scheduled and
- * past rates are listed and a new rate can be scheduled for one of the effective dates the state
- * accepts. Both return to the list.
+ * Starts on the list of states the company has tax requirements in. From each state's actions menu
+ * the user either edits that state's requirements or opens its tax rate history, where current,
+ * scheduled and past rates are listed and a new rate can be scheduled for one of the effective
+ * dates the state accepts. Both return to the list.
  *
  * Unlike `CompanyOnboarding.StateTaxes`, the list has no Continue button and no self-onboarding
  * warning: it is a resting screen with no next step, so the surface hosting the flow supplies the
@@ -48,7 +46,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * @param props - See {@link StateTaxesFlowProps}.
  * @returns The state taxes hub.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
@@ -56,10 +54,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * function MyApp() {
  *   return (
- *     <GustoProvider
- *       config={{ baseUrl: '/api/gusto/' }}
- *       unstableFeatures={{ companySettingsDashboard: true }}
- *     >
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }}>
  *       <CompanyManagement.StateTaxesFlow
  *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
  *         onEvent={() => {}}
@@ -70,7 +65,6 @@ import { componentEvents } from '@/shared/constants'
  * ```
  */
 export const StateTaxesFlow = ({ companyId, onEvent, dictionary }: StateTaxesFlowProps) => {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
   useFlowDictionary(dictionary)
 
   // Remount and reset all state if companyId ever changes.

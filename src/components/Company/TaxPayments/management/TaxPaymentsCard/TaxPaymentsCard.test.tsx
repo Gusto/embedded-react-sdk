@@ -101,8 +101,6 @@ function serveWindows({
   return resolver
 }
 
-const unstableFeatures = { companySettingsDashboard: true }
-
 describe('TaxPaymentsCard', () => {
   const onEvent = vi.fn()
 
@@ -111,28 +109,13 @@ describe('TaxPaymentsCard', () => {
     onEvent.mockClear()
   })
 
-  it('renders the SDK error card instead of the card without the companySettingsDashboard flag', async () => {
-    // The flag check throws; GustoProvider's top-level ErrorBoundary catches it
-    // and renders InternalError in place of the card.
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Manage tax payments' })).toBeNull()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it('reports how much is overdue and names the next payment still owing', async () => {
     serveWindows({
       pastDue: [overdueStatePayment, overdueFederalPayment],
       upcoming: [upcomingFederalPayment, upcomingStatePayment],
     })
 
-    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Manage tax payments' })).toBeEnabled()
@@ -156,9 +139,7 @@ describe('TaxPaymentsCard', () => {
       upcoming: [upcomingZeroAmountPayment, upcomingRefund, upcomingStatePayment],
     })
 
-    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByText('None overdue')).toBeInTheDocument()
     expect(screen.getByText('Employment Development Department')).toBeInTheDocument()
@@ -169,9 +150,7 @@ describe('TaxPaymentsCard', () => {
   it('renders the empty state when nothing is outstanding', async () => {
     serveWindows({ pastDue: [], upcoming: [] })
 
-    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByText('No tax payments scheduled')).toBeInTheDocument()
   })
@@ -179,9 +158,7 @@ describe('TaxPaymentsCard', () => {
   it('renders the empty state when the only upcoming payment is a refund', async () => {
     serveWindows({ pastDue: [], upcoming: [upcomingRefund] })
 
-    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />)
 
     // A refund is outstanding but owes nothing, so the company has no payment due
     // and the card must say so rather than reporting the refund's negative amount.
@@ -191,9 +168,7 @@ describe('TaxPaymentsCard', () => {
   it('replaces the summary with an error rather than reporting nothing is owed', async () => {
     server.use(handleGetTaxPayments(() => new HttpResponse(null, { status: 500 })))
 
-    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />)
 
     expect(
       await screen.findByText('Could not load tax payments, try again later.'),
@@ -208,9 +183,7 @@ describe('TaxPaymentsCard', () => {
     serveWindows({ pastDue: [overdueFederalPayment], upcoming: [upcomingFederalPayment] })
     const user = userEvent.setup()
 
-    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<TaxPaymentsCard companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Manage tax payments' })).toBeEnabled()
