@@ -34,19 +34,14 @@ export type PayrollEditEmployeeErrorMessages = Partial<Record<PayrollEditEmploye
  * The hook binds the react-hook-form `name`, forces `type="number"`, and
  * resolves the field's own validation message internally; the UI supplies copy
  * and layout props (label, adornments, `shouldVisuallyHideLabel`, required
- * state, `description`). `validationMessages` layers per-field copy over the
- * hook's `errorMessages`, for copy that depends on loaded data such as
- * `MAX_PAY_PERIOD_HOURS`.
+ * state, `description`).
  *
  * @public
  */
 export type PayrollEditEmployeeFieldProps = Omit<
   TextInputProps,
   'name' | 'value' | 'onChange' | 'isInvalid' | 'type' | 'min' | 'errorMessage'
-> & {
-  /** Copy for this field's validation error codes, merged over the hook's `errorMessages`. */
-  validationMessages?: PayrollEditEmployeeErrorMessages
-}
+>
 
 /**
  * A numeric field component pre-bound by the hook to a specific form path.
@@ -310,19 +305,16 @@ function createNumberField(
   errorMessages?: PayrollEditEmployeeErrorMessages,
   max?: number,
 ): PayrollEditEmployeeFieldComponent {
-  return function BoundNumberField({
-    validationMessages,
-    ...props
-  }: PayrollEditEmployeeFieldProps) {
+  return function BoundNumberField(props: PayrollEditEmployeeFieldProps) {
     // The field resolves its own validation copy from its bound path, so the
     // consumer supplies error copy once (keyed by code) and never reconstructs
     // form paths or guesses which rule a field can fail. name, type, min, max,
     // transform, and errorMessage are applied after the spread so callers can't
     // override the binding or the numeric contract via custom props.
-    const errorMessage = useFieldErrorMessage(name, {
-      ...errorMessages,
-      ...validationMessages,
-    } as ValidationMessages<PayrollEditEmployeeErrorCode>)
+    const errorMessage = useFieldErrorMessage(
+      name,
+      errorMessages as ValidationMessages<PayrollEditEmployeeErrorCode> | undefined,
+    )
     return (
       <TextInputField
         {...props}

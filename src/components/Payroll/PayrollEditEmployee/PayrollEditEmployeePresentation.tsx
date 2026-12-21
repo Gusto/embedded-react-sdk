@@ -482,7 +482,7 @@ export const PayrollEditEmployeePresentation = ({
   const getHoursErrorMessage = (jobUuid: string, compensationName: string) =>
     formHandlers.formState.errors.hourlyCompensations?.[jobUuid]?.[compensationName]?.message ===
     'validations.maxPayPeriodHours'
-      ? t('validations.maxPayPeriodHours', { maxHours: maxPayPeriodHours })
+      ? t('validations.maxPayPeriodHours')
       : t('validations.maxHours')
 
   const {

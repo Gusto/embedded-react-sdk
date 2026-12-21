@@ -95,6 +95,7 @@ function exemptSingleWorkweekPrepare() {
   }
 }
 
+// A 7-day pay period, so the cap is 7 x 24 = 168 worked hours.
 function oneWeekPrepare(jobUuids: string[] = ['job-1']) {
   return {
     payroll_uuid: 'payroll-1',
@@ -124,9 +125,8 @@ function oneWeekPrepare(jobUuids: string[] = ['job-1']) {
   }
 }
 
-// A 7-day pay period allows 7 x 24 hours.
-const ONE_WEEK_HOURS_CAP_MESSAGE =
-  'Total worked hours must be less than or equal to 168 for this pay period'
+const PAY_PERIOD_HOURS_CAP_MESSAGE =
+  'Total worked hours must be less than or equal to 24 hours per day of the pay period'
 
 const PROPS = { employeeId: 'emp-1', companyId: 'company-1', payrollId: 'payroll-1' }
 
@@ -427,7 +427,7 @@ describe('RropPayrollEditEmployee', () => {
       fireEvent.change(regularHours, { target: { value: '169' } })
       await user.click(screen.getByRole('button', { name: 'Save' }))
 
-      expect(await screen.findByText(ONE_WEEK_HOURS_CAP_MESSAGE)).toBeInTheDocument()
+      expect(await screen.findByText(PAY_PERIOD_HOURS_CAP_MESSAGE)).toBeInTheDocument()
       expect(updateResolver).not.toHaveBeenCalled()
     })
 
@@ -520,7 +520,7 @@ describe('RropPayrollEditEmployee', () => {
       fireEvent.change(designerHours, { target: { value: '69' } })
       await user.click(screen.getByRole('button', { name: 'Save' }))
 
-      expect(await screen.findAllByText(ONE_WEEK_HOURS_CAP_MESSAGE)).toHaveLength(2)
+      expect(await screen.findAllByText(PAY_PERIOD_HOURS_CAP_MESSAGE)).toHaveLength(2)
       expect(updateResolver).not.toHaveBeenCalled()
     })
   })

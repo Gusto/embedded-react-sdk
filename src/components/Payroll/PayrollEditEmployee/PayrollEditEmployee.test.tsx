@@ -241,7 +241,7 @@ describe('PayrollEditEmployee', () => {
 
     expect(
       await screen.findByText(
-        'Total worked hours must be less than or equal to 360 for this pay period',
+        'Total worked hours must be less than or equal to 24 hours per day of the pay period',
       ),
     ).toBeInTheDocument()
     expect(mockMutateAsync).not.toHaveBeenCalled()

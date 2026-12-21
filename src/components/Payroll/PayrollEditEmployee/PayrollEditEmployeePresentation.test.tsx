@@ -463,7 +463,7 @@ describe('PayrollEditEmployeePresentation', () => {
 
       expect(
         await screen.findAllByText(
-          'Total worked hours must be less than or equal to 60 for this pay period',
+          'Total worked hours must be less than or equal to 24 hours per day of the pay period',
         ),
       ).toHaveLength(3)
       expect(onSave).not.toHaveBeenCalled()

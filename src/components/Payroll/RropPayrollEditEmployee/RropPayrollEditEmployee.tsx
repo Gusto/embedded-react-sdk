@@ -7,7 +7,6 @@ import { usePayrollEditEmployeeForm } from '../PayrollEditEmployee/shared/usePay
 import {
   isSplitByWorkweek,
   type HourEntry,
-  type PayrollEditEmployeeErrorMessages,
   type TimeOffEntry,
   type ReimbursementRow,
   type ReimbursementDraftFields,
@@ -226,6 +225,7 @@ const Root = ({
     () => ({
       [PayrollEditEmployeeErrorCodes.NEGATIVE_AMOUNT]: t('validations.negativeAmount'),
       [PayrollEditEmployeeErrorCodes.MAX_HOURS]: t('validations.maxHours'),
+      [PayrollEditEmployeeErrorCodes.MAX_PAY_PERIOD_HOURS]: t('validations.maxPayPeriodHours'),
       [PayrollEditEmployeeErrorCodes.REQUIRED_WORKWEEK]: t('validations.requiredWorkweek'),
       [PayrollEditEmployeeErrorCodes.REIMBURSEMENT_AMOUNT]: t('validations.reimbursementAmount'),
       [PayrollEditEmployeeErrorCodes.MAX_REIMBURSEMENT_AMOUNT]: t(
@@ -325,18 +325,9 @@ const Root = ({
       labelFor: (name: string) => string
       adornmentStart?: string
       adornmentEnd?: string
-      validationMessages?: PayrollEditEmployeeErrorMessages
     },
   ) => {
-    const {
-      label,
-      rowHeader,
-      valueColumnLabel,
-      labelFor,
-      adornmentStart,
-      adornmentEnd,
-      validationMessages,
-    } = options
+    const { label, rowHeader, valueColumnLabel, labelFor, adornmentStart, adornmentEnd } = options
     const split = isSplitByWorkweek(section)
     const rows = getSectionRows(section)
 
@@ -347,7 +338,6 @@ const Root = ({
           shouldVisuallyHideLabel
           adornmentStart={adornmentStart}
           adornmentEnd={adornmentEnd}
-          validationMessages={validationMessages}
         />
       </div>
     )
@@ -410,7 +400,6 @@ const Root = ({
       labelFor: (name: string) => string
       adornmentStart?: string
       adornmentEnd?: string
-      validationMessages?: PayrollEditEmployeeErrorMessages
       footer?: React.ReactNode
     },
   ) => {
@@ -635,16 +624,6 @@ const Root = ({
               // explaining the workweek split, rendered once above all jobs.
               const showOvertimeWorkweekAlert =
                 form.data.withOvertime && form.data.isOvertimeEligible
-              const { maxPayPeriodHours } = form.data
-              const hoursValidationMessages =
-                maxPayPeriodHours === undefined
-                  ? undefined
-                  : {
-                      [PayrollEditEmployeeErrorCodes.MAX_PAY_PERIOD_HOURS]: t(
-                        'validations.maxPayPeriodHours',
-                        { maxHours: maxPayPeriodHours },
-                      ),
-                    }
 
               return (
                 <Flex flexDirection="column" gap={16}>
@@ -665,7 +644,6 @@ const Root = ({
                         valueColumnLabel: t('hoursColumn'),
                         labelFor: hoursLabel,
                         adornmentEnd: t('hoursUnit'),
-                        validationMessages: hoursValidationMessages,
                         footer: showAddOvertime ? (
                           <Button
                             variant="secondary"

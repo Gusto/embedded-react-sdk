@@ -16,6 +16,7 @@ import {
   getPayPeriodOrCheckDateLabel,
   getMaxPayPeriodHours,
   getEntriesExceedingMaxPayPeriodHours,
+  isWorkedHoursCompensationName,
 } from './helpers'
 import { formatPayPeriodRange, formatDateShortWithYear } from '@/helpers/dateFormatting'
 import type { useDateFormatter } from '@/hooks/useDateFormatter'
@@ -1655,6 +1656,18 @@ describe('Payroll helpers', () => {
 
     it('returns undefined when the pay period has no end date', () => {
       expect(getMaxPayPeriodHours({ startDate: '2025-06-01', endDate: null })).toBeUndefined()
+    })
+  })
+
+  describe('isWorkedHoursCompensationName', () => {
+    it('counts only the exact regular, overtime, and double-overtime names', () => {
+      const names = ['Regular Hours', 'Overtime', 'Double overtime', 'Double Overtime']
+
+      expect(names.filter(isWorkedHoursCompensationName)).toEqual([
+        'Regular Hours',
+        'Overtime',
+        'Double overtime',
+      ])
     })
   })
 

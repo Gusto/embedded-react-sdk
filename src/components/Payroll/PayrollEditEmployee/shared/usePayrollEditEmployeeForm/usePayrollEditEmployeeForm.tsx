@@ -164,14 +164,6 @@ export interface UsePayrollEditEmployeeFormReady extends BaseFormHookReady<
     /** Whether the employee is overtime-eligible (nonexempt family). Drives whether hours split by workweek. */
     isOvertimeEligible: boolean
     /**
-     * The most regular, overtime, and double-overtime hours the employee can
-     * have across all jobs: 24 for each day of the pay period. Past it, every
-     * hours field holding hours fails with `MAX_PAY_PERIOD_HOURS`; pass copy
-     * naming this value through the field's `validationMessages`. `undefined`
-     * when the pay period has no dates, in which case the check is skipped.
-     */
-    maxPayPeriodHours?: number
-    /**
      * The single, form-wide overtime-mode flag. `false` renders one flat
      * column per line with Overtime/Double-overtime rows hidden; `true`
      * splits hours and overtime-affecting earnings into per-workweek columns
@@ -783,7 +775,6 @@ export function usePayrollEditEmployeeForm({
       isMultipleWorkweeks: workweeks.length > 1,
       workweeks,
       isOvertimeEligible,
-      maxPayPeriodHours,
       withOvertime,
       hasDirectDepositSetup,
       ...(showReimbursements ? { reimbursements: reimbursementRows } : {}),

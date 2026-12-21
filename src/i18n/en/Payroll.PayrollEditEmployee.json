@@ -59,7 +59,7 @@
     "maxReimbursementAmount": "Amount must be less than or equal to 1,000,000",
     "negativeAmount": "Amount cannot be negative",
     "maxHours": "Hours must be less than or equal to 99,999",
-    "maxPayPeriodHours": "Total worked hours must be less than or equal to {{maxHours}} for this pay period"
+    "maxPayPeriodHours": "Total worked hours must be less than or equal to 24 hours per day of the pay period"
   },
   "preapprovedHoursColumn": "Preapproved hours",
   "additionalHoursColumn": "Additional hours",

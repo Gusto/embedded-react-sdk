@@ -962,21 +962,20 @@ export const isPayrollSubmitted = (
 
 const HOURS_PER_DAY = 24
 const MICRO_HOURS_PER_HOUR = 1_000_000
-const WORKED_HOURS_COMPENSATION_NAMES: ReadonlySet<string> = new Set(
-  HOURS_COMPENSATION_NAMES.map(name => name.toLowerCase()),
-)
+const WORKED_HOURS_COMPENSATION_NAMES: ReadonlySet<string> = new Set(HOURS_COMPENSATION_NAMES)
 
 /**
  * Whether an hourly compensation line counts as worked hours toward the pay
  * period cap (regular, overtime, and double-overtime hours). Paid time off is
- * tracked separately and never counts.
+ * tracked separately and never counts. Names match exactly, as the Gusto
+ * Embedded API matches them; any other hourly line is not counted.
  *
- * @param name - The hourly compensation name, matched case-insensitively.
+ * @param name - The hourly compensation name.
  * @returns `true` when the line's hours count toward {@link getMaxPayPeriodHours}.
  * @internal
  */
 export const isWorkedHoursCompensationName = (name: string): boolean =>
-  WORKED_HOURS_COMPENSATION_NAMES.has(name.toLowerCase())
+  WORKED_HOURS_COMPENSATION_NAMES.has(name)
 
 /**
  * The most hours an employee can work in a pay period: 24 for each day the
