@@ -13,7 +13,7 @@ The dashboard organizes a company's settings into tabs. Switching tabs emits `co
 
 The EIN itself is never returned by the API, so the Federal taxes card reports verification status rather than the number.
 
-Editing the federal tax details shows the legal entity name, and the EIN once one is on file, as read-only: the API rejects changes to either after onboarding. The tax payer type and federal filing form stay editable.
+Editing the federal tax details shows the legal entity name and the EIN as read-only once each is on file: the API rejects changes to either after onboarding. The tax payer type and federal filing form stay editable.
 
 The pay schedules card names the assignment mode — one schedule for all employees, separate hourly and salaried schedules, per employee, or per department — rather than the mapping itself, which needs the full employee roster to resolve.
 

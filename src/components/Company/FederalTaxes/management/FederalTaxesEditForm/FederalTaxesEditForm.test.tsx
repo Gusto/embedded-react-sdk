@@ -93,4 +93,31 @@ describe('CompanyManagement.FederalTaxesEditForm', () => {
       version: fixtureFederalTaxes.version,
     })
   })
+
+  it('keeps the legal entity name editable until one is on file', async () => {
+    const user = userEvent.setup()
+    let updateBody: Record<string, unknown> | null = null
+    const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+      updateBody = (await request.json()) as Record<string, unknown>
+      return HttpResponse.json({ ...fixtureFederalTaxes, legal_name: 'Acme Inc' })
+    })
+    const { legal_name: _legalName, ...taxesWithoutLegalName } = fixtureFederalTaxes
+    server.use(
+      handleGetCompanyFederalTaxes(() => HttpResponse.json(taxesWithoutLegalName)),
+      handleUpdateCompanyFederalTaxes(updateResolver),
+    )
+    renderWithProviders(<FederalTaxesEditForm companyId={COMPANY_ID} onEvent={onEvent} />)
+
+    const legalName = await screen.findByLabelText(/Legal entity name/)
+    expect(legalName).toBeEnabled()
+    expect(screen.getByLabelText(/Federal EIN/)).toBeDisabled()
+
+    await user.type(legalName, 'Acme Inc')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() => {
+      expect(updateResolver).toHaveBeenCalledTimes(1)
+    })
+    expect(updateBody).toMatchObject({ legal_name: 'Acme Inc' })
+  })
 })

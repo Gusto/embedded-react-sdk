@@ -7,7 +7,7 @@ import { usePlaceholderEin, normalizeEin } from '@/helpers/federalEin'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 
 /**
- * @param lockIdentity - Shows the legal entity name, and the EIN once one is on file, as read-only.
+ * @param lockIdentity - Shows the legal entity name and the EIN as read-only once each is on file.
  * The API rejects changes to either after onboarding, so a management surface locks them.
  * @internal
  */
@@ -18,6 +18,7 @@ export function Form({ lockIdentity = false }: { lockIdentity?: boolean }) {
 
   const placeholderEin = usePlaceholderEin(federalTaxDetails?.hasEin)
   const isEinLocked = lockIdentity && !!federalTaxDetails?.hasEin
+  const isLegalNameLocked = lockIdentity && !!federalTaxDetails?.legalName
 
   const taxPayerTypeOptions = useMemo(
     () =>
@@ -100,10 +101,10 @@ export function Form({ lockIdentity = false }: { lockIdentity?: boolean }) {
         name="legalName"
         label={t('legalEntityNameLabel')}
         description={t(
-          lockIdentity ? 'legalEntityNameLockedDescription' : 'legalEntityNameDescription',
+          isLegalNameLocked ? 'legalEntityNameLockedDescription' : 'legalEntityNameDescription',
         )}
-        isRequired={!lockIdentity}
-        isDisabled={lockIdentity}
+        isRequired={!isLegalNameLocked}
+        isDisabled={isLegalNameLocked}
         errorMessage={t('legalEntityNameError')}
       />
     </Flex>
