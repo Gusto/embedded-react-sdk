@@ -42,7 +42,6 @@ import {
   computeTimeOffRemaining,
   createPayrollEditEmployeeFields,
   createReimbursementDraftFields,
-  resolvePayrollEditEmployeeErrorMessages,
   type PayrollEditEmployeeErrorMessages,
   type PayrollEditEmployeeFields,
   type ReimbursementDraftFields,
@@ -112,8 +111,7 @@ export interface UsePayrollEditEmployeeFormProps {
    * Display copy for each validation error code, baked into every bound field so
    * it resolves and renders its own message. Supply it once, keyed by
    * {@link PayrollEditEmployeeErrorCodes}; a missing code falls back to the raw
-   * code. Omit it to render raw codes. `MAX_PAY_PERIOD_HOURS` copy can be a
-   * function of the pay period's worked-hours cap, so the message can name it.
+   * code. Omit it to render raw codes.
    */
   errorMessages?: PayrollEditEmployeeErrorMessages
 }
@@ -165,6 +163,14 @@ export interface UsePayrollEditEmployeeFormReady extends BaseFormHookReady<
     workweeks: NormalizedWorkweek[]
     /** Whether the employee is overtime-eligible (nonexempt family). Drives whether hours split by workweek. */
     isOvertimeEligible: boolean
+    /**
+     * The most regular, overtime, and double-overtime hours the employee can
+     * have across all jobs: 24 for each day of the pay period. Past it, every
+     * hours field holding hours fails with `MAX_PAY_PERIOD_HOURS`; pass copy
+     * naming this value through the field's `validationMessages`. `undefined`
+     * when the pay period has no dates, in which case the check is skipped.
+     */
+    maxPayPeriodHours?: number
     /**
      * The single, form-wide overtime-mode flag. `false` renders one flat
      * column per line with Overtime/Double-overtime rows hidden; `true`
@@ -444,11 +450,6 @@ export function usePayrollEditEmployeeForm({
     [maxPayPeriodHours],
   )
 
-  const resolvedErrorMessages = useMemo(
-    () => resolvePayrollEditEmployeeErrorMessages(errorMessages, maxPayPeriodHours),
-    [errorMessages, maxPayPeriodHours],
-  )
-
   const resolvedDefaults = useMemo(
     () =>
       derivePayrollEditEmployeeDefaults(
@@ -507,8 +508,8 @@ export function usePayrollEditEmployeeForm({
   const [isAddingReimbursement, setIsAddingReimbursement] = useState(false)
 
   const reimbursementDraftFields = useMemo<ReimbursementDraftFields>(
-    () => createReimbursementDraftFields(resolvedErrorMessages),
-    [resolvedErrorMessages],
+    () => createReimbursementDraftFields(errorMessages),
+    [errorMessages],
   )
 
   // Committed rows for the consumer's table. A removed existing row (one with a
@@ -588,7 +589,7 @@ export function usePayrollEditEmployeeForm({
         withOvertime,
         jobTitlesByUuid,
         timeOffAccrualByName,
-        errorMessages: resolvedErrorMessages,
+        errorMessages,
       }),
     [
       employeeCompensation,
@@ -601,7 +602,7 @@ export function usePayrollEditEmployeeForm({
       withOvertime,
       jobTitlesByUuid,
       timeOffAccrualByName,
-      resolvedErrorMessages,
+      errorMessages,
     ],
   )
 
@@ -782,6 +783,7 @@ export function usePayrollEditEmployeeForm({
       isMultipleWorkweeks: workweeks.length > 1,
       workweeks,
       isOvertimeEligible,
+      maxPayPeriodHours,
       withOvertime,
       hasDirectDepositSetup,
       ...(showReimbursements ? { reimbursements: reimbursementRows } : {}),
