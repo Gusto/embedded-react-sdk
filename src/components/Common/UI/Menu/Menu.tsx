@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createFocusManager } from '@react-aria/focus'
 import { useInteractOutside } from 'react-aria'
 import { Menu as AriaMenu, MenuItem as AriaMenuItem, Popover } from 'react-aria-components'
 import { OverlayPortalProvider } from '../hooks/OverlayPortalProvider'
@@ -25,6 +26,12 @@ export function Menu(rawProps: MenuProps) {
     'aria-label': ariaLabel,
     ...otherProps
   } = resolvedProps
+  const [menuElement, setMenuElement] = useState<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (menuElement) {
+      createFocusManager({ current: menuElement }).focusFirst()
+    }
+  }, [menuElement])
   const popoverRef = useRef<HTMLDivElement>(null)
   useInteractOutside({ ref: popoverRef, isDisabled: !isOpen, onInteractOutside: onClose })
   const handleOpenChange = (isOpen: boolean) => {
@@ -47,8 +54,7 @@ export function Menu(rawProps: MenuProps) {
         aria-label={ariaLabel}
       >
         <AriaMenu
-          // eslint-disable-next-line jsx-a11y/no-autofocus -- Opening a menu must move focus to its first item.
-          autoFocus="first"
+          ref={setMenuElement}
           onClose={onClose}
           aria-label={ariaLabel}
           className={styles.root}
