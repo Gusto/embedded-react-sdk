@@ -247,7 +247,7 @@ async function landOnSelfOnboarding(page: Page, contractorId: string): Promise<v
 async function fillSelfOnboardingProfile(
   page: Page,
   type: ContractorSelfOnboardingType,
-): Promise<void> {
+): Promise<string | undefined> {
   await expect(page.getByRole('heading', { name: /complete your profile/i })).toBeVisible({
     timeout: LONG_WAIT,
   })
@@ -255,11 +255,15 @@ async function fillSelfOnboardingProfile(
   // Name fields are pre-filled from the seeded contractor. Only the tax id
   // (SSN for individuals, EIN for businesses) needs supplying, and only when
   // the demo has not already stamped one — filling an already-set id can 422.
+  let enteredSsn: string | undefined
   if (type === 'individual') {
     const ssnField = page.getByLabel(/social security number/i)
     if (await ssnField.isVisible().catch(() => false)) {
       const value = await ssnField.inputValue().catch(() => '')
-      if (!value) await ssnField.fill(generateUniqueSSN())
+      if (!value) {
+        enteredSsn = generateUniqueSSN()
+        await ssnField.fill(enteredSsn)
+      }
     }
   } else {
     const einField = page.getByLabel(/^ein$/i)
@@ -271,6 +275,7 @@ async function fillSelfOnboardingProfile(
 
   await page.getByRole('button', { name: /^continue$/i }).click()
   await waitForLoadingComplete(page, LONG_WAIT)
+  return enteredSsn
 }
 
 // Idempotent address step for self-onboarding. Unlike the admin `fillAddressStep`
@@ -324,7 +329,7 @@ async function fillTextIfEmpty(page: Page, label: RegExp, value: string): Promis
 // When a form is present it fills defensively (fields are usually pre-populated
 // from the profile/address just entered; "Acknowledge" replaces "Sign" when the
 // W-9 has no fillable fields).
-async function signOpenedDocument(page: Page): Promise<void> {
+async function signOpenedDocument(page: Page, profileSsn?: string): Promise<void> {
   const submitButton = page
     .getByRole('button', { name: /^sign$/i })
     .or(page.getByRole('button', { name: /^acknowledge$/i }))
@@ -354,7 +359,9 @@ async function signOpenedDocument(page: Page): Promise<void> {
   }
 
   await fillTextIfEmpty(page, /entity or individual name/i, 'Sam Selfstart')
-  await fillTextIfEmpty(page, /social security number \(ssn\)/i, generateUniqueSSN())
+  // The API validates the W-9 tax id against the contractor's profile, so a
+  // fresh random SSN is rejected with a 422. Reuse the one entered on the profile step.
+  await fillTextIfEmpty(page, /social security number \(ssn\)/i, profileSsn ?? generateUniqueSSN())
   await fillTextIfEmpty(page, /^signature$/i, 'Sam Selfstart')
 
   await page.getByRole('checkbox', { name: /electronically sign this form/i }).check()
@@ -372,7 +379,7 @@ async function signOpenedDocument(page: Page): Promise<void> {
   }
 }
 
-async function completeDocumentsStep(page: Page): Promise<void> {
+async function completeDocumentsStep(page: Page, profileSsn?: string): Promise<void> {
   const documentsHeading = page.getByRole('heading', { name: /^documents$/i })
   await expect(documentsHeading).toBeVisible({ timeout: LONG_WAIT })
 
@@ -393,7 +400,7 @@ async function completeDocumentsStep(page: Page): Promise<void> {
     // the retry via the 5s wait below if the row hasn't rendered yet.
     if (await signButton.isVisible().catch(() => false)) {
       await signButton.click()
-      await signOpenedDocument(page)
+      await signOpenedDocument(page, profileSsn)
       await expect(documentsHeading).toBeVisible({ timeout: LONG_WAIT })
     } else {
       // No outstanding document but Continue not yet enabled — a transient
@@ -414,13 +421,13 @@ export async function runContractorSelfOnboarding(
   opts: SelfOnboardingOptions,
 ): Promise<void> {
   await landOnSelfOnboarding(page, opts.contractorId)
-  await fillSelfOnboardingProfile(page, opts.type)
+  const profileSsn = await fillSelfOnboardingProfile(page, opts.type)
   // fillSelfOnboardingAddress handles both "Home address" (individual) and
   // "Business address" (business) headings and is idempotent on re-entry;
   // fillPaymentMethodStep (shared with admin onboarding) picks Check.
   await fillSelfOnboardingAddress(page)
   await fillPaymentMethodStep(page)
-  await completeDocumentsStep(page)
+  await completeDocumentsStep(page, profileSsn)
 
   await expect(page.getByRole('heading', { name: /you're all set/i })).toBeVisible({
     timeout: LONG_WAIT,
