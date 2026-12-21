@@ -8771,7 +8771,7 @@ export namespace Translations {
       negativeAmount: string
       /** @defaultValue `"Hours must be less than or equal to 99,999"` */
       maxHours: string
-      /** @defaultValue `"Total worked hours must be less than or equal to 24 hours per day of the pay period"` */
+      /** @defaultValue `"Total worked hours must be less than or equal to {{maxHours}} for this pay period"` */
       maxPayPeriodHours: string
     }
     /** @defaultValue `"Preapproved hours"` */
@@ -9656,7 +9656,7 @@ export namespace Translations {
       requiredWorkweek: string
       /** @defaultValue `"Hours must be less than or equal to 99,999"` */
       maxHours: string
-      /** @defaultValue `"Total worked hours must be less than or equal to 24 hours per day of the pay period"` */
+      /** @defaultValue `"Total worked hours must be less than or equal to {{maxHours}} for this pay period"` */
       maxPayPeriodHours: string
     }
     /** @defaultValue `"Preapproved hours"` */

@@ -42,7 +42,6 @@ import {
   computeTimeOffRemaining,
   createPayrollEditEmployeeFields,
   createReimbursementDraftFields,
-  type PayrollEditEmployeeErrorMessages,
   type PayrollEditEmployeeFields,
   type ReimbursementDraftFields,
   type ReimbursementRow,
@@ -107,13 +106,6 @@ export interface UsePayrollEditEmployeeFormProps {
   validationMode?: UseFormProps['mode']
   /** Auto-focus the first invalid field on submit. Defaults to `true`. Set to `false` when composing with other forms. */
   shouldFocusError?: boolean
-  /**
-   * Display copy for each validation error code, baked into every bound field so
-   * it resolves and renders its own message. Supply it once, keyed by
-   * {@link PayrollEditEmployeeErrorCodes}; a missing code falls back to the raw
-   * code. Omit it to render raw codes.
-   */
-  errorMessages?: PayrollEditEmployeeErrorMessages
 }
 
 /**
@@ -163,6 +155,14 @@ export interface UsePayrollEditEmployeeFormReady extends BaseFormHookReady<
     workweeks: NormalizedWorkweek[]
     /** Whether the employee is overtime-eligible (nonexempt family). Drives whether hours split by workweek. */
     isOvertimeEligible: boolean
+    /**
+     * The most regular, overtime, and double-overtime hours the employee can
+     * have across all jobs: 24 for each day of the pay period, counting both the
+     * start and end dates. Past it, every hours field holding hours fails with
+     * `MAX_PAY_PERIOD_HOURS`. `undefined` when the pay period has no dates, in
+     * which case the check is skipped.
+     */
+    maxPayPeriodHours?: number
     /**
      * The single, form-wide overtime-mode flag. `false` renders one flat
      * column per line with Overtime/Double-overtime rows hidden; `true`
@@ -276,7 +276,6 @@ export function usePayrollEditEmployeeForm({
   withReimbursements = true,
   validationMode = 'onSubmit',
   shouldFocusError = true,
-  errorMessages,
 }: UsePayrollEditEmployeeFormProps): UsePayrollEditEmployeeFormResult {
   const { data: employeeData } = useEmployeesGetSuspense({ employeeId })
   const { data: bankAccountsList } = useEmployeePaymentMethodsGetBankAccountsSuspense({
@@ -500,8 +499,8 @@ export function usePayrollEditEmployeeForm({
   const [isAddingReimbursement, setIsAddingReimbursement] = useState(false)
 
   const reimbursementDraftFields = useMemo<ReimbursementDraftFields>(
-    () => createReimbursementDraftFields(errorMessages),
-    [errorMessages],
+    () => createReimbursementDraftFields(),
+    [],
   )
 
   // Committed rows for the consumer's table. A removed existing row (one with a
@@ -581,7 +580,6 @@ export function usePayrollEditEmployeeForm({
         withOvertime,
         jobTitlesByUuid,
         timeOffAccrualByName,
-        errorMessages,
       }),
     [
       employeeCompensation,
@@ -594,7 +592,6 @@ export function usePayrollEditEmployeeForm({
       withOvertime,
       jobTitlesByUuid,
       timeOffAccrualByName,
-      errorMessages,
     ],
   )
 
@@ -775,6 +772,7 @@ export function usePayrollEditEmployeeForm({
       isMultipleWorkweeks: workweeks.length > 1,
       workweeks,
       isOvertimeEligible,
+      maxPayPeriodHours,
       withOvertime,
       hasDirectDepositSetup,
       ...(showReimbursements ? { reimbursements: reimbursementRows } : {}),

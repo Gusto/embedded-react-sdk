@@ -463,7 +463,7 @@ describe('PayrollEditEmployeePresentation', () => {
 
       expect(
         await screen.findAllByText(
-          'Total worked hours must be less than or equal to 24 hours per day of the pay period',
+          'Total worked hours must be less than or equal to 60 for this pay period',
         ),
       ).toHaveLength(3)
       expect(onSave).not.toHaveBeenCalled()
@@ -483,7 +483,7 @@ describe('PayrollEditEmployeePresentation', () => {
       await user.click(await screen.findByText('Save'))
       expect(
         await screen.findAllByText(
-          'Total worked hours must be less than or equal to 24 hours per day of the pay period',
+          'Total worked hours must be less than or equal to 60 for this pay period',
         ),
       ).toHaveLength(3)
 
@@ -495,7 +495,7 @@ describe('PayrollEditEmployeePresentation', () => {
       await waitFor(() => {
         expect(
           screen.queryAllByText(
-            'Total worked hours must be less than or equal to 24 hours per day of the pay period',
+            'Total worked hours must be less than or equal to 60 for this pay period',
           ),
         ).toHaveLength(0)
       })

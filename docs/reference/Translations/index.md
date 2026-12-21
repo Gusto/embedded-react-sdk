@@ -5853,7 +5853,7 @@ Translation keys for the `Payroll.PayrollEditEmployee` i18n namespace.
 | <a id="property-payrollpayrolleditemployeetimeofftypecolumn"></a> `timeOffTypeColumn` | `"Type"` |
 | <a id="property-payrollpayrolleditemployeevalidations"></a> `validations` | |
 | `validations.maxHours` | `"Hours must be less than or equal to 99,999"` |
-| `validations.maxPayPeriodHours` | `"Total worked hours must be less than or equal to 24 hours per day of the pay period"` |
+| `validations.maxPayPeriodHours` | `"Total worked hours must be less than or equal to {{maxHours}} for this pay period"` |
 | `validations.maxReimbursementAmount` | `"Amount must be less than or equal to 1,000,000"` |
 | `validations.negativeAmount` | `"Amount cannot be negative"` |
 | `validations.reimbursementAmount` | `"Amount must be greater than zero"` |

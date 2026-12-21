@@ -69,7 +69,7 @@
     "negativeAmount": "Amount cannot be negative",
     "requiredWorkweek": "Enter an amount for every workweek",
     "maxHours": "Hours must be less than or equal to 99,999",
-    "maxPayPeriodHours": "Total worked hours must be less than or equal to 24 hours per day of the pay period"
+    "maxPayPeriodHours": "Total worked hours must be less than or equal to {{maxHours}} for this pay period"
   },
   "preapprovedHoursColumn": "Preapproved hours",
   "additionalHoursColumn": "Additional hours",

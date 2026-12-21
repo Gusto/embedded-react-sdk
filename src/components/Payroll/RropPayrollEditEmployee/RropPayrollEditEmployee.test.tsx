@@ -126,7 +126,7 @@ function oneWeekPrepare(jobUuids: string[] = ['job-1']) {
 }
 
 const PAY_PERIOD_HOURS_CAP_MESSAGE =
-  'Total worked hours must be less than or equal to 24 hours per day of the pay period'
+  'Total worked hours must be less than or equal to 168 for this pay period'
 
 const PROPS = { employeeId: 'emp-1', companyId: 'company-1', payrollId: 'payroll-1' }
 
@@ -371,6 +371,45 @@ describe('RropPayrollEditEmployee', () => {
       expect(updateResolver).toHaveBeenCalledTimes(1)
     })
     expect(updateBody).not.toBeNull()
+  })
+
+  it('shows the copy passed to each kind of field', async () => {
+    server.use(handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepare('0'))))
+    const updateResolver = vi.fn<HttpResponseResolver>(() =>
+      HttpResponse.json(multiWorkweekPrepare('0')),
+    )
+    server.use(handlePayrollsUpdate(updateResolver))
+    const user = userEvent.setup()
+    renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+    fireEvent.change(await screen.findByRole('spinbutton', { name: /^Regular Hours/ }), {
+      target: { value: '100000' },
+    })
+    fireEvent.change(screen.getByRole('spinbutton', { name: /^Bonus/ }), {
+      target: { value: '-5' },
+    })
+    fireEvent.change(screen.getByRole('spinbutton', { name: /^Vacation Hours/ }), {
+      target: { value: '-1' },
+    })
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(
+      await screen.findByText('Hours must be less than or equal to 99,999'),
+    ).toBeInTheDocument()
+    expect(screen.getAllByText('Amount cannot be negative')).toHaveLength(2)
+    expect(updateResolver).not.toHaveBeenCalled()
+  })
+
+  it('shows the reimbursement amount copy when the draft amount is zero', async () => {
+    server.use(handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepare('0'))))
+    const user = userEvent.setup()
+    renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+    await user.click(await screen.findByRole('button', { name: 'Add one-time reimbursement' }))
+    await user.type(screen.getByLabelText(/^Amount/), '0')
+    await user.click(screen.getByRole('button', { name: 'Save reimbursement' }))
+
+    expect(await screen.findByText('Amount must be greater than zero')).toBeInTheDocument()
   })
 
   it('shows the already-submitted state with a way back instead of the editor when the payroll is submitted', async () => {
