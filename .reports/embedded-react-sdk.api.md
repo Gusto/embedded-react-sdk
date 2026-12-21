@@ -5424,7 +5424,7 @@ K extends keyof Resources
 
 // @public
 export interface Resources {
-    // (undocumented)
+    // @internal (undocumented)
     'Company.Addresses': Translations.CompanyAddresses
     // (undocumented)
     'Company.AssignSignatory': Translations.CompanyAssignSignatory
@@ -5492,11 +5492,11 @@ export interface Resources {
     'Company.TimeOff.TimeOffPolicies': Translations.CompanyTimeOffTimeOffPolicies
     // (undocumented)
     'Company.TimeOff.TimeOffPolicyDetails': Translations.CompanyTimeOffTimeOffPolicyDetails
-    // (undocumented)
+    // @internal (undocumented)
     'Company.TimeOff.TimeOffRequests': Translations.CompanyTimeOffTimeOffRequests
     // (undocumented)
     'Contractor.Address': Translations.ContractorAddress
-    // (undocumented)
+    // @internal (undocumented)
     'Contractor.BankAccountFields': Translations.ContractorBankAccountFields
     // (undocumented)
     'Contractor.ContractorList': Translations.ContractorContractorList
@@ -5552,9 +5552,9 @@ export interface Resources {
     'Contractor.SignatureForm': Translations.ContractorSignatureForm
     // (undocumented)
     'Contractor.Submit': Translations.ContractorSubmit
-    // (undocumented)
+    // @internal (undocumented)
     'Employee.BankAccount': Translations.EmployeeBankAccount
-    // (undocumented)
+    // @internal (undocumented)
     'Employee.BankFormBody': Translations.EmployeeBankFormBody
     // (undocumented)
     'Employee.Compensation': Translations.EmployeeCompensation
@@ -5562,7 +5562,7 @@ export interface Resources {
     'Employee.Dashboard': Translations.EmployeeDashboard
     // (undocumented)
     'Employee.Deductions': Translations.EmployeeDeductions
-    // (undocumented)
+    // @internal (undocumented)
     'Employee.DeductionsForm': Translations.EmployeeDeductionsForm
     // (undocumented)
     'Employee.DocumentManager': Translations.EmployeeDocumentManager
@@ -5576,7 +5576,7 @@ export interface Resources {
     'Employee.EmploymentEligibility': Translations.EmployeeEmploymentEligibility
     // (undocumented)
     'Employee.FederalTaxes': Translations.EmployeeFederalTaxes
-    // (undocumented)
+    // @internal (undocumented)
     'Employee.FederalTaxesView': Translations.EmployeeFederalTaxesView
     // (undocumented)
     'Employee.HomeAddress': Translations.EmployeeHomeAddress
@@ -5614,17 +5614,17 @@ export interface Resources {
     'Employee.OnboardingSummary': Translations.EmployeeOnboardingSummary
     // (undocumented)
     'Employee.PaymentMethod': Translations.EmployeePaymentMethod
-    // (undocumented)
+    // @internal (undocumented)
     'Employee.PaySchedules': Translations.EmployeePaySchedules
     // (undocumented)
     'Employee.Profile': Translations.EmployeeProfile
-    // (undocumented)
+    // @internal (undocumented)
     'Employee.SplitPaycheck': Translations.EmployeeSplitPaycheck
-    // (undocumented)
+    // @internal (undocumented)
     'Employee.SplitPaymentsFormBody': Translations.EmployeeSplitPaymentsFormBody
     // (undocumented)
     'Employee.StateTaxes': Translations.EmployeeStateTaxes
-    // (undocumented)
+    // @internal (undocumented)
     'Employee.StateTaxesView': Translations.EmployeeStateTaxesView
     // (undocumented)
     'Employee.Terminations.TerminateEmployee': Translations.EmployeeTerminationsTerminateEmployee
@@ -5666,7 +5666,7 @@ export interface Resources {
     'Payroll.PayrollConfiguration': Translations.PayrollPayrollConfiguration
     // (undocumented)
     'Payroll.PayrollEditEmployee': Translations.PayrollPayrollEditEmployee
-    // (undocumented)
+    // @internal (undocumented)
     'Payroll.PayrollFlow': Translations.PayrollPayrollFlow
     // (undocumented)
     'Payroll.PayrollHistory': Translations.PayrollPayrollHistory

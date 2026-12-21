@@ -23,6 +23,10 @@ export interface BlockMapping {
   namespaceDeprecated: boolean
   /** true if the specific export within the barrel file is annotated as deprecated */
   exportDeprecated: boolean
+  /** Barrel file the block is exported from. */
+  barrelPath: string
+  /** Name the barrel exports the block under. */
+  exportName: string
 }
 
 /** One exported flow, keyed `Namespace.Flow`. */
@@ -323,6 +327,8 @@ export function discoverBlocks(): {
         blockName: `${namespaceName}.${componentName}`,
         componentDir,
         entryFile: resolveExportEntryFile(project, barrelPath, componentName),
+        barrelPath,
+        exportName: componentName,
         namespaceDeprecated: nsDeprecated,
         exportDeprecated,
       })

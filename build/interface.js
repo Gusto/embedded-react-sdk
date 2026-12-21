@@ -1,5 +1,6 @@
 import { readdir, writeFile, readFile } from 'fs/promises'
 import { basename, resolve } from 'path'
+import { pathToFileURL } from 'url'
 import { format, resolveConfig } from 'prettier'
 
 // Directory of per-namespace English translation JSON (filename = i18n namespace).
@@ -13,6 +14,44 @@ const outputFilePath = resolve('src/i18n/types.d.ts')
 
 // Default namespace
 const defaultNamespace = 'common'
+
+// Namespaces for components that are not a public export yet are marked `@internal` so typedoc
+// (`excludeInternal: true`) keeps them out of the public reference: any namespace prefixed
+// `UNSTABLE_`, plus the ones listed here. Remove an entry once its component is publicly exported.
+export const internalNamespaces = new Set(['Payroll.RropPayrollEditEmployee'])
+
+// Namespaces read by shared form bodies whose copy is injected by each wrapper through
+// `useComponentDictionary(ns, dictionary)`. The wrapper's dictionary overwrites any override set
+// on these namespaces, so they are marked `@internal` and left out of the public reference.
+// `build/deriveTranslationInventory.ts` fails when this set drifts from the code.
+export const INJECTED_NAMESPACES = new Set([
+  'Contractor.BankAccountFields',
+  'Employee.BankFormBody',
+  'Employee.DeductionsForm',
+  'Employee.FederalTaxesView',
+  'Employee.SplitPaymentsFormBody',
+  'Employee.StateTaxesView',
+])
+
+// Namespaces no component reads. They are marked `@internal` so the reference doesn't list text
+// that never renders. `build/deriveTranslationInventory.ts` fails once one of them is read again.
+export const UNUSED_NAMESPACES = new Set([
+  'Company.Addresses',
+  'Company.TimeOff.TimeOffRequests',
+  'Employee.BankAccount',
+  'Employee.PaySchedules',
+  'Employee.SplitPaycheck',
+  'Payroll.PayrollFlow',
+])
+
+/** Whether a namespace is kept out of the public reference as not public yet or unused. */
+export function isInternalNamespace(namespace) {
+  return (
+    namespace.includes('UNSTABLE_') ||
+    internalNamespaces.has(namespace) ||
+    UNUSED_NAMESPACES.has(namespace)
+  )
+}
 
 // Single-line, comment-safe representation of a default English string, for a
 // `@defaultValue` TSDoc tag. JSON.stringify handles quotes/newlines; we further
@@ -50,21 +89,16 @@ async function main() {
   }
 
   // `Translations` is a namespace of per-namespace key interfaces (browsable as
-  // `Translations.CompanyAddresses`); `Resources` is the map that references them
-  // (`keyof Resources`, `Resources['Company.Addresses']`) and backs i18next
+  // `Translations.CompanyLocations`); `Resources` is the map that references them
+  // (`keyof Resources`, `Resources['Company.Locations']`) and backs i18next
   // `t()` typing + `ResourceDictionary`.
-  // Namespaces for components that are not a public export yet are marked `@internal` so typedoc
-  // (`excludeInternal: true`) keeps them out of the public reference: any namespace prefixed
-  // `UNSTABLE_`, plus the ones listed here. Remove an entry once its component is publicly exported.
-  const internalNamespaces = new Set(['Payroll.RropPayrollEditEmployee'])
-
   let namespaceMembers = ''
   let mapEntries = ''
   for (const file of jsonFiles) {
     const namespace = basename(file, '.json')
     const sanitizedName = namespace.replace(/\./g, '')
     const json = await readFile(resolve(dirPath, file), 'utf-8')
-    const isInternal = namespace.includes('UNSTABLE_') || internalNamespaces.has(namespace)
+    const isInternal = isInternalNamespace(namespace) || INJECTED_NAMESPACES.has(namespace)
     const internalTag = isInternal ? ' @internal' : ''
     mapEntries += `/**${internalTag} */\n'${namespace}': Translations.${sanitizedName};\n`
     namespaceMembers += `/** Translation keys for the \`${namespace}\` i18n namespace.${internalTag} */\nexport interface ${sanitizedName}{\n${generateKeys(JSON.parse(json))}\n}\n`
@@ -84,7 +118,7 @@ declare module 'i18next' {
 
 /**
  * Every i18n resource namespace mapped to its keys. \`keyof Resources\` yields the
- * namespace names; \`Resources['Company.Addresses']\` (or {@link Translations.CompanyAddresses})
+ * namespace names; \`Resources['Company.Locations']\` (or {@link Translations.CompanyLocations})
  * yields that namespace's keys. Backs i18next \`t()\` typing and \`ResourceDictionary\`.
  *
  * @public
@@ -113,7 +147,9 @@ ${namespaceMembers}}
   console.log(`Generated i18n type declarations at ${outputFilePath}`)
 }
 
-main().catch(error => {
-  console.error('Error generating i18n type declarations:', error)
-  process.exit(1)
-})
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(error => {
+    console.error('Error generating i18n type declarations:', error)
+    process.exit(1)
+  })
+}

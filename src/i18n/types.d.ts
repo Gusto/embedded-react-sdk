@@ -11,14 +11,14 @@ declare module 'i18next' {
 
 /**
  * Every i18n resource namespace mapped to its keys. `keyof Resources` yields the
- * namespace names; `Resources['Company.Addresses']` (or {@link Translations.CompanyAddresses})
+ * namespace names; `Resources['Company.Locations']` (or {@link Translations.CompanyLocations})
  * yields that namespace's keys. Backs i18next `t()` typing and `ResourceDictionary`.
  *
  * @public
  * @group Utility types
  */
 export interface Resources {
-  /** */
+  /** @internal */
   'Company.Addresses': Translations.CompanyAddresses
   /** */
   'Company.AssignSignatory': Translations.CompanyAssignSignatory
@@ -86,11 +86,11 @@ export interface Resources {
   'Company.TimeOff.TimeOffPolicies': Translations.CompanyTimeOffTimeOffPolicies
   /** */
   'Company.TimeOff.TimeOffPolicyDetails': Translations.CompanyTimeOffTimeOffPolicyDetails
-  /** */
+  /** @internal */
   'Company.TimeOff.TimeOffRequests': Translations.CompanyTimeOffTimeOffRequests
   /** */
   'Contractor.Address': Translations.ContractorAddress
-  /** */
+  /** @internal */
   'Contractor.BankAccountFields': Translations.ContractorBankAccountFields
   /** */
   'Contractor.ContractorList': Translations.ContractorContractorList
@@ -146,9 +146,9 @@ export interface Resources {
   'Contractor.SignatureForm': Translations.ContractorSignatureForm
   /** */
   'Contractor.Submit': Translations.ContractorSubmit
-  /** */
+  /** @internal */
   'Employee.BankAccount': Translations.EmployeeBankAccount
-  /** */
+  /** @internal */
   'Employee.BankFormBody': Translations.EmployeeBankFormBody
   /** */
   'Employee.Compensation': Translations.EmployeeCompensation
@@ -156,7 +156,7 @@ export interface Resources {
   'Employee.Dashboard': Translations.EmployeeDashboard
   /** */
   'Employee.Deductions': Translations.EmployeeDeductions
-  /** */
+  /** @internal */
   'Employee.DeductionsForm': Translations.EmployeeDeductionsForm
   /** */
   'Employee.DocumentManager': Translations.EmployeeDocumentManager
@@ -170,7 +170,7 @@ export interface Resources {
   'Employee.EmploymentEligibility': Translations.EmployeeEmploymentEligibility
   /** */
   'Employee.FederalTaxes': Translations.EmployeeFederalTaxes
-  /** */
+  /** @internal */
   'Employee.FederalTaxesView': Translations.EmployeeFederalTaxesView
   /** */
   'Employee.HomeAddress': Translations.EmployeeHomeAddress
@@ -206,19 +206,19 @@ export interface Resources {
   'Employee.ManagementEmployeeList': Translations.EmployeeManagementEmployeeList
   /** */
   'Employee.OnboardingSummary': Translations.EmployeeOnboardingSummary
-  /** */
+  /** @internal */
   'Employee.PaySchedules': Translations.EmployeePaySchedules
   /** */
   'Employee.PaymentMethod': Translations.EmployeePaymentMethod
   /** */
   'Employee.Profile': Translations.EmployeeProfile
-  /** */
+  /** @internal */
   'Employee.SplitPaycheck': Translations.EmployeeSplitPaycheck
-  /** */
+  /** @internal */
   'Employee.SplitPaymentsFormBody': Translations.EmployeeSplitPaymentsFormBody
   /** */
   'Employee.StateTaxes': Translations.EmployeeStateTaxes
-  /** */
+  /** @internal */
   'Employee.StateTaxesView': Translations.EmployeeStateTaxesView
   /** */
   'Employee.Terminations.TerminateEmployee': Translations.EmployeeTerminationsTerminateEmployee
@@ -262,7 +262,7 @@ export interface Resources {
   'Payroll.PayrollConfiguration': Translations.PayrollPayrollConfiguration
   /** */
   'Payroll.PayrollEditEmployee': Translations.PayrollPayrollEditEmployee
-  /** */
+  /** @internal */
   'Payroll.PayrollFlow': Translations.PayrollPayrollFlow
   /** */
   'Payroll.PayrollHistory': Translations.PayrollPayrollHistory
@@ -307,7 +307,7 @@ export interface Resources {
  * @public
  */
 export namespace Translations {
-  /** Translation keys for the `Company.Addresses` i18n namespace. */
+  /** Translation keys for the `Company.Addresses` i18n namespace. @internal */
   export interface CompanyAddresses {
     /** @defaultValue `"Company addresses"` */
     title: string
@@ -2915,7 +2915,7 @@ export namespace Translations {
       balanceUpdated: string
     }
   }
-  /** Translation keys for the `Company.TimeOff.TimeOffRequests` i18n namespace. */
+  /** Translation keys for the `Company.TimeOff.TimeOffRequests` i18n namespace. @internal */
   export interface CompanyTimeOffTimeOffRequests {
     index: {
       /** @defaultValue `"Time off requests"` */
@@ -3187,7 +3187,7 @@ export namespace Translations {
       zipInvalid: string
     }
   }
-  /** Translation keys for the `Contractor.BankAccountFields` i18n namespace. */
+  /** Translation keys for the `Contractor.BankAccountFields` i18n namespace. @internal */
   export interface ContractorBankAccountFields {
     /** @defaultValue `"Account nickname"` */
     nameLabel: string
@@ -4969,7 +4969,7 @@ export namespace Translations {
       successMessage: string
     }
   }
-  /** Translation keys for the `Employee.BankAccount` i18n namespace. */
+  /** Translation keys for the `Employee.BankAccount` i18n namespace. @internal */
   export interface EmployeeBankAccount {
     /** @defaultValue `"Account number"` */
     accountNumberLabel: string
@@ -5002,7 +5002,7 @@ export namespace Translations {
       accountType: string
     }
   }
-  /** Translation keys for the `Employee.BankFormBody` i18n namespace. */
+  /** Translation keys for the `Employee.BankFormBody` i18n namespace. @internal */
   export interface EmployeeBankFormBody {
     /** @defaultValue `"Account nickname"` */
     nameLabel: string
@@ -5450,7 +5450,7 @@ export namespace Translations {
     /** @defaultValue `"Payment period is required"` */
     paymentPeriodRequired: string
   }
-  /** Translation keys for the `Employee.DeductionsForm` i18n namespace. */
+  /** Translation keys for the `Employee.DeductionsForm` i18n namespace. @internal */
   export interface EmployeeDeductionsForm {
     /** @defaultValue `"Add Deduction"` */
     addTitle: string
@@ -5937,7 +5937,7 @@ export namespace Translations {
       federalTwoJobs: string
     }
   }
-  /** Translation keys for the `Employee.FederalTaxesView` i18n namespace. */
+  /** Translation keys for the `Employee.FederalTaxesView` i18n namespace. @internal */
   export interface EmployeeFederalTaxesView {
     /** @defaultValue `"Federal tax withholdings (Form W-4)"` */
     federalTaxesTitle: string
@@ -7333,7 +7333,7 @@ export namespace Translations {
       admin_review: string
     }
   }
-  /** Translation keys for the `Employee.PaySchedules` i18n namespace. */
+  /** Translation keys for the `Employee.PaySchedules` i18n namespace. @internal */
   export interface EmployeePaySchedules {
     /** @defaultValue `"Set up pay schedule"` */
     pageTitle: string
@@ -7546,7 +7546,7 @@ export namespace Translations {
     /** @defaultValue `"This is where you primarily work. We need this information to make sure your pay is accurate. Please reach out to your employer if this looks incorrect."` */
     workAddressSectionDescription: string
   }
-  /** Translation keys for the `Employee.SplitPaycheck` i18n namespace. */
+  /** Translation keys for the `Employee.SplitPaycheck` i18n namespace. @internal */
   export interface EmployeeSplitPaycheck {
     /** @defaultValue `"Amount"` */
     amountLabel: string
@@ -7587,7 +7587,7 @@ export namespace Translations {
     /** @defaultValue `"Submit"` */
     submitCta: string
   }
-  /** Translation keys for the `Employee.SplitPaymentsFormBody` i18n namespace. */
+  /** Translation keys for the `Employee.SplitPaymentsFormBody` i18n namespace. @internal */
   export interface EmployeeSplitPaymentsFormBody {
     /** @defaultValue `"Split employee paycheck"` */
     title: string
@@ -7637,7 +7637,7 @@ export namespace Translations {
       required: string
     }
   }
-  /** Translation keys for the `Employee.StateTaxesView` i18n namespace. */
+  /** Translation keys for the `Employee.StateTaxesView` i18n namespace. @internal */
   export interface EmployeeStateTaxesView {
     /** @defaultValue `"{{state}} Tax Requirements"` */
     stateTaxesTitle: string
@@ -8787,7 +8787,7 @@ export namespace Translations {
       backCta: string
     }
   }
-  /** Translation keys for the `Payroll.PayrollFlow` i18n namespace. */
+  /** Translation keys for the `Payroll.PayrollFlow` i18n namespace. @internal */
   export interface PayrollPayrollFlow {
     /** @defaultValue `"Save and exit"` */
     exitFlowCta: string
