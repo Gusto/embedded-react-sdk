@@ -247,6 +247,20 @@ describe('RropPayrollEditEmployee', () => {
     })
   })
 
+  it('shows the max-amount error when a reimbursement exceeds the cap', async () => {
+    server.use(handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepare('0'))))
+    const user = userEvent.setup()
+    renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+    await user.click(await screen.findByRole('button', { name: 'Add one-time reimbursement' }))
+    await user.type(screen.getByLabelText(/^Amount/), '2000000')
+    await user.click(screen.getByRole('button', { name: 'Save reimbursement' }))
+
+    expect(
+      await screen.findByText('Amount must be less than or equal to 1,000,000'),
+    ).toBeInTheDocument()
+  })
+
   it('shows reimbursements for an employee without a bank account', async () => {
     server.use(
       getEmptyEmployeeBankAccounts,

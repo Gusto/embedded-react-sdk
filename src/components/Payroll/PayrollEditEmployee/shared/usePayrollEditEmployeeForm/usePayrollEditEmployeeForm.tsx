@@ -24,6 +24,7 @@ import {
   PAYMENT_METHOD_VALUES,
   PayrollEditEmployeeErrorCodes,
   reimbursementDraftSchema,
+  type PayrollEditEmployeeErrorCode,
   type PayrollEditEmployeeFormData,
   type PayrollEditEmployeeFormOutputs,
 } from './payrollEditEmployeeSchema'
@@ -82,6 +83,9 @@ const PREPARE_RETRY_DELAY_MS = 1500
 const isPayrollBeingProcessedError = (error: unknown): boolean =>
   error instanceof UnprocessableEntityError &&
   error.errors.some(issue => issue.category === 'invalid_operation')
+
+const isPayrollEditEmployeeErrorCode = (value: unknown): value is PayrollEditEmployeeErrorCode =>
+  Object.values(PayrollEditEmployeeErrorCodes).some(code => code === value)
 
 /**
  * Options accepted by {@link usePayrollEditEmployeeForm}.
@@ -531,10 +535,13 @@ export function usePayrollEditEmployeeForm({
     const draft = formMethods.getValues('reimbursementDraft')
     const result = reimbursementDraftSchema.safeParse(draft)
     if (!result.success) {
-      // The error code is a fallback; the field renders the consumer-supplied
-      // `errorMessage` prop when present (see useField), so the copy is theirs to set.
+      // Set the failed rule's code; the bound Amount field resolves it to copy
+      // through the hook's `errorMessages` option (see useFieldErrorMessage).
+      const issueCode = result.error.issues[0]?.message
       formMethods.setError('reimbursementDraft.amount', {
-        message: PayrollEditEmployeeErrorCodes.REIMBURSEMENT_AMOUNT,
+        message: isPayrollEditEmployeeErrorCode(issueCode)
+          ? issueCode
+          : PayrollEditEmployeeErrorCodes.REIMBURSEMENT_AMOUNT,
       })
       return
     }
