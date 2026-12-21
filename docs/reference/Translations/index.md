@@ -5726,8 +5726,6 @@ Translation keys for the `Payroll.PayrollConfiguration` i18n namespace.
 | ------ | ------ |
 | <a id="property-payrollpayrollconfigurationalerts"></a> `alerts` | |
 | `alerts.alreadyProcessed` | `"This payroll is already processed. If you'd like to make changes, please cancel and re-run it."` |
-| `alerts.directDepositDeadline` | `"To pay your employees with direct deposit by {{payDate}}, you'll need to run payroll by {{time}} on {{date}}."` |
-| `alerts.directDepositDeadlineText` | `"Make sure to submit before the deadline to ensure timely payments."` |
 | `alerts.employeeUpdated` | |
 | `alerts.employeeUpdated.label` | `"{{employeeName}} updated successfully"` |
 | `alerts.payrollDeadline` | |
@@ -5735,8 +5733,7 @@ Translation keys for the `Payroll.PayrollConfiguration` i18n namespace.
 | `alerts.payrollDeadline.message` | `"To pay your employees with direct deposit by the check date, you'll need to run payroll by the deadline."` |
 | `alerts.payrollLate` | `"Your original pay date was {{initialCheckDate}}"` |
 | `alerts.payrollLateText` | `"Run payroll before {{time}} on {{date}} to pay your employees on {{newCheckDate}}."` |
-| `alerts.processingDeadline` | `"Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}."` |
-| `alerts.processingDeadlineText` | `"Submit before the deadline to allow time for bank processing."` |
+| `alerts.processingDeadline` | `"To pay your team on {{payDate}}, please submit payroll by {{time}} on {{date}}."` |
 | `alerts.processingFailed` | |
 | `alerts.processingFailed.label` | `"This payroll couldn't be calculated"` |
 | `alerts.processingFailed.message` | `"Please try calculating again."` |
@@ -6020,16 +6017,13 @@ Translation keys for the `Payroll.PayrollOverview` i18n namespace.
 | Property | Default value |
 | ------ | ------ |
 | <a id="property-payrollpayrolloverviewalerts"></a> `alerts` | |
-| `alerts.directDepositDeadline` | `"To pay your employees with direct deposit by {{payDate}}, you'll need to run payroll by {{time}} on {{date}}."` |
-| `alerts.directDepositDeadlineText` | `"Make sure to submit before the deadline to ensure timely payments."` |
 | `alerts.payrollLoadFailed` | `"There was an issue loading this payroll. Please try again."` |
 | `alerts.payrollProcessedMessage` | `"{{amount}} will be debited on {{date}}. Make sure you have these funds available."` |
 | `alerts.payrollProcessedTitle` | `"Payroll submitted"` |
 | `alerts.payrollProcessingFailedCtaLabel` | `"Recalculate payroll"` |
 | `alerts.payrollProcessingFailedTitle` | `"There was an error submitting payroll"` |
 | `alerts.paystubPdfError` | `"There was an issue generating the paystub PDF. Please try again later."` |
-| `alerts.processingDeadline` | `"Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}."` |
-| `alerts.processingDeadlineText` | `"Submit before the deadline to allow time for bank processing."` |
+| `alerts.processingDeadline` | `"To pay your team on {{payDate}}, please submit payroll by {{time}} on {{date}}."` |
 | `alerts.recalculatedMessage` | `"This payroll's calculation was out of date, so we recalculated it. Review the updated totals, then submit again."` |
 | `alerts.recalculatedTitle` | `"Payroll recalculated"` |
 | `alerts.recalculatedTotalChangedMessage` | `"This payroll's calculation was out of date, so we recalculated it. Total payroll changed from {{previousTotal}} to {{newTotal}}. Review the updated totals, then submit again."` |

@@ -628,7 +628,6 @@ const Root = ({
           payDate: dateFormatter.formatShortWithWeekday(displayDates.checkDate),
           ...dateFormatter.formatWithTime(displayDates.submitBy),
         }),
-        content: t('alerts.processingDeadlineText'),
       }
     }
     return undefined

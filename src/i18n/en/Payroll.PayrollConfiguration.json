@@ -31,8 +31,6 @@
   "alerts": {
     "alreadyProcessed": "This payroll is already processed. If you'd like to make changes, please cancel and re-run it.",
     "progressSaved": "Your progress has been saved",
-    "directDepositDeadline": "To pay your employees with direct deposit by {{payDate}}, you'll need to run payroll by {{time}} on {{date}}.",
-    "directDepositDeadlineText": "Make sure to submit before the deadline to ensure timely payments.",
     "payrollLate": "Your original pay date was {{initialCheckDate}}",
     "payrollLateText": "Run payroll before {{time}} on {{date}} to pay your employees on {{newCheckDate}}.",
     "payrollDeadline": {
@@ -50,8 +48,7 @@
       "label": "This payroll couldn't be calculated",
       "message": "Please try calculating again."
     },
-    "processingDeadline": "Payroll processing deadline: {{time}} on {{date}}. Pay date: {{payDate}}.",
-    "processingDeadlineText": "Submit before the deadline to allow time for bank processing."
+    "processingDeadline": "To pay your team on {{payDate}}, please submit payroll by {{time}} on {{date}}."
   },
   "loadingTitle": "Preparing payroll...",
   "loadingDescription": "This may take a minute or two. You can navigate away while this happens.",

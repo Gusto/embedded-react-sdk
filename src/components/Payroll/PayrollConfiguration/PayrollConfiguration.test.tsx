@@ -39,29 +39,6 @@ describe('PayrollConfiguration', () => {
   })
 
   describe('initial render', () => {
-    it.each(['check-only', 'mixed'])(
-      'uses payment-neutral deadline copy for a %s payroll',
-      async paymentMix => {
-        currentPayrollData = {
-          ...buildPayrollData(),
-          employee_compensations: allCompensations.map((compensation, index) => ({
-            ...compensation,
-            payment_method: paymentMix === 'mixed' && index === 1 ? 'Direct Deposit' : 'Check',
-          })),
-        }
-
-        renderWithProviders(<PayrollConfiguration {...defaultProps} />)
-
-        expect(await screen.findByText(/Payroll processing deadline:/)).toBeInTheDocument()
-        expect(
-          screen.getByText('Submit before the deadline to allow time for bank processing.'),
-        ).toBeInTheDocument()
-        expect(
-          screen.queryByText(/To pay your employees with direct deposit by/),
-        ).not.toBeInTheDocument()
-      },
-    )
-
     it('shows a prepare validation failure instead of an empty employee list', async () => {
       server.use(
         http.put(`${API_BASE_URL}/v1/companies/:company_id/payrolls/:payroll_id/prepare`, () =>
@@ -437,7 +414,7 @@ describe('PayrollConfiguration', () => {
       })
 
       expect(
-        screen.queryByText(/To pay your employees with direct deposit by/i),
+        screen.queryByText(/To pay your team on .*please submit payroll by/i),
       ).not.toBeInTheDocument()
     })
   })
@@ -461,9 +438,11 @@ describe('PayrollConfiguration', () => {
       renderWithProviders(<PayrollConfiguration {...defaultProps} />)
 
       expect(
-        await screen.findByText(/Payroll processing deadline:.*Thu, Oct 29.*Pay date: Mon, Nov 2/),
+        await screen.findByText(
+          /To pay your team on Mon, Nov 2, please submit payroll by .*Thu, Oct 29/,
+        ),
       ).toBeInTheDocument()
-      expect(screen.queryByText(/direct deposit by Wed, Oct 28/)).not.toBeInTheDocument()
+      expect(screen.queryByText(/To pay your team on Wed, Oct 28/)).not.toBeInTheDocument()
     })
 
     it('shows deadline banner regardless of payment method', async () => {
@@ -481,7 +460,9 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      expect(screen.getByText(/Payroll processing deadline:/i)).toBeInTheDocument()
+      expect(
+        screen.getByText(/To pay your team on .*please submit payroll by/i),
+      ).toBeInTheDocument()
     })
   })
 
