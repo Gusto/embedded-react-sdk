@@ -276,4 +276,35 @@ describe('useDateRangeFilter', () => {
       })
     })
   })
+
+  describe('bounds for a given date', () => {
+    it('measures getMaxEndDate from the passed start date, or only the fixed cap for null', () => {
+      const latestAllowed = new Date(2027, 2, 7)
+      const { result } = renderHook(() =>
+        useDateRangeFilter({
+          initialStartDate: new Date(2026, 11, 7),
+          initialEndDate: new Date(2027, 2, 7),
+          latestAllowedEndDate: latestAllowed,
+        }),
+      )
+
+      expect(result.current.getMaxEndDate(new Date(2026, 0, 21))).toEqual(new Date(2027, 0, 21))
+      expect(result.current.getMaxEndDate(null)).toEqual(latestAllowed)
+    })
+
+    it('exposes the seeded dates as defaults', () => {
+      const initialStart = new Date(2026, 11, 7)
+      const initialEnd = new Date(2027, 2, 7)
+      const { result } = renderHook(() =>
+        useDateRangeFilter({ initialStartDate: initialStart, initialEndDate: initialEnd }),
+      )
+
+      act(() => {
+        result.current.handleStartDateChange(new Date(2027, 0, 1))
+      })
+
+      expect(result.current.defaultStartDate).toBe(initialStart)
+      expect(result.current.defaultEndDate).toBe(initialEnd)
+    })
+  })
 })

@@ -5901,6 +5901,7 @@ Translation keys for the `Payroll.PayrollHistory` i18n namespace.
 | `dateFilter.apply` | `"Apply"` |
 | `dateFilter.cancel` | `"Cancel"` |
 | `dateFilter.endDate` | `"To"` |
+| `dateFilter.invalidRange` | `"Choose a start date before the end date, no more than 12 months apart. The end date can be up to 3 months from today."` |
 | `dateFilter.reset` | `"Reset"` |
 | `dateFilter.selectDates` | `"Select dates"` |
 | `dateFilter.startDate` | `"From"` |
@@ -5964,6 +5965,7 @@ Translation keys for the `Payroll.PayrollList` i18n namespace.
 | `dateFilter.apply` | `"Apply"` |
 | `dateFilter.cancel` | `"Cancel"` |
 | `dateFilter.endDate` | `"To"` |
+| `dateFilter.invalidRange` | `"Choose a start date before the end date, no more than 12 months apart. The end date can be up to 3 months from today."` |
 | `dateFilter.reset` | `"Reset"` |
 | `dateFilter.selectDates` | `"Select dates"` |
 | `dateFilter.startDate` | `"From"` |

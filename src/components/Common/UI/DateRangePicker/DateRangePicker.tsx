@@ -5,6 +5,7 @@ import {
   CalendarGrid,
   DateInput,
   DateSegment,
+  FieldError,
   Group,
   Heading,
   RangeCalendar,
@@ -47,6 +48,8 @@ export const DateRangePicker = ({
   endDateLabel,
   minValue: minDate,
   maxValue: maxDate,
+  isInvalid,
+  errorMessage,
 }: DateRangePickerProps) => {
   const startCalendar = value ? dateToCalendarDate(value.start) : undefined
   const endCalendar = value ? dateToCalendarDate(value.end) : undefined
@@ -74,6 +77,7 @@ export const DateRangePicker = ({
       onChange={handleRangeChange}
       minValue={minValue}
       maxValue={maxValue}
+      isInvalid={isInvalid}
       aria-label={typeof label === 'string' ? label : undefined}
       className={styles.root}
     >
@@ -104,6 +108,7 @@ export const DateRangePicker = ({
             </DateInput>
           </div>
         </Group>
+        <FieldError className={styles.errorMessage}>{errorMessage}</FieldError>
         <CalendarGrid className={styles.calendarGrid}>
           {date => <CalendarCell date={date} className={styles.calendarCell} />}
         </CalendarGrid>

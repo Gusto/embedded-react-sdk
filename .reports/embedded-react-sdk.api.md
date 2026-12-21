@@ -2787,6 +2787,8 @@ export interface DateRangeApiParams {
 // @public
 export interface DateRangePickerProps {
     endDateLabel: string;
+    errorMessage?: string;
+    isInvalid?: boolean;
     label: string;
     maxValue?: Date;
     minValue?: Date;
@@ -7070,10 +7072,12 @@ export type UseCurrentWorkAddressFormProps = Omit<UseWorkAddressFormProps, 'work
 
 // @public
 export interface UseDateRangeFilterResult {
+    defaultEndDate: Date | null;
+    defaultStartDate: Date | null;
     endDate: Date | null;
     getApiDateParams: () => DateRangeApiParams;
-    getMaxEndDate: () => Date | undefined;
-    getMinStartDate: () => Date | undefined;
+    getMaxEndDate: (startDate?: Date | null) => Date | undefined;
+    getMinStartDate: (endDate?: Date | null) => Date | undefined;
     handleClearFilter: () => void;
     handleEndDateChange: (date: Date | null) => void;
     handleStartDateChange: (date: Date | null) => void;

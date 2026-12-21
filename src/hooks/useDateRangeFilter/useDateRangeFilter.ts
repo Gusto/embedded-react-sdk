@@ -56,10 +56,24 @@ export interface UseDateRangeFilterResult {
   handleClearFilter: () => void
   /** Returns the set dates as `YYYY-MM-DD` request params — see {@link DateRangeApiParams}. */
   getApiDateParams: () => DateRangeApiParams
-  /** Latest date the end date may be set to, or `undefined` when unbounded. */
-  getMaxEndDate: () => Date | undefined
-  /** Earliest date the start date may be set to, or `undefined` when unbounded. */
-  getMinStartDate: () => Date | undefined
+  /**
+   * Latest date the end date may be set to, or `undefined` when unbounded.
+   *
+   * @param startDate - Start date to measure the 12 month span from. Defaults to the current
+   * `startDate`; pass `null` to get only the fixed latest allowed end date.
+   */
+  getMaxEndDate: (startDate?: Date | null) => Date | undefined
+  /**
+   * Earliest date the start date may be set to, or `undefined` when unbounded.
+   *
+   * @param endDate - End date to measure the 12 month span back from. Defaults to the current
+   * `endDate`.
+   */
+  getMinStartDate: (endDate?: Date | null) => Date | undefined
+  /** Start date the filter was seeded with, which `handleClearFilter` restores. */
+  defaultStartDate: Date | null
+  /** End date the filter was seeded with, which `handleClearFilter` restores. */
+  defaultEndDate: Date | null
 }
 
 const toISODateString = (date: Date): string => formatDateToStringDate(date) ?? ''
@@ -158,11 +172,12 @@ export function useDateRangeFilter(options?: UseDateRangeFilterOptions): UseDate
     return params
   }
 
-  const getMaxEndDate = (): Date | undefined => getEndDateLimit(startDate, latestAllowedEndDate)
+  const getMaxEndDate = (fromStartDate: Date | null = startDate): Date | undefined =>
+    getEndDateLimit(fromStartDate, latestAllowedEndDate)
 
-  const getMinStartDate = (): Date | undefined => {
-    if (!endDate) return undefined
-    return addMonths(endDate, -MAX_RANGE_MONTHS)
+  const getMinStartDate = (fromEndDate: Date | null = endDate): Date | undefined => {
+    if (!fromEndDate) return undefined
+    return addMonths(fromEndDate, -MAX_RANGE_MONTHS)
   }
 
   return {
@@ -175,5 +190,7 @@ export function useDateRangeFilter(options?: UseDateRangeFilterOptions): UseDate
     getApiDateParams,
     getMaxEndDate,
     getMinStartDate,
+    defaultStartDate: initialRef.current.start,
+    defaultEndDate: initialRef.current.end,
   }
 }

@@ -18,6 +18,8 @@ const mockDateRangeFilter: UseDateRangeFilterResult = {
   getApiDateParams: () => ({}),
   getMaxEndDate: () => undefined,
   getMinStartDate: () => undefined,
+  defaultStartDate: null,
+  defaultEndDate: null,
 }
 
 const createBasePayroll = (uuid: string): Payroll & { payrollType: 'Regular' } => ({

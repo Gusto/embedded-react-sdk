@@ -128,8 +128,13 @@ export const PayrollHistoryPresentation = ({
           resetLabel={t('dateFilter.reset')}
           selectDatesLabel={t('dateFilter.selectDates')}
           getTriggerLabel={selection => t('dateFilter.triggerLabel', { selection })}
-          maxEndDate={dateRangeFilter.getMaxEndDate()}
-          minStartDate={dateRangeFilter.getMinStartDate()}
+          invalidRangeMessage={t('dateFilter.invalidRange')}
+          getMaxEndDate={dateRangeFilter.getMaxEndDate}
+          defaultRange={
+            dateRangeFilter.defaultStartDate && dateRangeFilter.defaultEndDate
+              ? { start: dateRangeFilter.defaultStartDate, end: dateRangeFilter.defaultEndDate }
+              : null
+          }
         />
       </Flex>
 

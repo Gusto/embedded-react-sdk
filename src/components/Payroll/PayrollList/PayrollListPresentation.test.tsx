@@ -82,6 +82,8 @@ const mockDateRangeFilter: UseDateRangeFilterResult = {
   getApiDateParams: () => ({}),
   getMaxEndDate: () => undefined,
   getMinStartDate: () => undefined,
+  defaultStartDate: null,
+  defaultEndDate: null,
 }
 
 const defaultProps = {

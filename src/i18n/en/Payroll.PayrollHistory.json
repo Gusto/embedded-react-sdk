@@ -7,7 +7,8 @@
     "cancel": "Cancel",
     "reset": "Reset",
     "selectDates": "Select dates",
-    "triggerLabel": "Filter by date, {{selection}}"
+    "triggerLabel": "Filter by date, {{selection}}",
+    "invalidRange": "Choose a start date before the end date, no more than 12 months apart. The end date can be up to 3 months from today."
   },
   "rowActionsLabel": "Payroll actions - {{payPeriod}}",
   "dataView": {

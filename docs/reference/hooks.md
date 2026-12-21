@@ -1033,21 +1033,25 @@ date-picker bounds and API query params.
 Returned on hooks that expose a date filter, such as
 [usePayrollList](payroll/hooks/use-payroll-list.md#usepayrolllist)'s `dateRangeFilter`. Wire the handlers to your own
 date inputs and spread `getApiDateParams()` into requests. The span between the two dates is
-capped at 12 months, which `getMaxEndDate` and `getMinStartDate` express as picker bounds.
+capped at 12 months, which `getMaxEndDate` and `getMinStartDate` express as picker bounds. A date
+set outside those bounds is clamped: the end date is pulled back to the latest allowed end date,
+so `startDate`, `endDate`, and `getApiDateParams()` always describe an in-range span.
 
 #### Properties
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
-| `endDate` | `Date` \| `null` | Inclusive end of the selected range, or `null` when unset. |
+| `defaultEndDate` | `Date` \| `null` | End date the filter was seeded with, which `handleClearFilter` restores. |
+| `defaultStartDate` | `Date` \| `null` | Start date the filter was seeded with, which `handleClearFilter` restores. |
+| `endDate` | `Date` \| `null` | Inclusive end of the selected range, clamped to the allowed span, or `null` when unset. |
 | `getApiDateParams` | () => [`DateRangeApiParams`](#daterangeapiparams) | Returns the set dates as `YYYY-MM-DD` request params — see [DateRangeApiParams](#daterangeapiparams). |
-| `getMaxEndDate` | () => `Date` \| `undefined` | Latest date the end date may be set to, or `undefined` when unbounded. |
-| `getMinStartDate` | () => `Date` \| `undefined` | Earliest date the start date may be set to, or `undefined` when unbounded. |
+| `getMaxEndDate` | (`startDate?`: `Date` \| `null`) => `Date` \| `undefined` | Latest date the end date may be set to, or `undefined` when unbounded. |
+| `getMinStartDate` | (`endDate?`: `Date` \| `null`) => `Date` \| `undefined` | Earliest date the start date may be set to, or `undefined` when unbounded. |
 | `handleClearFilter` | () => `void` | Returns both dates to the initial values the filter was seeded with. |
 | `handleEndDateChange` | (`date`: `Date` \| `null`) => `void` | Sets the end date, or clears it when passed `null`. |
 | `handleStartDateChange` | (`date`: `Date` \| `null`) => `void` | Sets the start date, or clears it when passed `null`. |
 | `isModified` | `boolean` | True when the current dates differ from the initial dates the filter was seeded with. |
-| `startDate` | `Date` \| `null` | Inclusive start of the selected range, or `null` when unset. |
+| `startDate` | `Date` \| `null` | Inclusive start of the selected range, or `null` when unset. Never after `endDate`. |
 
 ***
 
