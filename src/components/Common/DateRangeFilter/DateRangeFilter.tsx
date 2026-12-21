@@ -6,9 +6,18 @@ import type { DateRange } from '@/components/Common/UI/DateRangePicker/DateRange
 import { Flex } from '@/components/Common/Flex/Flex'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import FilterFunnelIcon from '@/assets/icons/filter-funnel.svg?react'
+import { formatDateToStringDate } from '@/helpers/dateFormatting'
 
 const formatFilterDate = (date: Date): string =>
   date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+
+const isBeforeDay = (date: Date, other: Date): boolean =>
+  (formatDateToStringDate(date) ?? '') < (formatDateToStringDate(other) ?? '')
+
+const isRangeWithinBounds = (range: DateRange, minStartDate?: Date, maxEndDate?: Date): boolean =>
+  !isBeforeDay(range.end, range.start) &&
+  !(minStartDate && isBeforeDay(range.start, minStartDate)) &&
+  !(maxEndDate && isBeforeDay(maxEndDate, range.end))
 
 interface DateRangeFilterProps {
   startDate: Date | null
@@ -87,6 +96,9 @@ export const DateRangeFilter = ({
 
   const triggerText = filterDateLabel ?? selectDatesLabel
 
+  const isDraftOutOfBounds =
+    draftRange !== null && !isRangeWithinBounds(draftRange, minStartDate, maxEndDate)
+
   const triggerButton = (
     <Button
       buttonRef={triggerRef}
@@ -140,7 +152,7 @@ export const DateRangeFilter = ({
                   <Button variant="secondary" onClick={handleClose}>
                     {cancelLabel}
                   </Button>
-                  <Button variant="primary" onClick={handleApply}>
+                  <Button variant="primary" onClick={handleApply} isDisabled={isDraftOutOfBounds}>
                     {applyLabel}
                   </Button>
                 </Flex>

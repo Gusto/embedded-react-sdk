@@ -71,6 +71,14 @@
   }
 }
 
+.rangeCalendar[data-invalid] .dateInput {
+  border-color: var(--g-colorErrorAccent);
+
+  &[data-focus-within] {
+    outline-color: var(--g-colorErrorAccent);
+  }
+}
+
 .rangeSeparator {
   color: var(--g-colorBodyContent);
   padding-bottom: toRem(10);

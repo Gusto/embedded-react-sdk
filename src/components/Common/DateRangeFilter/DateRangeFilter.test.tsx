@@ -140,4 +140,57 @@ describe('DateRangeFilter', () => {
     expect(trigger).toHaveAttribute('data-variant', 'secondary')
     expect(trigger).toHaveTextContent('Select dates')
   })
+
+  it('disables Apply while a typed end date is past maxEndDate', async () => {
+    const onEndDateChange = vi.fn()
+    renderWithProviders(
+      <DateRangeFilter
+        {...defaultProps}
+        startDate={new Date(2026, 11, 7)}
+        endDate={new Date(2027, 2, 7)}
+        maxEndDate={new Date(2027, 2, 7)}
+        onEndDateChange={onEndDateChange}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
+
+    const endYear = await screen.findByRole('spinbutton', { name: /^year.*end date/i })
+    await user.click(endYear)
+    await user.keyboard('2028')
+
+    const apply = screen.getByRole('button', { name: 'Apply' })
+    await waitFor(() => {
+      expect(apply).toBeDisabled()
+    })
+    expect(screen.getByRole('application')).toHaveAttribute('data-invalid', 'true')
+
+    await user.click(apply)
+    expect(onEndDateChange).not.toHaveBeenCalled()
+  })
+
+  it('enables Apply for a typed range within bounds', async () => {
+    const onEndDateChange = vi.fn()
+    renderWithProviders(
+      <DateRangeFilter
+        {...defaultProps}
+        startDate={new Date(2026, 11, 7)}
+        endDate={new Date(2027, 2, 7)}
+        maxEndDate={new Date(2027, 2, 7)}
+        onEndDateChange={onEndDateChange}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
+
+    const endMonth = await screen.findByRole('spinbutton', { name: /^month.*end date/i })
+    await user.click(endMonth)
+    await user.keyboard('2')
+
+    const apply = screen.getByRole('button', { name: 'Apply' })
+    expect(apply).toBeEnabled()
+    await user.click(apply)
+
+    expect(onEndDateChange).toHaveBeenCalledWith(new Date(2027, 1, 7))
+  })
 })

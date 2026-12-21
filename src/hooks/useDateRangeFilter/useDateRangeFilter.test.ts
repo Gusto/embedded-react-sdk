@@ -223,4 +223,57 @@ describe('useDateRangeFilter', () => {
       expect(result.current.getMinStartDate()).toBeUndefined()
     })
   })
+
+  describe('out-of-range dates', () => {
+    it('clamps an end date set past latestAllowedEndDate', () => {
+      const { result } = renderHook(() =>
+        useDateRangeFilter({
+          initialStartDate: new Date(2026, 10, 28),
+          initialEndDate: new Date(2027, 1, 28),
+          latestAllowedEndDate: new Date(2027, 2, 7),
+        }),
+      )
+
+      act(() => {
+        result.current.handleEndDateChange(new Date(2027, 11, 5))
+      })
+
+      expect(result.current.getApiDateParams()).toEqual({
+        startDate: '2026-11-28',
+        endDate: '2027-03-07',
+      })
+      expect(result.current.endDate).toEqual(new Date(2027, 2, 7))
+      expect(result.current.isModified).toBe(true)
+    })
+
+    it('clamps the end date to 12 months after the start date', () => {
+      const { result } = renderHook(() => useDateRangeFilter())
+
+      act(() => {
+        result.current.handleStartDateChange(new Date(2026, 0, 4))
+        result.current.handleEndDateChange(new Date(2027, 2, 4))
+      })
+
+      expect(result.current.getApiDateParams()).toEqual({
+        startDate: '2026-01-04',
+        endDate: '2027-01-04',
+      })
+    })
+
+    it('keeps the start date on or before a clamped end date', () => {
+      const { result } = renderHook(() =>
+        useDateRangeFilter({ latestAllowedEndDate: new Date(2027, 2, 7) }),
+      )
+
+      act(() => {
+        result.current.handleStartDateChange(new Date(2027, 5, 1))
+        result.current.handleEndDateChange(new Date(2027, 6, 1))
+      })
+
+      expect(result.current.getApiDateParams()).toEqual({
+        startDate: '2027-03-07',
+        endDate: '2027-03-07',
+      })
+    })
+  })
 })

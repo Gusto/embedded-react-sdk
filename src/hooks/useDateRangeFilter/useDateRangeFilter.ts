@@ -35,14 +35,16 @@ export interface DateRangeApiParams {
  * Returned on hooks that expose a date filter, such as
  * {@link usePayrollList | usePayrollList}'s `dateRangeFilter`. Wire the handlers to your own
  * date inputs and spread `getApiDateParams()` into requests. The span between the two dates is
- * capped at 12 months, which `getMaxEndDate` and `getMinStartDate` express as picker bounds.
+ * capped at 12 months, which `getMaxEndDate` and `getMinStartDate` express as picker bounds. A date
+ * set outside those bounds is clamped: the end date is pulled back to the latest allowed end date,
+ * so `startDate`, `endDate`, and `getApiDateParams()` always describe an in-range span.
  *
  * @public
  */
 export interface UseDateRangeFilterResult {
-  /** Inclusive start of the selected range, or `null` when unset. */
+  /** Inclusive start of the selected range, or `null` when unset. Never after `endDate`. */
   startDate: Date | null
-  /** Inclusive end of the selected range, or `null` when unset. */
+  /** Inclusive end of the selected range, clamped to the allowed span, or `null` when unset. */
   endDate: Date | null
   /** True when the current dates differ from the initial dates the filter was seeded with. */
   isModified: boolean
@@ -68,6 +70,25 @@ const addMonths = (date: Date, months: number): Date => {
   return result
 }
 
+const earlierOf = (first: Date, second: Date): Date => (first < second ? first : second)
+
+const getEndDateLimit = (startDate: Date | null, latestAllowedEndDate?: Date): Date | undefined => {
+  if (!startDate) return latestAllowedEndDate
+  const spanLimit = addMonths(startDate, MAX_RANGE_MONTHS)
+  return latestAllowedEndDate ? earlierOf(spanLimit, latestAllowedEndDate) : spanLimit
+}
+
+const clampRange = (
+  start: Date | null,
+  end: Date | null,
+  latestAllowedEndDate?: Date,
+): { start: Date | null; end: Date | null } => {
+  const endLimit = getEndDateLimit(start, latestAllowedEndDate)
+  const clampedEnd = end && endLimit ? earlierOf(end, endLimit) : end
+  const clampedStart = start && clampedEnd ? earlierOf(start, clampedEnd) : start
+  return { start: clampedStart, end: clampedEnd }
+}
+
 /**
  * Manages a start/end date range filter as a single source of truth, capping the span at 12 months.
  *
@@ -76,8 +97,10 @@ const addMonths = (date: Date, months: number): Date => {
  * `handleClearFilter` returns to those initial values (not `null`). `getMaxEndDate` and
  * `getMinStartDate` return bounds for date pickers that keep the selected range within
  * 12 months of the opposite endpoint; pass `latestAllowedEndDate` to also prevent end dates after
- * a fixed date. `getApiDateParams` returns only the dates that are set, formatted as `YYYY-MM-DD`
- * strings for API requests.
+ * a fixed date. Dates set past those bounds, such as a date typed into a picker field, are clamped
+ * so the end date never exceeds the span limit or `latestAllowedEndDate`, and the start date never
+ * falls after the end date. `getApiDateParams` returns only the dates that are set, formatted as
+ * `YYYY-MM-DD` strings for API requests.
  *
  * @param options - Optional configuration; `onFilterChange` fires after any filter mutation.
  * @returns The current filter state and handlers — see {@link UseDateRangeFilterResult}.
@@ -96,10 +119,17 @@ export function useDateRangeFilter(options?: UseDateRangeFilterOptions): UseDate
     end: initialEndDate,
   })
 
-  const [startDate, setStartDate] = useState<Date | null>(initialRef.current.start)
-  const [endDate, setEndDate] = useState<Date | null>(initialRef.current.end)
+  const [selectedStartDate, setStartDate] = useState<Date | null>(initialRef.current.start)
+  const [selectedEndDate, setEndDate] = useState<Date | null>(initialRef.current.end)
 
-  const isModified = startDate !== initialRef.current.start || endDate !== initialRef.current.end
+  const isModified =
+    selectedStartDate !== initialRef.current.start || selectedEndDate !== initialRef.current.end
+
+  const { start: startDate, end: endDate } = clampRange(
+    selectedStartDate,
+    selectedEndDate,
+    latestAllowedEndDate,
+  )
 
   const handleStartDateChange = (date: Date | null) => {
     setStartDate(date)
@@ -128,12 +158,7 @@ export function useDateRangeFilter(options?: UseDateRangeFilterOptions): UseDate
     return params
   }
 
-  const getMaxEndDate = (): Date | undefined => {
-    if (!startDate) return latestAllowedEndDate
-    const spanLimit = addMonths(startDate, MAX_RANGE_MONTHS)
-    if (!latestAllowedEndDate) return spanLimit
-    return spanLimit < latestAllowedEndDate ? spanLimit : latestAllowedEndDate
-  }
+  const getMaxEndDate = (): Date | undefined => getEndDateLimit(startDate, latestAllowedEndDate)
 
   const getMinStartDate = (): Date | undefined => {
     if (!endDate) return undefined
