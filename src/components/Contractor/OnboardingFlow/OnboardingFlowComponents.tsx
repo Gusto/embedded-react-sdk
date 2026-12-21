@@ -14,6 +14,7 @@ import { ensureRequired } from '@/helpers/ensureRequired'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { useI18n } from '@/i18n'
 import { componentEvents } from '@/shared/constants'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Default pre-fill values for the contractor onboarding flow.
@@ -30,11 +31,17 @@ export type OnboardingFlowDefaultValues = RequireAtLeastOne<{
  *
  * @public
  */
-export interface OnboardingFlowProps extends BaseComponentInterface<never> {
+export interface OnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
   companyId: string
   /** Default values for individual flow step components — `profile` and/or `address` sub-objects. */
   defaultValues?: RequireAtLeastOne<OnboardingFlowDefaultValues>
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 /** @internal */
 export interface OnboardingFlowContextInterface extends FlowContextInterface {

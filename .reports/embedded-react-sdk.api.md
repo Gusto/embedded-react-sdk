@@ -2160,8 +2160,9 @@ export type ContractorListFilter = 'active' | 'onboarding' | 'terminated';
 const ContractorListFlow: (input: ContractorListFlowProps) => JSX;
 
 // @public
-interface ContractorListFlowProps extends BaseComponentInterface<never> {
+interface ContractorListFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -2630,8 +2631,9 @@ function CreatePayment(props: CreatePaymentProps): JSX;
 function CreatePaymentFlow(props: CreatePaymentFlowProps): JSX;
 
 // @public
-interface CreatePaymentFlowProps extends BaseComponentInterface<never> {
+interface CreatePaymentFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -2705,8 +2707,9 @@ interface DashboardFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dict
 }
 
 // @public
-interface DashboardFlowProps_3 extends BaseComponentInterface<never> {
+interface DashboardFlowProps_3 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     contractorId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public (undocumented)
@@ -3678,8 +3681,9 @@ export type HireDateFieldProps = HookFieldProps<DatePickerHookFieldProps<JobRequ
 function HistoricalPaymentFlow(props: HistoricalPaymentFlowProps): JSX;
 
 // @public
-interface HistoricalPaymentFlowProps extends BaseComponentInterface<never> {
+interface HistoricalPaymentFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -3929,8 +3933,9 @@ declare namespace InformationRequests {
 function InformationRequestsFlow(input: InformationRequestsFlowProps): JSX;
 
 // @public
-interface InformationRequestsFlowProps extends Omit<BaseComponentInterface<'InformationRequests'>, 'onEvent'> {
+interface InformationRequestsFlowProps extends Omit<BaseComponentInterface<'InformationRequests'>, 'onEvent' | 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     onEvent?: BaseComponentInterface['onEvent'];
     withAlert?: boolean;
 }
@@ -4462,9 +4467,10 @@ interface OnboardingFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dic
 }
 
 // @public
-interface OnboardingFlowProps_3 extends BaseComponentInterface<never> {
+interface OnboardingFlowProps_3 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingFlowDefaultValues_2>;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -4538,8 +4544,9 @@ export const PAYMENT_METHOD_TYPES: readonly ["Direct Deposit", "Check"];
 const PaymentFlow: (input: PaymentFlowProps) => JSX;
 
 // @public
-interface PaymentFlowProps extends BaseComponentInterface<never> {
+interface PaymentFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -5836,9 +5843,10 @@ interface SelfOnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'd
 }
 
 // @public
-interface SelfOnboardingFlowProps_2 extends BaseComponentInterface<never> {
+interface SelfOnboardingFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     contractorId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -6489,8 +6497,9 @@ declare namespace TimeOff {
 const TimeOffFlow: (input: TimeOffFlowProps) => JSX;
 
 // @public
-interface TimeOffFlowProps extends BaseComponentInterface<never> {
+interface TimeOffFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -7614,7 +7623,8 @@ interface ViewHolidayScheduleProps extends BaseComponentInterface<'Company.TimeO
 function ViewPaymentFlow(props: ViewPaymentFlowProps): JSX;
 
 // @public
-interface ViewPaymentFlowProps extends BaseComponentInterface<never> {
+interface ViewPaymentFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
+    dictionary?: Partial<GlobalResourceDictionary>;
     paymentId: string;
 }
 

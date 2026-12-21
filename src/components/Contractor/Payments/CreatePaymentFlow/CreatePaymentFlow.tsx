@@ -7,6 +7,7 @@ import {
   type CreatePaymentFlowProps,
 } from './CreatePaymentFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import type { FlowBreadcrumb } from '@/components/Common/FlowBreadcrumbs/FlowBreadcrumbsTypes'
 import { buildBreadcrumbs, updateBreadcrumbs } from '@/helpers/breadcrumbHelpers'
 
@@ -96,7 +97,9 @@ function CreatePaymentFlowMachine({
   companyId,
   onEvent,
   prefixBreadcrumbs = EMPTY_BREADCRUMBS,
+  dictionary,
 }: CreatePaymentInternalFlowProps) {
+  useFlowDictionary(dictionary)
   // Built once via a lazy useState initializer. If the companyId ever changes,
   // remount the entire component to reset all state, not just the state machine.
   const [createPaymentFlow] = useState(() => {

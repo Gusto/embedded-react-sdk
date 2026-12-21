@@ -7,6 +7,7 @@ import {
   type PaymentFlowProps,
 } from './PaymentFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
 
 /**
@@ -68,7 +69,8 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * }
  * ```
  */
-export const PaymentFlow = ({ companyId, onEvent }: PaymentFlowProps) => {
+export const PaymentFlow = ({ companyId, onEvent, dictionary }: PaymentFlowProps) => {
+  useFlowDictionary(dictionary)
   const paymentFlow = useMemo(
     () =>
       createMachine('landing', paymentMachine, (initialContext: PaymentFlowContextInterface) => ({
