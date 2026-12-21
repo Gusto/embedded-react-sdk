@@ -3933,8 +3933,9 @@ declare namespace InformationRequests {
 function InformationRequestsFlow(input: InformationRequestsFlowProps): JSX;
 
 // @public
-interface InformationRequestsFlowProps extends Omit<BaseComponentInterface<'InformationRequests'>, 'onEvent'> {
+interface InformationRequestsFlowProps extends Omit<BaseComponentInterface<'InformationRequests'>, 'onEvent' | 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     onEvent?: BaseComponentInterface['onEvent'];
     withAlert?: boolean;
 }
