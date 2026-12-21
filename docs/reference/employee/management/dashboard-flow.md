@@ -227,3 +227,123 @@ Each section handles missing data on its own: compensation shows an empty state 
 | GET | [`/v1/locations/:locationUuid/minimum_wages`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-locations-location_uuid-minimum_wages) |
 | GET | [`/v1/payrolls/:payrollId/employees/:employeeId/pay_stub`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-pay_stub) |
 | DELETE | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-work_addresses-work_address_uuid) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<DashboardFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Employee.Compensation': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### CompensationAddAnotherJobForm
+
+- [`Employee.Compensation`](../../Translations/index.md#employeecompensation)
+- [`Employee.Management.Compensation`](../../Translations/index.md#employeemanagementcompensation)
+
+### CompensationAddJobForm
+
+- [`Employee.Management.Compensation`](../../Translations/index.md#employeemanagementcompensation)
+
+### CompensationCard
+
+- [`Employee.Management.Compensation`](../../Translations/index.md#employeemanagementcompensation)
+
+### CompensationEditForm
+
+- [`Employee.Management.Compensation`](../../Translations/index.md#employeemanagementcompensation)
+
+### CompensationHistory
+
+- [`Employee.Management.Compensation`](../../Translations/index.md#employeemanagementcompensation)
+
+### Dashboard
+
+- [`Employee.Dashboard`](../../Translations/index.md#employeedashboard)
+
+### DeductionsCard
+
+- [`Employee.Management.Deductions`](../../Translations/index.md#employeemanagementdeductions)
+
+### DeductionsEditForm
+
+- [`Employee.Management.Deductions`](../../Translations/index.md#employeemanagementdeductions)
+
+### DocumentManager
+
+- [`Employee.DocumentManager`](../../Translations/index.md#employeedocumentmanager)
+
+### DocumentsCard
+
+- [`Employee.Management.Documents`](../../Translations/index.md#employeemanagementdocuments)
+
+### FederalTaxesCard
+
+- [`Employee.Management.FederalTaxes`](../../Translations/index.md#employeemanagementfederaltaxes)
+
+### FederalTaxesEditForm
+
+- [`Employee.Management.FederalTaxes`](../../Translations/index.md#employeemanagementfederaltaxes)
+
+### HomeAddressCard
+
+- [`Employee.Management.HomeAddress`](../../Translations/index.md#employeemanagementhomeaddress)
+
+### HomeAddressEditForm
+
+- [`Employee.Management.HomeAddress`](../../Translations/index.md#employeemanagementhomeaddress)
+
+### PaymentMethodBankForm
+
+- [`Employee.Management.PaymentMethodBankForm`](../../Translations/index.md#employeemanagementpaymentmethodbankform)
+- [`Employee.Management.PaymentMethodSplitForm`](../../Translations/index.md#employeemanagementpaymentmethodsplitform)
+
+### PaymentMethodCard
+
+- [`Employee.Management.PaymentMethod`](../../Translations/index.md#employeemanagementpaymentmethod)
+
+### PaymentMethodSplitForm
+
+- [`Employee.Management.PaymentMethodBankForm`](../../Translations/index.md#employeemanagementpaymentmethodbankform)
+- [`Employee.Management.PaymentMethodSplitForm`](../../Translations/index.md#employeemanagementpaymentmethodsplitform)
+
+### PaystubsCard
+
+- [`Employee.Management.Paystubs`](../../Translations/index.md#employeemanagementpaystubs)
+
+### ProfileCard
+
+- [`Employee.Management.Profile`](../../Translations/index.md#employeemanagementprofile)
+
+### ProfileEditForm
+
+- [`Employee.Management.Profile`](../../Translations/index.md#employeemanagementprofile)
+
+### StateTaxesCard
+
+- [`Employee.Management.StateTaxes`](../../Translations/index.md#employeemanagementstatetaxes)
+
+### StateTaxesEditForm
+
+- [`Employee.Management.StateTaxes`](../../Translations/index.md#employeemanagementstatetaxes)
+
+### WorkAddressCard
+
+- [`Employee.Management.WorkAddress`](../../Translations/index.md#employeemanagementworkaddress)
+
+### WorkAddressEditForm
+
+- [`Employee.Management.WorkAddress`](../../Translations/index.md#employeemanagementworkaddress)
+
+### EmployeeOnboarding.EditCompensation
+
+- [`Employee.Compensation`](../../Translations/index.md#employeecompensation)

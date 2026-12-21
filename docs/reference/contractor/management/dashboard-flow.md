@@ -160,3 +160,76 @@ Each section handles missing data on its own: the payment method card shows "Che
 | PUT | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractors-contractor_id-payment_method) |
 | GET | [`/v1/contractors/:contractorUuid/payments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-payments) |
 | GET | [`/v1/documents/:documentUuid/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor-document-pdf) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<DashboardFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Contractor.Management.Address': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### Address
+
+- [`Contractor.Management.Address`](../../Translations/index.md#contractormanagementaddress)
+
+### AddressCard
+
+- [`Contractor.Management.Address`](../../Translations/index.md#contractormanagementaddress)
+
+### AddressEditForm
+
+- [`Contractor.Management.Address`](../../Translations/index.md#contractormanagementaddress)
+
+### CompensationCard
+
+- [`Contractor.Management.Compensation`](../../Translations/index.md#contractormanagementcompensation)
+
+### CompensationEditForm
+
+- [`Contractor.Management.Compensation`](../../Translations/index.md#contractormanagementcompensation)
+
+### Dashboard
+
+- [`Contractor.Dashboard`](../../Translations/index.md#contractordashboard)
+
+### DocumentsCard
+
+- [`Contractor.Management.Documents`](../../Translations/index.md#contractormanagementdocuments)
+
+### PaymentMethodCard
+
+- [`Contractor.Management.PaymentMethod`](../../Translations/index.md#contractormanagementpaymentmethod)
+
+### PaymentMethodEditForm
+
+- [`Contractor.Management.PaymentMethod`](../../Translations/index.md#contractormanagementpaymentmethod)
+
+### PaymentStatement
+
+- [`Contractor.Payments.PaymentStatement`](../../Translations/index.md#contractorpaymentspaymentstatement)
+
+### PaymentsCard
+
+- [`Contractor.Management.Payments`](../../Translations/index.md#contractormanagementpayments)
+
+### Profile
+
+- [`Contractor.Management.Profile`](../../Translations/index.md#contractormanagementprofile)
+
+### ProfileCard
+
+- [`Contractor.Management.Profile`](../../Translations/index.md#contractormanagementprofile)
+
+### ProfileEditForm
+
+- [`Contractor.Management.Profile`](../../Translations/index.md#contractormanagementprofile)

@@ -1,0 +1,2631 @@
+{
+  "blocks": {
+    "CompanyManagement.BankAccountCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.BankAccount"
+      ]
+    },
+    "CompanyManagement.BankAccountDetail": {
+      "own": "Company.BankAccount",
+      "rendered": [
+        "Company.BankAccount"
+      ]
+    },
+    "CompanyManagement.BankAccountForm": {
+      "own": "Company.BankAccount",
+      "rendered": [
+        "Company.BankAccount"
+      ]
+    },
+    "CompanyManagement.BankAccountVerifyForm": {
+      "own": "Company.BankAccount",
+      "rendered": [
+        "Company.BankAccount"
+      ]
+    },
+    "CompanyManagement.CompanyFormsCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.CompanyForms"
+      ]
+    },
+    "CompanyManagement.Dashboard": {
+      "own": "Company.Dashboard",
+      "rendered": [
+        "Company.Dashboard"
+      ]
+    },
+    "CompanyManagement.DocumentList": {
+      "own": "Company.DocumentList",
+      "rendered": [
+        "Company.DocumentList"
+      ]
+    },
+    "CompanyManagement.FederalTaxesCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.FederalTaxes"
+      ]
+    },
+    "CompanyManagement.FederalTaxesEditForm": {
+      "own": "Company.FederalTaxes",
+      "rendered": [
+        "Company.FederalTaxes"
+      ]
+    },
+    "CompanyManagement.IndustryCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.Industry"
+      ]
+    },
+    "CompanyManagement.IndustryEditForm": {
+      "own": "Company.Industry",
+      "rendered": [
+        "Company.Industry"
+      ]
+    },
+    "CompanyManagement.LocationAddForm": {
+      "own": "Company.Locations",
+      "rendered": [
+        "Company.Locations"
+      ]
+    },
+    "CompanyManagement.LocationForm": {
+      "own": "Company.Locations",
+      "rendered": [
+        "Company.Locations"
+      ]
+    },
+    "CompanyManagement.LocationsCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.Locations"
+      ]
+    },
+    "CompanyManagement.LocationsList": {
+      "own": "Company.Locations",
+      "rendered": [
+        "Company.Locations"
+      ]
+    },
+    "CompanyManagement.PayScheduleAssignmentForm": {
+      "own": "Company.Management.PayScheduleAssignment",
+      "rendered": [
+        "Company.Management.PayScheduleAssignment"
+      ]
+    },
+    "CompanyManagement.PayScheduleAssignmentTypeSelect": {
+      "own": "Company.Management.PayScheduleAssignment",
+      "rendered": [
+        "Company.Management.PayScheduleAssignment"
+      ]
+    },
+    "CompanyManagement.PayScheduleCreateForm": {
+      "own": "Company.Management.PaySchedule",
+      "rendered": [
+        "Company.Management.PaySchedule",
+        "Company.PaySchedule"
+      ]
+    },
+    "CompanyManagement.PayScheduleEditForm": {
+      "own": "Company.Management.PaySchedule",
+      "rendered": [
+        "Company.Management.PaySchedule",
+        "Company.PaySchedule"
+      ]
+    },
+    "CompanyManagement.PayScheduleOverview": {
+      "own": "Company.Management.PaySchedule",
+      "rendered": [
+        "Company.Management.AutoPilotDialog",
+        "Company.Management.PaySchedule"
+      ]
+    },
+    "CompanyManagement.PaySchedulesCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.PaySchedules"
+      ]
+    },
+    "CompanyManagement.SignatoryCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.Signatory"
+      ]
+    },
+    "CompanyManagement.SignatoryEditForm": {
+      "own": "Company.AssignSignatory",
+      "rendered": [
+        "Company.AssignSignatory"
+      ]
+    },
+    "CompanyManagement.SignatureForm": {
+      "own": "Company.SignatureForm",
+      "rendered": [
+        "Company.SignatureForm"
+      ]
+    },
+    "CompanyManagement.StateTaxesCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.StateTaxes"
+      ]
+    },
+    "CompanyManagement.StateTaxesEditForm": {
+      "own": "Company.StateTaxes",
+      "rendered": [
+        "Company.StateTaxes"
+      ]
+    },
+    "CompanyManagement.StateTaxesForm": {
+      "own": "Company.StateTaxes",
+      "rendered": [
+        "Company.StateTaxes"
+      ]
+    },
+    "CompanyManagement.StateTaxesList": {
+      "own": "Company.StateTaxes",
+      "rendered": [
+        "Company.StateTaxes"
+      ]
+    },
+    "CompanyManagement.TaxPaymentDetail": {
+      "own": "Company.Management.TaxPaymentDetail",
+      "rendered": [
+        "Company.Management.TaxPaymentDetail"
+      ]
+    },
+    "CompanyManagement.TaxPaymentsCard": {
+      "own": null,
+      "rendered": [
+        "Company.Management.TaxPayments"
+      ]
+    },
+    "CompanyManagement.TaxPaymentsList": {
+      "own": "Company.Management.TaxPaymentsList",
+      "rendered": [
+        "Company.Management.TaxPaymentsList"
+      ]
+    },
+    "CompanyManagement.TaxRateManagement": {
+      "own": "Company.StateTaxes",
+      "rendered": [
+        "Company.StateTaxes"
+      ]
+    },
+    "CompanyOnboarding.AssignSignatory": {
+      "own": "Company.AssignSignatory",
+      "rendered": [
+        "Company.AssignSignatory"
+      ]
+    },
+    "CompanyOnboarding.BankAccount": {
+      "own": "Company.BankAccount",
+      "rendered": [
+        "Company.BankAccount"
+      ]
+    },
+    "CompanyOnboarding.CreateSignatory": {
+      "own": "Company.AssignSignatory",
+      "rendered": [
+        "Company.AssignSignatory"
+      ]
+    },
+    "CompanyOnboarding.DocumentList": {
+      "own": "Company.DocumentList",
+      "rendered": [
+        "Company.DocumentList"
+      ]
+    },
+    "CompanyOnboarding.DocumentSigner": {
+      "own": "Company.DocumentList",
+      "rendered": [
+        "Company.DocumentList",
+        "Company.SignatureForm"
+      ]
+    },
+    "CompanyOnboarding.FederalTaxes": {
+      "own": "Company.FederalTaxes",
+      "rendered": [
+        "Company.FederalTaxes"
+      ]
+    },
+    "CompanyOnboarding.Industry": {
+      "own": "Company.Industry",
+      "rendered": [
+        "Company.Industry"
+      ]
+    },
+    "CompanyOnboarding.InviteSignatory": {
+      "own": "Company.AssignSignatory",
+      "rendered": [
+        "Company.AssignSignatory"
+      ]
+    },
+    "CompanyOnboarding.LocationForm": {
+      "own": "Company.Locations",
+      "rendered": [
+        "Company.Locations"
+      ]
+    },
+    "CompanyOnboarding.Locations": {
+      "own": "Company.Locations",
+      "rendered": [
+        "Company.Locations"
+      ]
+    },
+    "CompanyOnboarding.LocationsList": {
+      "own": "Company.Locations",
+      "rendered": [
+        "Company.Locations"
+      ]
+    },
+    "CompanyOnboarding.OnboardingOverview": {
+      "own": "Company.OnboardingOverview",
+      "rendered": [
+        "Company.OnboardingOverview"
+      ]
+    },
+    "CompanyOnboarding.PaySchedule": {
+      "own": "Company.PaySchedule",
+      "rendered": [
+        "Company.PaySchedule"
+      ]
+    },
+    "CompanyOnboarding.SignatureForm": {
+      "own": "Company.SignatureForm",
+      "rendered": [
+        "Company.SignatureForm"
+      ]
+    },
+    "CompanyOnboarding.StateTaxes": {
+      "own": "Company.StateTaxes",
+      "rendered": [
+        "Company.StateTaxes"
+      ]
+    },
+    "CompanyOnboarding.StateTaxesForm": {
+      "own": "Company.StateTaxes",
+      "rendered": [
+        "Company.StateTaxes"
+      ]
+    },
+    "CompanyOnboarding.StateTaxesList": {
+      "own": "Company.StateTaxes",
+      "rendered": [
+        "Company.StateTaxes"
+      ]
+    },
+    "CompanyOnboarding.TaxRateManagement": {
+      "own": "Company.StateTaxes",
+      "rendered": [
+        "Company.StateTaxes"
+      ]
+    },
+    "ContractorManagement.Address": {
+      "own": "Contractor.Management.Address",
+      "rendered": [
+        "Contractor.Management.Address"
+      ]
+    },
+    "ContractorManagement.AddressCard": {
+      "own": null,
+      "rendered": [
+        "Contractor.Management.Address"
+      ]
+    },
+    "ContractorManagement.AddressEditForm": {
+      "own": "Contractor.Management.Address",
+      "rendered": [
+        "Contractor.Management.Address"
+      ]
+    },
+    "ContractorManagement.Compensation": {
+      "own": "Contractor.Management.Compensation",
+      "rendered": [
+        "Contractor.Management.Compensation"
+      ]
+    },
+    "ContractorManagement.CompensationCard": {
+      "own": null,
+      "rendered": [
+        "Contractor.Management.Compensation"
+      ]
+    },
+    "ContractorManagement.CompensationEditForm": {
+      "own": "Contractor.Management.Compensation",
+      "rendered": [
+        "Contractor.Management.Compensation"
+      ]
+    },
+    "ContractorManagement.ContractorList": {
+      "own": "Contractor.ManagementContractorList",
+      "rendered": [
+        "Contractor.ManagementContractorList"
+      ]
+    },
+    "ContractorManagement.CreateHistoricalPayment": {
+      "own": "Contractor.Payments.CreateHistoricalPayment",
+      "rendered": [
+        "Contractor.Payments.CreateHistoricalPayment",
+        "Contractor.SelectContractors"
+      ]
+    },
+    "ContractorManagement.CreatePayment": {
+      "own": "Contractor.Payments.CreatePayment",
+      "rendered": [
+        "Contractor.Payments.CreatePayment"
+      ]
+    },
+    "ContractorManagement.Dashboard": {
+      "own": "Contractor.Dashboard",
+      "rendered": [
+        "Contractor.Dashboard"
+      ]
+    },
+    "ContractorManagement.Dismissal": {
+      "own": "Contractor.Dismissal",
+      "rendered": [
+        "Contractor.Dismissal"
+      ]
+    },
+    "ContractorManagement.DocumentsCard": {
+      "own": null,
+      "rendered": [
+        "Contractor.Management.Documents"
+      ]
+    },
+    "ContractorManagement.HistoricalPaymentSummary": {
+      "own": "Contractor.Payments.HistoricalPaymentSummary",
+      "rendered": [
+        "Contractor.Payments.HistoricalPaymentSummary"
+      ]
+    },
+    "ContractorManagement.PaymentHistory": {
+      "own": "Contractor.Payments.PaymentHistory",
+      "rendered": [
+        "Contractor.Payments.PaymentHistory"
+      ]
+    },
+    "ContractorManagement.PaymentMethod": {
+      "own": "Contractor.Management.PaymentMethod",
+      "rendered": [
+        "Contractor.Management.PaymentMethod"
+      ]
+    },
+    "ContractorManagement.PaymentMethodCard": {
+      "own": null,
+      "rendered": [
+        "Contractor.Management.PaymentMethod"
+      ]
+    },
+    "ContractorManagement.PaymentMethodEditForm": {
+      "own": "Contractor.Management.PaymentMethod",
+      "rendered": [
+        "Contractor.Management.PaymentMethod"
+      ]
+    },
+    "ContractorManagement.PaymentsCard": {
+      "own": null,
+      "rendered": [
+        "Contractor.Management.Payments"
+      ]
+    },
+    "ContractorManagement.PaymentsList": {
+      "own": "Contractor.Payments.PaymentsList",
+      "rendered": [
+        "Contractor.Payments.PaymentsList"
+      ]
+    },
+    "ContractorManagement.PaymentStatement": {
+      "own": "Contractor.Payments.PaymentStatement",
+      "rendered": [
+        "Contractor.Payments.PaymentStatement"
+      ]
+    },
+    "ContractorManagement.PaymentSummary": {
+      "own": null,
+      "rendered": [
+        "Contractor.Payments.PaymentSummary"
+      ]
+    },
+    "ContractorManagement.Profile": {
+      "own": "Contractor.Management.Profile",
+      "rendered": [
+        "Contractor.Management.Profile"
+      ]
+    },
+    "ContractorManagement.ProfileCard": {
+      "own": null,
+      "rendered": [
+        "Contractor.Management.Profile"
+      ]
+    },
+    "ContractorManagement.ProfileEditForm": {
+      "own": "Contractor.Management.Profile",
+      "rendered": [
+        "Contractor.Management.Profile"
+      ]
+    },
+    "ContractorManagement.Rehire": {
+      "own": "Contractor.Rehire",
+      "rendered": [
+        "Contractor.Rehire"
+      ]
+    },
+    "ContractorOnboarding.Address": {
+      "own": "Contractor.Address",
+      "rendered": [
+        "Contractor.Address"
+      ]
+    },
+    "ContractorOnboarding.ContractorList": {
+      "own": "Contractor.ContractorList",
+      "rendered": [
+        "Contractor.ContractorList"
+      ]
+    },
+    "ContractorOnboarding.ContractorProfile": {
+      "own": "Contractor.Profile",
+      "rendered": [
+        "Contractor.Profile"
+      ]
+    },
+    "ContractorOnboarding.ContractorSubmit": {
+      "own": "Contractor.Submit",
+      "rendered": [
+        "Contractor.Submit"
+      ]
+    },
+    "ContractorOnboarding.DocumentSigner": {
+      "own": "Contractor.DocumentsList",
+      "rendered": [
+        "Contractor.DocumentsList"
+      ]
+    },
+    "ContractorOnboarding.DocumentsList": {
+      "own": "Contractor.DocumentsList",
+      "rendered": [
+        "Contractor.DocumentsList"
+      ]
+    },
+    "ContractorOnboarding.Landing": {
+      "own": "Contractor.Landing",
+      "rendered": [
+        "Contractor.Landing"
+      ]
+    },
+    "ContractorOnboarding.NewHireReport": {
+      "own": "Contractor.NewHireReport",
+      "rendered": [
+        "Contractor.NewHireReport"
+      ]
+    },
+    "ContractorOnboarding.OnboardingSummary": {
+      "own": "Contractor.OnboardingSummary",
+      "rendered": [
+        "Contractor.OnboardingSummary"
+      ]
+    },
+    "ContractorOnboarding.PaymentMethod": {
+      "own": "Contractor.PaymentMethod",
+      "rendered": [
+        "Contractor.PaymentMethod"
+      ]
+    },
+    "ContractorOnboarding.SignatureForm": {
+      "own": "Contractor.SignatureForm",
+      "rendered": [
+        "Contractor.SignatureForm"
+      ]
+    },
+    "EmployeeManagement.CompensationAddAnotherJobForm": {
+      "own": "Employee.Management.Compensation",
+      "rendered": [
+        "Employee.Compensation",
+        "Employee.Management.Compensation"
+      ]
+    },
+    "EmployeeManagement.CompensationAddJobForm": {
+      "own": "Employee.Management.Compensation",
+      "rendered": [
+        "Employee.Management.Compensation"
+      ]
+    },
+    "EmployeeManagement.CompensationCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.Compensation"
+      ]
+    },
+    "EmployeeManagement.CompensationEditForm": {
+      "own": "Employee.Management.Compensation",
+      "rendered": [
+        "Employee.Management.Compensation"
+      ]
+    },
+    "EmployeeManagement.CompensationHistory": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.Compensation"
+      ]
+    },
+    "EmployeeManagement.Dashboard": {
+      "own": "Employee.Dashboard",
+      "rendered": [
+        "Employee.Dashboard"
+      ]
+    },
+    "EmployeeManagement.DeductionsCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.Deductions"
+      ]
+    },
+    "EmployeeManagement.DeductionsEditForm": {
+      "own": "Employee.Management.Deductions",
+      "rendered": [
+        "Employee.Management.Deductions"
+      ]
+    },
+    "EmployeeManagement.DocumentManager": {
+      "own": "Employee.DocumentManager",
+      "rendered": [
+        "Employee.DocumentManager"
+      ]
+    },
+    "EmployeeManagement.DocumentsCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.Documents"
+      ]
+    },
+    "EmployeeManagement.EmployeeList": {
+      "own": "Employee.ManagementEmployeeList",
+      "rendered": [
+        "Employee.ManagementEmployeeList"
+      ]
+    },
+    "EmployeeManagement.FederalTaxesCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.FederalTaxes"
+      ]
+    },
+    "EmployeeManagement.FederalTaxesEditForm": {
+      "own": "Employee.Management.FederalTaxes",
+      "rendered": [
+        "Employee.Management.FederalTaxes"
+      ]
+    },
+    "EmployeeManagement.HomeAddressCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.HomeAddress"
+      ]
+    },
+    "EmployeeManagement.HomeAddressEditForm": {
+      "own": "Employee.Management.HomeAddress",
+      "rendered": [
+        "Employee.Management.HomeAddress"
+      ]
+    },
+    "EmployeeManagement.PaymentMethodBankForm": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.PaymentMethodBankForm",
+        "Employee.Management.PaymentMethodSplitForm"
+      ]
+    },
+    "EmployeeManagement.PaymentMethodCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.PaymentMethod"
+      ]
+    },
+    "EmployeeManagement.PaymentMethodSplitForm": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.PaymentMethodBankForm",
+        "Employee.Management.PaymentMethodSplitForm"
+      ]
+    },
+    "EmployeeManagement.PaystubsCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.Paystubs"
+      ]
+    },
+    "EmployeeManagement.ProfileCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.Profile"
+      ]
+    },
+    "EmployeeManagement.ProfileEditForm": {
+      "own": "Employee.Management.Profile",
+      "rendered": [
+        "Employee.Management.Profile"
+      ]
+    },
+    "EmployeeManagement.StateTaxesCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.StateTaxes"
+      ]
+    },
+    "EmployeeManagement.StateTaxesEditForm": {
+      "own": "Employee.Management.StateTaxes",
+      "rendered": [
+        "Employee.Management.StateTaxes"
+      ]
+    },
+    "EmployeeManagement.TerminateEmployee": {
+      "own": "Employee.Terminations.TerminateEmployee",
+      "rendered": [
+        "Employee.Terminations.TerminateEmployee"
+      ]
+    },
+    "EmployeeManagement.TerminationSummary": {
+      "own": "Employee.Terminations.TerminationSummary",
+      "rendered": [
+        "Employee.Terminations.TerminationSummary"
+      ]
+    },
+    "EmployeeManagement.WorkAddressCard": {
+      "own": null,
+      "rendered": [
+        "Employee.Management.WorkAddress"
+      ]
+    },
+    "EmployeeManagement.WorkAddressEditForm": {
+      "own": "Employee.Management.WorkAddress",
+      "rendered": [
+        "Employee.Management.WorkAddress"
+      ]
+    },
+    "EmployeeOnboarding.Compensation": {
+      "own": "Employee.Compensation",
+      "rendered": [
+        "Employee.Compensation"
+      ]
+    },
+    "EmployeeOnboarding.Deductions": {
+      "own": "Employee.Deductions",
+      "rendered": [
+        "Employee.Deductions"
+      ]
+    },
+    "EmployeeOnboarding.DocumentList": {
+      "own": "Employee.DocumentSigner",
+      "rendered": [
+        "Employee.DocumentSigner"
+      ]
+    },
+    "EmployeeOnboarding.DocumentSigner": {
+      "own": "Employee.DocumentSigner",
+      "rendered": [
+        "Employee.DocumentSigner",
+        "Employee.EmploymentEligibility",
+        "Employee.I9SignatureForm"
+      ]
+    },
+    "EmployeeOnboarding.EditCompensation": {
+      "own": "Employee.Compensation",
+      "rendered": [
+        "Employee.Compensation"
+      ]
+    },
+    "EmployeeOnboarding.EmployeeDocuments": {
+      "own": "Employee.EmployeeDocuments",
+      "rendered": [
+        "Employee.EmployeeDocuments"
+      ]
+    },
+    "EmployeeOnboarding.EmployeeList": {
+      "own": "Employee.EmployeeList",
+      "rendered": [
+        "Employee.EmployeeList"
+      ]
+    },
+    "EmployeeOnboarding.EmploymentEligibility": {
+      "own": "Employee.EmploymentEligibility",
+      "rendered": [
+        "Employee.EmploymentEligibility"
+      ]
+    },
+    "EmployeeOnboarding.FederalTaxes": {
+      "own": "Employee.FederalTaxes",
+      "rendered": [
+        "Employee.FederalTaxes"
+      ]
+    },
+    "EmployeeOnboarding.I9SignatureForm": {
+      "own": "Employee.I9SignatureForm",
+      "rendered": [
+        "Employee.I9SignatureForm"
+      ]
+    },
+    "EmployeeOnboarding.JobsList": {
+      "own": "Employee.Compensation",
+      "rendered": [
+        "Employee.Compensation"
+      ]
+    },
+    "EmployeeOnboarding.Landing": {
+      "own": "Employee.Landing",
+      "rendered": [
+        "Employee.Landing"
+      ]
+    },
+    "EmployeeOnboarding.OnboardingSummary": {
+      "own": "Employee.OnboardingSummary",
+      "rendered": [
+        "Employee.OnboardingSummary"
+      ]
+    },
+    "EmployeeOnboarding.PaymentMethod": {
+      "own": "Employee.PaymentMethod",
+      "rendered": [
+        "Employee.PaymentMethod"
+      ]
+    },
+    "EmployeeOnboarding.Profile": {
+      "own": "Employee.Profile",
+      "rendered": [
+        "Employee.HomeAddress",
+        "Employee.Profile"
+      ]
+    },
+    "EmployeeOnboarding.SignatureForm": {
+      "own": "Employee.DocumentSigner",
+      "rendered": [
+        "Employee.DocumentSigner"
+      ]
+    },
+    "EmployeeOnboarding.StateTaxes": {
+      "own": "Employee.StateTaxes",
+      "rendered": [
+        "Employee.StateTaxes"
+      ]
+    },
+    "InformationRequests.InformationRequestForm": {
+      "own": "InformationRequests.InformationRequestForm",
+      "rendered": [
+        "InformationRequests.InformationRequestForm"
+      ]
+    },
+    "InformationRequests.InformationRequestList": {
+      "own": "InformationRequests.InformationRequestList",
+      "rendered": [
+        "InformationRequests.InformationRequestList"
+      ]
+    },
+    "Payroll.ConfirmWireDetails": {
+      "own": "Payroll.ConfirmWireDetailsForm",
+      "rendered": [
+        "Payroll.ConfirmWireDetailsBanner",
+        "Payroll.ConfirmWireDetailsForm",
+        "Payroll.WireInstructions"
+      ]
+    },
+    "Payroll.DismissalPayPeriodSelection": {
+      "own": "Payroll.Dismissal",
+      "rendered": [
+        "Payroll.Dismissal"
+      ]
+    },
+    "Payroll.OffCycleCreation": {
+      "own": "Payroll.OffCycleCreation",
+      "rendered": [
+        "Payroll.EmployeeSelection",
+        "Payroll.OffCycleCreation",
+        "Payroll.OffCycleDeductionsSetting",
+        "Payroll.OffCyclePayPeriodDateForm",
+        "Payroll.OffCycleReasonSelection",
+        "Payroll.OffCycleTaxWithholding"
+      ]
+    },
+    "Payroll.OffCycleDeductionsSetting": {
+      "own": "Payroll.OffCycleDeductionsSetting",
+      "rendered": [
+        "Payroll.OffCycleDeductionsSetting"
+      ]
+    },
+    "Payroll.OffCycleReasonSelection": {
+      "own": "Payroll.OffCycleReasonSelection",
+      "rendered": [
+        "Payroll.OffCycleReasonSelection"
+      ]
+    },
+    "Payroll.PayrollBlockerList": {
+      "own": "Payroll.PayrollBlocker",
+      "rendered": [
+        "Payroll.PayrollBlocker"
+      ]
+    },
+    "Payroll.PayrollConfiguration": {
+      "own": "Payroll.PayrollConfiguration",
+      "rendered": [
+        "Payroll.GrossUpModal",
+        "Payroll.PayrollConfiguration"
+      ]
+    },
+    "Payroll.PayrollEditEmployee": {
+      "own": "Payroll.PayrollEditEmployee",
+      "rendered": [
+        "Payroll.PayrollEditEmployee"
+      ]
+    },
+    "Payroll.PayrollHistory": {
+      "own": "Payroll.PayrollHistory",
+      "rendered": [
+        "Payroll.Common",
+        "Payroll.PayrollHistory"
+      ]
+    },
+    "Payroll.PayrollLanding": {
+      "own": "Payroll.PayrollLanding",
+      "rendered": [
+        "Payroll.PayrollLanding",
+        "Payroll.TransitionPayrollAlert"
+      ]
+    },
+    "Payroll.PayrollList": {
+      "own": null,
+      "rendered": [
+        "Payroll.Common",
+        "Payroll.PayrollList"
+      ]
+    },
+    "Payroll.PayrollOverview": {
+      "own": "Payroll.PayrollOverview",
+      "rendered": [
+        "Payroll.PayrollOverview"
+      ]
+    },
+    "Payroll.PayrollReceipts": {
+      "own": "Payroll.PayrollReceipts",
+      "rendered": [
+        "Payroll.PayrollReceipts"
+      ]
+    },
+    "Payroll.PrintChecks": {
+      "own": null,
+      "rendered": [
+        "Payroll.PrintChecksBanner",
+        "Payroll.PrintChecksFailure",
+        "Payroll.PrintChecksForm",
+        "Payroll.PrintChecksSummary"
+      ]
+    },
+    "Payroll.RecoveryCases": {
+      "own": null,
+      "rendered": [
+        "Payroll.RecoveryCasesList",
+        "Payroll.RecoveryCasesResubmit"
+      ]
+    },
+    "Payroll.TransitionConfiguration": {
+      "own": "Payroll.TransitionConfiguration",
+      "rendered": [
+        "Payroll.OffCycleTaxWithholding",
+        "Payroll.TransitionConfiguration"
+      ]
+    },
+    "TimeOff.AddEmployeesHoliday": {
+      "own": null,
+      "rendered": [
+        "Company.TimeOff.EmployeeTable",
+        "Company.TimeOff.SelectEmployees"
+      ]
+    },
+    "TimeOff.AddEmployeesToPolicy": {
+      "own": null,
+      "rendered": [
+        "Company.TimeOff.EmployeeTable",
+        "Company.TimeOff.SelectEmployees"
+      ]
+    },
+    "TimeOff.HolidaySelectionForm": {
+      "own": "Company.TimeOff.HolidayPolicy",
+      "rendered": [
+        "Company.TimeOff.HolidayPolicy"
+      ]
+    },
+    "TimeOff.PolicyConfigurationForm": {
+      "own": "Company.TimeOff.CreateTimeOffPolicy",
+      "rendered": [
+        "Company.TimeOff.CreateTimeOffPolicy"
+      ]
+    },
+    "TimeOff.PolicyList": {
+      "own": "Company.TimeOff.TimeOffPolicies",
+      "rendered": [
+        "Company.TimeOff.TimeOffPolicies"
+      ]
+    },
+    "TimeOff.PolicySettings": {
+      "own": "Company.TimeOff.CreateTimeOffPolicy",
+      "rendered": [
+        "Company.TimeOff.CreateTimeOffPolicy"
+      ]
+    },
+    "TimeOff.PolicySettingsPresentation": {
+      "own": null,
+      "rendered": [
+        "Company.TimeOff.CreateTimeOffPolicy"
+      ]
+    },
+    "TimeOff.PolicyTypeSelector": {
+      "own": "Company.TimeOff.SelectPolicyType",
+      "rendered": [
+        "Company.TimeOff.SelectPolicyType"
+      ]
+    },
+    "TimeOff.TimeOffPolicyDetail": {
+      "own": "Company.TimeOff.TimeOffPolicyDetails",
+      "rendered": [
+        "Company.TimeOff.EmployeeTable",
+        "Company.TimeOff.PolicyDetail",
+        "Company.TimeOff.TimeOffPolicyDetails"
+      ]
+    },
+    "TimeOff.TimeOffPolicyDetailPresentation": {
+      "own": null,
+      "rendered": [
+        "Company.TimeOff.EmployeeTable",
+        "Company.TimeOff.PolicyDetail",
+        "Company.TimeOff.TimeOffPolicyDetails"
+      ]
+    },
+    "TimeOff.ViewHolidayEmployees": {
+      "own": "Company.TimeOff.HolidayPolicy",
+      "rendered": [
+        "Company.TimeOff.EmployeeTable",
+        "Company.TimeOff.HolidayPolicy",
+        "Company.TimeOff.PolicyDetail"
+      ]
+    },
+    "TimeOff.ViewHolidayPolicyDetails": {
+      "own": "Company.TimeOff.HolidayPolicy",
+      "rendered": [
+        "Company.TimeOff.EmployeeTable",
+        "Company.TimeOff.HolidayPolicy",
+        "Company.TimeOff.PolicyDetail"
+      ]
+    },
+    "TimeOff.ViewHolidaySchedule": {
+      "own": "Company.TimeOff.HolidayPolicy",
+      "rendered": [
+        "Company.TimeOff.EmployeeTable",
+        "Company.TimeOff.HolidayPolicy",
+        "Company.TimeOff.PolicyDetail"
+      ]
+    }
+  },
+  "flows": {
+    "CompanyManagement.BankAccountFlow": {
+      "screens": [
+        {
+          "block": "CompanyManagement.BankAccountDetail",
+          "namespaces": [
+            "Company.BankAccount"
+          ]
+        },
+        {
+          "block": "CompanyManagement.BankAccountForm",
+          "namespaces": [
+            "Company.BankAccount"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.BankAccount",
+          "namespaces": [
+            "Company.BankAccount"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "CompanyManagement.CompanyFormsFlow": {
+      "screens": [
+        {
+          "block": "CompanyManagement.DocumentList",
+          "namespaces": [
+            "Company.DocumentList"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.AssignSignatory",
+          "namespaces": [
+            "Company.AssignSignatory"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.DocumentSigner",
+          "namespaces": [
+            "Company.DocumentList",
+            "Company.SignatureForm"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "CompanyManagement.DashboardFlow": {
+      "screens": [
+        {
+          "block": "CompanyManagement.BankAccountCard",
+          "namespaces": [
+            "Company.Management.BankAccount"
+          ]
+        },
+        {
+          "block": "CompanyManagement.CompanyFormsCard",
+          "namespaces": [
+            "Company.Management.CompanyForms"
+          ]
+        },
+        {
+          "block": "CompanyManagement.Dashboard",
+          "namespaces": [
+            "Company.Dashboard"
+          ]
+        },
+        {
+          "block": "CompanyManagement.FederalTaxesCard",
+          "namespaces": [
+            "Company.Management.FederalTaxes"
+          ]
+        },
+        {
+          "block": "CompanyManagement.FederalTaxesEditForm",
+          "namespaces": [
+            "Company.FederalTaxes"
+          ]
+        },
+        {
+          "block": "CompanyManagement.IndustryCard",
+          "namespaces": [
+            "Company.Management.Industry"
+          ]
+        },
+        {
+          "block": "CompanyManagement.IndustryEditForm",
+          "namespaces": [
+            "Company.Industry"
+          ]
+        },
+        {
+          "block": "CompanyManagement.LocationAddForm",
+          "namespaces": [
+            "Company.Locations"
+          ]
+        },
+        {
+          "block": "CompanyManagement.LocationsCard",
+          "namespaces": [
+            "Company.Management.Locations"
+          ]
+        },
+        {
+          "block": "CompanyManagement.PaySchedulesCard",
+          "namespaces": [
+            "Company.Management.PaySchedules"
+          ]
+        },
+        {
+          "block": "CompanyManagement.SignatoryCard",
+          "namespaces": [
+            "Company.Management.Signatory"
+          ]
+        },
+        {
+          "block": "CompanyManagement.SignatoryEditForm",
+          "namespaces": [
+            "Company.AssignSignatory"
+          ]
+        },
+        {
+          "block": "CompanyManagement.StateTaxesCard",
+          "namespaces": [
+            "Company.Management.StateTaxes"
+          ]
+        },
+        {
+          "block": "CompanyManagement.StateTaxesEditForm",
+          "namespaces": [
+            "Company.StateTaxes"
+          ]
+        },
+        {
+          "block": "CompanyManagement.TaxPaymentsCard",
+          "namespaces": [
+            "Company.Management.TaxPayments"
+          ]
+        },
+        {
+          "block": "CompanyManagement.TaxRateManagement",
+          "namespaces": [
+            "Company.StateTaxes"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.AssignSignatory",
+          "namespaces": [
+            "Company.AssignSignatory"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.BankAccount",
+          "namespaces": [
+            "Company.BankAccount"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.Industry",
+          "namespaces": [
+            "Company.Industry"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.Locations",
+          "namespaces": [
+            "Company.Locations"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.PaySchedule",
+          "namespaces": [
+            "Company.PaySchedule"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "CompanyManagement.BankAccountFlow",
+        "CompanyManagement.CompanyFormsFlow",
+        "CompanyManagement.LocationsFlow",
+        "CompanyManagement.PayScheduleFlow",
+        "CompanyManagement.StateTaxesFlow",
+        "CompanyManagement.TaxPaymentsFlow"
+      ]
+    },
+    "CompanyManagement.LocationsFlow": {
+      "screens": [
+        {
+          "block": "CompanyManagement.LocationsList",
+          "namespaces": [
+            "Company.Locations"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.Locations",
+          "namespaces": [
+            "Company.Locations"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "CompanyManagement.PayScheduleFlow": {
+      "screens": [
+        {
+          "block": "CompanyManagement.PayScheduleAssignmentForm",
+          "namespaces": [
+            "Company.Management.PayScheduleAssignment"
+          ]
+        },
+        {
+          "block": "CompanyManagement.PayScheduleAssignmentTypeSelect",
+          "namespaces": [
+            "Company.Management.PayScheduleAssignment"
+          ]
+        },
+        {
+          "block": "CompanyManagement.PayScheduleCreateForm",
+          "namespaces": [
+            "Company.Management.PaySchedule",
+            "Company.PaySchedule"
+          ]
+        },
+        {
+          "block": "CompanyManagement.PayScheduleEditForm",
+          "namespaces": [
+            "Company.Management.PaySchedule",
+            "Company.PaySchedule"
+          ]
+        },
+        {
+          "block": "CompanyManagement.PayScheduleOverview",
+          "namespaces": [
+            "Company.Management.AutoPilotDialog",
+            "Company.Management.PaySchedule"
+          ]
+        },
+        {
+          "block": "CompanyManagement.PaySchedulesCard",
+          "namespaces": [
+            "Company.Management.PaySchedules"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.PaySchedule",
+          "namespaces": [
+            "Company.PaySchedule"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "CompanyManagement.StateTaxesFlow": {
+      "screens": [
+        {
+          "block": "CompanyManagement.StateTaxesFlow",
+          "namespaces": [
+            "Company.Management.StateTaxes"
+          ]
+        },
+        {
+          "block": "CompanyManagement.StateTaxesList",
+          "namespaces": [
+            "Company.StateTaxes"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.StateTaxes",
+          "namespaces": [
+            "Company.StateTaxes"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "CompanyManagement.TaxPaymentsFlow": {
+      "screens": [
+        {
+          "block": "CompanyManagement.TaxPaymentDetail",
+          "namespaces": [
+            "Company.Management.TaxPaymentDetail"
+          ]
+        },
+        {
+          "block": "CompanyManagement.TaxPaymentsList",
+          "namespaces": [
+            "Company.Management.TaxPaymentsList"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "CompanyOnboarding.OnboardingFlow": {
+      "screens": [
+        {
+          "block": "CompanyOnboarding.BankAccount",
+          "namespaces": [
+            "Company.BankAccount"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.DocumentSigner",
+          "namespaces": [
+            "Company.DocumentList",
+            "Company.SignatureForm"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.FederalTaxes",
+          "namespaces": [
+            "Company.FederalTaxes"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.Industry",
+          "namespaces": [
+            "Company.Industry"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.Locations",
+          "namespaces": [
+            "Company.Locations"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.OnboardingOverview",
+          "namespaces": [
+            "Company.OnboardingOverview"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.PaySchedule",
+          "namespaces": [
+            "Company.PaySchedule"
+          ]
+        },
+        {
+          "block": "CompanyOnboarding.StateTaxes",
+          "namespaces": [
+            "Company.StateTaxes"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "EmployeeOnboarding.OnboardingFlow"
+      ]
+    },
+    "ContractorManagement.ContractorListFlow": {
+      "screens": [
+        {
+          "block": "ContractorManagement.ContractorList",
+          "namespaces": [
+            "Contractor.ManagementContractorList"
+          ]
+        },
+        {
+          "block": "ContractorManagement.Dismissal",
+          "namespaces": [
+            "Contractor.Dismissal"
+          ]
+        },
+        {
+          "block": "ContractorManagement.Rehire",
+          "namespaces": [
+            "Contractor.Rehire"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "ContractorManagement.DashboardFlow",
+        "ContractorOnboarding.OnboardingFlow"
+      ]
+    },
+    "ContractorManagement.CreatePaymentFlow": {
+      "screens": [
+        {
+          "block": "ContractorManagement.CreatePayment",
+          "namespaces": [
+            "Contractor.Payments.CreatePayment"
+          ]
+        },
+        {
+          "block": "ContractorManagement.PaymentSummary",
+          "namespaces": [
+            "Contractor.Payments.PaymentSummary"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "ContractorManagement.DashboardFlow": {
+      "screens": [
+        {
+          "block": "ContractorManagement.Address",
+          "namespaces": [
+            "Contractor.Management.Address"
+          ]
+        },
+        {
+          "block": "ContractorManagement.AddressCard",
+          "namespaces": [
+            "Contractor.Management.Address"
+          ]
+        },
+        {
+          "block": "ContractorManagement.AddressEditForm",
+          "namespaces": [
+            "Contractor.Management.Address"
+          ]
+        },
+        {
+          "block": "ContractorManagement.CompensationCard",
+          "namespaces": [
+            "Contractor.Management.Compensation"
+          ]
+        },
+        {
+          "block": "ContractorManagement.CompensationEditForm",
+          "namespaces": [
+            "Contractor.Management.Compensation"
+          ]
+        },
+        {
+          "block": "ContractorManagement.Dashboard",
+          "namespaces": [
+            "Contractor.Dashboard"
+          ]
+        },
+        {
+          "block": "ContractorManagement.DocumentsCard",
+          "namespaces": [
+            "Contractor.Management.Documents"
+          ]
+        },
+        {
+          "block": "ContractorManagement.PaymentMethodCard",
+          "namespaces": [
+            "Contractor.Management.PaymentMethod"
+          ]
+        },
+        {
+          "block": "ContractorManagement.PaymentMethodEditForm",
+          "namespaces": [
+            "Contractor.Management.PaymentMethod"
+          ]
+        },
+        {
+          "block": "ContractorManagement.PaymentStatement",
+          "namespaces": [
+            "Contractor.Payments.PaymentStatement"
+          ]
+        },
+        {
+          "block": "ContractorManagement.PaymentsCard",
+          "namespaces": [
+            "Contractor.Management.Payments"
+          ]
+        },
+        {
+          "block": "ContractorManagement.Profile",
+          "namespaces": [
+            "Contractor.Management.Profile"
+          ]
+        },
+        {
+          "block": "ContractorManagement.ProfileCard",
+          "namespaces": [
+            "Contractor.Management.Profile"
+          ]
+        },
+        {
+          "block": "ContractorManagement.ProfileEditForm",
+          "namespaces": [
+            "Contractor.Management.Profile"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "ContractorManagement.HistoricalPaymentFlow": {
+      "screens": [
+        {
+          "block": "ContractorManagement.CreateHistoricalPayment",
+          "namespaces": [
+            "Contractor.Payments.CreateHistoricalPayment",
+            "Contractor.SelectContractors"
+          ]
+        },
+        {
+          "block": "ContractorManagement.HistoricalPaymentSummary",
+          "namespaces": [
+            "Contractor.Payments.HistoricalPaymentSummary"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "ContractorManagement.PaymentFlow": {
+      "screens": [
+        {
+          "block": "ContractorManagement.PaymentsList",
+          "namespaces": [
+            "Contractor.Payments.PaymentsList"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "ContractorManagement.CreatePaymentFlow",
+        "ContractorManagement.HistoricalPaymentFlow",
+        "ContractorManagement.ViewPaymentFlow",
+        "InformationRequests.InformationRequestsFlow"
+      ]
+    },
+    "ContractorManagement.ViewPaymentFlow": {
+      "screens": [
+        {
+          "block": "ContractorManagement.PaymentHistory",
+          "namespaces": [
+            "Contractor.Payments.PaymentHistory"
+          ]
+        },
+        {
+          "block": "ContractorManagement.PaymentStatement",
+          "namespaces": [
+            "Contractor.Payments.PaymentStatement"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "ContractorOnboarding.OnboardingFlow": {
+      "screens": [
+        {
+          "block": "ContractorOnboarding.Address",
+          "namespaces": [
+            "Contractor.Address"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.ContractorList",
+          "namespaces": [
+            "Contractor.ContractorList"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.ContractorProfile",
+          "namespaces": [
+            "Contractor.Profile"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.ContractorSubmit",
+          "namespaces": [
+            "Contractor.Submit"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.NewHireReport",
+          "namespaces": [
+            "Contractor.NewHireReport"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.PaymentMethod",
+          "namespaces": [
+            "Contractor.PaymentMethod"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "ContractorOnboarding.SelfOnboardingFlow": {
+      "screens": [
+        {
+          "block": "ContractorOnboarding.Address",
+          "namespaces": [
+            "Contractor.Address"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.ContractorProfile",
+          "namespaces": [
+            "Contractor.Profile"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.DocumentSigner",
+          "namespaces": [
+            "Contractor.DocumentsList"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.Landing",
+          "namespaces": [
+            "Contractor.Landing"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.OnboardingSummary",
+          "namespaces": [
+            "Contractor.OnboardingSummary"
+          ]
+        },
+        {
+          "block": "ContractorOnboarding.PaymentMethod",
+          "namespaces": [
+            "Contractor.PaymentMethod"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "EmployeeManagement.DashboardFlow": {
+      "screens": [
+        {
+          "block": "EmployeeManagement.CompensationAddAnotherJobForm",
+          "namespaces": [
+            "Employee.Compensation",
+            "Employee.Management.Compensation"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.CompensationAddJobForm",
+          "namespaces": [
+            "Employee.Management.Compensation"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.CompensationCard",
+          "namespaces": [
+            "Employee.Management.Compensation"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.CompensationEditForm",
+          "namespaces": [
+            "Employee.Management.Compensation"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.CompensationHistory",
+          "namespaces": [
+            "Employee.Management.Compensation"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.Dashboard",
+          "namespaces": [
+            "Employee.Dashboard"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.DeductionsCard",
+          "namespaces": [
+            "Employee.Management.Deductions"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.DeductionsEditForm",
+          "namespaces": [
+            "Employee.Management.Deductions"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.DocumentManager",
+          "namespaces": [
+            "Employee.DocumentManager"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.DocumentsCard",
+          "namespaces": [
+            "Employee.Management.Documents"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.FederalTaxesCard",
+          "namespaces": [
+            "Employee.Management.FederalTaxes"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.FederalTaxesEditForm",
+          "namespaces": [
+            "Employee.Management.FederalTaxes"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.HomeAddressCard",
+          "namespaces": [
+            "Employee.Management.HomeAddress"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.HomeAddressEditForm",
+          "namespaces": [
+            "Employee.Management.HomeAddress"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.PaymentMethodBankForm",
+          "namespaces": [
+            "Employee.Management.PaymentMethodBankForm",
+            "Employee.Management.PaymentMethodSplitForm"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.PaymentMethodCard",
+          "namespaces": [
+            "Employee.Management.PaymentMethod"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.PaymentMethodSplitForm",
+          "namespaces": [
+            "Employee.Management.PaymentMethodBankForm",
+            "Employee.Management.PaymentMethodSplitForm"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.PaystubsCard",
+          "namespaces": [
+            "Employee.Management.Paystubs"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.ProfileCard",
+          "namespaces": [
+            "Employee.Management.Profile"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.ProfileEditForm",
+          "namespaces": [
+            "Employee.Management.Profile"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.StateTaxesCard",
+          "namespaces": [
+            "Employee.Management.StateTaxes"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.StateTaxesEditForm",
+          "namespaces": [
+            "Employee.Management.StateTaxes"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.WorkAddressCard",
+          "namespaces": [
+            "Employee.Management.WorkAddress"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.WorkAddressEditForm",
+          "namespaces": [
+            "Employee.Management.WorkAddress"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.EditCompensation",
+          "namespaces": [
+            "Employee.Compensation"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "EmployeeManagement.EmployeeListFlow": {
+      "screens": [
+        {
+          "block": "EmployeeManagement.EmployeeList",
+          "namespaces": [
+            "Employee.ManagementEmployeeList"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "EmployeeManagement.DashboardFlow",
+        "EmployeeManagement.TerminationFlow",
+        "EmployeeOnboarding.OnboardingExecutionFlow"
+      ]
+    },
+    "EmployeeManagement.TerminationFlow": {
+      "screens": [
+        {
+          "block": "EmployeeManagement.TerminationFlow",
+          "namespaces": [
+            "Employee.Terminations.TerminationFlow"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.TerminateEmployee",
+          "namespaces": [
+            "Employee.Terminations.TerminateEmployee"
+          ]
+        },
+        {
+          "block": "EmployeeManagement.TerminationSummary",
+          "namespaces": [
+            "Employee.Terminations.TerminationSummary"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollLanding",
+          "namespaces": [
+            "Payroll.PayrollLanding",
+            "Payroll.TransitionPayrollAlert"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "Payroll.DismissalFlow"
+      ]
+    },
+    "EmployeeOnboarding.OnboardingExecutionFlow": {
+      "screens": [
+        {
+          "block": "EmployeeOnboarding.Compensation",
+          "namespaces": [
+            "Employee.Compensation"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.Deductions",
+          "namespaces": [
+            "Employee.Deductions"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.EmployeeDocuments",
+          "namespaces": [
+            "Employee.EmployeeDocuments"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.FederalTaxes",
+          "namespaces": [
+            "Employee.FederalTaxes"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.OnboardingSummary",
+          "namespaces": [
+            "Employee.OnboardingSummary"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.PaymentMethod",
+          "namespaces": [
+            "Employee.PaymentMethod"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.Profile",
+          "namespaces": [
+            "Employee.HomeAddress",
+            "Employee.Profile"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.StateTaxes",
+          "namespaces": [
+            "Employee.StateTaxes"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "EmployeeOnboarding.OnboardingFlow": {
+      "screens": [
+        {
+          "block": "EmployeeOnboarding.EmployeeList",
+          "namespaces": [
+            "Employee.EmployeeList"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "EmployeeOnboarding.OnboardingExecutionFlow"
+      ]
+    },
+    "EmployeeOnboarding.SelfOnboardingFlow": {
+      "screens": [
+        {
+          "block": "EmployeeOnboarding.DocumentSigner",
+          "namespaces": [
+            "Employee.DocumentSigner",
+            "Employee.EmploymentEligibility",
+            "Employee.I9SignatureForm"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.FederalTaxes",
+          "namespaces": [
+            "Employee.FederalTaxes"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.Landing",
+          "namespaces": [
+            "Employee.Landing"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.OnboardingSummary",
+          "namespaces": [
+            "Employee.OnboardingSummary"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.PaymentMethod",
+          "namespaces": [
+            "Employee.PaymentMethod"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.Profile",
+          "namespaces": [
+            "Employee.HomeAddress",
+            "Employee.Profile"
+          ]
+        },
+        {
+          "block": "EmployeeOnboarding.StateTaxes",
+          "namespaces": [
+            "Employee.StateTaxes"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "InformationRequests.InformationRequestsFlow": {
+      "screens": [
+        {
+          "block": "InformationRequests.InformationRequestsFlow",
+          "namespaces": [
+            "InformationRequests"
+          ]
+        },
+        {
+          "block": "InformationRequests.InformationRequestForm",
+          "namespaces": [
+            "InformationRequests.InformationRequestForm"
+          ]
+        },
+        {
+          "block": "InformationRequests.InformationRequestList",
+          "namespaces": [
+            "InformationRequests.InformationRequestList"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "Payroll.DismissalFlow": {
+      "screens": [
+        {
+          "block": "Payroll.DismissalPayPeriodSelection",
+          "namespaces": [
+            "Payroll.Dismissal"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "Payroll.PayrollExecutionFlow"
+      ]
+    },
+    "Payroll.OffCycleFlow": {
+      "screens": [
+        {
+          "block": "Payroll.OffCycleFlow",
+          "namespaces": [
+            "Payroll.OffCycle"
+          ]
+        },
+        {
+          "block": "Payroll.OffCycleCreation",
+          "namespaces": [
+            "Payroll.EmployeeSelection",
+            "Payroll.OffCycleCreation",
+            "Payroll.OffCycleDeductionsSetting",
+            "Payroll.OffCyclePayPeriodDateForm",
+            "Payroll.OffCycleReasonSelection",
+            "Payroll.OffCycleTaxWithholding"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollBlockerList",
+          "namespaces": [
+            "Payroll.PayrollBlocker"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "Payroll.PayrollExecutionFlow"
+      ]
+    },
+    "Payroll.PayrollExecutionFlow": {
+      "screens": [
+        {
+          "block": "Payroll.PayrollExecutionFlow",
+          "namespaces": [
+            "Payroll.PayrollBlocker"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollConfiguration",
+          "namespaces": [
+            "Payroll.GrossUpModal",
+            "Payroll.PayrollConfiguration"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollEditEmployee",
+          "namespaces": [
+            "Payroll.PayrollEditEmployee"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollOverview",
+          "namespaces": [
+            "Payroll.PayrollOverview"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollReceipts",
+          "namespaces": [
+            "Payroll.PayrollReceipts"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    },
+    "Payroll.PayrollFlow": {
+      "screens": [
+        {
+          "block": "Payroll.PayrollBlockerList",
+          "namespaces": [
+            "Payroll.PayrollBlocker"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollConfiguration",
+          "namespaces": [
+            "Payroll.GrossUpModal",
+            "Payroll.PayrollConfiguration"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollEditEmployee",
+          "namespaces": [
+            "Payroll.PayrollEditEmployee"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollLanding",
+          "namespaces": [
+            "Payroll.PayrollLanding",
+            "Payroll.TransitionPayrollAlert"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollOverview",
+          "namespaces": [
+            "Payroll.PayrollOverview"
+          ]
+        },
+        {
+          "block": "Payroll.PayrollReceipts",
+          "namespaces": [
+            "Payroll.PayrollReceipts"
+          ]
+        },
+        {
+          "block": "Payroll.TransitionConfiguration",
+          "namespaces": [
+            "Payroll.OffCycleTaxWithholding",
+            "Payroll.TransitionConfiguration"
+          ]
+        }
+      ],
+      "nestedFlows": [
+        "Payroll.OffCycleFlow",
+        "Payroll.PayrollExecutionFlow"
+      ]
+    },
+    "TimeOff.TimeOffFlow": {
+      "screens": [
+        {
+          "block": "TimeOff.AddEmployeesHoliday",
+          "namespaces": [
+            "Company.TimeOff.EmployeeTable",
+            "Company.TimeOff.SelectEmployees"
+          ]
+        },
+        {
+          "block": "TimeOff.AddEmployeesToPolicy",
+          "namespaces": [
+            "Company.TimeOff.EmployeeTable",
+            "Company.TimeOff.SelectEmployees"
+          ]
+        },
+        {
+          "block": "TimeOff.HolidaySelectionForm",
+          "namespaces": [
+            "Company.TimeOff.HolidayPolicy"
+          ]
+        },
+        {
+          "block": "TimeOff.PolicyConfigurationForm",
+          "namespaces": [
+            "Company.TimeOff.CreateTimeOffPolicy"
+          ]
+        },
+        {
+          "block": "TimeOff.PolicyList",
+          "namespaces": [
+            "Company.TimeOff.TimeOffPolicies"
+          ]
+        },
+        {
+          "block": "TimeOff.PolicySettings",
+          "namespaces": [
+            "Company.TimeOff.CreateTimeOffPolicy"
+          ]
+        },
+        {
+          "block": "TimeOff.PolicyTypeSelector",
+          "namespaces": [
+            "Company.TimeOff.SelectPolicyType"
+          ]
+        },
+        {
+          "block": "TimeOff.TimeOffPolicyDetail",
+          "namespaces": [
+            "Company.TimeOff.EmployeeTable",
+            "Company.TimeOff.PolicyDetail",
+            "Company.TimeOff.TimeOffPolicyDetails"
+          ]
+        },
+        {
+          "block": "TimeOff.ViewHolidayEmployees",
+          "namespaces": [
+            "Company.TimeOff.EmployeeTable",
+            "Company.TimeOff.HolidayPolicy",
+            "Company.TimeOff.PolicyDetail"
+          ]
+        },
+        {
+          "block": "TimeOff.ViewHolidaySchedule",
+          "namespaces": [
+            "Company.TimeOff.EmployeeTable",
+            "Company.TimeOff.HolidayPolicy",
+            "Company.TimeOff.PolicyDetail"
+          ]
+        }
+      ],
+      "nestedFlows": []
+    }
+  },
+  "namespaces": {
+    "Company.AssignSignatory": [
+      "CompanyManagement.SignatoryEditForm",
+      "CompanyOnboarding.AssignSignatory",
+      "CompanyOnboarding.CreateSignatory",
+      "CompanyOnboarding.InviteSignatory"
+    ],
+    "Company.BankAccount": [
+      "CompanyManagement.BankAccountDetail",
+      "CompanyManagement.BankAccountForm",
+      "CompanyManagement.BankAccountVerifyForm",
+      "CompanyOnboarding.BankAccount"
+    ],
+    "Company.Dashboard": [
+      "CompanyManagement.Dashboard"
+    ],
+    "Company.DocumentList": [
+      "CompanyManagement.DocumentList",
+      "CompanyOnboarding.DocumentList",
+      "CompanyOnboarding.DocumentSigner"
+    ],
+    "Company.FederalTaxes": [
+      "CompanyManagement.FederalTaxesEditForm",
+      "CompanyOnboarding.FederalTaxes"
+    ],
+    "Company.Industry": [
+      "CompanyManagement.IndustryEditForm",
+      "CompanyOnboarding.Industry"
+    ],
+    "Company.Locations": [
+      "CompanyManagement.LocationAddForm",
+      "CompanyManagement.LocationForm",
+      "CompanyManagement.LocationsList",
+      "CompanyOnboarding.LocationForm",
+      "CompanyOnboarding.Locations",
+      "CompanyOnboarding.LocationsList"
+    ],
+    "Company.Management.AutoPilotDialog": [
+      "CompanyManagement.PayScheduleOverview"
+    ],
+    "Company.Management.BankAccount": [
+      "CompanyManagement.BankAccountCard"
+    ],
+    "Company.Management.CompanyForms": [
+      "CompanyManagement.CompanyFormsCard"
+    ],
+    "Company.Management.FederalTaxes": [
+      "CompanyManagement.FederalTaxesCard"
+    ],
+    "Company.Management.Industry": [
+      "CompanyManagement.IndustryCard"
+    ],
+    "Company.Management.Locations": [
+      "CompanyManagement.LocationsCard"
+    ],
+    "Company.Management.PaySchedule": [
+      "CompanyManagement.PayScheduleCreateForm",
+      "CompanyManagement.PayScheduleEditForm",
+      "CompanyManagement.PayScheduleOverview"
+    ],
+    "Company.Management.PayScheduleAssignment": [
+      "CompanyManagement.PayScheduleAssignmentForm",
+      "CompanyManagement.PayScheduleAssignmentTypeSelect"
+    ],
+    "Company.Management.PaySchedules": [
+      "CompanyManagement.PaySchedulesCard"
+    ],
+    "Company.Management.Signatory": [
+      "CompanyManagement.SignatoryCard"
+    ],
+    "Company.Management.StateTaxes": [
+      "CompanyManagement.StateTaxesCard",
+      "CompanyManagement.StateTaxesFlow"
+    ],
+    "Company.Management.TaxPaymentDetail": [
+      "CompanyManagement.TaxPaymentDetail"
+    ],
+    "Company.Management.TaxPayments": [
+      "CompanyManagement.TaxPaymentsCard"
+    ],
+    "Company.Management.TaxPaymentsList": [
+      "CompanyManagement.TaxPaymentsList"
+    ],
+    "Company.OnboardingOverview": [
+      "CompanyOnboarding.OnboardingOverview"
+    ],
+    "Company.PaySchedule": [
+      "CompanyManagement.PayScheduleCreateForm",
+      "CompanyManagement.PayScheduleEditForm",
+      "CompanyOnboarding.PaySchedule"
+    ],
+    "Company.SignatureForm": [
+      "CompanyManagement.SignatureForm",
+      "CompanyOnboarding.DocumentSigner",
+      "CompanyOnboarding.SignatureForm"
+    ],
+    "Company.StateTaxes": [
+      "CompanyManagement.StateTaxesEditForm",
+      "CompanyManagement.StateTaxesForm",
+      "CompanyManagement.StateTaxesList",
+      "CompanyManagement.TaxRateManagement",
+      "CompanyOnboarding.StateTaxes",
+      "CompanyOnboarding.StateTaxesForm",
+      "CompanyOnboarding.StateTaxesList",
+      "CompanyOnboarding.TaxRateManagement"
+    ],
+    "Company.TimeOff.CreateTimeOffPolicy": [
+      "TimeOff.PolicyConfigurationForm",
+      "TimeOff.PolicySettings",
+      "TimeOff.PolicySettingsPresentation"
+    ],
+    "Company.TimeOff.EmployeeTable": [
+      "TimeOff.AddEmployeesHoliday",
+      "TimeOff.AddEmployeesToPolicy",
+      "TimeOff.TimeOffPolicyDetail",
+      "TimeOff.TimeOffPolicyDetailPresentation",
+      "TimeOff.ViewHolidayEmployees",
+      "TimeOff.ViewHolidayPolicyDetails",
+      "TimeOff.ViewHolidaySchedule"
+    ],
+    "Company.TimeOff.HolidayPolicy": [
+      "TimeOff.HolidaySelectionForm",
+      "TimeOff.ViewHolidayEmployees",
+      "TimeOff.ViewHolidayPolicyDetails",
+      "TimeOff.ViewHolidaySchedule"
+    ],
+    "Company.TimeOff.PolicyDetail": [
+      "TimeOff.TimeOffPolicyDetail",
+      "TimeOff.TimeOffPolicyDetailPresentation",
+      "TimeOff.ViewHolidayEmployees",
+      "TimeOff.ViewHolidayPolicyDetails",
+      "TimeOff.ViewHolidaySchedule"
+    ],
+    "Company.TimeOff.SelectEmployees": [
+      "TimeOff.AddEmployeesHoliday",
+      "TimeOff.AddEmployeesToPolicy"
+    ],
+    "Company.TimeOff.SelectPolicyType": [
+      "TimeOff.PolicyTypeSelector"
+    ],
+    "Company.TimeOff.TimeOffPolicies": [
+      "TimeOff.PolicyList"
+    ],
+    "Company.TimeOff.TimeOffPolicyDetails": [
+      "TimeOff.TimeOffPolicyDetail",
+      "TimeOff.TimeOffPolicyDetailPresentation"
+    ],
+    "Contractor.Address": [
+      "ContractorOnboarding.Address"
+    ],
+    "Contractor.ContractorList": [
+      "ContractorOnboarding.ContractorList"
+    ],
+    "Contractor.Dashboard": [
+      "ContractorManagement.Dashboard"
+    ],
+    "Contractor.Dismissal": [
+      "ContractorManagement.Dismissal"
+    ],
+    "Contractor.DocumentsList": [
+      "ContractorOnboarding.DocumentSigner",
+      "ContractorOnboarding.DocumentsList"
+    ],
+    "Contractor.Landing": [
+      "ContractorOnboarding.Landing"
+    ],
+    "Contractor.Management.Address": [
+      "ContractorManagement.Address",
+      "ContractorManagement.AddressCard",
+      "ContractorManagement.AddressEditForm"
+    ],
+    "Contractor.Management.Compensation": [
+      "ContractorManagement.Compensation",
+      "ContractorManagement.CompensationCard",
+      "ContractorManagement.CompensationEditForm"
+    ],
+    "Contractor.Management.Documents": [
+      "ContractorManagement.DocumentsCard"
+    ],
+    "Contractor.Management.PaymentMethod": [
+      "ContractorManagement.PaymentMethod",
+      "ContractorManagement.PaymentMethodCard",
+      "ContractorManagement.PaymentMethodEditForm"
+    ],
+    "Contractor.Management.Payments": [
+      "ContractorManagement.PaymentsCard"
+    ],
+    "Contractor.Management.Profile": [
+      "ContractorManagement.Profile",
+      "ContractorManagement.ProfileCard",
+      "ContractorManagement.ProfileEditForm"
+    ],
+    "Contractor.ManagementContractorList": [
+      "ContractorManagement.ContractorList"
+    ],
+    "Contractor.NewHireReport": [
+      "ContractorOnboarding.NewHireReport"
+    ],
+    "Contractor.OnboardingSummary": [
+      "ContractorOnboarding.OnboardingSummary"
+    ],
+    "Contractor.PaymentMethod": [
+      "ContractorOnboarding.PaymentMethod"
+    ],
+    "Contractor.Payments.CreateHistoricalPayment": [
+      "ContractorManagement.CreateHistoricalPayment"
+    ],
+    "Contractor.Payments.CreatePayment": [
+      "ContractorManagement.CreatePayment"
+    ],
+    "Contractor.Payments.HistoricalPaymentSummary": [
+      "ContractorManagement.HistoricalPaymentSummary"
+    ],
+    "Contractor.Payments.PaymentHistory": [
+      "ContractorManagement.PaymentHistory"
+    ],
+    "Contractor.Payments.PaymentsList": [
+      "ContractorManagement.PaymentsList"
+    ],
+    "Contractor.Payments.PaymentStatement": [
+      "ContractorManagement.PaymentStatement"
+    ],
+    "Contractor.Payments.PaymentSummary": [
+      "ContractorManagement.PaymentSummary"
+    ],
+    "Contractor.Profile": [
+      "ContractorOnboarding.ContractorProfile"
+    ],
+    "Contractor.Rehire": [
+      "ContractorManagement.Rehire"
+    ],
+    "Contractor.SelectContractors": [
+      "ContractorManagement.CreateHistoricalPayment"
+    ],
+    "Contractor.SignatureForm": [
+      "ContractorOnboarding.SignatureForm"
+    ],
+    "Contractor.Submit": [
+      "ContractorOnboarding.ContractorSubmit"
+    ],
+    "Employee.Compensation": [
+      "EmployeeManagement.CompensationAddAnotherJobForm",
+      "EmployeeOnboarding.Compensation",
+      "EmployeeOnboarding.EditCompensation",
+      "EmployeeOnboarding.JobsList"
+    ],
+    "Employee.Dashboard": [
+      "EmployeeManagement.Dashboard"
+    ],
+    "Employee.Deductions": [
+      "EmployeeOnboarding.Deductions"
+    ],
+    "Employee.DocumentManager": [
+      "EmployeeManagement.DocumentManager"
+    ],
+    "Employee.DocumentSigner": [
+      "EmployeeOnboarding.DocumentList",
+      "EmployeeOnboarding.DocumentSigner",
+      "EmployeeOnboarding.SignatureForm"
+    ],
+    "Employee.EmployeeDocuments": [
+      "EmployeeOnboarding.EmployeeDocuments"
+    ],
+    "Employee.EmployeeList": [
+      "EmployeeOnboarding.EmployeeList"
+    ],
+    "Employee.EmploymentEligibility": [
+      "EmployeeOnboarding.DocumentSigner",
+      "EmployeeOnboarding.EmploymentEligibility"
+    ],
+    "Employee.FederalTaxes": [
+      "EmployeeOnboarding.FederalTaxes"
+    ],
+    "Employee.HomeAddress": [
+      "EmployeeOnboarding.Profile"
+    ],
+    "Employee.I9SignatureForm": [
+      "EmployeeOnboarding.DocumentSigner",
+      "EmployeeOnboarding.I9SignatureForm"
+    ],
+    "Employee.Landing": [
+      "EmployeeOnboarding.Landing"
+    ],
+    "Employee.Management.Compensation": [
+      "EmployeeManagement.CompensationAddAnotherJobForm",
+      "EmployeeManagement.CompensationAddJobForm",
+      "EmployeeManagement.CompensationCard",
+      "EmployeeManagement.CompensationEditForm",
+      "EmployeeManagement.CompensationHistory"
+    ],
+    "Employee.Management.Deductions": [
+      "EmployeeManagement.DeductionsCard",
+      "EmployeeManagement.DeductionsEditForm"
+    ],
+    "Employee.Management.Documents": [
+      "EmployeeManagement.DocumentsCard"
+    ],
+    "Employee.Management.FederalTaxes": [
+      "EmployeeManagement.FederalTaxesCard",
+      "EmployeeManagement.FederalTaxesEditForm"
+    ],
+    "Employee.Management.HomeAddress": [
+      "EmployeeManagement.HomeAddressCard",
+      "EmployeeManagement.HomeAddressEditForm"
+    ],
+    "Employee.Management.PaymentMethod": [
+      "EmployeeManagement.PaymentMethodCard"
+    ],
+    "Employee.Management.PaymentMethodBankForm": [
+      "EmployeeManagement.PaymentMethodBankForm",
+      "EmployeeManagement.PaymentMethodSplitForm"
+    ],
+    "Employee.Management.PaymentMethodSplitForm": [
+      "EmployeeManagement.PaymentMethodBankForm",
+      "EmployeeManagement.PaymentMethodSplitForm"
+    ],
+    "Employee.Management.Paystubs": [
+      "EmployeeManagement.PaystubsCard"
+    ],
+    "Employee.Management.Profile": [
+      "EmployeeManagement.ProfileCard",
+      "EmployeeManagement.ProfileEditForm"
+    ],
+    "Employee.Management.StateTaxes": [
+      "EmployeeManagement.StateTaxesCard",
+      "EmployeeManagement.StateTaxesEditForm"
+    ],
+    "Employee.Management.WorkAddress": [
+      "EmployeeManagement.WorkAddressCard",
+      "EmployeeManagement.WorkAddressEditForm"
+    ],
+    "Employee.ManagementEmployeeList": [
+      "EmployeeManagement.EmployeeList"
+    ],
+    "Employee.OnboardingSummary": [
+      "EmployeeOnboarding.OnboardingSummary"
+    ],
+    "Employee.PaymentMethod": [
+      "EmployeeOnboarding.PaymentMethod"
+    ],
+    "Employee.Profile": [
+      "EmployeeOnboarding.Profile"
+    ],
+    "Employee.StateTaxes": [
+      "EmployeeOnboarding.StateTaxes"
+    ],
+    "Employee.Terminations.TerminateEmployee": [
+      "EmployeeManagement.TerminateEmployee"
+    ],
+    "Employee.Terminations.TerminationFlow": [
+      "EmployeeManagement.TerminationFlow"
+    ],
+    "Employee.Terminations.TerminationSummary": [
+      "EmployeeManagement.TerminationSummary"
+    ],
+    "InformationRequests": [
+      "InformationRequests.InformationRequestsFlow"
+    ],
+    "InformationRequests.InformationRequestForm": [
+      "InformationRequests.InformationRequestForm"
+    ],
+    "InformationRequests.InformationRequestList": [
+      "InformationRequests.InformationRequestList"
+    ],
+    "Payroll.Common": [
+      "Payroll.PayrollHistory",
+      "Payroll.PayrollList"
+    ],
+    "Payroll.ConfirmWireDetailsBanner": [
+      "Payroll.ConfirmWireDetails"
+    ],
+    "Payroll.ConfirmWireDetailsForm": [
+      "Payroll.ConfirmWireDetails"
+    ],
+    "Payroll.Dismissal": [
+      "Payroll.DismissalPayPeriodSelection"
+    ],
+    "Payroll.EmployeeSelection": [
+      "Payroll.OffCycleCreation"
+    ],
+    "Payroll.GrossUpModal": [
+      "Payroll.PayrollConfiguration"
+    ],
+    "Payroll.OffCycle": [
+      "Payroll.OffCycleFlow"
+    ],
+    "Payroll.OffCycleCreation": [
+      "Payroll.OffCycleCreation"
+    ],
+    "Payroll.OffCycleDeductionsSetting": [
+      "Payroll.OffCycleCreation",
+      "Payroll.OffCycleDeductionsSetting"
+    ],
+    "Payroll.OffCyclePayPeriodDateForm": [
+      "Payroll.OffCycleCreation"
+    ],
+    "Payroll.OffCycleReasonSelection": [
+      "Payroll.OffCycleCreation",
+      "Payroll.OffCycleReasonSelection"
+    ],
+    "Payroll.OffCycleTaxWithholding": [
+      "Payroll.OffCycleCreation",
+      "Payroll.TransitionConfiguration"
+    ],
+    "Payroll.PayrollBlocker": [
+      "Payroll.PayrollBlockerList",
+      "Payroll.PayrollExecutionFlow"
+    ],
+    "Payroll.PayrollConfiguration": [
+      "Payroll.PayrollConfiguration"
+    ],
+    "Payroll.PayrollEditEmployee": [
+      "Payroll.PayrollEditEmployee"
+    ],
+    "Payroll.PayrollHistory": [
+      "Payroll.PayrollHistory"
+    ],
+    "Payroll.PayrollLanding": [
+      "Payroll.PayrollLanding"
+    ],
+    "Payroll.PayrollList": [
+      "Payroll.PayrollList"
+    ],
+    "Payroll.PayrollOverview": [
+      "Payroll.PayrollOverview"
+    ],
+    "Payroll.PayrollReceipts": [
+      "Payroll.PayrollReceipts"
+    ],
+    "Payroll.PrintChecksBanner": [
+      "Payroll.PrintChecks"
+    ],
+    "Payroll.PrintChecksFailure": [
+      "Payroll.PrintChecks"
+    ],
+    "Payroll.PrintChecksForm": [
+      "Payroll.PrintChecks"
+    ],
+    "Payroll.PrintChecksSummary": [
+      "Payroll.PrintChecks"
+    ],
+    "Payroll.RecoveryCasesList": [
+      "Payroll.RecoveryCases"
+    ],
+    "Payroll.RecoveryCasesResubmit": [
+      "Payroll.RecoveryCases"
+    ],
+    "Payroll.TransitionConfiguration": [
+      "Payroll.TransitionConfiguration"
+    ],
+    "Payroll.TransitionPayrollAlert": [
+      "Payroll.PayrollLanding"
+    ],
+    "Payroll.WireInstructions": [
+      "Payroll.ConfirmWireDetails"
+    ]
+  }
+}

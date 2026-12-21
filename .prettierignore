@@ -4,6 +4,7 @@ openapi/api.spec.json
 src/generated
 src/types/i18nresources.d.ts
 docs/guides/endpoint-inventory.json
+docs/guides/translation-inventory.json
 docs/guides/endpoint-reference.md
 .claude/settings.local.json
 .reports/*.md

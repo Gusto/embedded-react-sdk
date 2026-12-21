@@ -33,7 +33,7 @@
   ],
   "scripts": {
     "build": "npm run build:clean && vite build",
-    "derive": "npm run derive:models && npm run derive:i18n && npm run derive:sdk-app-props && npm run build && npm run derive:endpoints && npm run derive:api-report && npm run derive:reference-docs && npm run derive:api-versions",
+    "derive": "npm run derive:models && npm run derive:i18n && npm run derive:sdk-app-props && npm run build && npm run derive:endpoints && npm run derive:translations && npm run derive:api-report && npm run derive:reference-docs && npm run derive:api-versions",
     "derive:api-versions": "npx tsx ./build/deriveApiVersionHistory.ts",
     "derive:api-versions:verify": "npx tsx ./build/deriveApiVersionHistory.ts --verify",
     "derive:api-report": "api-extractor run --local --config .reports/config/api-extractor.json && node ./build/collapseApiReportTranslations.mjs",
@@ -43,6 +43,8 @@
     "derive:models": "npx tsx ./build/deriveExternalModels.ts",
     "derive:models:verify": "npx tsx ./build/deriveExternalModels.ts --verify",
     "derive:reference-docs": "npm --prefix typedoc run typedoc",
+    "derive:translations": "npx tsx ./build/deriveTranslationInventory.ts",
+    "derive:translations:verify": "npx tsx ./build/deriveTranslationInventory.ts --verify",
     "derive:sdk-app-props": "npx tsx sdk-app/scripts/analyze-component-props.ts",
     "build:ci": "npm run build && npm run lint:check && npm run format:check && npm run test:ci",
     "build:clean": "rm -rf ./dist && mkdir ./dist",

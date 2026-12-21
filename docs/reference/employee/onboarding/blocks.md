@@ -286,6 +286,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | GET | [`/v1/employees/:employeeId/i9_authorization`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-i9_authorization) |
 | PUT | [`/v1/employees/:employeeId/i9_authorization`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-employees-employee_id-i9_authorization) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Employee.DocumentSigner`](../../Translations/index.md#employeedocumentsigner). This block also shows [`Employee.EmploymentEligibility`](../../Translations/index.md#employeeemploymenteligibility) and [`Employee.I9SignatureForm`](../../Translations/index.md#employeei9signatureform); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="editcompensation"></a>
@@ -862,6 +868,12 @@ Set these with the `features` prop on `GustoProvider`.
 | PUT | [`/v1/home_addresses/:homeAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-home_addresses-home_address_uuid) |
 | GET | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-work_addresses-work_address_uuid) |
 | PUT | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-work_addresses-work_address_uuid) |
+
+<br />
+
+### Translations
+
+`dictionary` covers [`Employee.Profile`](../../Translations/index.md#employeeprofile). This block also shows [`Employee.HomeAddress`](../../Translations/index.md#employeehomeaddress); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 

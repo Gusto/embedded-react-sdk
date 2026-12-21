@@ -99,3 +99,29 @@ flowchart TD
 | POST | [`/v1/companies/:companyId/contractor_payment_groups/preview`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-contractor_payment_groups-preview) |
 | GET | [`/v1/companies/:companyUuid/contractors`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-contractors) |
 | GET | [`/v1/contractor_payment_groups/:contractorPaymentGroupUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor_payment_groups-contractor_payment_group_id) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<HistoricalPaymentFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Contractor.Payments.CreateHistoricalPayment': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### CreateHistoricalPayment
+
+- [`Contractor.Payments.CreateHistoricalPayment`](../../Translations/index.md#contractorpaymentscreatehistoricalpayment)
+- [`Contractor.SelectContractors`](../../Translations/index.md#contractorselectcontractors)
+
+### HistoricalPaymentSummary
+
+- [`Contractor.Payments.HistoricalPaymentSummary`](../../Translations/index.md#contractorpaymentshistoricalpaymentsummary)

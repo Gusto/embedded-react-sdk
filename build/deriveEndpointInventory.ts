@@ -1,31 +1,21 @@
-import {
-  readFileSync,
-  readdirSync,
-  writeFileSync,
-  mkdirSync,
-  statSync,
-  existsSync,
-  rmSync,
-} from 'fs'
-import { join, dirname, relative, resolve } from 'path'
-import { fileURLToPath } from 'url'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs'
+import { join, dirname, relative } from 'path'
 import { spawnSync } from 'child_process'
-import { Project, SourceFile, SyntaxKind } from 'ts-morph'
+import { Project, SyntaxKind } from 'ts-morph'
 import { DOMAINS } from '../typedoc/typedoc-custom/router.config'
 import {
-  isInSiblingBlock,
-  parseBarrelExports,
-  resolveExportEntryFile,
-} from './endpointInventoryDiscovery'
+  ROOT,
+  SRC_DIR,
+  createComponentProject,
+  deriveFlowBlocks,
+  discoverBlocks,
+  discoverFlows,
+  walkComponentFiles,
+  walkDir,
+} from './componentInventoryDiscovery'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const ROOT = join(__dirname, '..')
-const SRC_DIR = join(ROOT, 'src')
 const FUNCS_DIR = join(ROOT, 'node_modules/@gusto/embedded-api/src/funcs')
 const OPS_DIR = join(ROOT, 'node_modules/@gusto/embedded-api/src/models/operations')
-const COMPONENTS_DIR = join(ROOT, 'src/components')
 const INDEX_PATH = join(SRC_DIR, 'index.ts')
 const JSON_OUTPUT_PATH = join(ROOT, 'docs/guides/endpoint-inventory.json')
 const MD_OUTPUT_PATH = join(ROOT, 'docs/guides/endpoint-reference.md')
@@ -61,22 +51,6 @@ interface FlowEntry {
   blocks: string[]
 }
 
-interface BlockMapping {
-  blockName: string
-  componentDir: string
-  /** File that declares the exported component; its imports define the block's endpoints. */
-  entryFile: string | undefined
-  /** true if the namespace itself is annotated as deprecated in index.ts */
-  namespaceDeprecated: boolean
-  /** true if the specific export within the barrel file is annotated as deprecated */
-  exportDeprecated: boolean
-}
-
-interface FlowMapping {
-  flowName: string
-  flowDir: string
-}
-
 interface Inventory {
   blocks: Record<string, BlockEntry>
   flows: Record<string, FlowEntry>
@@ -95,13 +69,6 @@ interface DerivationResult {
   funcLookup: Map<string, Endpoint>
   /** Maps each documented hook name to its component-tree domain, for markdown grouping. */
   hookDomains: Record<string, string>
-}
-
-function createApiProject(): Project {
-  return new Project({
-    tsConfigFilePath: join(ROOT, 'tsconfig.json'),
-    skipAddingFilesFromTsConfig: true,
-  })
 }
 
 function snakeToCamel(snake: string): string {
@@ -243,86 +210,23 @@ function buildFuncLookup(project: Project): Map<string, Endpoint> {
   return lookup
 }
 
-function walkDir(dir: string): string[] {
-  const results: string[] = []
-  for (const entry of readdirSync(dir)) {
-    const fullPath = join(dir, entry)
-    const stat = statSync(fullPath)
-    if (stat.isDirectory()) {
-      results.push(...walkDir(fullPath))
-    } else if (
-      /\.(ts|tsx)$/.test(entry) &&
-      !entry.includes('.test.') &&
-      !entry.includes('.stories.')
-    ) {
-      results.push(fullPath)
-    }
-  }
-  return results
-}
-
-function resolvesInside(sourceFile: SourceFile | undefined, dir: string): boolean {
-  return !!sourceFile && sourceFile.getFilePath().startsWith(dir + '/')
-}
-
 function collectTransitiveApiImports(
   project: Project,
   entryFilePaths: string[],
   componentDir: string,
   otherBlockDirs: Set<string>,
 ): Set<string> {
-  const visited = new Set<string>()
   const funcNames = new Set<string>()
-
-  function followSpec(spec: string, getResolved: () => SourceFile | undefined) {
-    if (spec.startsWith('@gusto/embedded-api/react-query/')) {
-      const name = spec.slice('@gusto/embedded-api/react-query/'.length)
-      if (!name.startsWith('_')) funcNames.add(name)
-    } else if (spec.startsWith('@gusto/embedded-api/funcs/')) {
-      funcNames.add(spec.slice('@gusto/embedded-api/funcs/'.length))
-    } else if (
-      spec.startsWith('.') ||
-      spec.startsWith('@/hooks/') ||
-      (spec.startsWith('@/components/') && resolvesInside(getResolved(), componentDir))
-    ) {
-      // Follow relative imports (catches ../shared/ hooks) and cross-cutting utility hooks.
-      // Deliberately skip @/components/ outside this block's own folder, plus @/contexts/,
-      // @/helpers/ etc., to avoid cascading through UI primitives and cross-domain components.
-      // Also stop at sibling blocks' directories so a flow doesn't absorb the endpoints of
-      // blocks it links to (those are inventoried separately). See isInSiblingBlock.
-      const resolved = getResolved()
-      if (!resolved) return
-      const targetPath = resolved.getFilePath()
-      if (!targetPath.startsWith(SRC_DIR + '/')) return
-      const isOtherBlock = isInSiblingBlock(targetPath, componentDir, otherBlockDirs)
-      if (!isOtherBlock) visitFile(targetPath)
-    }
-  }
-
-  function visitFile(filePath: string) {
-    if (visited.has(filePath)) return
-    visited.add(filePath)
-
-    const sourceFile = project.addSourceFileAtPathIfExists(filePath)
-    if (!sourceFile) return
-
-    for (const decl of sourceFile.getImportDeclarations()) {
-      if (decl.isTypeOnly()) continue
-      followSpec(decl.getModuleSpecifierValue(), () => decl.getModuleSpecifierSourceFile())
-    }
-    for (const decl of sourceFile.getExportDeclarations()) {
-      if (decl.isTypeOnly()) continue
-      const spec = decl.getModuleSpecifierValue()
-      if (spec) {
-        followSpec(spec, () => decl.getModuleSpecifierSourceFile())
+  walkComponentFiles(project, entryFilePaths, componentDir, otherBlockDirs, {
+    onSpecifier: spec => {
+      if (spec.startsWith('@gusto/embedded-api/react-query/')) {
+        const name = spec.slice('@gusto/embedded-api/react-query/'.length)
+        if (!name.startsWith('_')) funcNames.add(name)
+      } else if (spec.startsWith('@gusto/embedded-api/funcs/')) {
+        funcNames.add(spec.slice('@gusto/embedded-api/funcs/'.length))
       }
-    }
-  }
-
-  for (const filePath of entryFilePaths) {
-    visitFile(filePath)
-  }
-
+    },
+  })
   return funcNames
 }
 
@@ -336,141 +240,6 @@ function normalizeEndpointPath(openApiPath: string, paramNameMap: Record<string,
     }
     return `:${normalized}`
   })
-}
-
-type NamespaceInfo =
-  | { domainDir: string; deprecated: true; deprecationMessage: string }
-  | { domainDir: string; deprecated: false }
-
-function parseNamespaceExports(): Map<string, NamespaceInfo> {
-  const indexPath = join(COMPONENTS_DIR, 'index.ts')
-  const namespaces = new Map<string, NamespaceInfo>()
-
-  try {
-    const content = readFileSync(indexPath, 'utf-8')
-    // export * as EmployeeManagement from './Employee/exports/employeeManagement'  →
-    //   namespaceName = "EmployeeManagement"
-    //   domainDir = "Employee/exports/employeeManagement"
-    // Captures the optional /** @deprecated ... */ JSDoc comment that may precede the export.
-    const namespacePattern =
-      /(\/\*\*[\s\S]*?@deprecated[\s\S]*?\*\/\s*)?export\s+\*\s+as\s+(\w+)\s+from\s+['"]\.\/([^'"]+)['"]/g
-    for (const [_fullMatch, jsdoc, namespaceName, domainDir] of content.matchAll(
-      namespacePattern,
-    )) {
-      if (jsdoc) {
-        // Extract the text that follows "@deprecated" inside the JSDoc block.
-        const match = /@deprecated\s+([\s\S]*?)\s*\*\//.exec(jsdoc)
-        const deprecationMessage = match ? match[1].replace(/\s*\*\s*/g, ' ').trim() : ''
-        namespaces.set(namespaceName, { domainDir, deprecated: true, deprecationMessage })
-      } else {
-        namespaces.set(namespaceName, { domainDir, deprecated: false })
-      }
-    }
-  } catch (err) {
-    console.error(`ERROR: Could not read ${indexPath}`)
-    throw err
-  }
-
-  return namespaces
-}
-
-interface ComponentExport {
-  importPath: string
-  deprecated: boolean
-  barrelPath: string
-}
-
-function parseComponentExports(domainDir: string): Map<string, ComponentExport> {
-  const exports = new Map<string, ComponentExport>()
-  const possibleBarrelFiles = [
-    join(domainDir, 'index.ts'),
-    join(domainDir, 'index.tsx'),
-    domainDir + '.ts',
-    domainDir + '.tsx',
-  ]
-
-  for (const barrelPath of possibleBarrelFiles) {
-    try {
-      const content = readFileSync(barrelPath, 'utf-8')
-      for (const { componentName, importPath, deprecated } of parseBarrelExports(content)) {
-        exports.set(componentName, { importPath, deprecated, barrelPath })
-      }
-      break
-    } catch {
-      // barrel file doesn't exist, try next
-    }
-  }
-
-  return exports
-}
-
-function resolveComponentDirectory(domainDir: string, importPath: string): string {
-  const effectiveBase =
-    existsSync(domainDir) && statSync(domainDir).isDirectory() ? domainDir : dirname(domainDir)
-  const resolved = resolve(effectiveBase, importPath)
-
-  if (existsSync(resolved + '.tsx') || existsSync(resolved + '.ts')) {
-    return dirname(resolved)
-  }
-
-  if (existsSync(resolved) && statSync(resolved).isDirectory()) {
-    return resolved
-  }
-
-  return resolved
-}
-
-function discoverBlocks(): {
-  blocks: BlockMapping[]
-  /** Maps namespace name to its deprecation message (empty string if no message). */
-  deprecatedNamespaces: Map<string, string>
-} {
-  const blocks: BlockMapping[] = []
-  const namespaces = parseNamespaceExports()
-  const project = createApiProject()
-  const deprecatedNamespaces = new Map<string, string>()
-
-  for (const [namespaceName, namespaceInfo] of namespaces.entries()) {
-    if (namespaceInfo.deprecated)
-      deprecatedNamespaces.set(namespaceName, namespaceInfo.deprecationMessage)
-    const { domainDir: domainDirName, deprecated: nsDeprecated } = namespaceInfo
-    const domainDir = join(COMPONENTS_DIR, domainDirName)
-    const componentExports = parseComponentExports(domainDir)
-
-    for (const [
-      componentName,
-      { importPath, deprecated: exportDeprecated, barrelPath },
-    ] of componentExports.entries()) {
-      const componentDir = resolveComponentDirectory(domainDir, importPath)
-      blocks.push({
-        blockName: `${namespaceName}.${componentName}`,
-        componentDir,
-        entryFile: resolveExportEntryFile(project, barrelPath, componentName),
-        namespaceDeprecated: nsDeprecated,
-        exportDeprecated,
-      })
-    }
-  }
-
-  return { blocks, deprecatedNamespaces }
-}
-
-function discoverFlows(): FlowMapping[] {
-  const flows: FlowMapping[] = []
-  const namespaces = parseNamespaceExports()
-
-  for (const [namespaceName, { domainDir: domainDirName }] of namespaces.entries()) {
-    const domainDir = join(COMPONENTS_DIR, domainDirName)
-    const componentExports = parseComponentExports(domainDir)
-
-    for (const [componentName, { importPath }] of componentExports.entries()) {
-      if (!componentName.endsWith('Flow')) continue
-      const flowDir = resolveComponentDirectory(domainDir, importPath)
-      flows.push({ flowName: `${namespaceName}.${componentName}`, flowDir })
-    }
-  }
-
-  return flows
 }
 
 function resolveAliasPath(moduleSpecifier: string): string | undefined {
@@ -576,144 +345,6 @@ function discoverHooks(project: Project): HookMapping[] {
   return hooks
 }
 
-function deriveBlocksFromImport(
-  resolvedImportPath: string,
-  rawImportedNames: string,
-  dirToBlocks: Map<string, string[]>,
-  preferredNamespace?: string,
-  blockDeprecationLevel?: Map<string, number>,
-): string[] {
-  // Find the most specific directory that matches this import path
-  let matchingDir: string | undefined
-  for (const dir of dirToBlocks.keys()) {
-    if (resolvedImportPath === dir || resolvedImportPath.startsWith(dir + '/')) {
-      if (!matchingDir || dir.length > matchingDir.length) {
-        matchingDir = dir
-      }
-    }
-  }
-
-  if (!matchingDir) return []
-
-  const blocks = dirToBlocks.get(matchingDir)!
-  if (blocks.length === 1) return blocks
-
-  const importedNames = rawImportedNames.split(',').map((name: string) =>
-    name
-      .trim()
-      // Look at the export name only, ignore any `x as y`
-      .split(/\s+as\s+/)[0]
-      .trim(),
-  )
-
-  const nameMatchedBlocks = new Set<string>()
-  for (const blockName of blocks) {
-    const componentName = blockName.split('.').pop()
-    if (componentName && importedNames.includes(componentName)) {
-      nameMatchedBlocks.add(blockName)
-    }
-  }
-
-  // When imports use contextual wrappers (e.g. CompensationContextual) that don't
-  // match the block's component name, name matching returns nothing. Fall back to
-  // all blocks for this dir so the namespace-preference step below can still filter.
-  const candidates = nameMatchedBlocks.size > 0 ? [...nameMatchedBlocks] : blocks
-
-  if (candidates.length <= 1) return candidates
-
-  // Prefer blocks from the flow's own namespace first.
-  if (preferredNamespace) {
-    const sameNamespaceBlocks = candidates.filter(b => b.startsWith(preferredNamespace + '.'))
-    if (sameNamespaceBlocks.length > 0) return sameNamespaceBlocks
-  }
-
-  // No same-namespace match. Prefer least-deprecated blocks using a tiered approach:
-  //   level 0 = fully active
-  //   level 1 = namespace deprecated (whole namespace is being phased out)
-  //   level 2 = export deprecated (explicit "don't use this" on the specific export)
-  // Export-deprecated loses to namespace-deprecated because a targeted export @deprecated
-  // is a stronger signal to avoid that specific block than a namespace-wide deprecation.
-  if (blockDeprecationLevel) {
-    const minLevel = Math.min(...candidates.map(b => blockDeprecationLevel.get(b) ?? 0))
-    const leastDeprecated = candidates.filter(b => (blockDeprecationLevel.get(b) ?? 0) === minLevel)
-    if (leastDeprecated.length < candidates.length) return leastDeprecated
-  }
-
-  return candidates
-}
-
-function deriveFlowBlocks(
-  flowDir: string,
-  blockMappings: BlockMapping[],
-  flowNamespace: string,
-): string[] {
-  const files = walkDir(flowDir)
-  const blockNames = new Set<string>()
-
-  const dirToBlocks = new Map<string, string[]>()
-  // Deprecation level: 0 = active, 1 = namespace deprecated, 2 = export deprecated.
-  // Export-deprecated is ranked worst because it's an explicit "don't use this" on
-  // a specific export (vs. a whole namespace being phased out).
-  const blockDeprecationLevel = new Map<string, number>()
-  for (const mapping of blockMappings) {
-    if (!dirToBlocks.has(mapping.componentDir)) {
-      dirToBlocks.set(mapping.componentDir, [])
-    }
-    dirToBlocks.get(mapping.componentDir)!.push(mapping.blockName)
-    const level = mapping.exportDeprecated ? 2 : mapping.namespaceDeprecated ? 1 : 0
-    blockDeprecationLevel.set(mapping.blockName, level)
-  }
-
-  // import { EmployeeForm } from '@/components/Employee/Form'  →
-  //   allImportedNames = " EmployeeForm "
-  //   importPath = "Employee/Form"
-  const absoluteImportPattern = /import\s+\{([^}]+)\}\s+from\s+['"]@\/components\/([^'"]+)['"]/g
-  // import { EmployeeForm, AnotherImport } from '../shared/EmployeeForm'  →
-  //   allImportedNames = " EmployeeForm, AnotherImport "
-  //   importPath = "../shared/EmployeeForm"
-  const relativeImportPattern = /import\s+\{([^}]+)\}\s+from\s+['"](\.[^'"]+)['"]/g
-
-  for (const filePath of files) {
-    const content = readFileSync(filePath, 'utf-8')
-
-    for (const match of content.matchAll(absoluteImportPattern)) {
-      const [_fullMatch, allImportedNames, importPath] = match
-      if (
-        importPath.startsWith('Flow/') ||
-        importPath.startsWith('Base') ||
-        importPath.startsWith('Common/')
-      ) {
-        continue
-      }
-
-      deriveBlocksFromImport(
-        join(COMPONENTS_DIR, importPath),
-        allImportedNames,
-        dirToBlocks,
-        flowNamespace,
-        blockDeprecationLevel,
-      ).forEach(blockName => blockNames.add(blockName))
-    }
-
-    for (const match of content.matchAll(relativeImportPattern)) {
-      const [_fullMatch, allImportedNames, importPath] = match
-      if (importPath.includes('/Flow/') || importPath.includes('useFlow')) {
-        continue
-      }
-
-      deriveBlocksFromImport(
-        resolve(dirname(filePath), importPath),
-        allImportedNames,
-        dirToBlocks,
-        flowNamespace,
-        blockDeprecationLevel,
-      ).forEach(blockName => blockNames.add(blockName))
-    }
-  }
-
-  return [...blockNames].sort()
-}
-
 function extractVariables(endpoints: Endpoint[]): string[] {
   const variables = new Set<string>()
   for (const ep of endpoints) {
@@ -744,7 +375,7 @@ function deduplicateEndpoints(endpoints: Endpoint[]): Endpoint[] {
 }
 
 function deriveInventory(): DerivationResult {
-  const project = createApiProject()
+  const project = createComponentProject()
   const funcLookup = buildFuncLookup(project)
   const { blocks: blockMappings } = discoverBlocks()
   const allBlockDirs = new Set(blockMappings.map(m => m.componentDir))

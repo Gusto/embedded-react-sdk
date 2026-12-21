@@ -136,3 +136,56 @@ When any run path finishes processing (`runPayroll/processed`), the flow lands o
 | POST | [`/v1/payrolls/:payrollUuid/gross_up`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-payrolls-gross-up-payroll_uuid) |
 | GET | [`/v1/payrolls/:payrollUuid/receipt`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-payment-receipts-payrolls-payroll_uuid) |
 | GET | [`/v1/wire_in_requests/:wireInRequestUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-wire_in_requests-wire_in_request_uuid) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../Translations/index.md).
+
+```tsx
+<PayrollFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Payroll.PayrollBlocker': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### PayrollBlockerList
+
+- [`Payroll.PayrollBlocker`](../Translations/index.md#payrollpayrollblocker)
+
+### PayrollConfiguration
+
+- [`Payroll.GrossUpModal`](../Translations/index.md#payrollgrossupmodal)
+- [`Payroll.PayrollConfiguration`](../Translations/index.md#payrollpayrollconfiguration)
+
+### PayrollEditEmployee
+
+- [`Payroll.PayrollEditEmployee`](../Translations/index.md#payrollpayrolleditemployee)
+
+### PayrollLanding
+
+- [`Payroll.PayrollLanding`](../Translations/index.md#payrollpayrolllanding)
+- [`Payroll.TransitionPayrollAlert`](../Translations/index.md#payrolltransitionpayrollalert)
+
+### PayrollOverview
+
+- [`Payroll.PayrollOverview`](../Translations/index.md#payrollpayrolloverview)
+
+### PayrollReceipts
+
+- [`Payroll.PayrollReceipts`](../Translations/index.md#payrollpayrollreceipts)
+
+### TransitionConfiguration
+
+- [`Payroll.OffCycleTaxWithholding`](../Translations/index.md#payrolloffcycletaxwithholding)
+- [`Payroll.TransitionConfiguration`](../Translations/index.md#payrolltransitionconfiguration)
+
+### Nested flows
+
+- [OffCycleFlow](off-cycle-flow.md#translations)
+- [PayrollExecutionFlow](payroll-execution-flow.md#translations)

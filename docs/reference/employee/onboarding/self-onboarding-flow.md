@@ -125,3 +125,51 @@ flowchart
 | PUT | [`/v1/home_addresses/:homeAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-home_addresses-home_address_uuid) |
 | GET | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-work_addresses-work_address_uuid) |
 | PUT | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-work_addresses-work_address_uuid) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<SelfOnboardingFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Employee.DocumentSigner': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### DocumentSigner
+
+- [`Employee.DocumentSigner`](../../Translations/index.md#employeedocumentsigner)
+- [`Employee.EmploymentEligibility`](../../Translations/index.md#employeeemploymenteligibility)
+- [`Employee.I9SignatureForm`](../../Translations/index.md#employeei9signatureform)
+
+### FederalTaxes
+
+- [`Employee.FederalTaxes`](../../Translations/index.md#employeefederaltaxes)
+
+### Landing
+
+- [`Employee.Landing`](../../Translations/index.md#employeelanding)
+
+### OnboardingSummary
+
+- [`Employee.OnboardingSummary`](../../Translations/index.md#employeeonboardingsummary)
+
+### PaymentMethod
+
+- [`Employee.PaymentMethod`](../../Translations/index.md#employeepaymentmethod)
+
+### Profile
+
+- [`Employee.HomeAddress`](../../Translations/index.md#employeehomeaddress)
+- [`Employee.Profile`](../../Translations/index.md#employeeprofile)
+
+### StateTaxes
+
+- [`Employee.StateTaxes`](../../Translations/index.md#employeestatetaxes)

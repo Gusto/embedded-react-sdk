@@ -317,12 +317,14 @@ jobs:
           name: derived-i18n
           path: src/i18n
 
-      # derive:endpoints must finish first: the TypeDoc theme reads the generated
-      # endpoint-inventory.json to render the Endpoints section on each page, so
-      # derive:reference-docs depends on it and the two can no longer run in parallel.
-      - name: Derive endpoint inventory, then TypeDoc
+      # derive:endpoints and derive:translations must finish first: the TypeDoc theme
+      # reads the generated endpoint-inventory.json and translation-inventory.json to
+      # render each page's Endpoints and Translations sections, so derive:reference-docs
+      # depends on them.
+      - name: Derive endpoint and translation inventories, then TypeDoc
         run: |
           npm run derive:endpoints
+          npm run derive:translations
           npm run derive:reference-docs
 
       - name: Derive SDK app component props

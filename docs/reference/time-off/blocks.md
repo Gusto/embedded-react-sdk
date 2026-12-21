@@ -50,6 +50,12 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | GET | [`/v1/companies/:companyUuid/holiday_pay_policy`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-holiday_pay_policy) |
 | PUT | [`/v1/companies/:companyUuid/holiday_pay_policy/add`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-holiday_pay_policy-add) |
 
+<br />
+
+### Translations
+
+This block shows [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable) and [`Company.TimeOff.SelectEmployees`](../Translations/index.md#companytimeoffselectemployees); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="addemployeestopolicy"></a>
@@ -122,6 +128,12 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | GET | [`/v1/time_off_policies/:timeOffPolicyUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-time_off_policies-time_off_policy_uuid) |
 | PUT | [`/v1/time_off_policies/:timeOffPolicyUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid) |
 | PUT | [`/v1/time_off_policies/:timeOffPolicyUuid/add_employees`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid-add_employees) |
+
+<br />
+
+### Translations
+
+This block shows [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable) and [`Company.TimeOff.SelectEmployees`](../Translations/index.md#companytimeoffselectemployees); override them in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -361,6 +373,12 @@ Props for [PolicySettingsPresentation](#policysettingspresentation).
 | `isPending?` | `boolean` | Whether a submit is in flight. Disables the back button and shows a loading state on the continue button. |
 | `mode?` | `"edit"` \| `"create"` | Whether the form is being used to create a new policy or edit an existing one. Defaults to create. |
 
+<br />
+
+### Translations
+
+This block shows [`Company.TimeOff.CreateTimeOffPolicy`](../Translations/index.md#companytimeoffcreatetimeoffpolicy); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="policytypeselector"></a>
@@ -460,6 +478,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | PUT | [`/v1/time_off_policies/:timeOffPolicyUuid/balance`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid-balance) |
 | PUT | [`/v1/time_off_policies/:timeOffPolicyUuid/remove_employees`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid-remove_employees) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Company.TimeOff.TimeOffPolicyDetails`](../Translations/index.md#companytimeofftimeoffpolicydetails). This block also shows [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable) and [`Company.TimeOff.PolicyDetail`](../Translations/index.md#companytimeoffpolicydetail); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="timeoffpolicydetailpresentation"></a>
@@ -483,6 +507,12 @@ up the callbacks. The corresponding container component is [TimeOffPolicyDetail]
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `input` | [`TimeOffPolicyDetailPresentationProps`](#timeoffpolicydetailpresentationprops) | See [TimeOffPolicyDetailPresentationProps](#timeoffpolicydetailpresentationprops). |
+
+<br />
+
+### Translations
+
+This block shows [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable), [`Company.TimeOff.PolicyDetail`](../Translations/index.md#companytimeoffpolicydetail) and [`Company.TimeOff.TimeOffPolicyDetails`](../Translations/index.md#companytimeofftimeoffpolicydetails); override them in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -533,6 +563,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | GET | [`/v1/companies/:companyUuid/holiday_pay_policy`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-holiday_pay_policy) |
 | PUT | [`/v1/companies/:companyUuid/holiday_pay_policy/remove`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-holiday_pay_policy-remove) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Company.TimeOff.HolidayPolicy`](../Translations/index.md#companytimeoffholidaypolicy). This block also shows [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable) and [`Company.TimeOff.PolicyDetail`](../Translations/index.md#companytimeoffpolicydetail); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="viewholidaypolicydetails"></a>
@@ -579,6 +615,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | GET | [`/v1/companies/:companyUuid/holiday_pay_policy`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-holiday_pay_policy) |
 | PUT | [`/v1/companies/:companyUuid/holiday_pay_policy/remove`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-holiday_pay_policy-remove) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Company.TimeOff.HolidayPolicy`](../Translations/index.md#companytimeoffholidaypolicy). This block also shows [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable) and [`Company.TimeOff.PolicyDetail`](../Translations/index.md#companytimeoffpolicydetail); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="viewholidayschedule"></a>
@@ -624,6 +666,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | GET | [`/v1/companies/:companyId/employees`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-employees) |
 | GET | [`/v1/companies/:companyUuid/holiday_pay_policy`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-holiday_pay_policy) |
 | PUT | [`/v1/companies/:companyUuid/holiday_pay_policy/remove`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_uuid-holiday_pay_policy-remove) |
+
+<br />
+
+### Translations
+
+`dictionary` covers [`Company.TimeOff.HolidayPolicy`](../Translations/index.md#companytimeoffholidaypolicy). This block also shows [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable) and [`Company.TimeOff.PolicyDetail`](../Translations/index.md#companytimeoffpolicydetail); override them in `GustoProvider` or a flow's `dictionary`.
 
 ***
 

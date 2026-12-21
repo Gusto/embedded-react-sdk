@@ -100,3 +100,44 @@ Each step above is also exported as a standalone block. When composing these blo
 | POST | [`/v1/contractors/:contractorUuid/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-contractors-contractor_uuid-bank_accounts) |
 | GET | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-payment_method) |
 | PUT | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractors-contractor_id-payment_method) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<SelfOnboardingFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Contractor.Address': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### Address
+
+- [`Contractor.Address`](../../Translations/index.md#contractoraddress)
+
+### ContractorProfile
+
+- [`Contractor.Profile`](../../Translations/index.md#contractorprofile)
+
+### DocumentSigner
+
+- [`Contractor.DocumentsList`](../../Translations/index.md#contractordocumentslist)
+
+### Landing
+
+- [`Contractor.Landing`](../../Translations/index.md#contractorlanding)
+
+### OnboardingSummary
+
+- [`Contractor.OnboardingSummary`](../../Translations/index.md#contractoronboardingsummary)
+
+### PaymentMethod
+
+- [`Contractor.PaymentMethod`](../../Translations/index.md#contractorpaymentmethod)

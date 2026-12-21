@@ -147,3 +147,37 @@ flowchart LR
 | POST | [`/v1/contractors/:contractorUuid/termination`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-contractors-contractor_uuid-termination) |
 | DELETE | [`/v1/contractors/:contractorUuid/termination`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-contractors-contractor_uuid-termination) |
 | GET | [`/v1/documents/:documentUuid/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor-document-pdf) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<ContractorListFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Contractor.ManagementContractorList': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### ContractorList
+
+- [`Contractor.ManagementContractorList`](../../Translations/index.md#contractormanagementcontractorlist)
+
+### Dismissal
+
+- [`Contractor.Dismissal`](../../Translations/index.md#contractordismissal)
+
+### Rehire
+
+- [`Contractor.Rehire`](../../Translations/index.md#contractorrehire)
+
+### Nested flows
+
+- [DashboardFlow](dashboard-flow.md#translations)
+- [ContractorOnboarding.OnboardingFlow](../onboarding/onboarding-flow.md#translations)

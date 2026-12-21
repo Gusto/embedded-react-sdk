@@ -62,6 +62,12 @@ _Inherits `children`, `className`, `defaultValues` from [CommonComponentInterfac
 | POST | [`/v1/jobs/:jobId/compensations`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-compensations-compensation_id) |
 | GET | [`/v1/locations/:locationUuid/minimum_wages`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-locations-location_uuid-minimum_wages) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Employee.Management.Compensation`](../../Translations/index.md#employeemanagementcompensation). This block also shows [`Employee.Compensation`](../../Translations/index.md#employeecompensation); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="compensationaddjobform"></a>
@@ -149,6 +155,12 @@ Props for [CompensationCard](#compensationcard).
 | GET | [`/v1/employees/:employeeId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees) |
 | GET | [`/v1/employees/:employeeId/jobs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-jobs) |
 | DELETE | [`/v1/jobs/:jobId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-jobs-job_id) |
+
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.Compensation`](../../Translations/index.md#employeemanagementcompensation); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -254,6 +266,12 @@ Props for [CompensationHistory](#compensationhistory).
 | --- | --- |
 | GET | [`/v1/employees/:employeeId/jobs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-jobs) |
 
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.Compensation`](../../Translations/index.md#employeemanagementcompensation); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="dashboard"></a>
@@ -356,6 +374,12 @@ Props for [DeductionsCard](#deductionscard).
 | --- | --- |
 | GET | [`/v1/employees/:employeeId/garnishments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-garnishments) |
 | PUT | [`/v1/garnishments/:garnishmentId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-garnishments-garnishment_id) |
+
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.Deductions`](../../Translations/index.md#employeemanagementdeductions); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -493,6 +517,12 @@ Props for [DocumentsCard](#documentscard).
 | --- | --- |
 | GET | [`/v1/employees/:employeeId/forms`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employee-forms) |
 
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.Documents`](../../Translations/index.md#employeemanagementdocuments); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="employeelist"></a>
@@ -585,6 +615,12 @@ Props for [FederalTaxesCard](#federaltaxescard).
 | --- | --- |
 | GET | [`/v1/employees/:employeeUuid/federal_taxes`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-federal_taxes) |
 
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.FederalTaxes`](../../Translations/index.md#employeemanagementfederaltaxes); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="federaltaxeseditform"></a>
@@ -673,6 +709,12 @@ Props for [HomeAddressCard](#homeaddresscard).
 | Method | Path |
 | --- | --- |
 | GET | [`/v1/employees/:employeeId/home_addresses`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-home_addresses) |
+
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.HomeAddress`](../../Translations/index.md#employeemanagementhomeaddress); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -767,6 +809,12 @@ _Inherits `optionalFieldsToRequire`, `shouldFocusError`, `validationMode` from O
 | --- | --- |
 | POST | [`/v1/employees/:employeeId/bank_accounts`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-employees-employee_id-bank_accounts) |
 
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.PaymentMethodBankForm`](../../Translations/index.md#employeemanagementpaymentmethodbankform) and [`Employee.Management.PaymentMethodSplitForm`](../../Translations/index.md#employeemanagementpaymentmethodsplitform); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="paymentmethodcard"></a>
@@ -817,6 +865,12 @@ Props for [PaymentMethodCard](#paymentmethodcard).
 | GET | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-payment_method) |
 | PUT | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-employees-employee_id-payment_method) |
 
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.PaymentMethod`](../../Translations/index.md#employeemanagementpaymentmethod); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="paymentmethodsplitform"></a>
@@ -866,6 +920,12 @@ _Inherits `optionalFieldsToRequire`, `shouldFocusError`, `validationMode` from O
 | GET | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-payment_method) |
 | PUT | [`/v1/employees/:employeeId/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-employees-employee_id-payment_method) |
 
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.PaymentMethodBankForm`](../../Translations/index.md#employeemanagementpaymentmethodbankform) and [`Employee.Management.PaymentMethodSplitForm`](../../Translations/index.md#employeemanagementpaymentmethodsplitform); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="paystubscard"></a>
@@ -902,6 +962,12 @@ Props for [PaystubsCard](#paystubscard).
 | --- | --- |
 | GET | [`/v1/employees/:employeeId/pay_stubs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_uuid-pay_stubs) |
 | GET | [`/v1/payrolls/:payrollId/employees/:employeeId/pay_stub`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-payrolls-payroll_uuid-employees-employee_uuid-pay_stub) |
+
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.Paystubs`](../../Translations/index.md#employeemanagementpaystubs); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -947,6 +1013,12 @@ Props for [ProfileCard](#profilecard).
 | Method | Path |
 | --- | --- |
 | GET | [`/v1/employees/:employeeId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees) |
+
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.Profile`](../../Translations/index.md#employeemanagementprofile); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -1043,6 +1115,12 @@ Props for [StateTaxesCard](#statetaxescard).
 | Method | Path |
 | --- | --- |
 | GET | [`/v1/employees/:employeeUuid/state_taxes`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-state_taxes) |
+
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.StateTaxes`](../../Translations/index.md#employeemanagementstatetaxes); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -1285,6 +1363,12 @@ Props for [WorkAddressCard](#workaddresscard).
 | Method | Path |
 | --- | --- |
 | GET | [`/v1/employees/:employeeId/work_addresses`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees-employee_id-work_addresses) |
+
+<br />
+
+### Translations
+
+This block shows [`Employee.Management.WorkAddress`](../../Translations/index.md#employeemanagementworkaddress); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 

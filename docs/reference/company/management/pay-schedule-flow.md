@@ -146,3 +146,51 @@ Note the following:
 | GET | [`/v1/companies/:companyId/pay_schedules/preview`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-preview) |
 | GET | [`/v1/companies/:companyUuid/departments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-companies-departments) |
 | GET | [`/v1/companies/:companyUuid/payment_configs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-payment-configs) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<PayScheduleFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Company.Management.PayScheduleAssignment': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### PayScheduleAssignmentForm
+
+- [`Company.Management.PayScheduleAssignment`](../../Translations/index.md#companymanagementpayscheduleassignment)
+
+### PayScheduleAssignmentTypeSelect
+
+- [`Company.Management.PayScheduleAssignment`](../../Translations/index.md#companymanagementpayscheduleassignment)
+
+### PayScheduleCreateForm
+
+- [`Company.Management.PaySchedule`](../../Translations/index.md#companymanagementpayschedule)
+- [`Company.PaySchedule`](../../Translations/index.md#companypayschedule)
+
+### PayScheduleEditForm
+
+- [`Company.Management.PaySchedule`](../../Translations/index.md#companymanagementpayschedule)
+- [`Company.PaySchedule`](../../Translations/index.md#companypayschedule)
+
+### PayScheduleOverview
+
+- [`Company.Management.AutoPilotDialog`](../../Translations/index.md#companymanagementautopilotdialog)
+- [`Company.Management.PaySchedule`](../../Translations/index.md#companymanagementpayschedule)
+
+### PaySchedulesCard
+
+- [`Company.Management.PaySchedules`](../../Translations/index.md#companymanagementpayschedules)
+
+### CompanyOnboarding.PaySchedule
+
+- [`Company.PaySchedule`](../../Translations/index.md#companypayschedule)

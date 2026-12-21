@@ -5,7 +5,7 @@ import {
   isInSiblingBlock,
   parseBarrelExports,
   resolveExportEntryFile,
-} from './endpointInventoryDiscovery'
+} from './componentInventoryDiscovery'
 
 describe('parseBarrelExports', () => {
   it('returns every value name in a grouped export, keyed by alias, skipping types', () => {

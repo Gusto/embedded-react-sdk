@@ -107,3 +107,28 @@ While this flow is in alpha, note the following:
 | GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-payrolls-payroll_id) |
 | GET | [`/v1/companies/:companyUuid/tax_payments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-tax-payments) |
 | GET | [`/v1/companies/:companyUuid/tax_payments/:uuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-tax-payment) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<TaxPaymentsFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Company.Management.TaxPaymentDetail': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### TaxPaymentDetail
+
+- [`Company.Management.TaxPaymentDetail`](../../Translations/index.md#companymanagementtaxpaymentdetail)
+
+### TaxPaymentsList
+
+- [`Company.Management.TaxPaymentsList`](../../Translations/index.md#companymanagementtaxpaymentslist)

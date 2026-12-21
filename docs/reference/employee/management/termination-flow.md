@@ -143,3 +143,41 @@ flowchart
 | POST | [`/v1/employees/:employeeId/terminations`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-employees-employee_id-terminations) |
 | DELETE | [`/v1/employees/:employeeId/terminations`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-employees-employee_id-terminations) |
 | PUT | [`/v1/terminations/:employeeId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-terminations-employee_id) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<TerminationFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Employee.Terminations.TerminationFlow': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### TerminationFlow
+
+- [`Employee.Terminations.TerminationFlow`](../../Translations/index.md#employeeterminationsterminationflow)
+
+### TerminateEmployee
+
+- [`Employee.Terminations.TerminateEmployee`](../../Translations/index.md#employeeterminationsterminateemployee)
+
+### TerminationSummary
+
+- [`Employee.Terminations.TerminationSummary`](../../Translations/index.md#employeeterminationsterminationsummary)
+
+### Payroll.PayrollLanding
+
+- [`Payroll.PayrollLanding`](../../Translations/index.md#payrollpayrolllanding)
+- [`Payroll.TransitionPayrollAlert`](../../Translations/index.md#payrolltransitionpayrollalert)
+
+### Nested flows
+
+- [Payroll.DismissalFlow](../../payroll/dismissal-flow.md#translations)

@@ -78,6 +78,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | GET | [`/v1/wire_in_requests/:wireInRequestUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-wire_in_requests-wire_in_request_uuid) |
 | PUT | [`/v1/wire_in_requests/:wireInRequestUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-wire_in_requests-wire_in_request_uuid) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Payroll.ConfirmWireDetailsForm`](../Translations/index.md#payrollconfirmwiredetailsform). This block also shows [`Payroll.ConfirmWireDetailsBanner`](../Translations/index.md#payrollconfirmwiredetailsbanner) and [`Payroll.WireInstructions`](../Translations/index.md#payrollwireinstructions); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="dismissalpayperiodselection"></a>
@@ -180,6 +186,12 @@ regular deductions and uses the regular rate.
 | POST | [`/v1/companies/:companyId/payrolls`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-payrolls) |
 | GET | [`/v1/companies/:companyUuid/payment_configs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-payment-configs) |
 | GET | [`/v1/companies/:companyUuid/payrolls/blockers`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-payroll-blockers-company_uuid) |
+
+<br />
+
+### Translations
+
+`dictionary` covers [`Payroll.OffCycleCreation`](../Translations/index.md#payrolloffcyclecreation). This block also shows [`Payroll.EmployeeSelection`](../Translations/index.md#payrollemployeeselection), [`Payroll.OffCycleDeductionsSetting`](../Translations/index.md#payrolloffcycledeductionssetting), [`Payroll.OffCyclePayPeriodDateForm`](../Translations/index.md#payrolloffcyclepayperioddateform), [`Payroll.OffCycleReasonSelection`](../Translations/index.md#payrolloffcyclereasonselection) and [`Payroll.OffCycleTaxWithholding`](../Translations/index.md#payrolloffcycletaxwithholding); override them in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -365,6 +377,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | GET | [`/v1/employees/:employeeId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-employees) |
 | POST | [`/v1/payrolls/:payrollUuid/gross_up`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-payrolls-gross-up-payroll_uuid) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Payroll.PayrollConfiguration`](../Translations/index.md#payrollpayrollconfiguration). This block also shows [`Payroll.GrossUpModal`](../Translations/index.md#payrollgrossupmodal); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="payrolleditemployee"></a>
@@ -488,6 +506,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | PUT | [`/v1/companies/:companyId/payrolls/:payrollId/cancel`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-api-v1-companies-company_id-payrolls-payroll_id-cancel) |
 | GET | [`/v1/companies/:companyUuid/wire_in_requests`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-companies-company_uuid-wire_in_request_uuid) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Payroll.PayrollHistory`](../Translations/index.md#payrollpayrollhistory). This block also shows [`Payroll.Common`](../Translations/index.md#payrollcommon); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="payrolllanding"></a>
@@ -572,6 +596,12 @@ handles the routing for you. If you render `PayrollLanding` yourself, route on t
 | POST | [`/v1/companies/:companyUuid/payrolls/skip`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-companies-payroll-skip-company_uuid) |
 | GET | [`/v1/companies/:companyUuid/wire_in_requests`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-companies-company_uuid-wire_in_request_uuid) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Payroll.PayrollLanding`](../Translations/index.md#payrollpayrolllanding). This block also shows [`Payroll.TransitionPayrollAlert`](../Translations/index.md#payrolltransitionpayrollalert); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="payrolllist"></a>
@@ -646,6 +676,12 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | GET | [`/v1/companies/:companyUuid/payrolls/blockers`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-payroll-blockers-company_uuid) |
 | POST | [`/v1/companies/:companyUuid/payrolls/skip`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-companies-payroll-skip-company_uuid) |
 | GET | [`/v1/companies/:companyUuid/wire_in_requests`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-companies-company_uuid-wire_in_request_uuid) |
+
+<br />
+
+### Translations
+
+This block shows [`Payroll.Common`](../Translations/index.md#payrollcommon) and [`Payroll.PayrollList`](../Translations/index.md#payrollpayrolllist); override them in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -832,6 +868,12 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | GET | [`/v1/generated_documents/:documentType/:requestUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-generated_documents-document_type-request_uuid) |
 | POST | [`/v1/payrolls/:payrollUuid/generated_documents/printable_payroll_checks`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-payrolls-payroll_uuid-generated_documents-printable_payroll_checks) |
 
+<br />
+
+### Translations
+
+This block shows [`Payroll.PrintChecksBanner`](../Translations/index.md#payrollprintchecksbanner), [`Payroll.PrintChecksFailure`](../Translations/index.md#payrollprintchecksfailure), [`Payroll.PrintChecksForm`](../Translations/index.md#payrollprintchecksform) and [`Payroll.PrintChecksSummary`](../Translations/index.md#payrollprintcheckssummary); override them in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="recoverycases"></a>
@@ -881,6 +923,12 @@ _Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackCompo
 | --- | --- |
 | GET | [`/v1/companies/:companyUuid/recovery_cases`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-recovery-cases) |
 | PUT | [`/v1/recovery_cases/:recoveryCaseUuid/redebit`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/redebit-recovery-case) |
+
+<br />
+
+### Translations
+
+This block shows [`Payroll.RecoveryCasesList`](../Translations/index.md#payrollrecoverycaseslist) and [`Payroll.RecoveryCasesResubmit`](../Translations/index.md#payrollrecoverycasesresubmit); override them in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -970,6 +1018,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-payrolls-payroll_id) |
 | PUT | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-payrolls) |
 | PUT | [`/v1/companies/:companyId/payrolls/:payrollId/prepare`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-payrolls-payroll_id-prepare) |
+
+<br />
+
+### Translations
+
+`dictionary` covers [`Payroll.TransitionConfiguration`](../Translations/index.md#payrolltransitionconfiguration). This block also shows [`Payroll.OffCycleTaxWithholding`](../Translations/index.md#payrolloffcycletaxwithholding); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 

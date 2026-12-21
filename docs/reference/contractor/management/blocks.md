@@ -104,6 +104,12 @@ Props for [AddressCard](#addresscard).
 | GET | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid) |
 | GET | [`/v1/contractors/:contractorUuid/address`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-address) |
 
+<br />
+
+### Translations
+
+This block shows [`Contractor.Management.Address`](../../Translations/index.md#contractormanagementaddress); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="addresseditform"></a>
@@ -247,6 +253,12 @@ Props for [CompensationCard](#compensationcard).
 | --- | --- |
 | GET | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid) |
 | PUT | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractors-contractor_uuid) |
+
+<br />
+
+### Translations
+
+This block shows [`Contractor.Management.Compensation`](../../Translations/index.md#contractormanagementcompensation); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -413,6 +425,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | POST | [`/v1/companies/:companyId/contractor_payment_groups`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-contractor_payment_groups) |
 | POST | [`/v1/companies/:companyId/contractor_payment_groups/preview`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-contractor_payment_groups-preview) |
 | GET | [`/v1/companies/:companyUuid/contractors`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-contractors) |
+
+<br />
+
+### Translations
+
+`dictionary` covers [`Contractor.Payments.CreateHistoricalPayment`](../../Translations/index.md#contractorpaymentscreatehistoricalpayment). This block also shows [`Contractor.SelectContractors`](../../Translations/index.md#contractorselectcontractors); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -664,6 +682,12 @@ absent.
 | GET | [`/v1/contractors/:contractorUuid/forms/:formId/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor-form-pdf) |
 | GET | [`/v1/documents/:documentUuid/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor-document-pdf) |
 
+<br />
+
+### Translations
+
+This block shows [`Contractor.Management.Documents`](../../Translations/index.md#contractormanagementdocuments); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="historicalpaymentsummary"></a>
@@ -878,6 +902,12 @@ Props for [PaymentMethodCard](#paymentmethodcard).
 | GET | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-payment_method) |
 | PUT | [`/v1/contractors/:contractorUuid/payment_method`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractors-contractor_id-payment_method) |
 
+<br />
+
+### Translations
+
+This block shows [`Contractor.Management.PaymentMethod`](../../Translations/index.md#contractormanagementpaymentmethod); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="paymentmethodeditform"></a>
@@ -993,6 +1023,12 @@ Props for [PaymentsCard](#paymentscard).
 | GET | [`/v1/contractor_payments/:contractorPaymentUuid/receipt`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor_payments-contractor_payment_uuid-receipt) |
 | GET | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid) |
 | GET | [`/v1/contractors/:contractorUuid/payments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-payments) |
+
+<br />
+
+### Translations
+
+This block shows [`Contractor.Management.Payments`](../../Translations/index.md#contractormanagementpayments); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -1126,6 +1162,12 @@ Props for [PaymentSummary](#paymentsummary).
 | GET | [`/v1/companies/:companyUuid/contractors`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-contractors) |
 | GET | [`/v1/contractor_payment_groups/:contractorPaymentGroupUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor_payment_groups-contractor_payment_group_id) |
 
+<br />
+
+### Translations
+
+This block shows [`Contractor.Payments.PaymentSummary`](../../Translations/index.md#contractorpaymentspaymentsummary); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="profile"></a>
@@ -1220,6 +1262,12 @@ Props for [ProfileCard](#profilecard).
 | Method | Path |
 | --- | --- |
 | GET | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid) |
+
+<br />
+
+### Translations
+
+This block shows [`Contractor.Management.Profile`](../../Translations/index.md#contractormanagementprofile); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
