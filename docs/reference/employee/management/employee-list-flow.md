@@ -157,3 +157,30 @@ flowchart LR
 | PUT | [`/v1/terminations/:employeeId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-terminations-employee_id) |
 | GET | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-work_addresses-work_address_uuid) |
 | PUT | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-work_addresses-work_address_uuid) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<EmployeeListFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Employee.ManagementEmployeeList': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### EmployeeList
+
+- [`Employee.ManagementEmployeeList`](../../Translations/index.md#employeemanagementemployeelist)
+
+### Nested flows
+
+- [DashboardFlow](dashboard-flow.md#translations)
+- [TerminationFlow](termination-flow.md#translations)
+- [EmployeeOnboarding.OnboardingExecutionFlow](../onboarding/onboarding-execution-flow.md#translations)

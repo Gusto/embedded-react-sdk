@@ -149,3 +149,53 @@ flowchart
 | GET | [`/v1/locations/:locationUuid/minimum_wages`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-locations-location_uuid-minimum_wages) |
 | GET | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-work_addresses-work_address_uuid) |
 | PUT | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-work_addresses-work_address_uuid) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<OnboardingExecutionFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Employee.Compensation': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### Compensation
+
+- [`Employee.Compensation`](../../Translations/index.md#employeecompensation)
+
+### Deductions
+
+- [`Employee.Deductions`](../../Translations/index.md#employeedeductions)
+
+### EmployeeDocuments
+
+- [`Employee.EmployeeDocuments`](../../Translations/index.md#employeeemployeedocuments)
+
+### FederalTaxes
+
+- [`Employee.FederalTaxes`](../../Translations/index.md#employeefederaltaxes)
+
+### OnboardingSummary
+
+- [`Employee.OnboardingSummary`](../../Translations/index.md#employeeonboardingsummary)
+
+### PaymentMethod
+
+- [`Employee.PaymentMethod`](../../Translations/index.md#employeepaymentmethod)
+
+### Profile
+
+- [`Employee.HomeAddress`](../../Translations/index.md#employeehomeaddress)
+- [`Employee.Profile`](../../Translations/index.md#employeeprofile)
+
+### StateTaxes
+
+- [`Employee.StateTaxes`](../../Translations/index.md#employeestatetaxes)

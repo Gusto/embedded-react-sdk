@@ -204,3 +204,68 @@ all are selected by default.
 | PUT | [`/v1/time_off_policies/:timeOffPolicyUuid/balance`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid-balance) |
 | PUT | [`/v1/time_off_policies/:timeOffPolicyUuid/deactivate`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid-deactivate) |
 | PUT | [`/v1/time_off_policies/:timeOffPolicyUuid/remove_employees`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-time_off_policies-time_off_policy_uuid-remove_employees) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../Translations/index.md).
+
+```tsx
+<TimeOffFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Company.TimeOff.EmployeeTable': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### AddEmployeesHoliday
+
+- [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable)
+- [`Company.TimeOff.SelectEmployees`](../Translations/index.md#companytimeoffselectemployees)
+
+### AddEmployeesToPolicy
+
+- [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable)
+- [`Company.TimeOff.SelectEmployees`](../Translations/index.md#companytimeoffselectemployees)
+
+### HolidaySelectionForm
+
+- [`Company.TimeOff.HolidayPolicy`](../Translations/index.md#companytimeoffholidaypolicy)
+
+### PolicyConfigurationForm
+
+- [`Company.TimeOff.CreateTimeOffPolicy`](../Translations/index.md#companytimeoffcreatetimeoffpolicy)
+
+### PolicyList
+
+- [`Company.TimeOff.TimeOffPolicies`](../Translations/index.md#companytimeofftimeoffpolicies)
+
+### PolicySettings
+
+- [`Company.TimeOff.CreateTimeOffPolicy`](../Translations/index.md#companytimeoffcreatetimeoffpolicy)
+
+### PolicyTypeSelector
+
+- [`Company.TimeOff.SelectPolicyType`](../Translations/index.md#companytimeoffselectpolicytype)
+
+### TimeOffPolicyDetail
+
+- [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable)
+- [`Company.TimeOff.PolicyDetail`](../Translations/index.md#companytimeoffpolicydetail)
+- [`Company.TimeOff.TimeOffPolicyDetails`](../Translations/index.md#companytimeofftimeoffpolicydetails)
+
+### ViewHolidayEmployees
+
+- [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable)
+- [`Company.TimeOff.HolidayPolicy`](../Translations/index.md#companytimeoffholidaypolicy)
+- [`Company.TimeOff.PolicyDetail`](../Translations/index.md#companytimeoffpolicydetail)
+
+### ViewHolidaySchedule
+
+- [`Company.TimeOff.EmployeeTable`](../Translations/index.md#companytimeoffemployeetable)
+- [`Company.TimeOff.HolidayPolicy`](../Translations/index.md#companytimeoffholidaypolicy)
+- [`Company.TimeOff.PolicyDetail`](../Translations/index.md#companytimeoffpolicydetail)

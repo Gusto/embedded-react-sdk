@@ -168,3 +168,31 @@ When wire transfer is required:
 | GET | [`/v1/contractor_payment_groups/:contractorPaymentGroupUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor_payment_groups-contractor_payment_group_id) |
 | GET | [`/v1/contractor_payments/:contractorPaymentUuid/receipt`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor_payments-contractor_payment_uuid-receipt) |
 | PUT | `/v1/information_requests/:informationRequestUuid/submit` |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<PaymentFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Contractor.Payments.PaymentsList': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### PaymentsList
+
+- [`Contractor.Payments.PaymentsList`](../../Translations/index.md#contractorpaymentspaymentslist)
+
+### Nested flows
+
+- [CreatePaymentFlow](create-payment-flow.md#translations)
+- [HistoricalPaymentFlow](historical-payment-flow.md#translations)
+- [ViewPaymentFlow](view-payment-flow.md#translations)
+- [InformationRequests.InformationRequestsFlow](../../company/information-requests/information-requests-flow.md#translations)

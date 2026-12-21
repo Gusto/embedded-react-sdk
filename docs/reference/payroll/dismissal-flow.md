@@ -108,3 +108,28 @@ Final-paycheck timing is regulated by state. Some states require terminated empl
 | GET | [`/v1/companies/:companyId/pay_periods/unprocessed_termination_pay_periods`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-unprocessed_termination_pay_periods) |
 | POST | [`/v1/companies/:companyId/payrolls`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/post-v1-companies-company_id-payrolls) |
 | GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-payrolls-payroll_id) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../Translations/index.md).
+
+```tsx
+<DismissalFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Payroll.Dismissal': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### DismissalPayPeriodSelection
+
+- [`Payroll.Dismissal`](../Translations/index.md#payrolldismissal)
+
+### Nested flows
+
+- [PayrollExecutionFlow](payroll-execution-flow.md#translations)

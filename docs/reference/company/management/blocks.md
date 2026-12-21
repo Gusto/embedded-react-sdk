@@ -174,6 +174,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | GET | [`/v1/companies/:companyId/pay_schedules/preview`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-preview) |
 | GET | [`/v1/companies/:companyUuid/payment_configs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-payment-configs) |
 
+<br />
+
+### Translations
+
+`dictionary` covers [`Company.Management.PaySchedule`](../../Translations/index.md#companymanagementpayschedule). This block also shows [`Company.PaySchedule`](../../Translations/index.md#companypayschedule); override it in `GustoProvider` or a flow's `dictionary`.
+
 ***
 
 <a id="payscheduleeditform"></a>
@@ -219,6 +225,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | PUT | [`/v1/companies/:companyId/pay_schedules/:payScheduleId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-pay_schedules-pay_schedule_id) |
 | GET | [`/v1/companies/:companyId/pay_schedules/preview`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-preview) |
 | GET | [`/v1/companies/:companyUuid/payment_configs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-payment-configs) |
+
+<br />
+
+### Translations
+
+`dictionary` covers [`Company.Management.PaySchedule`](../../Translations/index.md#companymanagementpayschedule). This block also shows [`Company.PaySchedule`](../../Translations/index.md#companypayschedule); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 
@@ -278,6 +290,12 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | PUT | [`/v1/companies/:companyId/pay_schedules/:payScheduleId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-pay_schedules-pay_schedule_id) |
 | GET | [`/v1/companies/:companyId/pay_schedules/assignments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-pay_schedules-assignments) |
 | GET | [`/v1/companies/:companyUuid/departments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-companies-departments) |
+
+<br />
+
+### Translations
+
+`dictionary` covers [`Company.Management.PaySchedule`](../../Translations/index.md#companymanagementpayschedule). This block also shows [`Company.Management.AutoPilotDialog`](../../Translations/index.md#companymanagementautopilotdialog); override it in `GustoProvider` or a flow's `dictionary`.
 
 ***
 

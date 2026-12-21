@@ -102,3 +102,28 @@ The flow exits when `contractor/payments/exit` fires. The flow's machine has no 
 | GET | [`/v1/companies/:companyUuid/contractors`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-contractors) |
 | GET | [`/v1/companies/:companyUuid/payment_configs`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-company-payment-configs) |
 | GET | [`/v1/contractor_payment_groups/:contractorPaymentGroupUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor_payment_groups-contractor_payment_group_id) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<CreatePaymentFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Contractor.Payments.CreatePayment': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### CreatePayment
+
+- [`Contractor.Payments.CreatePayment`](../../Translations/index.md#contractorpaymentscreatepayment)
+
+### PaymentSummary
+
+- [`Contractor.Payments.PaymentSummary`](../../Translations/index.md#contractorpaymentspaymentsummary)

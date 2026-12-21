@@ -189,3 +189,57 @@ Each step is also exported as a standalone block (see the Sub-components table) 
 | GET | [`/v1/locations/:locationUuid/minimum_wages`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-locations-location_uuid-minimum_wages) |
 | GET | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-work_addresses-work_address_uuid) |
 | PUT | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-work_addresses-work_address_uuid) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<OnboardingFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Company.BankAccount': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### BankAccount
+
+- [`Company.BankAccount`](../../Translations/index.md#companybankaccount)
+
+### DocumentSigner
+
+- [`Company.DocumentList`](../../Translations/index.md#companydocumentlist)
+- [`Company.SignatureForm`](../../Translations/index.md#companysignatureform)
+
+### FederalTaxes
+
+- [`Company.FederalTaxes`](../../Translations/index.md#companyfederaltaxes)
+
+### Industry
+
+- [`Company.Industry`](../../Translations/index.md#companyindustry)
+
+### Locations
+
+- [`Company.Locations`](../../Translations/index.md#companylocations)
+
+### OnboardingOverview
+
+- [`Company.OnboardingOverview`](../../Translations/index.md#companyonboardingoverview)
+
+### PaySchedule
+
+- [`Company.PaySchedule`](../../Translations/index.md#companypayschedule)
+
+### StateTaxes
+
+- [`Company.StateTaxes`](../../Translations/index.md#companystatetaxes)
+
+### Nested flows
+
+- [EmployeeOnboarding.OnboardingFlow](../../employee/onboarding/onboarding-flow.md#translations)

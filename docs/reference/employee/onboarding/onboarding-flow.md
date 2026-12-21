@@ -138,3 +138,28 @@ flowchart
 | GET | [`/v1/locations/:locationUuid/minimum_wages`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-locations-location_uuid-minimum_wages) |
 | GET | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-work_addresses-work_address_uuid) |
 | PUT | [`/v1/work_addresses/:workAddressUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-work_addresses-work_address_uuid) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<OnboardingFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Employee.EmployeeList': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### EmployeeList
+
+- [`Employee.EmployeeList`](../../Translations/index.md#employeeemployeelist)
+
+### Nested flows
+
+- [OnboardingExecutionFlow](onboarding-execution-flow.md#translations)

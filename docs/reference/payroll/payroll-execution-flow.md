@@ -124,3 +124,41 @@ The breadcrumb header (`breadcrumb/navigate`) returns to an earlier step, and **
 | Method | Path |
 | --- | --- |
 | GET | [`/v1/companies/:companyId/payrolls/:payrollId`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_id-payrolls-payroll_id) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../Translations/index.md).
+
+```tsx
+<PayrollExecutionFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Payroll.PayrollBlocker': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### PayrollExecutionFlow
+
+- [`Payroll.PayrollBlocker`](../Translations/index.md#payrollpayrollblocker)
+
+### PayrollConfiguration
+
+- [`Payroll.GrossUpModal`](../Translations/index.md#payrollgrossupmodal)
+- [`Payroll.PayrollConfiguration`](../Translations/index.md#payrollpayrollconfiguration)
+
+### PayrollEditEmployee
+
+- [`Payroll.PayrollEditEmployee`](../Translations/index.md#payrollpayrolleditemployee)
+
+### PayrollOverview
+
+- [`Payroll.PayrollOverview`](../Translations/index.md#payrollpayrolloverview)
+
+### PayrollReceipts
+
+- [`Payroll.PayrollReceipts`](../Translations/index.md#payrollpayrollreceipts)

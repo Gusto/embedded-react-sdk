@@ -30,8 +30,13 @@ import {
   defaultValueRestatesLiteralType,
   documentedUnderlyingConst,
   dropTableColumn,
+  insertTranslationsUsedBy,
   isOpaqueConstDerivedType,
   isTranslationsMember,
+  renderBlockTranslationsSection,
+  renderFlowTranslationsSection,
+  type TranslationInventory,
+  type TranslationLinks,
 } from './theme'
 import {
   componentPropsInterfaces,
@@ -1808,5 +1813,121 @@ describe('dropTableColumn', () => {
   it('leaves non-table lines untouched', () => {
     const withHeading = `### Foo\n\n${table}`
     expect(dropTableColumn(withHeading, 'Type').startsWith('### Foo\n\n')).toBe(true)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Translations sections
+// ---------------------------------------------------------------------------
+
+describe('Translations sections', () => {
+  const inventory: TranslationInventory = {
+    blocks: {
+      'Payroll.PayrollOverview': {
+        own: 'Payroll.PayrollOverview',
+        rendered: ['Payroll.PayrollOverview', 'Payroll.PayrollBlocker'],
+      },
+      'Payroll.PayrollReceipts': {
+        own: 'Payroll.PayrollReceipts',
+        rendered: ['Payroll.PayrollReceipts'],
+      },
+      'Payroll.PayrollLanding': { own: null, rendered: ['Payroll.PayrollLanding'] },
+    },
+    flows: {
+      'Payroll.PayrollFlow': {
+        screens: [
+          {
+            block: 'Payroll.PayrollOverview',
+            namespaces: ['Payroll.PayrollBlocker', 'Payroll.PayrollOverview'],
+          },
+          { block: 'Employee.Profile', namespaces: ['Payroll.PayrollBlocker'] },
+        ],
+        nestedFlows: ['Payroll.OffCycleFlow'],
+      },
+      'Payroll.OffCycleFlow': {
+        screens: [{ block: 'Payroll.OffCycleCreation', namespaces: ['Payroll.OffCycleCreation'] }],
+        nestedFlows: [],
+      },
+    },
+    namespaces: {
+      'Payroll.PayrollOverview': ['Payroll.PayrollOverview', 'Payroll.Unreleased'],
+    },
+  }
+  const links: TranslationLinks = {
+    reference: () => '../Translations/index.md',
+    namespace: namespace =>
+      `../Translations/index.md#${namespace.replace(/\./g, '').toLowerCase()}`,
+    component: key =>
+      ({
+        'Payroll.PayrollOverview': 'blocks.md#payrolloverview',
+        'Payroll.OffCycleFlow': 'off-cycle-flow.md',
+      })[key],
+  }
+
+  it('lists each screen with its namespaces, repeating a shared namespace, and links nested flows', () => {
+    const section = renderFlowTranslationsSection('Payroll.PayrollFlow', inventory, links)
+
+    expect(section).toContain(
+      'Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../Translations/index.md).',
+    )
+    expect(section).toContain("      'Payroll.PayrollBlocker': {")
+    expect(section).toContain(
+      [
+        '### PayrollOverview',
+        '',
+        '- [`Payroll.PayrollBlocker`](../Translations/index.md#payrollpayrollblocker)',
+        '- [`Payroll.PayrollOverview`](../Translations/index.md#payrollpayrolloverview)',
+        '',
+        '### Employee.Profile',
+        '',
+        '- [`Payroll.PayrollBlocker`](../Translations/index.md#payrollpayrollblocker)',
+        '',
+        '### Nested flows',
+        '',
+        '- [OffCycleFlow](off-cycle-flow.md#translations)',
+      ].join('\n'),
+    )
+  })
+
+  it('names the extra namespaces a block shows beyond its own dictionary', () => {
+    expect(renderBlockTranslationsSection('Payroll.PayrollOverview', inventory, links, 3)).toBe(
+      [
+        '### Translations',
+        '',
+        '`dictionary` covers [`Payroll.PayrollOverview`](../Translations/index.md#payrollpayrolloverview). ' +
+          'This block also shows [`Payroll.PayrollBlocker`](../Translations/index.md#payrollpayrollblocker); ' +
+          "override it in `GustoProvider` or a flow's `dictionary`.",
+      ].join('\n'),
+    )
+  })
+
+  it('renders nothing for a block that shows only its own namespace', () => {
+    expect(renderBlockTranslationsSection('Payroll.PayrollReceipts', inventory, links, 3)).toBe('')
+  })
+
+  it('adds a Used by line that links only documented components', () => {
+    const page = [
+      '### PayrollPayrollOverview',
+      '',
+      'Translation keys for the `Payroll.PayrollOverview` i18n namespace.',
+      '',
+      '### PayrollPayrollReceipts',
+      '',
+      'Translation keys for the `Payroll.PayrollReceipts` i18n namespace.',
+    ].join('\n')
+
+    expect(insertTranslationsUsedBy(page, inventory, links)).toBe(
+      [
+        '### PayrollPayrollOverview',
+        '',
+        'Translation keys for the `Payroll.PayrollOverview` i18n namespace.',
+        '',
+        'Used by: [Payroll.PayrollOverview](blocks.md#payrolloverview)',
+        '',
+        '### PayrollPayrollReceipts',
+        '',
+        'Translation keys for the `Payroll.PayrollReceipts` i18n namespace.',
+      ].join('\n'),
+    )
   })
 })

@@ -150,3 +150,44 @@ flowchart
 | DELETE | [`/v1/contractors/:contractorUuid/rehire`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-contractors-contractor_uuid-rehire) |
 | DELETE | [`/v1/contractors/:contractorUuid/termination`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-contractors-contractor_uuid-termination) |
 | GET | [`/v1/documents/:documentUuid/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor-document-pdf) |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<OnboardingFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'Contractor.Address': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### Address
+
+- [`Contractor.Address`](../../Translations/index.md#contractoraddress)
+
+### ContractorList
+
+- [`Contractor.ContractorList`](../../Translations/index.md#contractorcontractorlist)
+
+### ContractorProfile
+
+- [`Contractor.Profile`](../../Translations/index.md#contractorprofile)
+
+### ContractorSubmit
+
+- [`Contractor.Submit`](../../Translations/index.md#contractorsubmit)
+
+### NewHireReport
+
+- [`Contractor.NewHireReport`](../../Translations/index.md#contractornewhirereport)
+
+### PaymentMethod
+
+- [`Contractor.PaymentMethod`](../../Translations/index.md#contractorpaymentmethod)

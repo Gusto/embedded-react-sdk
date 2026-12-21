@@ -111,3 +111,32 @@ Each piece is also exported as a standalone block (see the Sub-components table)
 | --- | --- |
 | GET | [`/v1/companies/:companyUuid/information_requests`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-information-requests) |
 | PUT | `/v1/information_requests/:informationRequestUuid/submit` |
+
+## Translations
+
+Pass any of these namespaces in `dictionary`. Keys and defaults are in the [Translations reference](../../Translations/index.md).
+
+```tsx
+<InformationRequestsFlow
+  // ...other props
+  dictionary={{
+    en: {
+      'InformationRequests': {
+        // keys to override
+      },
+    },
+  }}
+/>
+```
+
+### InformationRequestsFlow
+
+- [`InformationRequests`](../../Translations/index.md#informationrequests)
+
+### InformationRequestForm
+
+- [`InformationRequests.InformationRequestForm`](../../Translations/index.md#informationrequestsinformationrequestform)
+
+### InformationRequestList
+
+- [`InformationRequests.InformationRequestList`](../../Translations/index.md#informationrequestsinformationrequestlist)
