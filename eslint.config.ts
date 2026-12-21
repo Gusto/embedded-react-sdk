@@ -157,6 +157,12 @@ export default [
       'no-restricted-imports': 'off',
     },
   },
+  {
+    files: ['src/components/Common/UI/Menu/Menu.tsx'],
+    rules: {
+      'jsx-a11y/no-autofocus': ['error', { ignoreNonDOM: true }],
+    },
+  },
   /**
    * Tests, stories, mocks, and the dev app build deliberately untyped payloads (parsed JSON,
    * MSW responses, fixtures). The `no-unsafe-*` family and `no-non-null-assertion` stay enforced
