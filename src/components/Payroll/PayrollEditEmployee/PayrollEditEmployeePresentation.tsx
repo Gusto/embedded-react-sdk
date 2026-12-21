@@ -762,6 +762,7 @@ export const PayrollEditEmployeePresentation = ({
                             adornmentEnd={t('hoursUnit')}
                             label={getCompensationLabel(compensationName)}
                             name={`hourlyCompensations.${hourlyJob.uuid}.${employeeHourlyCompensation.name}`}
+                            rules={{ deps: ['hourlyCompensations'] }}
                             errorMessage={getHoursErrorMessage(
                               hourlyJob.uuid,
                               employeeHourlyCompensation.name ?? compensationName,

@@ -468,6 +468,40 @@ describe('PayrollEditEmployeePresentation', () => {
       ).toHaveLength(3)
       expect(onSave).not.toHaveBeenCalled()
     })
+
+    it('clears the cap error on every hours field once the total fits', async () => {
+      const onSave = vi.fn()
+      const user = userEvent.setup()
+      renderWithProviders(
+        <PayrollEditEmployeePresentation
+          {...defaultProps}
+          maxPayPeriodHours={60}
+          onSave={onSave}
+        />,
+      )
+
+      await user.click(await screen.findByText('Save'))
+      expect(
+        await screen.findAllByText(
+          'Total worked hours must be less than or equal to 24 hours per day of the pay period',
+        ),
+      ).toHaveLength(3)
+
+      const [firstJobRegularHours] = screen.getAllByLabelText(/^Regular Hours\b/)
+      if (!firstJobRegularHours) throw new Error('Expected a Regular Hours input')
+      await user.clear(firstJobRegularHours)
+      await user.type(firstJobRegularHours, '35')
+
+      await waitFor(() => {
+        expect(
+          screen.queryAllByText(
+            'Total worked hours must be less than or equal to 24 hours per day of the pay period',
+          ),
+        ).toHaveLength(0)
+      })
+      await user.click(screen.getByText('Save'))
+      expect(onSave).toHaveBeenCalledTimes(1)
+    })
   })
 
   it('shows loading state on save button when isPending is true', async () => {

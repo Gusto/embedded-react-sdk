@@ -304,13 +304,14 @@ function createNumberField(
   name: string,
   errorMessages?: PayrollEditEmployeeErrorMessages,
   max?: number,
+  deps?: string[],
 ): PayrollEditEmployeeFieldComponent {
   return function BoundNumberField(props: PayrollEditEmployeeFieldProps) {
     // The field resolves its own validation copy from its bound path, so the
     // consumer supplies error copy once (keyed by code) and never reconstructs
     // form paths or guesses which rule a field can fail. name, type, min, max,
-    // transform, and errorMessage are applied after the spread so callers can't
-    // override the binding or the numeric contract via custom props.
+    // transform, rules, and errorMessage are applied after the spread so callers
+    // can't override the binding or the numeric contract via custom props.
     const errorMessage = useFieldErrorMessage(
       name,
       errorMessages as ValidationMessages<PayrollEditEmployeeErrorCode> | undefined,
@@ -323,6 +324,7 @@ function createNumberField(
         min={0}
         max={max}
         transform={stripLeadingZeros}
+        rules={{ deps }}
         errorMessage={errorMessage}
       />
     )
@@ -436,6 +438,7 @@ function buildBreakdownSection(
       `${pathPrefix}.${row.jobUuid}.${row.name}.${weekStart}`,
       errorMessages,
       pathPrefix === 'hours' ? MAX_HOURS : undefined,
+      pathPrefix === 'hours' ? ['hours'] : undefined,
     ),
   })
 

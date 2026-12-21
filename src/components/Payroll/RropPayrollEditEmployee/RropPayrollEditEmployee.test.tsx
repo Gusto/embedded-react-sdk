@@ -523,6 +523,48 @@ describe('RropPayrollEditEmployee', () => {
       expect(await screen.findAllByText(PAY_PERIOD_HOURS_CAP_MESSAGE)).toHaveLength(2)
       expect(updateResolver).not.toHaveBeenCalled()
     })
+
+    it('clears the cap error on every hours field once the total fits', async () => {
+      const updateResolver = vi.fn<HttpResponseResolver>(() =>
+        HttpResponse.json(oneWeekPrepare(['job-1', 'job-2'])),
+      )
+      server.use(
+        handleGetEmployee(() =>
+          HttpResponse.json({
+            ...EMPLOYEE_RESPONSE,
+            jobs: [
+              { uuid: 'job-1', title: 'Engineer', primary: true },
+              { uuid: 'job-2', title: 'Designer', primary: false },
+            ],
+          }),
+        ),
+        handlePayrollsPrepare(() => HttpResponse.json(oneWeekPrepare(['job-1', 'job-2']))),
+        handlePayrollsUpdate(updateResolver),
+      )
+      const user = userEvent.setup()
+      renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+      const [engineerHours, designerHours] = await screen.findAllByRole('spinbutton', {
+        name: /^Regular Hours/,
+      })
+      if (!engineerHours || !designerHours) {
+        throw new Error('Expected a Regular Hours input for each job')
+      }
+      fireEvent.change(engineerHours, { target: { value: '100' } })
+      fireEvent.change(designerHours, { target: { value: '69' } })
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+      expect(await screen.findAllByText(PAY_PERIOD_HOURS_CAP_MESSAGE)).toHaveLength(2)
+
+      fireEvent.change(designerHours, { target: { value: '68' } })
+
+      await waitFor(() => {
+        expect(screen.queryAllByText(PAY_PERIOD_HOURS_CAP_MESSAGE)).toHaveLength(0)
+      })
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+      await waitFor(() => {
+        expect(updateResolver).toHaveBeenCalledTimes(1)
+      })
+    })
   })
 })
 
