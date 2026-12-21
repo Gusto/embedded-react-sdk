@@ -458,15 +458,14 @@ const Root = ({
       employeeId: employeeCompensation.employeeUuid,
     })
     await baseSubmitHandler({}, async () => {
-      const transformedCompensation = transformEmployeeCompensation(employeeCompensation)
+      const { employeeUuid, version, excluded } =
+        transformEmployeeCompensation(employeeCompensation)
       const result = await updatePayroll({
         request: {
           companyId,
           payrollId,
           payrollUpdate: {
-            employeeCompensations: [
-              { ...transformedCompensation, excluded: !transformedCompensation.excluded },
-            ],
+            employeeCompensations: [{ employeeUuid, version, excluded: !excluded }],
           },
         },
       })
