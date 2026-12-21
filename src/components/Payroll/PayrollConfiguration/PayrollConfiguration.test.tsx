@@ -1519,12 +1519,10 @@ describe('PayrollConfiguration', () => {
       })
     })
 
-    it('sends the toggled excluded flag in the update body', async () => {
-      let updateBody = null as {
-        employee_compensations: Array<{ excluded: boolean }>
-      } | null
+    it('sends only the employee, version, and excluded: true when skipping', async () => {
+      let updateBody: unknown = null
       const capturingResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
-        updateBody = (await request.json()) as typeof updateBody
+        updateBody = await request.json()
         return HttpResponse.json(currentPayrollData)
       })
       server.use(
@@ -1547,10 +1545,43 @@ describe('PayrollConfiguration', () => {
       await waitFor(() => {
         expect(capturingResolver).toHaveBeenCalledTimes(1)
       })
-      // emp-1 starts unexcluded, so the toggle sends excluded: true.
-      expect(requireDefined(requireDefined(updateBody).employee_compensations[0]).excluded).toBe(
-        true,
+      expect(updateBody).toEqual({
+        employee_compensations: [{ employee_uuid: 'emp-1', version: 'v1', excluded: true }],
+      })
+    })
+
+    it('sends only the employee, version, and excluded: false when unskipping', async () => {
+      currentPayrollData = buildPayrollData({
+        employeeCompensations: [createCompensation('emp-1', { excluded: true })],
+      })
+      let updateBody: unknown = null
+      const capturingResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        updateBody = await request.json()
+        return HttpResponse.json(currentPayrollData)
+      })
+      server.use(
+        http.put(
+          `${API_BASE_URL}/v1/companies/:company_id/payrolls/:payroll_id`,
+          capturingResolver,
+        ),
       )
+
+      const user = userEvent.setup()
+      renderWithProviders(<PayrollConfiguration {...defaultProps} />)
+
+      await waitFor(() => {
+        expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
+      })
+
+      await user.click(screen.getByRole('button', { name: /^More options for/ }))
+      await user.click(await screen.findByRole('menuitem', { name: 'Unskip employee' }))
+
+      await waitFor(() => {
+        expect(capturingResolver).toHaveBeenCalledTimes(1)
+      })
+      expect(updateBody).toEqual({
+        employee_compensations: [{ employee_uuid: 'emp-1', version: 'v1', excluded: false }],
+      })
     })
   })
 
