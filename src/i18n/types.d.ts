@@ -8604,10 +8604,6 @@ export namespace Translations {
       alreadyProcessed: string
       /** @defaultValue `"Your progress has been saved"` */
       progressSaved: string
-      /** @defaultValue `"To pay your employees with direct deposit by {{payDate}}, you'll need to run payroll by {{time}} on {{date}}."` */
-      directDepositDeadline: string
-      /** @defaultValue `"Make sure to submit before the deadline to ensure timely payments."` */
-      directDepositDeadlineText: string
       /** @defaultValue `"Your original pay date was {{initialCheckDate}}"` */
       payrollLate: string
       /** @defaultValue `"Run payroll before {{time}} on {{date}} to pay your employees on {{newCheckDate}}."` */
@@ -8634,6 +8630,8 @@ export namespace Translations {
         /** @defaultValue `"Please try calculating again."` */
         message: string
       }
+      /** @defaultValue `"To pay your team on {{payDate}}, please submit payroll by {{time}} on {{date}}."` */
+      processingDeadline: string
     }
     /** @defaultValue `"Preparing payroll..."` */
     loadingTitle: string
@@ -9056,10 +9054,6 @@ export namespace Translations {
     alerts: {
       /** @defaultValue `"There was an issue loading this payroll. Please try again."` */
       payrollLoadFailed: string
-      /** @defaultValue `"To pay your employees with direct deposit by {{payDate}}, you'll need to run payroll by {{time}} on {{date}}."` */
-      directDepositDeadline: string
-      /** @defaultValue `"Make sure to submit before the deadline to ensure timely payments."` */
-      directDepositDeadlineText: string
       /** @defaultValue `"There was an issue generating the paystub PDF. Please try again later."` */
       paystubPdfError: string
       /** @defaultValue `"Payroll submitted"` */
@@ -9088,6 +9082,8 @@ export namespace Translations {
       wireDetailsSubmittedTitle: string
       /** @defaultValue `"Once we receive the funds from your bank we'll pay your team on {{checkDate}}"` */
       wireDetailsSubmittedMessage: string
+      /** @defaultValue `"To pay your team on {{payDate}}, please submit payroll by {{time}} on {{date}}."` */
+      processingDeadline: string
     }
     /** @defaultValue `"Payroll Summary"` */
     payrollSummaryTitle: string

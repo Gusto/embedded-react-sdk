@@ -624,11 +624,10 @@ const Root = ({
     if (displayDates.checkDate && displayDates.submitBy) {
       return {
         type: 'info' as const,
-        title: t('alerts.directDepositDeadline', {
+        title: t('alerts.processingDeadline', {
           payDate: dateFormatter.formatShortWithWeekday(displayDates.checkDate),
           ...dateFormatter.formatWithTime(displayDates.submitBy),
         }),
-        content: t('alerts.directDepositDeadlineText'),
       }
     }
     return undefined
