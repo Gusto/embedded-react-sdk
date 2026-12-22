@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, type HttpResponseResolver } from 'msw'
+import { UnprocessableEntityError } from '@gusto/embedded-api/models/errors/unprocessableentityerror'
 import { TaxPaymentsFlow } from './TaxPaymentsFlow'
 import { server } from '@/test/mocks/server'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -11,6 +12,7 @@ import {
   handleGetTaxPayment,
   handleGetTaxPayments,
   mockTaxPaymentWithLineItems,
+  mockFederalTaxPayment,
 } from '@/test/mocks/apis/tax_payments'
 import { handleGetPayrolls, handleGetPayroll } from '@/test/mocks/apis/payrolls'
 
@@ -234,5 +236,36 @@ describe('TaxPaymentsFlow', () => {
     // Window is the tax period (2026-09-01 – 2026-09-30) padded by 45 days on each end.
     expect(payrollsUrl!.searchParams.get('start_date')).toBe('2026-07-18')
     expect(payrollsUrl!.searchParams.get('end_date')).toBe('2026-11-14')
+  })
+
+  it('displays a jurisdiction 422 and recovers when the user retries', async () => {
+    const message = 'This tax jurisdiction is not supported.'
+    let failing = true
+    const taxPaymentsResolver = vi.fn<HttpResponseResolver>(() => {
+      return failing
+        ? HttpResponse.json(
+            {
+              errors: [{ error_key: 'jurisdiction', category: 'invalid_attribute_value', message }],
+            },
+            { status: 422 },
+          )
+        : HttpResponse.json([mockFederalTaxPayment])
+    })
+    server.use(handleGetTaxPayments(taxPaymentsResolver))
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(message)
+    expect(onEvent).toHaveBeenCalledWith(
+      componentEvents.ERROR,
+      expect.any(UnprocessableEntityError),
+    )
+    expect(taxPaymentsResolver).toHaveBeenCalledTimes(1)
+
+    failing = false
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
+
+    expect(await screen.findByRole('heading', { name: 'Tax payments' })).toBeVisible()
+    expect(screen.queryByTestId('internal-error-card')).not.toBeInTheDocument()
+    expect(taxPaymentsResolver).toHaveBeenCalledTimes(2)
   })
 })
