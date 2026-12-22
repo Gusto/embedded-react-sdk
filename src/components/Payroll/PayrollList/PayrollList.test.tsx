@@ -603,6 +603,11 @@ describe('PayrollList', () => {
       await user.keyboard(digits)
     }
 
+    const nextMonthStart = new Date()
+    nextMonthStart.setMonth(nextMonthStart.getMonth() + 1, 1)
+    const nextMonthStartDigits = `${String(nextMonthStart.getMonth() + 1).padStart(2, '0')}01${nextMonthStart.getFullYear()}`
+    const nextMonthStartParam = formatDateToStringDate(nextMonthStart)
+
     const recordRequests = () => {
       const requests: URL[] = []
       const payrollsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
@@ -656,10 +661,10 @@ describe('PayrollList', () => {
       const defaultEndDate = requests[0]!.searchParams.get('end_date')
 
       await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
-      await enterDate(user, 'Start Date', '02012030')
+      await enterDate(user, 'Start Date', nextMonthStartDigits)
       await user.click(screen.getByRole('button', { name: 'Apply' }))
       await waitFor(() => {
-        expect(requests.at(-1)!.searchParams.get('start_date')).toBe('2030-02-01')
+        expect(requests.at(-1)!.searchParams.get('start_date')).toBe(nextMonthStartParam)
       })
 
       await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
@@ -678,7 +683,7 @@ describe('PayrollList', () => {
       const user = userEvent.setup()
       const payrollsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
         const startDate = new URL(request.url).searchParams.get('start_date')
-        return HttpResponse.json(startDate === '2030-02-01' ? [] : [createListPayroll()])
+        return HttpResponse.json(startDate === nextMonthStartParam ? [] : [createListPayroll()])
       })
       server.use(...buildPayrollListHandlers({ payrollsResolver }))
 
@@ -686,7 +691,7 @@ describe('PayrollList', () => {
 
       await screen.findByRole('button', { name: /^Run Payroll/ })
       await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
-      await enterDate(user, 'Start Date', '02012030')
+      await enterDate(user, 'Start Date', nextMonthStartDigits)
       await user.click(screen.getByRole('button', { name: 'Apply' }))
 
       expect(await screen.findByText('No payrolls in this date range')).toBeInTheDocument()

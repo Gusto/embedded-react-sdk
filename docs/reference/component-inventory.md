@@ -583,6 +583,8 @@ Renders a form field wrapping paired `<input type="date" />` elements for select
 | `onChange` | (`range`: [`DateRange`](#daterange) \| `null`) => `void` | Callback fired when the selected range changes. Receives null when the range is cleared. |
 | `startDateLabel` | `string` | Accessible label for the start-date input. |
 | `value` | [`DateRange`](#daterange) \| `null` | Currently selected date range, or null when nothing is selected. |
+| `errorMessage?` | `string` | Message describing why the range is invalid. Shown while `isInvalid` is true. |
+| `isInvalid?` | `boolean` | Marks the field as invalid, for example when the selected range is longer than allowed. |
 | `maxValue?` | `Date` | Latest selectable date. Dates after this are disabled. |
 | `minValue?` | `Date` | Earliest selectable date. Dates before this are disabled. |
 | `shouldVisuallyHideLabel?` | `boolean` | Hides the label visually while keeping it accessible to screen readers. |

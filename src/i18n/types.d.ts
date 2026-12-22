@@ -8811,6 +8811,8 @@ export namespace Translations {
       selectDates: string
       /** @defaultValue `"Filter by date, {{selection}}"` */
       triggerLabel: string
+      /** @defaultValue `"Choose a start date before the end date, no more than 12 months apart. The end date can be up to 3 months from today."` */
+      invalidRange: string
     }
     /** @defaultValue `"Payroll actions - {{payPeriod}}"` */
     rowActionsLabel: string
@@ -8931,6 +8933,8 @@ export namespace Translations {
       selectDates: string
       /** @defaultValue `"Filter by date, {{selection}}"` */
       triggerLabel: string
+      /** @defaultValue `"Choose a start date before the end date, no more than 12 months apart. The end date can be up to 3 months from today."` */
+      invalidRange: string
     }
     /** @defaultValue `"Payrolls"` */
     payrollsListLabel: string

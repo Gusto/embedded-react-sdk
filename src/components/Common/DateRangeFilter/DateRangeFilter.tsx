@@ -6,9 +6,19 @@ import type { DateRange } from '@/components/Common/UI/DateRangePicker/DateRange
 import { Flex } from '@/components/Common/Flex/Flex'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import FilterFunnelIcon from '@/assets/icons/filter-funnel.svg?react'
+import { formatDateToStringDate } from '@/helpers/dateFormatting'
 
 const formatFilterDate = (date: Date): string =>
   date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+
+const isBeforeDay = (date: Date, other: Date): boolean =>
+  (formatDateToStringDate(date) ?? '') < (formatDateToStringDate(other) ?? '')
+
+const isSameDay = (date: Date, other: Date): boolean =>
+  formatDateToStringDate(date) === formatDateToStringDate(other)
+
+const isSameRange = (range: DateRange, other: DateRange): boolean =>
+  isSameDay(range.start, other.start) && isSameDay(range.end, other.end)
 
 interface DateRangeFilterProps {
   startDate: Date | null
@@ -23,8 +33,9 @@ interface DateRangeFilterProps {
   resetLabel: string
   selectDatesLabel: string
   getTriggerLabel: (selection: string) => string
-  maxEndDate?: Date
-  minStartDate?: Date
+  invalidRangeMessage: string
+  getMaxEndDate: (startDate: Date | null) => Date | undefined
+  defaultRange?: DateRange | null
 }
 
 /** @internal */
@@ -41,8 +52,9 @@ export const DateRangeFilter = ({
   resetLabel,
   selectDatesLabel,
   getTriggerLabel,
-  maxEndDate,
-  minStartDate,
+  invalidRangeMessage,
+  getMaxEndDate,
+  defaultRange = null,
 }: DateRangeFilterProps) => {
   const { Button, DateRangePicker } = useComponentContext()
   const [isOpen, setIsOpen] = useState(false)
@@ -60,18 +72,18 @@ export const DateRangeFilter = ({
   }, [])
 
   const handleApply = useCallback(() => {
-    if (draftRange) {
+    if (draftRange && !(defaultRange && isSameRange(draftRange, defaultRange))) {
       onStartDateChange(draftRange.start)
       onEndDateChange(draftRange.end)
     } else {
       onClear()
     }
     setIsOpen(false)
-  }, [draftRange, onStartDateChange, onEndDateChange, onClear])
+  }, [draftRange, defaultRange, onStartDateChange, onEndDateChange, onClear])
 
   const handleReset = useCallback(() => {
-    setDraftRange(null)
-  }, [])
+    setDraftRange(defaultRange)
+  }, [defaultRange])
 
   const handleRangeChange = useCallback((range: DateRange | null) => {
     // A custom DateRangePicker adapter could emit a one-sided range at runtime
@@ -86,6 +98,12 @@ export const DateRangeFilter = ({
   }, [startDate, endDate])
 
   const triggerText = filterDateLabel ?? selectDatesLabel
+
+  const draftMaxEndDate = draftRange ? getMaxEndDate(draftRange.start) : undefined
+  const isDraftInvalid =
+    draftRange !== null &&
+    (isBeforeDay(draftRange.end, draftRange.start) ||
+      (draftMaxEndDate !== undefined && isBeforeDay(draftMaxEndDate, draftRange.end)))
 
   const triggerButton = (
     <Button
@@ -126,8 +144,9 @@ export const DateRangeFilter = ({
                 onChange={handleRangeChange}
                 startDateLabel={startDateLabel}
                 endDateLabel={endDateLabel}
-                minValue={minStartDate}
-                maxValue={maxEndDate}
+                maxValue={getMaxEndDate(null)}
+                isInvalid={isDraftInvalid}
+                errorMessage={invalidRangeMessage}
               />
             </div>
 
@@ -140,7 +159,7 @@ export const DateRangeFilter = ({
                   <Button variant="secondary" onClick={handleClose}>
                     {cancelLabel}
                   </Button>
-                  <Button variant="primary" onClick={handleApply}>
+                  <Button variant="primary" onClick={handleApply} isDisabled={isDraftInvalid}>
                     {applyLabel}
                   </Button>
                 </Flex>

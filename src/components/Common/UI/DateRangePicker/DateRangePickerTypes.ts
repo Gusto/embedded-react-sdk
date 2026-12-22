@@ -56,4 +56,12 @@ export interface DateRangePickerProps {
    * Latest selectable date. Dates after this are disabled.
    */
   maxValue?: Date
+  /**
+   * Marks the field as invalid, for example when the selected range is longer than allowed.
+   */
+  isInvalid?: boolean
+  /**
+   * Message describing why the range is invalid. Shown while `isInvalid` is true.
+   */
+  errorMessage?: string
 }

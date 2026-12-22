@@ -20,6 +20,8 @@ const mockDateRangeFilter: UseDateRangeFilterResult = {
   getApiDateParams: () => ({}),
   getMaxEndDate: () => undefined,
   getMinStartDate: () => undefined,
+  defaultStartDate: null,
+  defaultEndDate: null,
 }
 
 const createMockPayroll = (id: string, overrides: Partial<Payroll> = {}): Payroll => ({
@@ -250,10 +252,16 @@ export const WithDateFilter = () => {
       startDate: startDate?.toISOString().split('T')[0],
       endDate: endDate?.toISOString().split('T')[0],
     }),
-    getMaxEndDate: () =>
-      startDate ? new Date(new Date(startDate).setMonth(startDate.getMonth() + 12)) : undefined,
-    getMinStartDate: () =>
-      endDate ? new Date(new Date(endDate).setMonth(endDate.getMonth() - 12)) : undefined,
+    getMaxEndDate: (fromStartDate = startDate) =>
+      fromStartDate
+        ? new Date(new Date(fromStartDate).setMonth(fromStartDate.getMonth() + 12))
+        : undefined,
+    getMinStartDate: (fromEndDate = endDate) =>
+      fromEndDate
+        ? new Date(new Date(fromEndDate).setMonth(fromEndDate.getMonth() - 12))
+        : undefined,
+    defaultStartDate: null,
+    defaultEndDate: null,
   }
 
   return (
