@@ -250,7 +250,11 @@ describe('serializeW9Fields', () => {
   it('passes edited non-sensitive values through as editable inputs', () => {
     const fields = serializeW9Fields(w9Document(), baseValues({ name: 'Edited Name' }), redaction)
     expect(fields).toContainEqual({ key: 'name', value: 'Edited Name' })
-    expect(fields).toContainEqual({ key: 'ein', value: 'N/A' })
+  })
+
+  it('omits an EIN holding the N/A sentinel so the API fills it from the profile', () => {
+    const fields = serializeW9Fields(w9Document(), baseValues({ ein: 'N/A' }), redaction)
+    expect(fields.find(f => f.key === 'ein')).toBeUndefined()
   })
 
   it('omits an untouched redacted SSN so the mask is never sent back', () => {

@@ -13,10 +13,12 @@ import type { ContractorSignatureFormData } from './contractorSignatureFormSchem
 export const W9_DOCUMENT_NAME = 'taxpayer_identification_form_w_9'
 
 /**
- * Sentinel the API returns (and accepts) for a taxpayer-ID field that doesn't
- * apply to the signer — e.g. the EIN of an individual contractor, or the SSN of
- * a business contractor. The sign endpoint stamps this verbatim, so the form
- * both prefills it and treats it as a valid submission.
+ * Sentinel the API returns for a taxpayer-ID field that doesn't apply to the
+ * signer — e.g. the EIN of an individual contractor, or the SSN of a business
+ * contractor. The form prefills it and treats it as valid, but never sends it
+ * back: the sign endpoint compares any submitted taxpayer ID with the
+ * contractor's profile and rejects the sentinel, while an omitted field falls
+ * back to the profile value.
  *
  * @internal
  */
@@ -338,7 +340,8 @@ const TEXT_PASS_THROUGH_FIELDS: PassThroughFieldName[] = [
  * under the `tax_classification` key. `foreignPartners` serializes to
  * `'1'`/`'0'`. The `otherText` value is only included for the "Other"
  * classification. An untouched redacted SSN/EIN is omitted so the mask is never
- * sent back. The `date` field is intentionally omitted so the API auto-fills the
+ * sent back, and so is an SSN/EIN holding the `N/A` sentinel, so the API fills
+ * both from the contractor's profile. The `date` field is intentionally omitted so the API auto-fills the
  * signing date in its own locale-correct format.
  *
  * @param document - The W-9 document being signed.
@@ -384,13 +387,17 @@ export function serializeW9Fields(
   }
 
   // A redacted field left untouched is omitted so the masked value isn't sent
-  // back as a replacement; the server keeps the value already on file.
+  // back as a replacement, and so is a non-applicable `N/A` one: the sign
+  // endpoint checks submitted taxpayer IDs against the contractor's profile and
+  // rejects the sentinel. Either way the server keeps the value already on file.
   const ssnValue = text('ssn')
   const einValue = text('ein')
-  if (presentFieldNames.has('ssn') && !(redaction.ssnRedacted && ssnValue === '')) {
+  const shouldSendTaxId = (isPresent: boolean, isRedacted: boolean, value: string) =>
+    isPresent && value !== NOT_APPLICABLE_VALUE && !(isRedacted && value === '')
+  if (shouldSendTaxId(presentFieldNames.has('ssn'), redaction.ssnRedacted, ssnValue)) {
     pushField('ssn', ssnValue)
   }
-  if (presentFieldNames.has('ein') && !(redaction.einRedacted && einValue === '')) {
+  if (shouldSendTaxId(presentFieldNames.has('ein'), redaction.einRedacted, einValue)) {
     pushField('ein', einValue)
   }
 
