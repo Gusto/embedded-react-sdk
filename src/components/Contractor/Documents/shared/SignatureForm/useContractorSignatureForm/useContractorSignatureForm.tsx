@@ -154,7 +154,7 @@ function buildFields(
     HomeAddressZip: presentFieldNames.has('homeAddressZip') ? HomeAddressZipField : undefined,
     // The non-applicable TIN (an individual's EIN, a business's SSN) arrives as
     // the `N/A` sentinel and is never rendered, while its `N/A` default stays in
-    // form state and still serializes onto the W-9.
+    // form state but is left out of the sign request.
     Ssn:
       presentFieldNames.has('ssn') && defaultValues.ssn !== NOT_APPLICABLE_VALUE
         ? SsnField
