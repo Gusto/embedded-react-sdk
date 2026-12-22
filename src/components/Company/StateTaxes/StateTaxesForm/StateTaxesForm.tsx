@@ -103,10 +103,10 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
 
       const requirementSetPath = getUniqueRhfKey(requirementSet, index, requirementSets)
       const preparedRequirements = prepareRequirements(requirementSet.requirements ?? [])
-      const { shape, defaults } = buildRequirementSchema(preparedRequirements, t)
+      const { schema, defaults } = buildRequirementSchema(preparedRequirements, t)
 
-      if (Object.keys(shape).length > 0) {
-        schemaShape[requirementSetPath] = z.object(shape)
+      if (Object.keys(defaults).length > 0) {
+        schemaShape[requirementSetPath] = schema
         values[requirementSetPath] = defaults
       }
     })

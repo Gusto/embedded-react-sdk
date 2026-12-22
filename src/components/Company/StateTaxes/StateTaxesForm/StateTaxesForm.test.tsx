@@ -8,6 +8,7 @@ import { componentEvents } from '@/shared/constants'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import { server } from '@/test/mocks/server'
 import { API_BASE_URL } from '@/test/constants'
+import { buildConditionalTaxRequirementSet } from '@/test/factories/conditionalTaxRequirements'
 import { GustoProvider } from '@/contexts'
 import { createSdkQueryClient } from '@/contexts/ApiProvider/createSdkQueryClient'
 import type { ButtonProps } from '@/components/Common/UI/Button/ButtonTypes'
@@ -918,6 +919,113 @@ describe('StateTaxesForm', () => {
           ],
         },
       ])
+    })
+  })
+
+  describe('Requirements hidden by an unmet applicable_if condition', () => {
+    type ConditionalSet = ReturnType<typeof buildConditionalTaxRequirementSet>
+
+    async function renderConditionalSet(requirementSet: ConditionalSet) {
+      const submittedBodies: unknown[] = []
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        submittedBodies.push(await request.json())
+        return HttpResponse.json({})
+      })
+      setupApiTestMocks()
+      server.use(
+        http.get(`${API_BASE_URL}/v1/companies/:company_id/tax_requirements/:state`, () =>
+          HttpResponse.json({
+            company_uuid: 'company-123',
+            state: 'MA',
+            requirement_sets: [requirementSet],
+          }),
+        ),
+        http.put(
+          `${API_BASE_URL}/v1/companies/:company_id/tax_requirements/:state`,
+          updateResolver,
+        ),
+      )
+      render(
+        <GustoTestProvider>
+          <StateTaxesForm companyId="company-123" state="MA" onEvent={onEvent} />
+        </GustoTestProvider>,
+      )
+      await screen.findByLabelText(/UI contribution rate/i)
+      return { user, form: screen, updateResolver, submittedBodies }
+    }
+
+    it('saves without validating or submitting a hidden one_of rate', async () => {
+      const { user, form, updateResolver, submittedBodies } = await renderConditionalSet(
+        buildConditionalTaxRequirementSet({ isExempt: true, conditionalRate: '0.0' }),
+      )
+      expect(form.queryByLabelText(/EMAC rate/i)).toBeNull()
+
+      const contributionRate = form.getByLabelText(/UI contribution rate/i)
+      await user.clear(contributionRate)
+      await user.type(contributionRate, '3')
+      await user.click(form.getByRole('button', { name: 'Save' }))
+
+      await waitFor(() => {
+        expect(updateResolver).toHaveBeenCalledTimes(1)
+      })
+      expect(submittedBodies).toMatchObject([
+        {
+          requirement_sets: [
+            {
+              key: 'taxrates',
+              requirements: [
+                { key: 'ui-rate', value: '0.03' },
+                { key: 'maemacexempt', value: 'true' },
+              ],
+            },
+          ],
+        },
+      ])
+    })
+
+    it('saves when a hidden min_max rate is out of range', async () => {
+      const { user, form, updateResolver } = await renderConditionalSet(
+        buildConditionalTaxRequirementSet({
+          isExempt: true,
+          conditionalRate: '0.5',
+          validation: { type: 'min_max', min: '0.01', max: '0.05' },
+        }),
+      )
+
+      await user.click(form.getByRole('button', { name: 'Save' }))
+
+      await waitFor(() => {
+        expect(updateResolver).toHaveBeenCalledTimes(1)
+      })
+    })
+
+    it('blocks saving and shows the error when the invalid rate is visible', async () => {
+      const { user, form, updateResolver } = await renderConditionalSet(
+        buildConditionalTaxRequirementSet({ isExempt: false, conditionalRate: '0.0' }),
+      )
+      expect(form.getByLabelText(/EMAC rate/i)).toBeInTheDocument()
+
+      await user.click(form.getByRole('button', { name: 'Save' }))
+
+      expect(
+        await form.findByText('Value must be one of: 0.0012, 0.0024, 0.0034'),
+      ).toBeInTheDocument()
+      expect(updateResolver).not.toHaveBeenCalled()
+    })
+
+    it('validates the rate again once it becomes applicable', async () => {
+      const { user, form, updateResolver } = await renderConditionalSet(
+        buildConditionalTaxRequirementSet({ isExempt: true, conditionalRate: '0.0' }),
+      )
+
+      await user.click(form.getByRole('radio', { name: 'No' }))
+      expect(await form.findByLabelText(/EMAC rate/i)).toBeInTheDocument()
+      await user.click(form.getByRole('button', { name: 'Save' }))
+
+      expect(
+        await form.findByText('Value must be one of: 0.0012, 0.0024, 0.0034'),
+      ).toBeInTheDocument()
+      expect(updateResolver).not.toHaveBeenCalled()
     })
   })
 })
