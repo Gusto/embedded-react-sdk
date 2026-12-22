@@ -17,5 +17,6 @@
     "draft": "Borrador",
     "final": "Final"
   },
-  "title": "Formularios"
+  "title": "Formularios",
+  "viewCtaLabel": "Ver {{title}}"
 }

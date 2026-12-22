@@ -1,7 +1,4 @@
 {
-  "alerts": {
-    "stateTaxesUpdated": "Configuración de impuestos estatales actualizada correctamente."
-  },
   "card": {
     "listEmptyPlaceholder": "Sin valor",
     "noStateTaxes": "No hay impuestos estatales registrados",

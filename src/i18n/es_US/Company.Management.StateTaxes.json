@@ -1,27 +1,25 @@
 {
-  "alerts": {
-    "stateTaxesUpdated": "Configuración de impuestos estatales actualizada."
-  },
   "card": {
     "defaultRatesApplied": "Se aplicaron las tasas predeterminadas",
+    "editCta": "Editar configuración de impuestos",
     "emptyState": {
       "description": "Los requisitos fiscales estatales aparecen una vez que esta empresa tiene una dirección de trabajo en un estado.",
       "title": "Aún no hay impuestos estatales"
     },
+    "hamburgerTitle": "Acciones para {{state}}",
     "listLabel": "Requisitos fiscales estatales",
     "manageAriaLabel": "Administrar impuestos estatales",
     "manageCta": "Administrar",
+    "manageRatesCta": "Administrar tasas de impuestos",
     "readyToRunPayroll": "Listo para procesar la nómina",
     "setupStatus": {
       "inProgress": "En curso",
       "notStarted": "No iniciado"
     },
+    "startSetupCta": "Iniciar configuración",
     "statusColumn": "Estado de configuración",
     "title": "Impuestos estatales",
     "unknownState": "Estado desconocido"
-  },
-  "header": {
-    "backCta": "Volver a los impuestos estatales"
   },
   "manage": {
     "description": "Revise la configuración fiscal de cada estado y programe los próximos cambios en las tasas de impuestos.",
