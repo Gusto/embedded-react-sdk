@@ -563,6 +563,58 @@ describe('RropPayrollEditEmployee', () => {
       expect(updateResolver).not.toHaveBeenCalled()
     })
 
+    it('sums every workweek cell toward the pay period cap once hours are split', async () => {
+      const capMessage = 'Total worked hours must be less than or equal to 336 for this pay period'
+      let updateBody: unknown = null
+      const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        updateBody = await request.json()
+        return HttpResponse.json(multiWorkweekPrepare('0'))
+      })
+      server.use(
+        handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepare('0'))),
+        handlePayrollsUpdate(updateResolver),
+      )
+      const user = userEvent.setup()
+      renderWithProviders(<RropPayrollEditEmployee {...PROPS} onEvent={onEvent} />)
+
+      await user.click(await screen.findByRole('button', { name: 'Add overtime' }))
+      const cell = (name: RegExp) => screen.getByRole('spinbutton', { name })
+      fireEvent.change(cell(/^Regular Hours Jan 1–Jan 7, 2024/), { target: { value: '168' } })
+      fireEvent.change(cell(/^Regular Hours Jan 8–Jan 14, 2024/), { target: { value: '168' } })
+      fireEvent.change(cell(/^Overtime Jan 1–Jan 7, 2024/), { target: { value: '1' } })
+      fireEvent.change(cell(/^Overtime Jan 8–Jan 14, 2024/), { target: { value: '0' } })
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+
+      expect(await screen.findAllByText(capMessage)).toHaveLength(3)
+      expect(updateResolver).not.toHaveBeenCalled()
+
+      fireEvent.change(cell(/^Overtime Jan 1–Jan 7, 2024/), { target: { value: '0' } })
+      await waitFor(() => {
+        expect(screen.queryAllByText(capMessage)).toHaveLength(0)
+      })
+      await user.click(screen.getByRole('button', { name: 'Save' }))
+
+      await waitFor(() => {
+        expect(updateResolver).toHaveBeenCalledTimes(1)
+      })
+      expect(updateBody).toMatchObject({
+        employee_compensations: [
+          {
+            hourly_compensations: expect.arrayContaining([
+              expect.objectContaining({
+                name: 'Regular Hours',
+                hours: '336',
+                breakdowns: [
+                  expect.objectContaining({ start_date: '2024-01-01', hours: '168' }),
+                  expect.objectContaining({ start_date: '2024-01-08', hours: '168' }),
+                ],
+              }),
+            ]),
+          },
+        ],
+      })
+    })
+
     it('clears the cap error on every hours field once the total fits', async () => {
       const updateResolver = vi.fn<HttpResponseResolver>(() =>
         HttpResponse.json(oneWeekPrepare(['job-1', 'job-2'])),
