@@ -6,14 +6,13 @@ import { useFederalTaxes } from '../../onboarding/useFederalTaxes'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { ActionsLayout } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { componentEvents } from '@/shared/constants'
 import type { BaseComponentInterface } from '@/components/Base'
 
 /**
  * Props for {@link FederalTaxesEditForm}.
  *
- * @alpha
+ * @public
  */
 export interface FederalTaxesEditFormProps extends Omit<
   BaseComponentInterface<'Company.FederalTaxes'>,
@@ -42,15 +41,13 @@ function FederalTaxesManagementActions() {
  *
  * @remarks
  * Renders the onboarding federal tax form with a Save button in place of its Continue, since a
- * management edit has no next step. The form is submit-only, so the surface hosting it supplies
- * the way back. `CompanyManagement.DashboardFlow` does this with its "Back to company settings"
+ * management edit has no next step. The legal entity name and the EIN are shown read-only
+ * once each is on file: the API rejects changes to either after onboarding. The form is submit-only,
+ * so the surface hosting it supplies the way back. `CompanyManagement.DashboardFlow` does this with its "Back to company settings"
  * header.
  *
  * Pair it with {@link FederalTaxesCard}, which raises
  * `company/management/federalTaxes/editRequested` to ask for it.
- *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws.
  *
  * @events
  * | Event | Description | Data |
@@ -61,7 +58,7 @@ function FederalTaxesManagementActions() {
  *
  * @param props - See {@link FederalTaxesEditFormProps}.
  * @returns The rendered federal taxes edit form.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx
@@ -78,8 +75,6 @@ function FederalTaxesManagementActions() {
  * ```
  */
 export function FederalTaxesEditForm({ onEvent, ...props }: FederalTaxesEditFormProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <FederalTaxes
       {...props}
@@ -89,7 +84,7 @@ export function FederalTaxesEditForm({ onEvent, ...props }: FederalTaxesEditForm
       })}
     >
       <Head />
-      <Form />
+      <Form lockIdentity />
       <FederalTaxesManagementActions />
     </FederalTaxes>
   )

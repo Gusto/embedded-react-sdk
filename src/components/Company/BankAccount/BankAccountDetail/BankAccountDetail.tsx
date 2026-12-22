@@ -13,7 +13,7 @@ import { componentEvents } from '@/shared/constants'
 /**
  * Props for {@link BankAccountDetail}.
  *
- * @alpha
+ * @public
  */
 export interface BankAccountDetailProps extends BaseComponentInterface<'Company.BankAccount'> {
   /** The associated company identifier. */
@@ -50,7 +50,7 @@ export interface BankAccountDetailProps extends BaseComponentInterface<'Company.
  *
  * @param props - See {@link BankAccountDetailProps}.
  * @returns The rendered bank account details.
- * @alpha
+ * @public
  */
 export function BankAccountDetail(props: BankAccountDetailProps) {
   return (

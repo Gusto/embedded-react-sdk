@@ -25,17 +25,40 @@ import { CompanyManagement } from '@gusto/embedded-react-sdk'
 
 | Component | Description |
 | --------- | ----------- |
+| [BankAccountFlow](bank-account-flow.md) | Hub for viewing, changing and verifying a company's bank account. |
+| [CompanyFormsFlow](company-forms-flow.md) | Hub for reading and signing a company's required forms. |
+| [DashboardFlow](dashboard-flow.md) | Hub for viewing and managing a company's settings. |
+| [LocationsFlow](locations-flow.md) | Hub for adding and editing a company's work addresses. |
 | [PayScheduleFlow](pay-schedule-flow.md) | The pay schedule overview, schedule forms and employee assignment screens as a single management surface. |
+| [StateTaxesFlow](state-taxes-flow.md) | Hub for reviewing a company's state tax setup and scheduling upcoming tax rate changes. |
 | [TaxPaymentsFlow](tax-payments-flow.md) | Hub for reviewing a company's tax payments and the payroll tax liabilities behind each one. |
 
 ## 🧩 Blocks
 
 | Component | Description |
 | --------- | ----------- |
+| [BankAccountCard](blocks.md#bankaccountcard) | Standalone "Bank account" card summarizing a company's funding account. |
+| [BankAccountDetail](blocks.md#bankaccountdetail) | The company's default bank account and its verification status. |
+| [BankAccountForm](blocks.md#bankaccountform) | Collects the routing and account number for the company's bank account. |
+| [BankAccountVerifyForm](blocks.md#bankaccountverifyform) | Verifies a company bank account by confirming its two micro-deposit amounts. |
+| [CompanyFormsCard](blocks.md#companyformscard) | Standalone "Documents" card summarizing a company's forms and what still needs signing. |
+| [Dashboard](blocks.md#dashboard) | Company settings dashboard summarizing a company's details, pay setup, taxes, and documents. |
+| [FederalTaxesCard](blocks.md#federaltaxescard) | Standalone "Federal taxes" card summarizing a company's federal tax details. |
+| [FederalTaxesEditForm](blocks.md#federaltaxeseditform) | The company federal tax details form for a management surface. |
+| [IndustryCard](blocks.md#industrycard) | Standalone "Industry" card summarizing a company's industry classification. |
+| [IndustryEditForm](blocks.md#industryeditform) | The company industry form for a management surface. |
+| [LocationAddForm](blocks.md#locationaddform) | The form for adding a company address, for a management surface. |
+| [LocationsCard](blocks.md#locationscard) | Standalone "Locations" card listing a company's work addresses. |
 | [PayScheduleAssignmentForm](blocks.md#payscheduleassignmentform) | Picks the pay schedule for each group of employees, then reviews and submits the assignment. |
 | [PayScheduleAssignmentTypeSelect](blocks.md#payscheduleassignmenttypeselect) | First step of assigning employees to pay schedules: choosing how they are grouped. |
 | [PayScheduleCreateForm](blocks.md#payschedulecreateform) | Form for creating a pay schedule. |
 | [PayScheduleEditForm](blocks.md#payscheduleeditform) | Form for editing an existing pay schedule. |
 | [PayScheduleOverview](blocks.md#payscheduleoverview) | A company's pay schedules, how employees are assigned to them, and the actions to change either. |
+| [PaySchedulesCard](blocks.md#payschedulescard) | Standalone "Pay schedules" card listing a company's pay schedules. |
+| [SignatoryCard](blocks.md#signatorycard) | Standalone "Signatory" card summarizing the person authorized to sign a company's forms. |
+| [SignatoryEditForm](blocks.md#signatoryeditform) | The company signatory form for a management surface. |
+| [StateTaxesCard](blocks.md#statetaxescard) | Standalone "State taxes" card listing the states a company has tax requirements in. |
+| [StateTaxesEditForm](blocks.md#statetaxeseditform) | One state's tax requirements form for a management surface. |
 | [TaxPaymentDetail](blocks.md#taxpaymentdetail) | Displays a single tax payment: its agency, status, jurisdiction, period, due date, amounts, and the payroll tax liabilities that make it up. |
+| [TaxPaymentsCard](blocks.md#taxpaymentscard) | Standalone "Tax payments" card reporting what a company still owes its tax agencies. |
 | [TaxPaymentsList](blocks.md#taxpaymentslist) | Lists a company's tax payments with search, jurisdiction and status filters, and an alert for overdue payments. |

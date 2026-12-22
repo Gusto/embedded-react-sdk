@@ -6,14 +6,13 @@ import { useStateTaxesForm } from '../../StateTaxesForm/context'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { ActionsLayout } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { componentEvents } from '@/shared/constants'
 import type { BaseComponentInterface } from '@/components/Base'
 
 /**
  * Props for {@link StateTaxesEditForm}.
  *
- * @alpha
+ * @public
  */
 export interface StateTaxesEditFormProps extends Omit<
   BaseComponentInterface<'Company.StateTaxes'>,
@@ -51,9 +50,6 @@ function StateTaxesManagementActions() {
  * Pair it with {@link StateTaxesCard}, whose state menu raises
  * `company/management/stateTaxes/stateEditRequested` to ask for it.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -62,7 +58,7 @@ function StateTaxesManagementActions() {
  *
  * @param props - See {@link StateTaxesEditFormProps}.
  * @returns The rendered state taxes edit form.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx
@@ -80,8 +76,6 @@ function StateTaxesManagementActions() {
  * ```
  */
 export function StateTaxesEditForm({ onEvent, ...props }: StateTaxesEditFormProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <StateTaxesForm
       {...props}
