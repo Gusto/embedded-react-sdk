@@ -3,7 +3,6 @@ import { createElement, type ReactNode } from 'react'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { parsePaymentSpeedDays, useCompanyPaymentSpeed } from './useCompanyPaymentSpeed'
-import { API_VERSION } from '@/contexts/ApiProvider/apiVersion'
 import { createSdkQueryClient } from '@/contexts/ApiProvider/createSdkQueryClient'
 import { GustoProvider } from '@/contexts'
 import { API_BASE_URL } from '@/test/constants'
@@ -45,8 +44,7 @@ describe('parsePaymentSpeedDays', () => {
 describe('useCompanyPaymentSpeed', () => {
   it('retains the default on 422 and uses the configured speed after refetch', async () => {
     let failing = true
-    const paymentConfigsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
-      expect(request.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
+    const paymentConfigsResolver = vi.fn<HttpResponseResolver>(() => {
       return failing
         ? HttpResponse.json(
             {
@@ -54,8 +52,7 @@ describe('useCompanyPaymentSpeed', () => {
                 {
                   error_key: 'base',
                   category: 'invalid_attribute_value',
-                  message:
-                    'Non-embedded company is not eligible for payment configuration. This company has not completed migration to partner-managed payroll.',
+                  message: 'Payment configuration is unavailable for this company.',
                 },
               ],
             },

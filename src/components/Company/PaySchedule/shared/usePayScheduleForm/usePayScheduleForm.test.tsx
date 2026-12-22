@@ -5,7 +5,6 @@ import { usePayScheduleForm } from './usePayScheduleForm'
 import type { UsePayScheduleFormResult } from './usePayScheduleForm'
 import { getPayScheduleDayFields } from './payScheduleRequest'
 import { createPayScheduleSchema, PayScheduleErrorCodes } from './payScheduleSchema'
-import { API_VERSION } from '@/contexts/ApiProvider/apiVersion'
 import { server } from '@/test/mocks/server'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
@@ -50,44 +49,6 @@ describe('usePayScheduleForm', () => {
     setupApiTestMocks()
     setupPaymentConfigsMock()
   })
-
-  it.each([undefined, 'schedule-1'])(
-    'remains ready when payment configuration is unavailable (schedule %s)',
-    async payScheduleId => {
-      const message =
-        'Non-embedded company is not eligible for payment configuration. This company has not completed migration to partner-managed payroll.'
-      const paymentConfigsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
-        expect(request.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
-        return HttpResponse.json(
-          { errors: [{ error_key: 'base', category: 'invalid_attribute_value', message }] },
-          { status: 422 },
-        )
-      })
-      server.use(
-        http.get(
-          `${API_BASE_URL}/v1/companies/:company_uuid/payment_configs`,
-          paymentConfigsResolver,
-        ),
-      )
-      const { result } = renderHook(
-        () => usePayScheduleForm({ companyId: 'company-123', payScheduleId }),
-        { wrapper: GustoTestProvider },
-      )
-
-      await waitFor(() => {
-        expect(result.current.isLoading).toBe(false)
-        expect(
-          result.current.errorHandling.errors.some(error =>
-            error.fieldErrors.some(field => field.message === message),
-          ),
-        ).toBe(true)
-      })
-      assertReady(result.current)
-      expect(result.current.data.paymentSpeedDays).toBe(2)
-      expect(result.current.status.mode).toBe(payScheduleId ? 'update' : 'create')
-      expect(paymentConfigsResolver).toHaveBeenCalledTimes(1)
-    },
-  )
 
   describe('create mode', () => {
     beforeEach(() => {

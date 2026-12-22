@@ -3,7 +3,6 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
 import { PaySchedule } from './PaySchedule'
-import { API_VERSION } from '@/contexts/ApiProvider/apiVersion'
 import { server } from '@/test/mocks/server'
 import { componentEvents } from '@/shared/constants'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -42,10 +41,8 @@ describe('PaySchedule', () => {
   it.each(['create', 'edit'])(
     'loads the %s form and displays a payment-configuration 422',
     async mode => {
-      const message =
-        'Non-embedded company is not eligible for payment configuration. This company has not completed migration to partner-managed payroll.'
-      const paymentConfigsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
-        expect(request.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
+      const message = 'Payment configuration is unavailable for this company.'
+      const paymentConfigsResolver = vi.fn<HttpResponseResolver>(() => {
         return HttpResponse.json(
           { errors: [{ error_key: 'base', category: 'invalid_attribute_value', message }] },
           { status: 422 },

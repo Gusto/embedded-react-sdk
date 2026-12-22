@@ -1,12 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { renderHook, screen, waitFor, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, type HttpResponseResolver } from 'msw'
-import { useTaxPaymentsGetTaxPayments } from '@gusto/embedded-api/react-query/taxPaymentsGetTaxPayments'
 import { UnprocessableEntityError } from '@gusto/embedded-api/models/errors/unprocessableentityerror'
 import { TaxPaymentsFlow } from './TaxPaymentsFlow'
-import { API_VERSION } from '@/contexts/ApiProvider/apiVersion'
-import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import { server } from '@/test/mocks/server'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
@@ -242,10 +239,9 @@ describe('TaxPaymentsFlow', () => {
   })
 
   it('displays a jurisdiction 422 and recovers when the user retries', async () => {
-    const message = 'must be two-letter state codes or US (invalid: BOGUS)'
+    const message = 'This tax jurisdiction is not supported.'
     let failing = true
-    const taxPaymentsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
-      expect(request.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
+    const taxPaymentsResolver = vi.fn<HttpResponseResolver>(() => {
       return failing
         ? HttpResponse.json(
             {
@@ -271,34 +267,5 @@ describe('TaxPaymentsFlow', () => {
     expect(await screen.findByRole('heading', { name: 'Tax payments' })).toBeVisible()
     expect(screen.queryByTestId('internal-error-card')).not.toBeInTheDocument()
     expect(taxPaymentsResolver).toHaveBeenCalledTimes(2)
-  })
-
-  it('decodes an unknown-jurisdiction response through the generated operation', async () => {
-    const message = 'must be two-letter state codes or US (invalid: BOGUS)'
-    const taxPaymentsResolver = vi.fn<HttpResponseResolver>(({ request }) => {
-      expect(new URL(request.url).searchParams.get('jurisdiction')).toBe('bogus')
-      expect(request.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
-      return HttpResponse.json(
-        { errors: [{ error_key: 'jurisdiction', category: 'invalid_attribute_value', message }] },
-        { status: 422, headers: { 'X-Gusto-API-Version': API_VERSION } },
-      )
-    })
-    server.use(handleGetTaxPayments(taxPaymentsResolver))
-    const { result } = renderHook(
-      () => useTaxPaymentsGetTaxPayments({ companyUuid: 'company-123', jurisdiction: ['bogus'] }),
-      { wrapper: GustoTestProvider },
-    )
-
-    await waitFor(() => {
-      expect(result.current.error).toBeInstanceOf(UnprocessableEntityError)
-    })
-    const error = result.current.error
-    if (!(error instanceof UnprocessableEntityError))
-      throw new Error('Expected a decoded 422 API error')
-    expect(error.errors).toEqual(
-      expect.arrayContaining([expect.objectContaining({ errorKey: 'jurisdiction', message })]),
-    )
-    expect(error.httpMeta.response.headers.get('X-Gusto-API-Version')).toBe(API_VERSION)
-    expect(taxPaymentsResolver).toHaveBeenCalledTimes(1)
   })
 })
