@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.63.1](https://github.com/Gusto/embedded-react-sdk/compare/v0.63.0...v0.63.1) (2026-12-22)
+
+### Fixes
+
+- Fix state tax requirements forms blocking submission on hidden fields that were not shown to the user ([#3424](https://github.com/Gusto/embedded-react-sdk/issues/3424))
+
 ## [0.63.0](https://github.com/Gusto/embedded-react-sdk/compare/v0.62.1...v0.63.0) (2026-12-22)
 
 ### ⚠ BREAKING CHANGES
