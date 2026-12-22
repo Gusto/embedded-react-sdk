@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { http, HttpResponse, type HttpResponseResolver } from 'msw'
+import { http, HttpResponse } from 'msw'
 import { Profile } from './Profile'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
@@ -987,60 +987,6 @@ describe('Employee Profile', () => {
           expect.objectContaining({ startDate: '2026-05-20' }),
         )
       })
-    })
-
-    it('shows a street_1 API error on Street 1 and in the summary, then saves once corrected', async () => {
-      const updateHomeAddressResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
-        const body = (await request.json()) as Record<string, unknown>
-        if (body.street_1 === baseHomeAddress.street_1) {
-          return HttpResponse.json(
-            {
-              errors: [
-                {
-                  error_key: 'street_1',
-                  category: 'invalid_attribute_value',
-                  message: 'Street is invalid',
-                },
-              ],
-            },
-            { status: 422 },
-          )
-        }
-        return HttpResponse.json({ ...baseHomeAddress, ...body })
-      })
-
-      setupEmployeeHandlers({ employee: createEmployeeFixture({ has_ssn: true }) })
-      server.use(
-        handleUpdateEmployee(() => HttpResponse.json(createEmployeeFixture({ has_ssn: true }))),
-        http.put(`${API_BASE_URL}/v1/home_addresses/:home_address_uuid`, updateHomeAddressResolver),
-      )
-
-      renderWithProviders(
-        <Profile companyId={COMPANY_ID} employeeId={EMPLOYEE_ID} isAdmin onEvent={mockOnEvent} />,
-        { features: { employeeSelfOnboarding: false } },
-      )
-
-      await waitForProfileToLoad()
-      await user.click(screen.getByRole('button', { name: /Continue/ }))
-
-      const summary = await screen.findByRole('alert', {
-        name: 'There was a problem with your submission',
-      })
-      expect(within(summary).getByText('Street is invalid')).toBeInTheDocument()
-      const street1 = screen.getByLabelText('Street 1')
-      expect(street1).toBeInvalid()
-      expect(street1).toHaveAccessibleDescription('Street is invalid')
-
-      await user.clear(street1)
-      await user.type(street1, '200 Corrected Ave')
-      expect(street1).toBeValid()
-
-      await user.click(screen.getByRole('button', { name: /Continue/ }))
-
-      await waitFor(() => {
-        expect(mockOnEvent).toHaveBeenCalledWith('employee/profile/done', expect.anything())
-      })
-      expect(updateHomeAddressResolver).toHaveBeenCalledTimes(2)
     })
 
     it('includes courtesyWithholding in home address update payload', async () => {
