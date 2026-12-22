@@ -39,10 +39,6 @@
     "payFrequencyLabel": "Nueva frecuencia de pago",
     "transitionPayPeriodLabel": "Período de pago de transición"
   },
-  "scheduleForm": {
-    "anchorEndOfPayPeriodDescription": "La última fecha del primer período de pago; puede ser la misma que la primera fecha de pago.",
-    "payrollDeadline": "Procesar nómina antes del"
-  },
   "scheduleStep": {
     "addPayScheduleCta": "Agregar calendario de nómina",
     "heading": "Asignar empleados",

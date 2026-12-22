@@ -31,6 +31,7 @@
   "selectLabel": "Transferencia bancaria para nómina",
   "selectLabelContractorPaymentGroup": "Pago al contratista por {{requestedAmount}}",
   "selectLabelPayroll": "Nómina para {{payrollRange}}",
+  "selectLabelPayrollAmount": "Nómina de {{requestedAmount}}",
   "subtitle": "Esta información le indica a su banco cuánto y a dónde enviar la transferencia bancaria. Asegúrese de enviar una transferencia bancaria; no aceptaremos transferencias ACH. Después, confirme abajo que ha completado este paso.",
   "title": "Instrucciones para la transferencia bancaria"
 }
