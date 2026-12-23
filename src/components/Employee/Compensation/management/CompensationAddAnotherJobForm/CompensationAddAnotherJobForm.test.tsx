@@ -15,13 +15,20 @@ import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { getMinimumWages } from '@/test/mocks/apis/company_locations'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { buildEmployeeWithJobs } from '@/test/factories/jobsAndCompensations'
+import { requireDefined } from '@/test-utils/assertions'
 
 async function fillEffectiveDate(user: ReturnType<typeof userEvent.setup>, date: string) {
   const [year, month, day] = date.split('-')
   const dateInput = screen.getByLabelText('Effective date')
-  await user.type(within(dateInput).getByRole('spinbutton', { name: /^month/i }), month!)
-  await user.type(within(dateInput).getByRole('spinbutton', { name: /^day/i }), day!)
-  await user.type(within(dateInput).getByRole('spinbutton', { name: /^year/i }), year!)
+  await user.type(
+    within(dateInput).getByRole('spinbutton', { name: /^month/i }),
+    requireDefined(month),
+  )
+  await user.type(within(dateInput).getByRole('spinbutton', { name: /^day/i }), requireDefined(day))
+  await user.type(
+    within(dateInput).getByRole('spinbutton', { name: /^year/i }),
+    requireDefined(year),
+  )
 }
 
 function buildCreatedSecondaryJob(body: Record<string, unknown>) {
@@ -128,8 +135,8 @@ describe('management/CompensationAddAnotherJobForm', () => {
     // The new job arrives with a stub compensation, so the comp form PUTs it
     // rather than POSTing a fresh one.
     expect(createCompensationResolver).not.toHaveBeenCalled()
-    expect(createJobResolver.mock.invocationCallOrder[0]!).toBeLessThan(
-      updateCompensationResolver.mock.invocationCallOrder[0]!,
+    expect(requireDefined(createJobResolver.mock.invocationCallOrder[0])).toBeLessThan(
+      requireDefined(updateCompensationResolver.mock.invocationCallOrder[0]),
     )
 
     await waitFor(() => {

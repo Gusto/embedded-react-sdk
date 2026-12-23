@@ -16,6 +16,7 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 import { Flex } from '@/components/Common'
 import { BaseComponent } from '@/components/Base'
 import CaretLeftIcon from '@/assets/icons/caret-left.svg?react'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export interface CreateHistoricalPaymentProps {
   companyId: string
@@ -87,7 +88,7 @@ function Root({ companyId, onDone }: CreateHistoricalPaymentProps) {
     if (touched.length === 0 || !paidDate) return
 
     const contractorPayments = touched.map(payment => {
-      const contractor = contractors.find(c => c.id === payment.contractorId)!
+      const contractor = ensureRequired(contractors.find(c => c.id === payment.contractorId))
       return {
         contractorUuid: payment.contractorId,
         paymentMethod: 'Historical Payment' as const,

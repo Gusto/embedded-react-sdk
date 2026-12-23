@@ -16,6 +16,7 @@ import {
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('StateTaxesEditForm', () => {
   const mockOnEvent = vi.fn()
@@ -179,7 +180,7 @@ describe('StateTaxesEditForm', () => {
     const describedByIds = allowanceField.getAttribute('aria-describedby')?.split(' ') ?? []
     const errorMessageId = describedByIds.find(id => id.startsWith('error-message-'))
     expect(errorMessageId).toBeTruthy()
-    const inlineError = document.getElementById(errorMessageId!)
+    const inlineError = document.getElementById(requireDefined(errorMessageId))
     expect(inlineError).toHaveTextContent(/Total Exemptions must be less than or equal to 20/i)
   })
 })

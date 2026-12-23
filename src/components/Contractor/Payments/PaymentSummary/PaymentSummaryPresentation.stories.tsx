@@ -3,6 +3,7 @@ import type { ContractorPaymentGroup } from '@gusto/embedded-api/models/componen
 import type { Contractor } from '@gusto/embedded-api/models/components/contractor'
 import { PaymentSummaryPresentation } from './PaymentSummaryPresentation'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export default {
   title: 'Domain/Contractor/Payments/PaymentSummary',
@@ -115,7 +116,9 @@ export const SingleContractor = () => {
   const singlePaymentGroup: ContractorPaymentGroup = {
     ...mockContractorPaymentGroup,
     totals: { amount: '2150.00', debitAmount: '2150.00' },
-    contractorPayments: [mockContractorPaymentGroup.contractorPayments![0]!],
+    contractorPayments: [
+      ensureRequired(ensureRequired(mockContractorPaymentGroup.contractorPayments)[0]),
+    ],
   }
 
   return (

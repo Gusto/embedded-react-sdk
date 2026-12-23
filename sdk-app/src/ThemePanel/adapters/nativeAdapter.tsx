@@ -40,6 +40,7 @@ import type { DescriptionListProps } from '@/components/Common/UI/DescriptionLis
 import type { FileInputProps } from '@/components/Common/UI/FileInput/FileInputTypes'
 import type { MenuProps } from '@/components/Common/UI/Menu/MenuTypes'
 import type { DocumentEmbedProps } from '@/contexts'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const inputStyle: React.CSSProperties = {
   border: '1px solid #d1d5db',
@@ -1165,7 +1166,7 @@ function NativeBreadcrumbs({ breadcrumbs, currentBreadcrumbId, onClick }: Breadc
                 <button
                   type="button"
                   onClick={() => {
-                    onClick!(crumb.id)
+                    ensureRequired(onClick)(crumb.id)
                   }}
                   style={{
                     background: 'none',

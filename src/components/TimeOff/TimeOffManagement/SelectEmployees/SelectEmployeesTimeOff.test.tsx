@@ -6,6 +6,7 @@ import type { CreatableTimeOffPolicyType } from '../../TimeOffFlow/timeOffPolicy
 import { SelectEmployeesTimeOff } from './SelectEmployeesTimeOff'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { componentEvents } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 vi.mock('@/i18n/I18n', () => ({
   useI18n: vi.fn(),
@@ -69,7 +70,9 @@ vi.mock('@gusto/embedded-api/react-query/employeesList', () => ({
   useEmployeesListSuspense: (request: { searchTerm?: string }) => {
     const filtered = request.searchTerm
       ? mockEmployees.filter(e =>
-          `${e.firstName} ${e.lastName}`.toLowerCase().includes(request.searchTerm!.toLowerCase()),
+          `${e.firstName} ${e.lastName}`
+            .toLowerCase()
+            .includes(requireDefined(request.searchTerm).toLowerCase()),
         )
       : mockEmployees
     return {

@@ -9,6 +9,7 @@ import {
 import { BaseComponent, useBase } from '@/components/Base'
 import { removeNonDigits } from '@/helpers/formattedStrings'
 import { componentEvents } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface ContractorSelfProfileProps {
   contractorId: string
@@ -37,8 +38,8 @@ function Root({ contractorId }: { contractorId: string }) {
   const handleSubmit = async (data: ProfileDetailsFormValues) => {
     await baseSubmitHandler(data, async () => {
       const payload: ContractorUpdateRequestBody = {
-        version: contractor!.version!,
-        type: contractor!.type!,
+        version: ensureRequired(ensureRequired(contractor).version),
+        type: ensureRequired(ensureRequired(contractor).type),
         selfOnboarding: true,
         ...(isIndividual
           ? {
@@ -69,7 +70,7 @@ function Root({ contractorId }: { contractorId: string }) {
 
   return (
     <ProfileDetailsForm
-      contractor={contractor!}
+      contractor={ensureRequired(contractor)}
       heading="Complete your profile"
       description={
         isIndividual
