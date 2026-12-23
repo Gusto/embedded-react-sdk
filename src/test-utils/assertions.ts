@@ -10,6 +10,12 @@ export function assertDefined<T>(value: T | null | undefined): asserts value is 
   expect(value).not.toBeUndefined()
 }
 
+/** Expects a value is neither null nor undefined, and returns it narrowed accordingly. */
+export function requireDefined<T>(value: T | null | undefined): T {
+  assertDefined(value)
+  return value
+}
+
 /** Asserts an array has the given length, and narrows its type to a fixed-length tuple accordingly. */
 export function assertLength<T, N extends number>(
   arr: T[],

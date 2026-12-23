@@ -4,6 +4,7 @@ import { describe, test, expect, afterEach } from 'vitest'
 import { ThemeProvider } from './ThemeProvider'
 import { useTheme } from './useTheme'
 import { NonceContext } from '@/contexts/NonceProvider'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('<ThemeProvider />', () => {
   afterEach(() => {
@@ -77,7 +78,7 @@ describe('<ThemeProvider />', () => {
     }
 
     test('defaults container to a themed root appended to document.body when portalContainer is not provided', () => {
-      let capturedContainer: HTMLElement | null = null
+      let capturedContainer = null as HTMLElement | null
 
       render(
         <ThemeProvider>
@@ -88,7 +89,7 @@ describe('<ThemeProvider />', () => {
       const root = screen.getByTestId('GSDK')
       expect(capturedContainer).not.toBeNull()
       expect(capturedContainer).not.toBe(root)
-      expect(capturedContainer!.parentElement).toBe(document.body)
+      expect(requireDefined(capturedContainer).parentElement).toBe(document.body)
       expect(capturedContainer).toHaveClass('GSDK')
       expect(capturedContainer).toHaveClass('GSDK-portal-root')
     })
@@ -111,7 +112,7 @@ describe('<ThemeProvider />', () => {
     test('uses the supplied portalContainer element instead of the GSDK root', () => {
       const portalTarget = document.createElement('div')
       document.body.appendChild(portalTarget)
-      let capturedContainer: HTMLElement | null = null
+      let capturedContainer = null as HTMLElement | null
 
       render(
         <ThemeProvider portalContainer={portalTarget}>
@@ -128,7 +129,7 @@ describe('<ThemeProvider />', () => {
       const secondTarget = document.createElement('div')
       document.body.appendChild(firstTarget)
       document.body.appendChild(secondTarget)
-      let capturedContainer: HTMLElement | null = null
+      let capturedContainer = null as HTMLElement | null
 
       const { rerender } = render(
         <ThemeProvider portalContainer={firstTarget}>

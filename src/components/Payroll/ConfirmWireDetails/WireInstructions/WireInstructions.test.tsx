@@ -10,6 +10,7 @@ import { payrollWireEvents } from '@/shared/constants'
 import { server } from '@/test/mocks/server'
 import { handleGetWireInRequests, createWireInRequest } from '@/test/mocks/apis/wire_in_requests'
 import { FlowContext } from '@/components/Flow/useFlow'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('WireInstructions', () => {
   const defaultProps = {
@@ -199,7 +200,7 @@ describe('WireInstructions', () => {
       })
 
       const options = screen.getAllByRole('option')
-      await user.click(options[1]!)
+      await user.click(requireDefined(options[1]))
 
       expect(defaultProps.onEvent).toHaveBeenCalledWith(
         payrollWireEvents.PAYROLL_WIRE_INSTRUCTIONS_SELECT,

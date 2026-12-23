@@ -16,6 +16,7 @@ import { componentEvents } from '@/shared/constants'
 import { server } from '@/test/mocks/server'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { API_BASE_URL } from '@/test/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const sharedHandlers = [
   http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules`, () => {
@@ -62,12 +63,14 @@ describe('PayrollList', () => {
       expect(capturedPayrollListUrl).not.toBeNull()
     })
 
-    expect(capturedPayrollListUrl!.searchParams.get('include_off_cycle')).toBe('true')
+    expect(requireDefined(capturedPayrollListUrl).searchParams.get('include_off_cycle')).toBe(
+      'true',
+    )
 
-    const endDateParam = capturedPayrollListUrl!.searchParams.get('end_date')
+    const endDateParam = requireDefined(capturedPayrollListUrl).searchParams.get('end_date')
     expect(endDateParam).toBeTruthy()
 
-    const endDate = new Date(endDateParam!)
+    const endDate = new Date(requireDefined(endDateParam))
     const twoMonthsFromNow = new Date()
     twoMonthsFromNow.setMonth(twoMonthsFromNow.getMonth() + 2)
     expect(endDate.getTime()).toBeGreaterThan(twoMonthsFromNow.getTime())
@@ -100,10 +103,10 @@ describe('PayrollList', () => {
       expect(capturedPayrollListUrl).not.toBeNull()
     })
 
-    const startDateParam = capturedPayrollListUrl!.searchParams.get('start_date')
+    const startDateParam = requireDefined(capturedPayrollListUrl).searchParams.get('start_date')
     expect(startDateParam).toBeTruthy()
 
-    const startDate = new Date(startDateParam!)
+    const startDate = new Date(requireDefined(startDateParam))
     const yesterday = new Date()
     yesterday.setDate(yesterday.getDate() - 1)
     const tomorrow = new Date()
@@ -119,8 +122,8 @@ describe('PayrollList', () => {
       expect(capturedPayrollListUrl).not.toBeNull()
     })
 
-    expect(capturedPayrollListUrl!.searchParams.get('page')).toBeTruthy()
-    expect(capturedPayrollListUrl!.searchParams.get('per')).toBeTruthy()
+    expect(requireDefined(capturedPayrollListUrl).searchParams.get('page')).toBeTruthy()
+    expect(requireDefined(capturedPayrollListUrl).searchParams.get('per')).toBeTruthy()
   })
 
   describe('transition payroll blocker', () => {
@@ -622,7 +625,7 @@ describe('PayrollList', () => {
       await screen.findByRole('button', { name: /^Run Payroll/ })
       await user.click(screen.getByTestId('pagination-next'))
       await waitFor(() => {
-        expect(requests.at(-1)!.searchParams.get('page')).toBe('2')
+        expect(requireDefined(requests.at(-1)).searchParams.get('page')).toBe('2')
       })
 
       await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
@@ -638,11 +641,11 @@ describe('PayrollList', () => {
       await user.click(screen.getByRole('button', { name: 'Apply' }))
 
       await waitFor(() => {
-        const latest = requests.at(-1)!.searchParams
+        const latest = requireDefined(requests.at(-1)).searchParams
         expect(latest.get('start_date')).toBe(formatDateToStringDate(rangeStart))
         expect(latest.get('end_date')).toBe(formatDateToStringDate(rangeEnd))
       })
-      expect(requests.at(-1)!.searchParams.get('page')).toBe('1')
+      expect(requireDefined(requests.at(-1)).searchParams.get('page')).toBe('1')
     })
 
     it('restores the default date window and page 1 on Reset', async () => {
@@ -652,14 +655,14 @@ describe('PayrollList', () => {
       renderWithProviders(<PayrollList {...defaultProps} />)
 
       await screen.findByRole('button', { name: /^Run Payroll/ })
-      const defaultStartDate = requests[0]!.searchParams.get('start_date')
-      const defaultEndDate = requests[0]!.searchParams.get('end_date')
+      const defaultStartDate = requireDefined(requests[0]).searchParams.get('start_date')
+      const defaultEndDate = requireDefined(requests[0]).searchParams.get('end_date')
 
       await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
       await enterDate(user, 'Start Date', '02012030')
       await user.click(screen.getByRole('button', { name: 'Apply' }))
       await waitFor(() => {
-        expect(requests.at(-1)!.searchParams.get('start_date')).toBe('2030-02-01')
+        expect(requireDefined(requests.at(-1)).searchParams.get('start_date')).toBe('2030-02-01')
       })
 
       await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
@@ -667,7 +670,7 @@ describe('PayrollList', () => {
       await user.click(screen.getByRole('button', { name: 'Apply' }))
 
       await waitFor(() => {
-        const latest = requests.at(-1)!.searchParams
+        const latest = requireDefined(requests.at(-1)).searchParams
         expect(latest.get('start_date')).toBe(defaultStartDate)
         expect(latest.get('end_date')).toBe(defaultEndDate)
         expect(latest.get('page')).toBe('1')

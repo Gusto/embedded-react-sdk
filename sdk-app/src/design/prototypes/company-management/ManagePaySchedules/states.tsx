@@ -26,6 +26,7 @@ import {
 } from '../../../components/company/management/PaySchedulesList/PayScheduleAssignmentForm'
 import { PayScheduleAssignmentReview } from '../../../components/company/management/PaySchedulesList/PayScheduleAssignmentReview'
 import { FlsaStatus } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const FREQUENCY_LABELS: Record<string, string> = {
   'Every week': 'Every week',
@@ -127,13 +128,13 @@ export function toListData({
     const rows: DepartmentRow[] = departments
       .filter(d => d.uuid)
       .map(dept => {
-        const schedUuid = deptToSchedule.get(dept.uuid!) ?? defaultUuid
+        const schedUuid = deptToSchedule.get(ensureRequired(dept.uuid)) ?? defaultUuid
         const sched = byId.get(schedUuid)
         return {
-          id: dept.uuid!,
+          id: ensureRequired(dept.uuid),
           departmentName: dept.title ?? '—',
           ...scheduleFields(sched),
-          employeeCount: employeeCountByDept.get(dept.uuid!) ?? 0,
+          employeeCount: employeeCountByDept.get(ensureRequired(dept.uuid)) ?? 0,
         }
       })
     const defaultSched = byId.get(defaultUuid)
@@ -441,7 +442,7 @@ function emptyDraft(type: PayScheduleType, defaultUuid = 'ps-biweekly'): Assignm
     hourlyPayScheduleUuid: defaultUuid,
     salariedPayScheduleUuid: defaultUuid,
     employees: new Map(mockEmployees.map(e => [e.uuid, defaultUuid])),
-    departments: new Map(mockDepartments.map(d => [d.uuid!, defaultUuid])),
+    departments: new Map(mockDepartments.map(d => [ensureRequired(d.uuid), defaultUuid])),
   }
 }
 

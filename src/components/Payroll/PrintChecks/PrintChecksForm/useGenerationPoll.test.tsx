@@ -4,6 +4,7 @@ import { useGenerationPoll } from './useGenerationPoll'
 import { usePollingTask } from '@/hooks/usePollingTask/usePollingTask'
 import type * as PollingTaskModule from '@/hooks/usePollingTask/usePollingTask'
 import { GustoTestProvider } from '@/test/GustoTestApiProvider'
+import { requireDefined } from '@/test-utils/assertions'
 
 vi.mock('@/hooks/usePollingTask/usePollingTask', async importOriginal => ({
   ...(await importOriginal<typeof PollingTaskModule>()),
@@ -24,7 +25,7 @@ describe('print checks deadline fallback', () => {
     const onSucceeded = vi.fn()
     const onFailed = vi.fn()
     renderHook(() => useGenerationPoll({ onSucceeded, onFailed }), { wrapper: GustoTestProvider })
-    const options = vi.mocked(usePollingTask).mock.calls.at(-1)![0]
+    const options = requireDefined(vi.mocked(usePollingTask).mock.calls.at(-1))[0]
     options.onDeadline({ generatedDocument: { status: 'succeeded', documentUrls: [url] } })
     expect(onFailed).toHaveBeenCalledTimes(1)
     expect(onSucceeded).not.toHaveBeenCalled()
@@ -34,7 +35,7 @@ describe('print checks deadline fallback', () => {
     const onSucceeded = vi.fn()
     const onFailed = vi.fn()
     renderHook(() => useGenerationPoll({ onSucceeded, onFailed }), { wrapper: GustoTestProvider })
-    const options = vi.mocked(usePollingTask).mock.calls.at(-1)![0]
+    const options = requireDefined(vi.mocked(usePollingTask).mock.calls.at(-1))[0]
     options.onDeadline({
       generatedDocument: { status: 'succeeded', documentUrls: ['https://example.com/checks.pdf'] },
     })
