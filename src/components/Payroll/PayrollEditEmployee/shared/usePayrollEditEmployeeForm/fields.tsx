@@ -5,7 +5,7 @@ import type { NormalizedWorkweek } from './payrollEditEmployeeHelpers'
 import {
   MAX_HOURS,
   MAX_REIMBURSEMENT_AMOUNT,
-  type PayrollEditEmployeeErrorCode,
+  type PayrollEditEmployeeErrorCodes,
 } from './payrollEditEmployeeSchema'
 import { TextInputField } from '@/components/Common/Fields/TextInputField/TextInputField'
 import { useFieldErrorMessage } from '@/partner-hook-utils/form/useFieldErrorMessage'
@@ -18,14 +18,39 @@ import { COMPENSATION_NAME_DOUBLE_OVERTIME, COMPENSATION_NAME_OVERTIME } from '@
 import { stripLeadingZeros } from '@/helpers/formattedStrings'
 
 /**
- * Display copy for each validation error code a bound field can surface, so the
- * consumer supplies error text once (keyed by code) rather than reconstructing
- * form paths or hardcoding which rule each field can fail. Partial: a missing
- * code falls back to the raw error code.
+ * Error codes an hours field can always produce: a negative value, the fixed
+ * per-field cap, and the pay period's worked-hours cap.
  *
  * @public
  */
-export type PayrollEditEmployeeErrorMessages = Partial<Record<PayrollEditEmployeeErrorCode, string>>
+export type PayrollEditEmployeeHoursValidation = (typeof PayrollEditEmployeeErrorCodes)[
+  'NEGATIVE_AMOUNT' | 'MAX_HOURS' | 'MAX_PAY_PERIOD_HOURS']
+
+/**
+ * Error code a workweek cell produces when its row is only partly filled.
+ * Fires only while hours and earnings are split by workweek.
+ *
+ * @public
+ */
+export type PayrollEditEmployeeWorkweekValidation =
+  typeof PayrollEditEmployeeErrorCodes.REQUIRED_WORKWEEK
+
+/**
+ * Error code an amount field (earnings, time off, final payout) produces for a
+ * negative value.
+ *
+ * @public
+ */
+export type PayrollEditEmployeeAmountValidation =
+  typeof PayrollEditEmployeeErrorCodes.NEGATIVE_AMOUNT
+
+/**
+ * Error codes the draft reimbursement amount can produce.
+ *
+ * @public
+ */
+export type PayrollEditEmployeeReimbursementAmountValidation =
+  (typeof PayrollEditEmployeeErrorCodes)['REIMBURSEMENT_AMOUNT' | 'MAX_REIMBURSEMENT_AMOUNT']
 
 /**
  * Presentation props accepted by a bound numeric field in the payroll editor.
@@ -34,21 +59,34 @@ export type PayrollEditEmployeeErrorMessages = Partial<Record<PayrollEditEmploye
  * The hook binds the react-hook-form `name`, forces `type="number"`, and
  * resolves the field's own validation message internally; the UI supplies copy
  * and layout props (label, adornments, `shouldVisuallyHideLabel`, required
- * state, `description`).
+ * state, `description`) and the error copy through `validationMessages`.
  *
+ * @typeParam TErrorCode - Error codes the field can always produce; each needs copy.
+ * @typeParam TOptionalErrorCode - Error codes the field produces only in some configurations.
  * @public
  */
-export type PayrollEditEmployeeFieldProps = Omit<
+export type PayrollEditEmployeeFieldProps<
+  TErrorCode extends string = never,
+  TOptionalErrorCode extends string = never,
+> = Omit<
   TextInputProps,
   'name' | 'value' | 'onChange' | 'isInvalid' | 'type' | 'min' | 'errorMessage'
->
+> & {
+  /** Display copy keyed by validation error code. A code without copy renders the raw code. */
+  validationMessages?: ValidationMessages<TErrorCode, TOptionalErrorCode>
+}
 
 /**
  * A numeric field component pre-bound by the hook to a specific form path.
  *
+ * @typeParam TErrorCode - Error codes the field can always produce.
+ * @typeParam TOptionalErrorCode - Error codes the field produces only in some configurations.
  * @public
  */
-export type PayrollEditEmployeeFieldComponent = ComponentType<PayrollEditEmployeeFieldProps>
+export type PayrollEditEmployeeFieldComponent<
+  TErrorCode extends string = never,
+  TOptionalErrorCode extends string = never,
+> = ComponentType<PayrollEditEmployeeFieldProps<TErrorCode, TOptionalErrorCode>>
 
 /**
  * Presentation props accepted by the bound payment-method field.
@@ -94,21 +132,31 @@ export interface HourEntry {
   /** The workweek start date (`YYYY-MM-DD`) when the section is workweek-keyed. */
   workweekStart?: string
   /** Field component pre-bound to this entry's form path. */
-  Field: PayrollEditEmployeeFieldComponent
+  Field: PayrollEditEmployeeFieldComponent<
+    PayrollEditEmployeeHoursValidation,
+    PayrollEditEmployeeWorkweekValidation
+  >
 }
 
 /**
  * One earning input, used by the additional-earnings section.
  *
  * @remarks
- * Same shape as {@link HourEntry}. Whether an earning feeds the overtime
- * (regular rate of pay) calculation is decided by the hook, which sorts it into
- * the workweek-breakdown additional-earnings section or the flat other
- * section. The UI just renders whichever section an entry appears in.
+ * Same shape as {@link HourEntry}, except its `Field` produces only amount and
+ * workweek errors. Whether an earning feeds the overtime (regular rate of pay)
+ * calculation is decided by the hook, which sorts it into the
+ * workweek-breakdown additional-earnings section or the flat other section.
+ * The UI just renders whichever section an entry appears in.
  *
  * @public
  */
-export type EarningEntry = HourEntry
+export type EarningEntry = Omit<HourEntry, 'Field'> & {
+  /** Field component pre-bound to this entry's form path. */
+  Field: PayrollEditEmployeeFieldComponent<
+    PayrollEditEmployeeAmountValidation,
+    PayrollEditEmployeeWorkweekValidation
+  >
+}
 
 /**
  * One time-off or final-payout input.
@@ -124,7 +172,7 @@ export interface TimeOffEntry {
   /** The time-off policy compensation name. */
   name: string
   /** Field component pre-bound to this entry's form path. */
-  Field: PayrollEditEmployeeFieldComponent
+  Field: PayrollEditEmployeeFieldComponent<PayrollEditEmployeeAmountValidation>
   /**
    * The policy's remaining balance after the entered hours are subtracted,
    * recomputed live as the user edits. `null` when the policy has no tracked
@@ -152,7 +200,7 @@ export interface OtherEntry {
   /** Reach-in handle identifying the underlying earning (its compensation name). */
   id: string
   /** Field component pre-bound to this entry's form path. */
-  Field: PayrollEditEmployeeFieldComponent
+  Field: PayrollEditEmployeeFieldComponent<PayrollEditEmployeeAmountValidation>
 }
 
 /**
@@ -214,7 +262,7 @@ export interface ReimbursementDraftFields {
   /** Description field pre-bound to the draft's form path. */
   Description: ComponentType<ReimbursementDescriptionFieldProps>
   /** Amount field pre-bound to the draft's form path. */
-  Amount: PayrollEditEmployeeFieldComponent
+  Amount: PayrollEditEmployeeFieldComponent<PayrollEditEmployeeReimbursementAmountValidation>
 }
 
 /**
@@ -300,21 +348,21 @@ export function isSplitByWorkweek<TEntry>(
 
 // ── Bound field factories ──────────────────────────────────────────────
 
-function createNumberField(
+function createNumberField<TErrorCode extends string, TOptionalErrorCode extends string = never>(
   name: string,
-  errorMessages?: PayrollEditEmployeeErrorMessages,
   max?: number,
-): PayrollEditEmployeeFieldComponent {
-  return function BoundNumberField(props: PayrollEditEmployeeFieldProps) {
+  deps?: string[],
+): PayrollEditEmployeeFieldComponent<TErrorCode, TOptionalErrorCode> {
+  return function BoundNumberField({
+    validationMessages,
+    ...props
+  }: PayrollEditEmployeeFieldProps<TErrorCode, TOptionalErrorCode>) {
     // The field resolves its own validation copy from its bound path, so the
-    // consumer supplies error copy once (keyed by code) and never reconstructs
-    // form paths or guesses which rule a field can fail. name, type, min, max,
-    // transform, and errorMessage are applied after the spread so callers can't
-    // override the binding or the numeric contract via custom props.
-    const errorMessage = useFieldErrorMessage(
-      name,
-      errorMessages as ValidationMessages<PayrollEditEmployeeErrorCode> | undefined,
-    )
+    // consumer passes copy keyed by code and never reconstructs form paths.
+    // name, type, min, max, transform, rules, and errorMessage are applied after
+    // the spread so callers can't override the binding or the numeric contract
+    // via custom props.
+    const errorMessage = useFieldErrorMessage(name, validationMessages)
     return (
       <TextInputField
         {...props}
@@ -323,6 +371,7 @@ function createNumberField(
         min={0}
         max={max}
         transform={stripLeadingZeros}
+        rules={{ deps }}
         errorMessage={errorMessage}
       />
     )
@@ -347,16 +396,16 @@ function createTextField(name: string): ComponentType<ReimbursementDescriptionFi
  * Builds the draft "add reimbursement" field group, binding its Description and
  * Amount fields to the `reimbursementDraft` form path.
  *
- * @param errorMessages - Copy for each validation error code, baked into the amount field so it self-resolves.
  * @returns The pre-bound draft field group for `form.Fields.reimbursementDraft`.
  * @internal
  */
-export function createReimbursementDraftFields(
-  errorMessages?: PayrollEditEmployeeErrorMessages,
-): ReimbursementDraftFields {
+export function createReimbursementDraftFields(): ReimbursementDraftFields {
   return {
     Description: createTextField('reimbursementDraft.description'),
-    Amount: createNumberField('reimbursementDraft.amount', errorMessages, MAX_REIMBURSEMENT_AMOUNT),
+    Amount: createNumberField<PayrollEditEmployeeReimbursementAmountValidation>(
+      'reimbursementDraft.amount',
+      MAX_REIMBURSEMENT_AMOUNT,
+    ),
   }
 }
 
@@ -387,8 +436,6 @@ export interface CreatePayrollEditEmployeeFieldsOptions {
   jobTitlesByUuid: Map<string, string>
   /** Accrual balance by time-off policy name, for the remaining-balance display. */
   timeOffAccrualByName: Map<string, string>
-  /** Copy for each validation error code, baked into every bound field so it self-resolves. */
-  errorMessages?: PayrollEditEmployeeErrorMessages
 }
 
 /**
@@ -410,14 +457,16 @@ export function computeTimeOffRemaining(
   return parseFloat(accrualBalance) - (parseFloat(enteredHours ?? '') || 0)
 }
 
-function buildBreakdownSection(
+type BreakdownEntry<TField> = Omit<HourEntry, 'Field'> & { Field: TField }
+
+function buildBreakdownSection<TField>(
   compensations: Array<{ jobUuid?: string; name?: string }>,
   workweeks: NormalizedWorkweek[],
   pathPrefix: 'hours' | 'overtimeIncludedEarnings',
   isOvertimeEligible: boolean,
   withOvertime: boolean,
-  errorMessages: PayrollEditEmployeeErrorMessages | undefined,
-): HourEntry[] | Record<string, HourEntry[]> {
+  createField: (name: string) => TField,
+): Array<BreakdownEntry<TField>> | Record<string, Array<BreakdownEntry<TField>>> {
   const rows = compensations.filter(
     (compensation): compensation is { jobUuid: string; name: string } =>
       Boolean(compensation.jobUuid) && Boolean(compensation.name),
@@ -427,16 +476,12 @@ function buildBreakdownSection(
     row: { jobUuid: string; name: string },
     weekStart: string,
     includeWorkweek: boolean,
-  ): HourEntry => ({
+  ): BreakdownEntry<TField> => ({
     key: includeWorkweek ? `${row.jobUuid}:${row.name}:${weekStart}` : `${row.jobUuid}:${row.name}`,
     jobUuid: row.jobUuid,
     name: row.name,
     ...(includeWorkweek ? { workweekStart: weekStart } : {}),
-    Field: createNumberField(
-      `${pathPrefix}.${row.jobUuid}.${row.name}.${weekStart}`,
-      errorMessages,
-      pathPrefix === 'hours' ? MAX_HOURS : undefined,
-    ),
+    Field: createField(`${pathPrefix}.${row.jobUuid}.${row.name}.${weekStart}`),
   })
 
   // Split into per-workweek columns only for overtime-eligible employees while
@@ -444,7 +489,7 @@ function buildBreakdownSection(
   // premiums, so an ineligible employee renders flat even on a multi-workweek
   // payroll, and an eligible one stays flat until `withOvertime` is set.
   if (workweeks.length > 1 && isOvertimeEligible && withOvertime) {
-    const byWeek: Record<string, HourEntry[]> = {}
+    const byWeek: Record<string, Array<BreakdownEntry<TField>>> = {}
     for (const workweek of workweeks) {
       byWeek[workweek.startDate] = rows.map(row => toEntry(row, workweek.startDate, true))
     }
@@ -469,7 +514,7 @@ function buildBreakdownSection(
  * final payout is added only for dismissal payrolls, and the payment-method
  * selector appears only when direct deposit is set up.
  *
- * @param options - The prepared compensation, normalized workweeks, payroll category, direct-deposit flag, overtime earning names, eligibility, the `withOvertime` flag, job titles, time-off accrual balances and entered values, and error copy.
+ * @param options - The prepared compensation, normalized workweeks, payroll category, direct-deposit flag, overtime earning names, eligibility, the `withOvertime` flag, job titles, and time-off accrual balances.
  * @returns The populated field collections.
  * @internal
  */
@@ -484,7 +529,6 @@ export function createPayrollEditEmployeeFields({
   withOvertime,
   jobTitlesByUuid,
   timeOffAccrualByName,
-  errorMessages,
 }: CreatePayrollEditEmployeeFieldsOptions): PayrollEditEmployeeFields {
   const hourlyCompensations = employeeCompensation?.hourlyCompensations ?? []
   const overtimeAffecting = fixedCompensations.filter(
@@ -528,7 +572,11 @@ export function createPayrollEditEmployeeFields({
         'hours',
         isOvertimeEligible,
         withOvertime,
-        errorMessages,
+        name =>
+          createNumberField<
+            PayrollEditEmployeeHoursValidation,
+            PayrollEditEmployeeWorkweekValidation
+          >(name, MAX_HOURS, ['hours']),
       ),
     }
   })
@@ -543,7 +591,10 @@ export function createPayrollEditEmployeeFields({
     'overtimeIncludedEarnings',
     isOvertimeEligible,
     withOvertime,
-    errorMessages,
+    name =>
+      createNumberField<PayrollEditEmployeeAmountValidation, PayrollEditEmployeeWorkweekValidation>(
+        name,
+      ),
   )
 
   const overtimeExcludedEarnings: OtherEntry[] = nonOvertime
@@ -554,9 +605,8 @@ export function createPayrollEditEmployeeFields({
     .map(compensation => ({
       key: `${compensation.jobUuid}:${compensation.name}`,
       id: compensation.name,
-      Field: createNumberField(
+      Field: createNumberField<PayrollEditEmployeeAmountValidation>(
         `overtimeExcludedEarnings.${compensation.jobUuid}.${compensation.name}`,
-        errorMessages,
       ),
     }))
 
@@ -566,7 +616,7 @@ export function createPayrollEditEmployeeFields({
   const timeOff: TimeOffEntry[] = timeOffRows.map(entry => ({
     key: `timeOff:${entry.name}`,
     name: entry.name,
-    Field: createNumberField(`timeOff.${entry.name}`, errorMessages),
+    Field: createNumberField<PayrollEditEmployeeAmountValidation>(`timeOff.${entry.name}`),
     // Seeded from the initial entered hours; the hook recomputes it live.
     remaining: computeTimeOffRemaining(timeOffAccrualByName.get(entry.name), entry.hours),
     approvedRequestHours: Number(entry.approvedRequestHours || 0),
@@ -578,7 +628,9 @@ export function createPayrollEditEmployeeFields({
       ? timeOffRows.map(entry => ({
           key: `finalPayout:${entry.name}`,
           name: entry.name,
-          Field: createNumberField(`finalPayout.${entry.name}`, errorMessages),
+          Field: createNumberField<PayrollEditEmployeeAmountValidation>(
+            `finalPayout.${entry.name}`,
+          ),
           remaining: null,
         }))
       : undefined

@@ -395,6 +395,116 @@ describe('PayrollEditEmployeePresentation', () => {
     expect(onSave).not.toHaveBeenCalled()
   })
 
+  // The fixture's worked hours are 40 regular + 5 overtime on one job and 20
+  // regular on the other: 65 in total, plus 8 hours of vacation.
+  describe('pay period hours cap', () => {
+    it('saves worked hours equal to the pay period cap', async () => {
+      const onSave = vi.fn()
+      const user = userEvent.setup()
+      renderWithProviders(
+        <PayrollEditEmployeePresentation
+          {...defaultProps}
+          maxPayPeriodHours={168}
+          onSave={onSave}
+        />,
+      )
+
+      const [firstJobRegularHours] = await screen.findAllByLabelText(/^Regular Hours\b/)
+      if (!firstJobRegularHours) throw new Error('Expected a Regular Hours input')
+      await user.clear(firstJobRegularHours)
+      await user.type(firstJobRegularHours, '143')
+      await user.click(screen.getByText('Save'))
+
+      expect(onSave).toHaveBeenCalledWith(
+        expect.objectContaining({
+          hourlyCompensations: expect.arrayContaining([
+            expect.objectContaining({ jobUuid: 'job-1', name: 'Regular Hours', hours: '143' }),
+          ]),
+        }),
+      )
+    })
+
+    it('does not count time off toward the pay period cap', async () => {
+      const onSave = vi.fn()
+      const user = userEvent.setup()
+      renderWithProviders(
+        <PayrollEditEmployeePresentation
+          {...defaultProps}
+          maxPayPeriodHours={65}
+          onSave={onSave}
+        />,
+      )
+
+      const vacationInput = await screen.findByLabelText(/^Vacation Hours\b/)
+      await user.clear(vacationInput)
+      await user.type(vacationInput, '40')
+      await user.click(screen.getByText('Save'))
+
+      expect(onSave).toHaveBeenCalledWith(
+        expect.objectContaining({
+          paidTimeOff: expect.arrayContaining([
+            expect.objectContaining({ name: 'Vacation Hours', hours: '40' }),
+          ]),
+        }),
+      )
+    })
+
+    it('sums worked hours across every job toward the pay period cap', async () => {
+      const onSave = vi.fn()
+      const user = userEvent.setup()
+      renderWithProviders(
+        <PayrollEditEmployeePresentation
+          {...defaultProps}
+          maxPayPeriodHours={60}
+          onSave={onSave}
+        />,
+      )
+
+      await user.click(await screen.findByText('Save'))
+
+      expect(
+        await screen.findAllByText(
+          'Total worked hours must be less than or equal to 60 for this pay period',
+        ),
+      ).toHaveLength(3)
+      expect(onSave).not.toHaveBeenCalled()
+    })
+
+    it('clears the cap error on every hours field once the total fits', async () => {
+      const onSave = vi.fn()
+      const user = userEvent.setup()
+      renderWithProviders(
+        <PayrollEditEmployeePresentation
+          {...defaultProps}
+          maxPayPeriodHours={60}
+          onSave={onSave}
+        />,
+      )
+
+      await user.click(await screen.findByText('Save'))
+      expect(
+        await screen.findAllByText(
+          'Total worked hours must be less than or equal to 60 for this pay period',
+        ),
+      ).toHaveLength(3)
+
+      const [firstJobRegularHours] = screen.getAllByLabelText(/^Regular Hours\b/)
+      if (!firstJobRegularHours) throw new Error('Expected a Regular Hours input')
+      await user.clear(firstJobRegularHours)
+      await user.type(firstJobRegularHours, '35')
+
+      await waitFor(() => {
+        expect(
+          screen.queryAllByText(
+            'Total worked hours must be less than or equal to 60 for this pay period',
+          ),
+        ).toHaveLength(0)
+      })
+      await user.click(screen.getByText('Save'))
+      expect(onSave).toHaveBeenCalledTimes(1)
+    })
+  })
+
   it('shows loading state on save button when isPending is true', async () => {
     renderWithProviders(<PayrollEditEmployeePresentation {...defaultProps} isPending={true} />)
 

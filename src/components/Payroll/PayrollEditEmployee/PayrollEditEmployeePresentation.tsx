@@ -33,7 +33,12 @@ import {
   firstLastName,
   stripLeadingZeros,
 } from '@/helpers/formattedStrings'
-import { getAdditionalEarningsCompensations, calculateGrossPay } from '@/components/Payroll/helpers'
+import {
+  getAdditionalEarningsCompensations,
+  calculateGrossPay,
+  getEntriesExceedingMaxPayPeriodHours,
+  isWorkedHoursCompensationName,
+} from '@/components/Payroll/helpers'
 import { PayrollCategory, isOffCyclePayroll } from '@/components/Payroll/payrollTypes'
 import {
   COMPENSATION_NAME_DOUBLE_OVERTIME,
@@ -62,6 +67,8 @@ interface PayrollEditEmployeeProps {
   isPending?: boolean
   fixedCompensationTypes: PayrollFixedCompensationTypesType[]
   payPeriodStartDate?: string
+  /** The pay period's worked-hours cap (see `getMaxPayPeriodHours`); the check is skipped when omitted. */
+  maxPayPeriodHours?: number
   paySchedule?: PayScheduleObject
   payrollCategory?: PayrollCategory
   withReimbursements?: boolean
@@ -123,6 +130,20 @@ const PayrollEditEmployeeFormSchema = z.object({
   reimbursements: z.array(ReimbursementFormSchema),
   paymentMethod: z.enum(PayrollEmployeeCompensationsTypePaymentMethod).optional(),
 })
+
+const createPayrollEditEmployeeFormSchema = (maxPayPeriodHours: number | undefined) =>
+  PayrollEditEmployeeFormSchema.superRefine((data, ctx) => {
+    if (maxPayPeriodHours === undefined) return
+    const workedHours = Object.entries(data.hourlyCompensations).flatMap(
+      ([jobUuid, compensations]) =>
+        Object.entries(compensations)
+          .filter(([name]) => isWorkedHoursCompensationName(name))
+          .map(([name, hours]) => ({ path: ['hourlyCompensations', jobUuid, name], hours })),
+    )
+    for (const { path } of getEntriesExceedingMaxPayPeriodHours(workedHours, maxPayPeriodHours)) {
+      ctx.addIssue({ code: 'custom', message: 'validations.maxPayPeriodHours', path })
+    }
+  })
 
 /** @internal */
 export type PayrollEditEmployeeFormValues = z.infer<typeof PayrollEditEmployeeFormSchema>
@@ -259,6 +280,7 @@ export const PayrollEditEmployeePresentation = ({
   isPending = false,
   fixedCompensationTypes,
   payPeriodStartDate,
+  maxPayPeriodHours,
   paySchedule,
   payrollCategory = PayrollCategory.Regular,
   withReimbursements = true,
@@ -453,9 +475,15 @@ export const PayrollEditEmployeePresentation = ({
   }
 
   const formHandlers = useForm<PayrollEditEmployeeFormValues>({
-    resolver: zodResolver(PayrollEditEmployeeFormSchema),
+    resolver: zodResolver(createPayrollEditEmployeeFormSchema(maxPayPeriodHours)),
     defaultValues,
   })
+
+  const getHoursErrorMessage = (jobUuid: string, compensationName: string) =>
+    formHandlers.formState.errors.hourlyCompensations?.[jobUuid]?.[compensationName]?.message ===
+    'validations.maxPayPeriodHours'
+      ? t('validations.maxPayPeriodHours', { maxHours: maxPayPeriodHours })
+      : t('validations.maxHours')
 
   const {
     fields: reimbursementFields,
@@ -734,7 +762,11 @@ export const PayrollEditEmployeePresentation = ({
                             adornmentEnd={t('hoursUnit')}
                             label={getCompensationLabel(compensationName)}
                             name={`hourlyCompensations.${hourlyJob.uuid}.${employeeHourlyCompensation.name}`}
-                            errorMessage={t('validations.maxHours')}
+                            rules={{ deps: ['hourlyCompensations'] }}
+                            errorMessage={getHoursErrorMessage(
+                              hourlyJob.uuid,
+                              employeeHourlyCompensation.name ?? compensationName,
+                            )}
                           />
                         )
                       }

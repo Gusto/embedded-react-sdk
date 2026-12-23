@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useRef } from 'react'
+import { Fragment, useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { PayrollUpdatePaymentMethod } from '@gusto/embedded-api/models/components/payrollupdate'
@@ -7,6 +7,8 @@ import { usePayrollEditEmployeeForm } from '../PayrollEditEmployee/shared/usePay
 import {
   isSplitByWorkweek,
   type HourEntry,
+  type PayrollEditEmployeeAmountValidation,
+  type PayrollEditEmployeeFieldComponent,
   type TimeOffEntry,
   type ReimbursementRow,
   type ReimbursementDraftFields,
@@ -37,6 +39,8 @@ import { useDateFormatter } from '@/hooks/useDateFormatter'
 import useContainerBreakpoints from '@/hooks/useContainerBreakpoints/useContainerBreakpoints'
 import PlusCircleIcon from '@/assets/icons/plus-circle.svg?react'
 import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
+
+type BreakdownRow = Pick<HourEntry, 'key' | 'jobUuid' | 'name'>
 
 /**
  * Regular rate of pay (RRoP) rebuild of {@link PayrollEditEmployee}.
@@ -168,7 +172,19 @@ const ReimbursementsSection = ({
               label={t('reimbursementDescriptionLabel')}
               placeholder={t('reimbursementDescriptionPlaceholder')}
             />
-            <Amount label={t('reimbursementAmountLabel')} adornmentStart="$" isRequired />
+            <Amount
+              label={t('reimbursementAmountLabel')}
+              adornmentStart="$"
+              isRequired
+              validationMessages={{
+                [PayrollEditEmployeeErrorCodes.REIMBURSEMENT_AMOUNT]: t(
+                  'validations.reimbursementAmount',
+                ),
+                [PayrollEditEmployeeErrorCodes.MAX_REIMBURSEMENT_AMOUNT]: t(
+                  'validations.maxReimbursementAmount',
+                ),
+              }}
+            />
           </Grid>
           <Flex gap={12}>
             <Button onClick={onSave} title={t('saveReimbursementCta')}>
@@ -217,29 +233,11 @@ const Root = ({
   const breakpoints = useContainerBreakpoints({ ref: containerRef })
   const isSmallOrGreater = breakpoints.includes('sm')
 
-  // Error copy keyed by code, supplied to the hook once. Every bound field
-  // resolves and renders its own message from this — the consumer never
-  // reconstructs form paths or picks which rule a field can fail. Memoized so
-  // the hook's fields aren't rebuilt each render.
-  const errorMessages = useMemo(
-    () => ({
-      [PayrollEditEmployeeErrorCodes.NEGATIVE_AMOUNT]: t('validations.negativeAmount'),
-      [PayrollEditEmployeeErrorCodes.MAX_HOURS]: t('validations.maxHours'),
-      [PayrollEditEmployeeErrorCodes.REQUIRED_WORKWEEK]: t('validations.requiredWorkweek'),
-      [PayrollEditEmployeeErrorCodes.REIMBURSEMENT_AMOUNT]: t('validations.reimbursementAmount'),
-      [PayrollEditEmployeeErrorCodes.MAX_REIMBURSEMENT_AMOUNT]: t(
-        'validations.maxReimbursementAmount',
-      ),
-    }),
-    [t],
-  )
-
   const form = usePayrollEditEmployeeForm({
     employeeId,
     companyId,
     payrollId,
     withReimbursements,
-    errorMessages,
   })
 
   if (form.isLoading) {
@@ -272,6 +270,21 @@ const Root = ({
 
   const { employee } = form.data
   const Fields = form.form.Fields
+
+  const amountValidationMessages = {
+    [PayrollEditEmployeeErrorCodes.NEGATIVE_AMOUNT]: t('validations.negativeAmount'),
+  }
+  const breakdownValidationMessages = {
+    ...amountValidationMessages,
+    [PayrollEditEmployeeErrorCodes.REQUIRED_WORKWEEK]: t('validations.requiredWorkweek'),
+  }
+  const hoursValidationMessages = {
+    ...breakdownValidationMessages,
+    [PayrollEditEmployeeErrorCodes.MAX_HOURS]: t('validations.maxHours'),
+    [PayrollEditEmployeeErrorCodes.MAX_PAY_PERIOD_HOURS]: t('validations.maxPayPeriodHours', {
+      maxHours: form.data.maxPayPeriodHours,
+    }),
+  }
 
   const employeeName = firstLastName({
     first_name: employee.firstName,
@@ -312,36 +325,32 @@ const Root = ({
 
   // The visible rows for a section: the first workweek's rows drive the row set
   // (workweek columns fan out from there), or the flat list when not split.
-  const getSectionRows = (section: HourEntry[] | Record<string, HourEntry[]>) =>
+  const getSectionRows = <TEntry extends BreakdownRow>(
+    section: TEntry[] | Record<string, TEntry[]>,
+  ) =>
     isSplitByWorkweek(section) ? (section[form.data.workweeks[0]?.startDate ?? ''] ?? []) : section
 
-  const buildBreakdownDataView = (
-    section: HourEntry[] | Record<string, HourEntry[]>,
+  const buildBreakdownDataView = <TEntry extends BreakdownRow>(
+    section: TEntry[] | Record<string, TEntry[]>,
     options: {
       label: string
       rowHeader: string
       valueColumnLabel: string
       labelFor: (name: string) => string
-      adornmentStart?: string
-      adornmentEnd?: string
+      renderInput: (entry: TEntry, fieldLabel: string) => ReactNode
     },
   ) => {
-    const { label, rowHeader, valueColumnLabel, labelFor, adornmentStart, adornmentEnd } = options
+    const { label, rowHeader, valueColumnLabel, labelFor, renderInput } = options
     const split = isSplitByWorkweek(section)
     const rows = getSectionRows(section)
 
-    const renderField = (entry: HourEntry, fieldLabel: string) => (
+    const renderField = (entry: TEntry, fieldLabel: string) => (
       <div className={classNames(styles.inputContainer, split && styles.workweekInputContainer)}>
-        <entry.Field
-          label={fieldLabel}
-          shouldVisuallyHideLabel
-          adornmentStart={adornmentStart}
-          adornmentEnd={adornmentEnd}
-        />
+        {renderInput(entry, fieldLabel)}
       </div>
     )
 
-    const valueColumn: useDataViewPropReturn<HourEntry>['columns'][number] = {
+    const valueColumn: useDataViewPropReturn<TEntry>['columns'][number] = {
       title: valueColumnLabel,
       justify: 'end',
       render: row => renderField(row, labelFor(row.name)),
@@ -349,7 +358,7 @@ const Root = ({
 
     // Columns come straight from the hook's normalized workweeks, so each header
     // has both boundary dates without re-deriving them from the raw payroll.
-    const workweekColumns: useDataViewPropReturn<HourEntry>['columns'] = form.data.workweeks.map(
+    const workweekColumns: useDataViewPropReturn<TEntry>['columns'] = form.data.workweeks.map(
       ({ startDate, endDate }) => {
         const rangeLabel = dateFormatter.formatPayPeriodRange(startDate, endDate, {
           useShortMonth: true,
@@ -358,7 +367,7 @@ const Root = ({
           title: rangeLabel,
           justify: 'end',
           render: row => {
-            const cell = (section as Record<string, HourEntry[]>)[startDate]?.find(
+            const cell = (section as Record<string, TEntry[]>)[startDate]?.find(
               entry => entry.jobUuid === row.jobUuid && entry.name === row.name,
             )
             return cell ? renderField(cell, `${labelFor(row.name)} ${rangeLabel}`) : null
@@ -367,7 +376,7 @@ const Root = ({
       },
     )
 
-    const columns: useDataViewPropReturn<HourEntry>['columns'] = [
+    const columns: useDataViewPropReturn<TEntry>['columns'] = [
       { title: rowHeader, render: row => labelFor(row.name) },
       ...(split ? workweekColumns : [valueColumn]),
     ]
@@ -397,9 +406,8 @@ const Root = ({
       rowHeader: string
       valueColumnLabel: string
       labelFor: (name: string) => string
-      adornmentStart?: string
-      adornmentEnd?: string
-      footer?: React.ReactNode
+      renderInput: (entry: HourEntry, fieldLabel: string) => ReactNode
+      footer?: ReactNode
     },
   ) => {
     const { title, footer, ...viewOptions } = options
@@ -438,6 +446,7 @@ const Root = ({
                   ? t('timeOffBalance.remaining', { balance: entry.remaining })
                   : undefined
               }
+              validationMessages={amountValidationMessages}
             />
           </div>
         ),
@@ -465,7 +474,10 @@ const Root = ({
   // A flat single-amount earnings table: one "type" column and one "$" input
   // column. Used for the merged no-overtime list and the overtime-excluded group.
   const renderAmountTable = (
-    rows: { label: string; Field: HourEntry['Field'] }[],
+    rows: {
+      label: string
+      Field: PayrollEditEmployeeFieldComponent<PayrollEditEmployeeAmountValidation>
+    }[],
     label: string,
   ) => {
     const columns: useDataViewPropReturn<(typeof rows)[number]>['columns'] = [
@@ -475,7 +487,12 @@ const Root = ({
         justify: 'end',
         render: row => (
           <div className={styles.inputContainer}>
-            <row.Field label={row.label} shouldVisuallyHideLabel adornmentStart="$" />
+            <row.Field
+              label={row.label}
+              shouldVisuallyHideLabel
+              adornmentStart="$"
+              validationMessages={amountValidationMessages}
+            />
           </div>
         ),
       },
@@ -506,7 +523,14 @@ const Root = ({
       rowHeader: t('typeColumn'),
       valueColumnLabel: t('amountColumn'),
       labelFor: earningLabel,
-      adornmentStart: '$',
+      renderInput: (entry, fieldLabel) => (
+        <entry.Field
+          label={fieldLabel}
+          shouldVisuallyHideLabel
+          adornmentStart="$"
+          validationMessages={breakdownValidationMessages}
+        />
+      ),
     })
 
     // Split into per-workweek columns and labeled overtime groups only once
@@ -642,7 +666,14 @@ const Root = ({
                         rowHeader: t('hourTypeColumn'),
                         valueColumnLabel: t('hoursColumn'),
                         labelFor: hoursLabel,
-                        adornmentEnd: t('hoursUnit'),
+                        renderInput: (entry, fieldLabel) => (
+                          <entry.Field
+                            label={fieldLabel}
+                            shouldVisuallyHideLabel
+                            adornmentEnd={t('hoursUnit')}
+                            validationMessages={hoursValidationMessages}
+                          />
+                        ),
                         footer: showAddOvertime ? (
                           <Button
                             variant="secondary"

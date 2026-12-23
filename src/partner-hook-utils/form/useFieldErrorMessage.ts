@@ -1,7 +1,7 @@
-import { useFormContext, get } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import type { ValidationMessages } from '../types'
 import { useFormFieldsMetadataContext } from './FormFieldsMetadataContext'
-import { normalizeErrorKeyForForm } from '@/helpers/formattedStrings'
+import { resolveFieldError } from './resolveFieldError'
 
 /**
  * Resolves the display string for a field's current error from either client-side validation or server-side `SDKError`s.
@@ -20,7 +20,8 @@ import { normalizeErrorKeyForForm } from '@/helpers/formattedStrings'
  * Must be called from a component rendered inside the form hook's
  * `FormProvider`.
  *
- * @typeParam TErrorCode - Error codes the field can produce; each key in `validationMessages` maps a code to its display string.
+ * @typeParam TErrorCode - Error codes the field always produces; each needs a key in `validationMessages`.
+ * @typeParam TOptionalErrorCode - Error codes the field produces only in some configurations; keys are optional.
  * @param fieldName - Name of the field as registered with react-hook-form.
  * @param validationMessages - Map of validation error codes to display strings. When omitted, only server-side errors are returned.
  * @returns The display message for the field's current error, or `undefined` when the field is valid.
@@ -42,28 +43,17 @@ import { normalizeErrorKeyForForm } from '@/helpers/formattedStrings'
  * }
  * ```
  */
-export function useFieldErrorMessage<TErrorCode extends string>(
+export function useFieldErrorMessage<
+  TErrorCode extends string,
+  TOptionalErrorCode extends string = never,
+>(
   fieldName: string,
-  validationMessages?: ValidationMessages<TErrorCode>,
+  validationMessages?: ValidationMessages<TErrorCode, TOptionalErrorCode>,
 ): string | undefined {
   const {
     formState: { errors },
   } = useFormContext()
   const context = useFormFieldsMetadataContext()
-  const sdkErrors = context?.errors ?? []
 
-  const fieldError = get(errors, fieldName) as { message?: string } | undefined
-  const errorCode = fieldError?.message as TErrorCode | undefined
-  if (errorCode && validationMessages?.[errorCode]) {
-    return validationMessages[errorCode]
-  }
-
-  for (const sdkError of sdkErrors) {
-    const sdkFieldError = sdkError.fieldErrors.find(
-      fe => normalizeErrorKeyForForm(fe.field) === fieldName,
-    )
-    if (sdkFieldError?.message) return sdkFieldError.message
-  }
-
-  return undefined
+  return resolveFieldError(fieldName, errors, context?.errors ?? [], validationMessages)
 }

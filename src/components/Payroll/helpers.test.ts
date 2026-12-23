@@ -14,6 +14,9 @@ import {
   canCancelPayroll,
   isOvertimeEligibleFlsaStatus,
   getPayPeriodOrCheckDateLabel,
+  getMaxPayPeriodHours,
+  getEntriesExceedingMaxPayPeriodHours,
+  isWorkedHoursCompensationName,
 } from './helpers'
 import { formatPayPeriodRange, formatDateShortWithYear } from '@/helpers/dateFormatting'
 import type { useDateFormatter } from '@/hooks/useDateFormatter'
@@ -1639,6 +1642,53 @@ describe('Payroll helpers', () => {
     it('returns false for an unknown or undefined status', () => {
       expect(isOvertimeEligibleFlsaStatus('Something Else')).toBe(false)
       expect(isOvertimeEligibleFlsaStatus(undefined)).toBe(false)
+    })
+  })
+
+  describe('getMaxPayPeriodHours', () => {
+    it('allows 24 hours for a pay period that starts and ends on the same day', () => {
+      expect(getMaxPayPeriodHours({ startDate: '2025-06-02', endDate: '2025-06-02' })).toBe(24)
+    })
+
+    it('counts both the start and end dates of a multi-day pay period', () => {
+      expect(getMaxPayPeriodHours({ startDate: '2025-06-01', endDate: '2025-06-14' })).toBe(336)
+    })
+
+    it('returns undefined when the pay period has no end date', () => {
+      expect(getMaxPayPeriodHours({ startDate: '2025-06-01', endDate: null })).toBeUndefined()
+    })
+  })
+
+  describe('isWorkedHoursCompensationName', () => {
+    it('counts only the exact regular, overtime, and double-overtime names', () => {
+      const names = ['Regular Hours', 'Overtime', 'Double overtime', 'Double Overtime']
+
+      expect(names.filter(isWorkedHoursCompensationName)).toEqual([
+        'Regular Hours',
+        'Overtime',
+        'Double overtime',
+      ])
+    })
+  })
+
+  describe('getEntriesExceedingMaxPayPeriodHours', () => {
+    it('returns every entry holding hours once the total is over the cap', () => {
+      const entries = [
+        { id: 'regular', hours: '20' },
+        { id: 'overtime', hours: '5' },
+        { id: 'double-overtime', hours: '' },
+      ]
+
+      expect(getEntriesExceedingMaxPayPeriodHours(entries, 24)).toEqual([
+        { id: 'regular', hours: '20' },
+        { id: 'overtime', hours: '5' },
+      ])
+    })
+
+    it('adds decimal hours exactly, so a total equal to the cap passes', () => {
+      const entries = [{ hours: '6.4' }, { hours: '9.8' }, { hours: '7.8' }]
+
+      expect(getEntriesExceedingMaxPayPeriodHours(entries, 24)).toEqual([])
     })
   })
 })
