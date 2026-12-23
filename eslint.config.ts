@@ -159,8 +159,8 @@ export default [
   },
   /**
    * Tests, stories, mocks, and the dev app build deliberately untyped payloads (parsed JSON,
-   * MSW responses, fixtures). The `no-unsafe-*` family and `no-non-null-assertion` stay enforced
-   * for library source; these paths are tracked for a later ratchet under SDK-332.
+   * MSW responses, fixtures). The `no-unsafe-*` family stays enforced for library source; these
+   * paths are tracked for a later ratchet under SDK-332.
    */
   {
     files: [...LIBRARY_IGNORE_PATHS, 'src/test/**/*.js', 'sdk-app/**/*.{ts,tsx}'],
@@ -169,7 +169,6 @@ export default [
       '@typescript-eslint/no-unsafe-assignment': 'off',
       '@typescript-eslint/no-unsafe-member-access': 'off',
       '@typescript-eslint/no-unsafe-return': 'off',
-      '@typescript-eslint/no-non-null-assertion': 'off',
     },
   },
   {
