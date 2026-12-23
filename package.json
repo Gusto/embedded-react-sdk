@@ -137,7 +137,7 @@
     "husky": "^9.1.7",
     "jest-axe": "^11.0.0",
     "jsdom": "^26.1.0",
-    "jsdom-testing-mocks": "^1.16.0",
+    "jsdom-testing-mocks": "^1.17.0",
     "json-schema-to-typescript": "^16.0.0",
     "lint-staged": "^17.7.0",
     "markdownlint-cli2": "^0.24.2",
