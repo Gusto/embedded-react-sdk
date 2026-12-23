@@ -23,7 +23,7 @@ import {
   payrollSubmitHandler,
   type ApiPayrollBlocker,
 } from '@/components/Payroll/PayrollBlocker/payrollHelpers'
-import { useComponentDictionary } from '@/i18n'
+import { useComponentDictionary, useI18n } from '@/i18n'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import { componentEvents, ContractorOnboardingStatus } from '@/shared/constants'
 import { firstLastName } from '@/helpers/formattedStrings'
@@ -106,6 +106,7 @@ export function CreatePayment(props: CreatePaymentProps) {
 }
 
 const Root = ({ companyId, dictionary, onEvent, className }: CreatePaymentProps) => {
+  useI18n('Contractor.Payments.CreatePayment')
   useComponentDictionary('Contractor.Payments.CreatePayment', dictionary)
   const { t } = useTranslation('Contractor.Payments.CreatePayment')
   const { baseSubmitHandler } = useBase()
