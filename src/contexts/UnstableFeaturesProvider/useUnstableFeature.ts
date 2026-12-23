@@ -15,29 +15,7 @@ import { createContext, useContext } from 'react'
  *
  * @alpha
  */
-export interface UnstableFeatures {
-  /**
-   * The centralized company settings dashboard.
-   *
-   * When `true`, `CompanyManagement.Dashboard` and `CompanyManagement.DashboardFlow` can be
-   * mounted, along with the section cards they compose: `CompanyManagement.IndustryCard`,
-   * `CompanyManagement.LocationsCard`, `CompanyManagement.FederalTaxesCard`,
-   * `CompanyManagement.BankAccountCard`, `CompanyManagement.PaySchedulesCard`,
-   * `CompanyManagement.StateTaxesCard`, `CompanyManagement.TaxPaymentsCard`,
-   * `CompanyManagement.SignatoryCard` and `CompanyManagement.CompanyFormsCard`, and the forms and
-   * flows their actions open: `CompanyManagement.IndustryEditForm`,
-   * `CompanyManagement.FederalTaxesEditForm`, `CompanyManagement.SignatoryEditForm`,
-   * `CompanyManagement.LocationsFlow`, `CompanyManagement.BankAccountFlow`,
-   * `CompanyManagement.StateTaxesFlow` and `CompanyManagement.CompanyFormsFlow`.
-   *
-   * When `false`, each of them throws when mounted. The individual company components the
-   * dashboard routes to, such as `CompanyOnboarding.Industry` and `CompanyOnboarding.Locations`,
-   * are not affected.
-   *
-   * @defaultValue `false`
-   */
-  companySettingsDashboard?: boolean
-}
+export interface UnstableFeatures {}
 
 /**
  * React context backing {@link useUnstableFeature}.

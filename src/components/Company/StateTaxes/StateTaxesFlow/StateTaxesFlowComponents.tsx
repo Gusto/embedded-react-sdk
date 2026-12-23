@@ -12,7 +12,7 @@ import type { GlobalResourceDictionary } from '@/types/Helpers'
 /**
  * Props for {@link StateTaxesFlow}.
  *
- * @alpha
+ * @public
  */
 export interface StateTaxesFlowProps extends Pick<
   BaseComponentInterface<'Company.StateTaxes'>,

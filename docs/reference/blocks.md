@@ -16,12 +16,30 @@ Individual form and UI components with SDK logic built in — use these for cust
 
 | Component | Description |
 | --- | --- |
+| [CompanyManagement.BankAccountCard](company/management/blocks#bankaccountcard) | Standalone "Bank account" card summarizing a company's funding account. |
+| [CompanyManagement.BankAccountDetail](company/management/blocks#bankaccountdetail) | The company's default bank account and its verification status. |
+| [CompanyManagement.BankAccountForm](company/management/blocks#bankaccountform) | Collects the routing and account number for the company's bank account. |
+| [CompanyManagement.BankAccountVerifyForm](company/management/blocks#bankaccountverifyform) | Verifies a company bank account by confirming its two micro-deposit amounts. |
+| [CompanyManagement.CompanyFormsCard](company/management/blocks#companyformscard) | Standalone "Documents" card summarizing a company's forms and what still needs signing. |
+| [CompanyManagement.Dashboard](company/management/blocks#dashboard) | Company settings dashboard summarizing a company's details, pay setup, taxes, and documents. |
+| [CompanyManagement.FederalTaxesCard](company/management/blocks#federaltaxescard) | Standalone "Federal taxes" card summarizing a company's federal tax details. |
+| [CompanyManagement.FederalTaxesEditForm](company/management/blocks#federaltaxeseditform) | The company federal tax details form for a management surface. |
+| [CompanyManagement.IndustryCard](company/management/blocks#industrycard) | Standalone "Industry" card summarizing a company's industry classification. |
+| [CompanyManagement.IndustryEditForm](company/management/blocks#industryeditform) | The company industry form for a management surface. |
+| [CompanyManagement.LocationAddForm](company/management/blocks#locationaddform) | The form for adding a company address, for a management surface. |
+| [CompanyManagement.LocationsCard](company/management/blocks#locationscard) | Standalone "Locations" card listing a company's work addresses. |
 | [CompanyManagement.PayScheduleAssignmentForm](company/management/blocks#payscheduleassignmentform) | Picks the pay schedule for each group of employees, then reviews and submits the assignment. |
 | [CompanyManagement.PayScheduleAssignmentTypeSelect](company/management/blocks#payscheduleassignmenttypeselect) | First step of assigning employees to pay schedules: choosing how they are grouped. |
 | [CompanyManagement.PayScheduleCreateForm](company/management/blocks#payschedulecreateform) | Form for creating a pay schedule. |
 | [CompanyManagement.PayScheduleEditForm](company/management/blocks#payscheduleeditform) | Form for editing an existing pay schedule. |
 | [CompanyManagement.PayScheduleOverview](company/management/blocks#payscheduleoverview) | A company's pay schedules, how employees are assigned to them, and the actions to change either. |
+| [CompanyManagement.PaySchedulesCard](company/management/blocks#payschedulescard) | Standalone "Pay schedules" card listing a company's pay schedules. |
+| [CompanyManagement.SignatoryCard](company/management/blocks#signatorycard) | Standalone "Signatory" card summarizing the person authorized to sign a company's forms. |
+| [CompanyManagement.SignatoryEditForm](company/management/blocks#signatoryeditform) | The company signatory form for a management surface. |
+| [CompanyManagement.StateTaxesCard](company/management/blocks#statetaxescard) | Standalone "State taxes" card listing the states a company has tax requirements in. |
+| [CompanyManagement.StateTaxesEditForm](company/management/blocks#statetaxeseditform) | One state's tax requirements form for a management surface. |
 | [CompanyManagement.TaxPaymentDetail](company/management/blocks#taxpaymentdetail) | Displays a single tax payment: its agency, status, jurisdiction, period, due date, amounts, and the payroll tax liabilities that make it up. |
+| [CompanyManagement.TaxPaymentsCard](company/management/blocks#taxpaymentscard) | Standalone "Tax payments" card reporting what a company still owes its tax agencies. |
 | [CompanyManagement.TaxPaymentsList](company/management/blocks#taxpaymentslist) | Lists a company's tax payments with search, jurisdiction and status filters, and an alert for overdue payments. |
 | [CompanyOnboarding.AssignSignatory](company/onboarding/blocks#assignsignatory) | Lets a user either create a new signatory with full details or invite someone else to become the signatory. |
 | [CompanyOnboarding.BankAccount](company/onboarding/blocks#bankaccount) | Manages a company's bank account — adding, viewing, and verifying it. |
@@ -246,6 +264,10 @@ shape mixed into every public SDK feature component.
 - [`PayScheduleAssignmentFormProps`](company/management/blocks.md#payscheduleassignmentformprops)
 - [`TaxPaymentsListProps`](company/management/blocks.md#taxpaymentslistprops)
 - [`TaxPaymentDetailProps`](company/management/blocks.md#taxpaymentdetailprops)
+- [`BankAccountDetailProps`](company/management/blocks.md#bankaccountdetailprops)
+- [`BankAccountFormProps`](company/management/blocks.md#bankaccountformprops)
+- [`BankAccountVerifyFormProps`](company/management/blocks.md#bankaccountverifyformprops)
+- [`DashboardProps`](company/management/blocks.md#dashboardprops)
 - [`LandingProps`](contractor/onboarding/blocks.md#landingprops)
 - [`OnboardingSummaryProps`](contractor/onboarding/blocks.md#onboardingsummaryprops)
 - [`ContractorListProps`](contractor/onboarding/blocks.md#contractorlistprops)

@@ -565,6 +565,7 @@ Translation keys for the `Company.FederalTaxes` i18n namespace.
 | <a id="property-companyfederaltaxesentitytypeandlegalnameintro"></a> `entityTypeAndLegalNameIntro` | `"Enter your entity type and the legal name of your company. You can find this info on your <einLink>FEIN assignment form (Form CP575)</einLink>. We need this to file and pay your taxes correctly."` |
 | <a id="property-companyfederaltaxesfederaleindescription"></a> `federalEinDescription` | `"Your company's Federal Employer Identification Number (EIN). If you don't have one, please <applyLink>apply online.</applyLink>"` |
 | <a id="property-companyfederaltaxesfederaleinlabel"></a> `federalEinLabel` | `"Federal EIN"` |
+| <a id="property-companyfederaltaxesfederaleinlockeddescription"></a> `federalEinLockedDescription` | `"The EIN can't be changed after onboarding. Contact support to update it."` |
 | <a id="property-companyfederaltaxesfederalfilingformdescription"></a> `federalFilingFormDescription` | `"To learn more about the different Federal Tax Form filings for payroll, please review the <irsLink>IRS website.</irsLink>"` |
 | <a id="property-companyfederaltaxesfederalfilingformlabel"></a> `federalFilingFormLabel` | `"Federal filing form"` |
 | <a id="property-companyfederaltaxesfederalfilingformplaceholder"></a> `federalFilingFormPlaceholder` | `"Select filing form..."` |
@@ -574,6 +575,7 @@ Translation keys for the `Company.FederalTaxes` i18n namespace.
 | <a id="property-companyfederaltaxeslegalentitynamedescription"></a> `legalEntityNameDescription` | `"Make sure this is the legal name of the company, not your DBA."` |
 | <a id="property-companyfederaltaxeslegalentitynameerror"></a> `legalEntityNameError` | `"Legal entity name is required"` |
 | <a id="property-companyfederaltaxeslegalentitynamelabel"></a> `legalEntityNameLabel` | `"Legal entity name"` |
+| <a id="property-companyfederaltaxeslegalentitynamelockeddescription"></a> `legalEntityNameLockedDescription` | `"The legal entity name can't be changed after onboarding. Contact support to update it."` |
 | <a id="property-companyfederaltaxespagetitle"></a> `pageTitle` | `"Federal Tax Information"` |
 | <a id="property-companyfederaltaxessavecta"></a> `saveCta` | `"Save"` |
 | <a id="property-companyfederaltaxestaxpayertype"></a> `taxPayerType` | |

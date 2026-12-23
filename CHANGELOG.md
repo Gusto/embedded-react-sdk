@@ -1,5 +1,59 @@
 # Changelog
 
+## [0.63.1](https://github.com/Gusto/embedded-react-sdk/compare/v0.63.0...v0.63.1) (2026-12-22)
+
+### Fixes
+
+- Fix state tax requirements forms blocking submission on hidden fields that were not shown to the user ([#3424](https://github.com/Gusto/embedded-react-sdk/issues/3424))
+
+## [0.63.0](https://github.com/Gusto/embedded-react-sdk/compare/v0.62.1...v0.63.0) (2026-12-22)
+
+### ⚠ BREAKING CHANGES
+
+- The `dictionary` prop on `InformationRequestsFlow` is now keyed by language and then namespace, the same shape `GustoProvider` accepts, so an override can reach the request list and response form as well as the submission alert. Nest an existing override under the `InformationRequests` namespace key ([#3399](https://github.com/Gusto/embedded-react-sdk/issues/3399)).
+
+  ```tsx
+  // Before
+  dictionary={{ en: { alerts: { informationRequestResponded: { title: 'Thanks' } } } }}
+
+  // After
+  dictionary={{
+    en: { InformationRequests: { alerts: { informationRequestResponded: { title: 'Thanks' } } } },
+  }}
+  ```
+
+- The `dictionary` prop on the alpha `CompanyManagement.LocationsFlow`, `CompanyManagement.BankAccountFlow`, `CompanyManagement.StateTaxesFlow`, and `CompanyManagement.CompanyFormsFlow` is now keyed by language and then namespace. Nest an existing override under the flow's namespace key: `Company.Locations`, `Company.BankAccount`, `Company.StateTaxes`, or `Company.DocumentList` for `CompanyFormsFlow` ([#3375](https://github.com/Gusto/embedded-react-sdk/issues/3375)).
+
+  ```tsx
+  // Before
+  <CompanyManagement.LocationsFlow dictionary={{ en: overrides }} />
+
+  // After
+  <CompanyManagement.LocationsFlow dictionary={{ en: { 'Company.Locations': overrides } }} />
+  ```
+
+### Features & Enhancements
+
+- Flows accept a `dictionary` prop keyed by language and then namespace, the same shape as the `GustoProvider` `dictionary`, so an override can reach any screen the flow renders, including forms it reuses from other components. Added to `CompanyManagement.PayScheduleFlow` ([#3355](https://github.com/Gusto/embedded-react-sdk/issues/3355)); the company management `DashboardFlow` and `TaxPaymentsFlow` ([#3375](https://github.com/Gusto/embedded-react-sdk/issues/3375)); `CompanyOnboarding.OnboardingFlow`, `EmployeeOnboarding.OnboardingFlow`, `OnboardingExecutionFlow`, and `SelfOnboardingFlow` ([#3378](https://github.com/Gusto/embedded-react-sdk/issues/3378)); the employee management `DashboardFlow`, `TerminationFlow`, and `EmployeeListFlow`, plus `PayrollFlow`, `PayrollExecutionFlow`, `OffCycleFlow`, and `DismissalFlow` ([#3379](https://github.com/Gusto/embedded-react-sdk/issues/3379)); and the contractor onboarding, self-onboarding, list, dashboard, and payment flows, plus `TimeOffFlow` ([#3385](https://github.com/Gusto/embedded-react-sdk/issues/3385)). Flow overrides apply SDK-wide and persist after the flow unmounts. See the Translation guide.
+- The company settings dashboard is released. `CompanyManagement.Dashboard`, `CompanyManagement.DashboardFlow`, the section cards, and the forms and flows their actions open are available without the `companySettingsDashboard` unstable flag ([#3391](https://github.com/Gusto/embedded-react-sdk/issues/3391)). The federal taxes edit form shows the legal entity name and EIN as read-only once each is on file, because the API rejects changes to them after onboarding.
+- Pay schedule management is released: `CompanyManagement.PayScheduleFlow`, `PayScheduleOverview`, `PayScheduleEditForm`, `PayScheduleCreateForm`, `PayScheduleAssignmentTypeSelect`, and `PayScheduleAssignmentForm` no longer need the `managePaySchedules` unstable flag ([#3369](https://github.com/Gusto/embedded-react-sdk/issues/3369)).
+- Company tax payments are released: `TaxPaymentsFlow`, `TaxPaymentsList`, and `TaxPaymentDetail` no longer need the `taxPayments` unstable flag, and the dashboard always shows the Tax payments card ([#3376](https://github.com/Gusto/embedded-react-sdk/issues/3376)).
+- Employee compensation history is released: `CompensationHistory` no longer needs the `compensationHistory` unstable flag, and the Compensation card shows its **View history** button whenever the employee has a job ([#3374](https://github.com/Gusto/embedded-react-sdk/issues/3374)).
+- Contractor payment history is released: `PaymentsCard` and `useContractorPaymentsList` no longer need the `contractorPaymentHistory` unstable flag, and the contractor dashboard's Pay tab always shows the Recent payments card. Cancelled payments are a documented known limitation ([#3377](https://github.com/Gusto/embedded-react-sdk/issues/3377)).
+- The `UnstableFeatures` interface is now empty after these releases. Remove `managePaySchedules`, `compensationHistory`, `contractorPaymentHistory`, `taxPayments`, and `companySettingsDashboard` from `unstableFeatures` on `GustoProvider`; the prop remains for future alpha features.
+- `CompanyManagement.StateTaxesCard` shows a menu on each state row with that state's setup action and **Manage tax rates**. The dashboard opens the state's requirements form (the new `CompanyManagement.StateTaxesEditForm`) or its tax rate history directly, skipping the **Manage** list, which stays. The card raises the new `COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED` and `COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED` events, each with `{ companyId, state }`. The `company/stateTaxes/updated` event now carries `{ state, requirementSets }`, and `TaxRateManagement` accepts `hideBackButton` ([#3365](https://github.com/Gusto/embedded-react-sdk/issues/3365)).
+
+### Fixes
+
+- Signing a contractor W-9 no longer fails with "does not match the contractor's profile" for an individual contractor, which blocked **Continue** on the documents step of self-onboarding. The non-applicable `N/A` taxpayer ID is now left out of the sign request so the API uses the profile value ([#3421](https://github.com/Gusto/embedded-react-sdk/issues/3421)).
+- The payment date picker and validation for direct deposit off-cycle payrolls block weekends and bank holidays, as they already did for check-only payrolls, instead of letting the API reject the date on submit ([#3380](https://github.com/Gusto/embedded-react-sdk/issues/3380)).
+- Skipping or unskipping an employee on an off-cycle payroll no longer fails when the payday requires a check. The request now sends only the excluded flag instead of resending the employee's whole compensation ([#3381](https://github.com/Gusto/embedded-react-sdk/issues/3381)).
+
+### Chores & Maintenance
+
+- Bump dependencies: runtime `@hookform/resolvers` and `i18next`; dev `@playwright/test`, Storybook packages, `@types/react`, `@typescript-eslint/*`, `msw`, `prettier`, `react-router-dom`, `tsx`, `typescript-eslint`, and `stylelint` 18 ([#3371](https://github.com/Gusto/embedded-react-sdk/issues/3371), [#3387](https://github.com/Gusto/embedded-react-sdk/issues/3387), [#3409](https://github.com/Gusto/embedded-react-sdk/issues/3409), [#3410](https://github.com/Gusto/embedded-react-sdk/issues/3410))
+- Sync translations from Lokalise ([#3423](https://github.com/Gusto/embedded-react-sdk/issues/3423))
+
 ## [0.62.1](https://github.com/Gusto/embedded-react-sdk/compare/v0.62.0...v0.62.1) (2026-12-16)
 
 ### Features & Enhancements

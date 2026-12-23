@@ -10,19 +10,18 @@ import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentCon
 import { BaseBoundaries, type BaseComponentInterface } from '@/components/Base/Base'
 import { useComponentDictionary, useI18n } from '@/i18n'
 import { componentEvents } from '@/shared/constants'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 
 /**
  * Identifiers for the tabs rendered by {@link Dashboard}.
  *
- * @alpha
+ * @public
  */
 export type DashboardTab = 'companyDetails' | 'pay' | 'taxes' | 'documents'
 
 /**
  * Props for {@link Dashboard}.
  *
- * @alpha
+ * @public
  */
 export interface DashboardProps extends BaseComponentInterface<'Company.Dashboard'> {
   /** The associated company identifier. */
@@ -145,9 +144,6 @@ function DashboardHeader({ companyId }: { companyId: string }) {
  * the rest of the dashboard usable. The company name heading behaves the same way: if it cannot be
  * loaded the heading is omitted and the tabs and cards still render.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws.
- *
  * @components
  * - {@link IndustryCard}
  * - {@link LocationsCard}
@@ -161,11 +157,9 @@ function DashboardHeader({ companyId }: { companyId: string }) {
  *
  * @param props - Component props. See {@link DashboardProps}.
  * @returns A React element rendering the company settings dashboard.
- * @alpha
+ * @public
  */
 export function Dashboard({ FallbackComponent, LoaderComponent, ...props }: DashboardProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <BaseBoundaries
       componentName="Company.Dashboard"

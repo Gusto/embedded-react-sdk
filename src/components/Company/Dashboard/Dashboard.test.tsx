@@ -26,8 +26,6 @@ import { componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
-const unstableFeatures = { companySettingsDashboard: true }
-
 const fixtureSignatory = {
   uuid: 'signatory-1',
   first_name: 'Ada',
@@ -108,23 +106,8 @@ describe('Company Dashboard', () => {
     )
   })
 
-  it('renders the SDK error card instead of the dashboard without the companySettingsDashboard flag', async () => {
-    // The flag check throws; GustoProvider's top-level ErrorBoundary catches it
-    // and renders InternalError in place of the dashboard.
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByRole('tab', { name: 'Company details' })).toBeNull()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it('renders the company header and both tabs, defaulting to Company details', async () => {
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByRole('heading', { name: 'Test Company' })).toBeInTheDocument()
     expect(await screen.findByRole('tab', { name: 'Company details' })).toBeInTheDocument()
@@ -142,9 +125,7 @@ describe('Company Dashboard', () => {
     const getCompanyResolver = vi.fn<HttpResponseResolver>(() => HttpResponse.error())
     server.use(http.get(`${API_BASE_URL}/v1/companies/:company_id`, getCompanyResolver))
 
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(getCompanyResolver).toHaveBeenCalled()
@@ -164,9 +145,7 @@ describe('Company Dashboard', () => {
 
   it('switches to the Taxes tab and emits the tab-change event', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
 
@@ -180,9 +159,7 @@ describe('Company Dashboard', () => {
 
   it('switches to the Pay tab and renders the bank account card', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))
 
@@ -194,9 +171,7 @@ describe('Company Dashboard', () => {
 
   it('renders the Pay schedules card on the Pay tab', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))
 
@@ -206,9 +181,7 @@ describe('Company Dashboard', () => {
 
   it('stacks the Federal and State taxes cards on the Taxes tab', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
 
@@ -219,9 +192,7 @@ describe('Company Dashboard', () => {
 
   it('renders the Tax payments card on the Taxes tab', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
 
@@ -231,9 +202,7 @@ describe('Company Dashboard', () => {
 
   it('switches to the Documents tab and renders the signatory card', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Documents' }))
 
@@ -247,19 +216,14 @@ describe('Company Dashboard', () => {
   })
 
   it('honours a controlled selectedTab', async () => {
-    renderWithProviders(
-      <Dashboard companyId="company-123" onEvent={onEvent} selectedTab="taxes" />,
-      { unstableFeatures },
-    )
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} selectedTab="taxes" />)
 
     expect(await screen.findByRole('heading', { name: 'Federal taxes' })).toBeInTheDocument()
   })
 
   it('forwards a card edit-requested event to onEvent', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<Dashboard companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Edit industry' })).toBeEnabled()
@@ -344,7 +308,6 @@ describe('Company DashboardFlow', () => {
             },
           }}
         />,
-        { unstableFeatures },
       )
 
       expect(await screen.findByRole('heading', { name: 'Business type' })).toBeInTheDocument()
@@ -361,9 +324,7 @@ describe('Company DashboardFlow', () => {
 
   it('routes the Industry card Edit CTA to the Industry spoke and back again', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Edit industry' })).toBeEnabled()
@@ -388,9 +349,7 @@ describe('Company DashboardFlow', () => {
     // would become a dead end reachable only by the back header, with no type error — the
     // route-and-back case above would still pass.
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Edit industry' })).toBeEnabled()
@@ -415,9 +374,7 @@ describe('Company DashboardFlow', () => {
 
   it('routes the Locations card Manage CTA to the Locations spoke', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Manage locations' })).toBeEnabled()
@@ -436,9 +393,7 @@ describe('Company DashboardFlow', () => {
         HttpResponse.json({ ...basicLocation, uuid: 'new-location-uuid' }, { status: 201 }),
       ),
     )
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Add address to locations' })).toBeEnabled()
@@ -459,9 +414,7 @@ describe('Company DashboardFlow', () => {
 
   it('surfaces the Locations alert when the user leaves the spoke after a save', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Manage locations' })).toBeEnabled()
@@ -486,9 +439,7 @@ describe('Company DashboardFlow', () => {
 
   it('leaves the Locations spoke without an alert when nothing was saved', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Manage locations' })).toBeEnabled()
@@ -505,9 +456,7 @@ describe('Company DashboardFlow', () => {
 
   it('leaves the Bank account spoke without an alert when nothing was saved', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))
     await waitFor(() => {
@@ -527,9 +476,7 @@ describe('Company DashboardFlow', () => {
 
   it('surfaces the Bank account alert when the user leaves the spoke after a save', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))
     await waitFor(() => {
@@ -552,9 +499,7 @@ describe('Company DashboardFlow', () => {
 
   it('routes the Pay schedules card Manage CTA to the PaySchedule spoke', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Pay' }))
     await waitFor(() => {
@@ -569,9 +514,7 @@ describe('Company DashboardFlow', () => {
 
   it('routes the State taxes card Manage CTA to the StateTaxes spoke', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
     await waitFor(() => {
@@ -595,9 +538,7 @@ describe('Company DashboardFlow', () => {
         HttpResponse.json({}),
       ),
     )
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
     await user.click(await screen.findByRole('button', { name: 'Actions for California' }))
@@ -616,9 +557,7 @@ describe('Company DashboardFlow', () => {
 
   it("opens one state's tax rate history from the State taxes card menu and returns to the cards from the spoke header, with no second back button", async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
     await user.click(await screen.findByRole('button', { name: 'Actions for California' }))
@@ -634,9 +573,7 @@ describe('Company DashboardFlow', () => {
 
   it('routes the Tax payments card Manage CTA to the TaxPayments spoke', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
     await waitFor(() => {
@@ -658,9 +595,7 @@ describe('Company DashboardFlow', () => {
     // become a dead end reachable only by the back header, with no type error — the
     // route-and-back case below would still pass.
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
     await waitFor(() => {
@@ -676,9 +611,7 @@ describe('Company DashboardFlow', () => {
 
   it('routes the Federal taxes card Edit CTA to its spoke from the Taxes tab', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Taxes' }))
     await waitFor(() => {
@@ -693,9 +626,7 @@ describe('Company DashboardFlow', () => {
 
   it('routes the Signatory card Edit CTA to the AssignSignatory spoke and back again', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Documents' }))
     await waitFor(() => {
@@ -716,9 +647,7 @@ describe('Company DashboardFlow', () => {
 
   it('opens the Documents card into a review-only forms spoke when the viewer is unknown', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<DashboardFlow companyId="company-123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('tab', { name: 'Documents' }))
     await waitFor(() => {
@@ -738,7 +667,6 @@ describe('Company DashboardFlow', () => {
     const user = userEvent.setup()
     renderWithProviders(
       <DashboardFlow companyId="company-123" onEvent={onEvent} viewerSignatoryId="signatory-1" />,
-      { unstableFeatures },
     )
 
     await user.click(await screen.findByRole('tab', { name: 'Documents' }))
@@ -758,7 +686,6 @@ describe('Company DashboardFlow', () => {
     const user = userEvent.setup()
     renderWithProviders(
       <DashboardFlow companyId="company-123" onEvent={onEvent} viewerSignatoryId="signatory-1" />,
-      { unstableFeatures },
     )
 
     await user.click(await screen.findByRole('tab', { name: 'Documents' }))

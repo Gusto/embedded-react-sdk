@@ -9,7 +9,6 @@ import { Flex } from '@/components/Common/Flex/Flex'
 import { HamburgerMenu } from '@/components/Common/HamburgerMenu'
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { componentEvents, type EventType, type STATES_ABBR } from '@/shared/constants'
 import type { OnEventType } from '@/components/Base/useBase'
@@ -18,7 +17,7 @@ import type { LoaderComponentType } from '@/components/Base'
 /**
  * Props for {@link StateTaxesCard}.
  *
- * @alpha
+ * @public
  */
 export interface StateTaxesCardProps {
   /** The associated company identifier. */
@@ -67,9 +66,6 @@ const SETUP_ACTION_LABEL = {
  * field: which fields a state asks for varies by state, and a company is not
  * finished until every one of them is answered.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the
- * flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -79,11 +75,9 @@ const SETUP_ACTION_LABEL = {
  *
  * @param props - See {@link StateTaxesCardProps}.
  * @returns The state taxes summary card.
- * @alpha
+ * @public
  */
 export function StateTaxesCard(props: StateTaxesCardProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <BaseBoundaries
       componentName="Company.Management.StateTaxes"

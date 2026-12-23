@@ -100,7 +100,7 @@ describe('Contractor SignatureForm', () => {
     expect(ssnInput).toHaveValue('123-45-6789')
   })
 
-  it('hides the non-applicable EIN for an individual and still submits ein N/A', async () => {
+  it('hides the non-applicable EIN for an individual and leaves it out of the sign request', async () => {
     let signBody = null as SignRequestBody | null
     const signResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       signBody = (await request.json()) as SignRequestBody
@@ -127,10 +127,10 @@ describe('Contractor SignatureForm', () => {
     await waitFor(() => {
       expect(signResolver).toHaveBeenCalledTimes(1)
     })
-    expect(requireDefined(signBody).fields).toContainEqual({ key: 'ein', value: 'N/A' })
+    expect(requireDefined(signBody).fields.find(f => f.key === 'ein')).toBeUndefined()
   })
 
-  it('locks the on-file EIN for a business, hides the SSN, and submits ssn N/A', async () => {
+  it('locks the on-file EIN for a business, hides the SSN, and leaves it out of the sign request', async () => {
     const businessFields = w9DocumentFields.map(field => {
       if (field.key === 'ssn') return { ...field, value: 'N/A' }
       if (field.key === 'ein') return { ...field, value: 'XX-XXX4567' }
@@ -168,7 +168,7 @@ describe('Contractor SignatureForm', () => {
     await waitFor(() => {
       expect(signResolver).toHaveBeenCalledTimes(1)
     })
-    expect(requireDefined(signBody).fields).toContainEqual({ key: 'ssn', value: 'N/A' })
+    expect(requireDefined(signBody).fields.find(f => f.key === 'ssn')).toBeUndefined()
     // The on-file EIN was left untouched, so its mask is omitted rather than sent back.
     expect(requireDefined(signBody).fields.find(f => f.key === 'ein')).toBeUndefined()
   })

@@ -16,7 +16,12 @@ Full multi-step user experiences as a single component — the fastest path to a
 
 | Component | Description |
 | --- | --- |
+| [CompanyManagement.BankAccountFlow](company/management/bank-account-flow) | Hub for viewing, changing and verifying a company's bank account. |
+| [CompanyManagement.CompanyFormsFlow](company/management/company-forms-flow) | Hub for reading and signing a company's required forms. |
+| [CompanyManagement.DashboardFlow](company/management/dashboard-flow) | Hub for viewing and managing a company's settings. |
+| [CompanyManagement.LocationsFlow](company/management/locations-flow) | Hub for adding and editing a company's work addresses. |
 | [CompanyManagement.PayScheduleFlow](company/management/pay-schedule-flow) | The pay schedule overview, schedule forms and employee assignment screens as a single management surface. |
+| [CompanyManagement.StateTaxesFlow](company/management/state-taxes-flow) | Hub for reviewing a company's state tax setup and scheduling upcoming tax rate changes. |
 | [CompanyManagement.TaxPaymentsFlow](company/management/tax-payments-flow) | Hub for reviewing a company's tax payments and the payroll tax liabilities behind each one. |
 | [CompanyOnboarding.OnboardingFlow](company/onboarding/onboarding-flow) | Guided flow to onboard a company to Gusto. |
 | [ContractorManagement.ContractorListFlow](contractor/management/contractor-list-flow) | Hub for viewing and managing a company's contractors, including onboarding new ones. |

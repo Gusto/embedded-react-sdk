@@ -6,13 +6,12 @@ import { ViewerSignatoryContext } from './ViewerSignatoryContext'
 import { Flow } from '@/components/Flow/Flow'
 import type { BaseComponentInterface } from '@/components/Base'
 import type { GlobalResourceDictionary } from '@/types/Helpers'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Props for {@link DashboardFlow}.
  *
- * @alpha
+ * @public
  */
 export interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
@@ -60,9 +59,6 @@ export interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 
  * listed above and the tabbed {@link Dashboard} layout without the navigation. Cards own no
  * navigation, so using a bare card means owning the swap to its destination, any success alerts,
  * and cross-component state yourself.
- *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws.
  *
  * @events
  * | Event | Description | Data |
@@ -148,7 +144,7 @@ export interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 
  *
  * @param props - See {@link DashboardFlowProps}.
  * @returns The tabbed dashboard with internal navigation between cards and edit screens.
- * @alpha
+ * @public
  * @group Flow components
  *
  * @example
@@ -173,7 +169,6 @@ export const DashboardFlow = ({
   enableMultipleSchedules,
   dictionary,
 }: DashboardFlowProps) => {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
   useFlowDictionary(dictionary)
 
   const dashboardMachine = useMemo(
