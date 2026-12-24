@@ -150,7 +150,7 @@
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
     "react-router-dom": "^7.18.8",
-    "release-it": "^21.2.0",
+    "release-it": "^21.3.0",
     "sass-embedded": "^1.109.0",
     "storybook": "^11.0.7",
     "stylelint": "^18.2.0",
