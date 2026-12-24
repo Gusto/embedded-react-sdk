@@ -194,7 +194,7 @@
     "@internationalized/number": "^3.6.10",
     "classnames": "^2.5.1",
     "deepmerge": "^4.3.1",
-    "dompurify": "^3.5.1",
+    "dompurify": "^3.5.2",
     "i18next": "^27.2.13",
     "react-aria": "^3.47.0",
     "react-aria-components": "1.16.0",
