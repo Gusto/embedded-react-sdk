@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { timeOffMachine } from './timeOffStateMachine'
 import type { TimeOffFlowProps, TimeOffFlowContextInterface } from './TimeOffFlowComponents'
 import { PolicyListContextual } from './TimeOffFlowComponents'
@@ -72,20 +72,18 @@ import { useFlowDictionary } from '@/i18n/useFlowDictionary'
  * }
  * ```
  */
-export const TimeOffFlow = ({ companyId, onEvent, dictionary }: TimeOffFlowProps) => {
+export const TimeOffFlow = ({ dictionary, ...props }: TimeOffFlowProps) => {
   useFlowDictionary(dictionary)
-  const timeOffFlow = useMemo(
-    () =>
-      createMachine(
-        'policyList',
-        timeOffMachine,
-        (initialContext: TimeOffFlowContextInterface) => ({
-          ...initialContext,
-          component: PolicyListContextual,
-          companyId,
-        }),
-      ),
-    [companyId],
+  return <TimeOffFlowMachine key={props.companyId} {...props} />
+}
+
+function TimeOffFlowMachine({ companyId, onEvent }: Omit<TimeOffFlowProps, 'dictionary'>) {
+  const [timeOffFlow] = useState(() =>
+    createMachine('policyList', timeOffMachine, (initialContext: TimeOffFlowContextInterface) => ({
+      ...initialContext,
+      component: PolicyListContextual,
+      companyId,
+    })),
   )
   return <Flow machine={timeOffFlow} onEvent={onEvent} />
 }

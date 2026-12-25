@@ -1,6 +1,6 @@
 import { createMachine } from 'robot3'
 import { useMachine } from 'react-robot'
-import { Suspense, useMemo, useRef, useState } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import { useWireInRequestsListSuspense } from '@gusto/embedded-api/react-query/wireInRequestsList'
 import { ConfirmWireDetailsBanner } from './ConfirmWireDetailsBanner'
 import { confirmWireDetailsMachine } from './confirmWireDetailsStateMachine'
@@ -51,7 +51,7 @@ import { payrollWireEvents, type EventType } from '@/shared/constants'
 export function ConfirmWireDetails({ onEvent, ...props }: ConfirmWireDetailsProps) {
   return (
     <BaseComponent {...props} onEvent={onEvent}>
-      <Root {...props} onEvent={onEvent} />
+      <Root key={`${props.companyId}:${props.wireInId ?? ''}`} {...props} onEvent={onEvent} />
     </BaseComponent>
   )
 }
@@ -69,20 +69,14 @@ function Root({ companyId, wireInId, onEvent, LoaderComponent }: ConfirmWireDeta
     r => r.status === 'awaiting_funds',
   )
 
-  const confirmWireDetailsMachineInstance = useMemo(
-    () =>
-      createMachine(
-        'banner',
-        confirmWireDetailsMachine,
-        (): ConfirmWireDetailsContextInterface => ({
-          component: null,
-          companyId,
-          wireInId,
-          onEvent: handleEvent,
-          modalContainerRef,
-        }),
-      ),
-    [companyId, wireInId],
+  const [confirmWireDetailsMachineInstance] = useState(() =>
+    createMachine('banner', confirmWireDetailsMachine, (): ConfirmWireDetailsContextInterface => ({
+      component: null,
+      companyId,
+      wireInId,
+      onEvent: handleEvent,
+      modalContainerRef,
+    })),
   )
   const [current, send] = useMachine(confirmWireDetailsMachineInstance)
 

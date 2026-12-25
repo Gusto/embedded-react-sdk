@@ -1,6 +1,6 @@
 import { createMachine } from 'robot3'
 import { useMachine } from 'react-robot'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { PrintChecksBanner } from './PrintChecksBanner'
 import { printChecksMachine } from './printChecksStateMachine'
 import { type PrintChecksContextInterface } from './PrintChecksComponents'
@@ -32,7 +32,7 @@ import { printChecksEvents, type EventType } from '@/shared/constants'
 export function PrintChecks({ onEvent = () => {}, ...props }: PrintChecksProps) {
   return (
     <BaseComponent {...props} onEvent={onEvent}>
-      <Root {...props} onEvent={onEvent} />
+      <Root key={`${props.companyId}:${props.payrollId}`} {...props} onEvent={onEvent} />
     </BaseComponent>
   )
 }
@@ -41,15 +41,13 @@ function Root({ companyId, payrollId, onEvent = () => {} }: PrintChecksProps) {
   const { Modal } = useComponentContext()
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  const printChecksMachineInstance = useMemo(
-    () =>
-      createMachine('banner', printChecksMachine, (): PrintChecksContextInterface => ({
-        component: null,
-        companyId,
-        payrollId,
-        onEvent: handleEvent,
-      })),
-    [companyId, payrollId],
+  const [printChecksMachineInstance] = useState(() =>
+    createMachine('banner', printChecksMachine, (): PrintChecksContextInterface => ({
+      component: null,
+      companyId,
+      payrollId,
+      onEvent: handleEvent,
+    })),
   )
   const [current, send] = useMachine(printChecksMachineInstance)
 
