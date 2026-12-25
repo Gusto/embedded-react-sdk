@@ -40,12 +40,16 @@ describe('DateRangeFilter', () => {
     })
   })
 
-  it('names the popover dialog descriptively', async () => {
+  it('identifies the dialog without an expanded state on its trigger', async () => {
     renderWithProviders(<DateRangeFilter {...defaultProps} />)
 
-    await user.click(screen.getByRole('button', { name: /^Filter by date,/ }))
+    const trigger = screen.getByRole('button', { name: /^Filter by date,/ })
+    expect(trigger).toHaveAttribute('aria-haspopup', 'dialog')
+    expect(trigger).not.toHaveAttribute('aria-expanded')
+    await user.click(trigger)
 
     expect(await screen.findByRole('dialog', { name: 'Select dates' })).toBeInTheDocument()
+    expect(trigger).not.toHaveAttribute('aria-expanded')
   })
 
   it('shows Apply and Reset buttons in popover', async () => {

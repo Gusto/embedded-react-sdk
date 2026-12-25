@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { useInteractOutside } from 'react-aria'
 import { Menu as AriaMenu, MenuItem as AriaMenuItem, Popover } from 'react-aria-components'
 import { OverlayPortalProvider } from '../hooks/OverlayPortalProvider'
 import styles from './Menu.module.scss'
@@ -23,6 +25,8 @@ export function Menu(rawProps: MenuProps) {
     'aria-label': ariaLabel,
     ...otherProps
   } = resolvedProps
+  const popoverRef = useRef<HTMLDivElement>(null)
+  useInteractOutside({ ref: popoverRef, isDisabled: !isOpen, onInteractOutside: onClose })
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {
       onClose?.()
@@ -32,6 +36,8 @@ export function Menu(rawProps: MenuProps) {
   return (
     <OverlayPortalProvider portalContainer={portalContainer}>
       <Popover
+        ref={popoverRef}
+        isNonModal
         onOpenChange={handleOpenChange}
         isOpen={isOpen}
         triggerRef={triggerRef}
@@ -40,7 +46,13 @@ export function Menu(rawProps: MenuProps) {
         shouldUpdatePosition={true}
         aria-label={ariaLabel}
       >
-        <AriaMenu onClose={onClose} aria-label={ariaLabel} className={styles.root} {...otherProps}>
+        <AriaMenu
+          autoFocus="first"
+          onClose={onClose}
+          aria-label={ariaLabel}
+          className={styles.root}
+          {...otherProps}
+        >
           {items?.map(({ onClick, isDisabled, href, icon, label, ...itemProps }, index) => (
             <AriaMenuItem
               key={index}

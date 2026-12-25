@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { useRef } from 'react'
-import { screen } from '@testing-library/react'
+import { useRef, useState } from 'react'
+import userEvent from '@testing-library/user-event'
+import { screen, waitFor } from '@testing-library/react'
 import { Menu } from './Menu'
 import type { MenuItem } from './MenuTypes'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
@@ -16,15 +17,28 @@ const TestMenuWrapper = ({
   'aria-label'?: string
 }) => {
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const [menuIsOpen, setMenuIsOpen] = useState(isOpen)
 
   return (
     <div>
-      <button ref={triggerRef}>Menu Trigger</button>
+      <p>Outside menu</p>
+      <button>Before menu</button>
+      <button
+        ref={triggerRef}
+        onClick={() => {
+          setMenuIsOpen(true)
+        }}
+      >
+        Menu Trigger
+      </button>
+      <button>After menu</button>
       <Menu
         triggerRef={triggerRef}
         items={items}
-        isOpen={isOpen}
-        onClose={() => {}}
+        isOpen={menuIsOpen}
+        onClose={() => {
+          setMenuIsOpen(false)
+        }}
         aria-label={ariaLabel}
       />
     </div>
@@ -43,8 +57,38 @@ describe('Menu', () => {
     expect(screen.getByRole('button', { name: 'Menu Trigger' })).toBeInTheDocument()
   })
 
-  // Note: Menu uses React Aria Popover with portal rendering which is complex to test in jsdom
-  // The accessibility tests below verify the component structure for different configurations
+  it.each([
+    { direction: 'forward', shift: false, target: 'After menu' },
+    { direction: 'backward', shift: true, target: 'Before menu' },
+  ])('closes and moves focus $direction when tabbing', async ({ shift, target }) => {
+    const user = userEvent.setup()
+    renderWithProviders(<TestMenuWrapper items={mockItems} />)
+    await user.click(screen.getByRole('button', { name: 'Menu Trigger' }))
+    expect(await screen.findByRole('menuitem', { name: 'Option 1' })).toHaveFocus()
+
+    await user.tab({ shift })
+
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: target })).toHaveFocus()
+  })
+
+  it('still closes on outside interaction and Escape', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<TestMenuWrapper items={mockItems} />)
+    const trigger = screen.getByRole('button', { name: 'Menu Trigger' })
+    await user.click(trigger)
+    await screen.findByRole('menu')
+    await user.click(screen.getByText('Outside menu'))
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+
+    await user.click(trigger)
+    await screen.findByRole('menu')
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+    await waitFor(() => {
+      expect(trigger).toHaveFocus()
+    })
+  })
 
   describe('Accessibility', () => {
     const testCases = [
