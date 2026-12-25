@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { CardContextual, type AddressContextInterface } from './AddressComponents'
 import { addressStateMachine } from './addressStateMachine'
 import { Flow } from '@/components/Flow/Flow'
@@ -17,19 +17,25 @@ export interface AddressProps extends BaseComponentInterface<'Contractor.Managem
   contractorId: string
 }
 
-function AddressFlow({ contractorId, onEvent, LoaderComponent }: AddressProps) {
+function AddressFlow(props: AddressProps) {
   useI18n('Contractor.Management.Address')
 
-  const machine = useMemo(
-    () =>
-      createMachine('card', addressStateMachine, (ctx: AddressContextInterface) => ({
-        ...ctx,
-        component: CardContextual,
-        contractorId,
-        successAlert: null,
-        LoaderComponent,
-      })),
-    [contractorId, LoaderComponent],
+  // Remount and reset all state if contractorId ever changes.
+  return <AddressFlowMachine key={props.contractorId} {...props} />
+}
+
+function AddressFlowMachine({ contractorId, onEvent, LoaderComponent }: AddressProps) {
+  // Built once via a lazy useState initializer. `LoaderComponent` only seeds the initial context:
+  // a partner passing a fresh component reference on every render would otherwise rebuild the
+  // machine and drop the user back to the read-view card.
+  const [machine] = useState(() =>
+    createMachine('card', addressStateMachine, (ctx: AddressContextInterface) => ({
+      ...ctx,
+      component: CardContextual,
+      contractorId,
+      successAlert: null,
+      LoaderComponent,
+    })),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />
