@@ -1,3 +1,4 @@
+import type { FocusEvent } from 'react'
 import {
   DatePicker as AriaDatePicker,
   Button,
@@ -107,6 +108,14 @@ export const DatePicker = ({
     }
   }
 
+  const handleFieldBlur = (event: FocusEvent) => {
+    const hasEmptySegment = event.currentTarget.querySelector('[data-placeholder]') !== null
+
+    if (value && hasEmptySegment) {
+      handleChange(null)
+    }
+  }
+
   return (
     <OverlayPortalProvider portalContainer={portalContainer}>
       <FieldLayout
@@ -129,6 +138,7 @@ export const DatePicker = ({
             isInvalid={isInvalid}
             value={internalValue}
             onChange={handleChange}
+            onBlur={handleFieldBlur}
             minValue={minValue}
             maxValue={maxValue}
             isDateUnavailable={isDateUnavailable}
