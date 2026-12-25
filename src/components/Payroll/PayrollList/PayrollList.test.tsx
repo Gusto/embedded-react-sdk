@@ -312,7 +312,7 @@ describe('PayrollList', () => {
       renderWithProviders(<PayrollList {...defaultProps} />)
 
       expect(await screen.findAllByRole('button', { name: /^Run Payroll/ })).toHaveLength(2)
-      expect(screen.getByRole('button', { name: 'Review and submit' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /^Review and submit -/ })).toBeInTheDocument()
       expect(screen.getByText('Bonus')).toBeInTheDocument()
       expect(screen.getAllByText('Regular')).toHaveLength(2)
     })
@@ -370,7 +370,7 @@ describe('PayrollList', () => {
 
       renderWithProviders(<PayrollList {...defaultProps} onEvent={onEvent} />)
 
-      await user.click(await screen.findByRole('button', { name: 'Review and submit' }))
+      await user.click(await screen.findByRole('button', { name: /^Review and submit -/ }))
 
       expect(onEvent).toHaveBeenCalledWith(componentEvents.REVIEW_PAYROLL, {
         payrollUuid: 'payroll-regular-1',

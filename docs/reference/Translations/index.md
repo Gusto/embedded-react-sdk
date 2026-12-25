@@ -6000,6 +6000,7 @@ Translation keys for the `Payroll.PayrollList` i18n namespace.
 | `skipPayrollDialog.title` | `"Skip payroll for {{payPeriod}}?"` |
 | <a id="property-payrollpayrolllistskipsuccessalert"></a> `skipSuccessAlert` | `"Payroll skipped"` |
 | <a id="property-payrollpayrolllistsubmitpayrollcta"></a> `submitPayrollCta` | `"Review and submit"` |
+| <a id="property-payrollpayrolllistsubmitpayrolllabel"></a> `submitPayrollLabel` | `"Review and submit - {{payPeriod}}"` |
 | <a id="property-payrollpayrolllisttableheaders"></a> `tableHeaders` | |
 | `tableHeaders.0` | `"Pay period"` |
 | `tableHeaders.1` | `"Type"` |
