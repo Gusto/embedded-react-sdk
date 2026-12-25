@@ -115,7 +115,7 @@
     "@types/pngjs": "^6.0.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "@typescript-eslint/rule-tester": "^8.76.0",
     "@typescript-eslint/utils": "^8.75.0",
     "@vitejs/plugin-react-swc": "^4.3.3",
