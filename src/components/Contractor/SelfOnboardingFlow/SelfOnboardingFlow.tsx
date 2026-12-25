@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import type {
   SelfOnboardingContextInterface,
   SelfOnboardingFlowProps,
@@ -53,26 +53,27 @@ export type { SelfOnboardingFlowProps } from './SelfOnboardingComponents'
  * }
  * ```
  */
-export const SelfOnboardingFlow = ({
+export const SelfOnboardingFlow = ({ dictionary, ...props }: SelfOnboardingFlowProps) => {
+  useFlowDictionary(dictionary)
+  return <SelfOnboardingFlowMachine key={`${props.companyId}:${props.contractorId}`} {...props} />
+}
+
+function SelfOnboardingFlowMachine({
   companyId,
   contractorId,
   onEvent,
-  dictionary,
-}: SelfOnboardingFlowProps) => {
-  useFlowDictionary(dictionary)
-  const machine = useMemo(
-    () =>
-      createMachine(
-        'index',
-        contractorSelfOnboardingMachine,
-        (initialContext: SelfOnboardingContextInterface) => ({
-          ...initialContext,
-          component: Landing,
-          companyId,
-          contractorId,
-        }),
-      ),
-    [companyId, contractorId],
+}: Omit<SelfOnboardingFlowProps, 'dictionary'>) {
+  const [machine] = useState(() =>
+    createMachine(
+      'index',
+      contractorSelfOnboardingMachine,
+      (initialContext: SelfOnboardingContextInterface) => ({
+        ...initialContext,
+        component: Landing,
+        companyId,
+        contractorId,
+      }),
+    ),
   )
   return <Flow machine={machine} onEvent={onEvent} />
 }
