@@ -60,6 +60,23 @@ const sampleReceiptData: PayrollReceipt = {
 }
 
 describe('PayrollReceiptsPresentation', () => {
+  it.each([
+    { layout: 'mobile', breakpoints: ['base'] },
+    { layout: 'desktop', breakpoints: ['base', 'sm'] },
+  ])('uses a meaningful page heading and paragraph total on $layout', async ({ breakpoints }) => {
+    mockUseContainerBreakpoints.mockReturnValue(breakpoints)
+    renderWithProviders(<PayrollReceiptsPresentation receiptData={sampleReceiptData} />)
+
+    const heading = await screen.findByRole('heading', { level: 1, name: 'Payroll receipt' })
+    expect(screen.getAllByRole('heading', { level: 1 })).toEqual([heading])
+    const total = screen.getByText('$29,155.68', { selector: 'p' })
+    expect(total.tagName).toBe('P')
+    expect(screen.queryByRole('heading', { name: '$29,155.68' })).not.toBeInTheDocument()
+    expect(heading.compareDocumentPosition(total) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
+  })
+
   it('lists all receipt taxes without a total and shows the tax debit separately', async () => {
     renderWithProviders(
       <Suspense fallback={<div>Loading...</div>}>

@@ -9256,6 +9256,8 @@ export namespace Translations {
   }
   /** Translation keys for the `Payroll.PayrollReceipts` i18n namespace. */
   export interface PayrollPayrollReceipts {
+    /** @defaultValue `"Payroll receipt"` */
+    title: string
     /** @defaultValue `"Back"` */
     backCta: string
     /** @defaultValue `"Exit"` */
