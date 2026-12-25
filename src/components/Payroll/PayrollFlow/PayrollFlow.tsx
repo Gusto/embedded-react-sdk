@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { payrollFlowBreadcrumbsNodes, payrollFlowMachine } from './payrollStateMachine'
 import type { PayrollFlowProps } from './PayrollFlowComponents'
 import {
@@ -62,35 +62,38 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * }
  * ```
  */
-export const PayrollFlow = ({
+export const PayrollFlow = ({ dictionary, ...props }: PayrollFlowProps) => {
+  useFlowDictionary(dictionary)
+
+  // Remount and reset all state if companyId ever changes.
+  return <PayrollFlowMachine key={props.companyId} {...props} />
+}
+
+function PayrollFlowMachine({
   companyId,
   onEvent,
   withReimbursements = true,
   withOffcyclePayroll = true,
   ConfirmWireDetailsComponent,
-  dictionary,
-}: PayrollFlowProps) => {
-  useFlowDictionary(dictionary)
-  const payrollFlow = useMemo(
-    () =>
-      createMachine(
-        'landing',
-        payrollFlowMachine,
-        (initialContext: PayrollFlowContextInterface) => ({
-          ...initialContext,
-          component: PayrollLandingContextual,
-          companyId,
-          header: {
-            type: 'breadcrumbs' as const,
-            breadcrumbs: buildBreadcrumbs(payrollFlowBreadcrumbsNodes),
-            cta: SaveAndExitCta,
-          },
-          withReimbursements,
-          withOffcyclePayroll,
-          ConfirmWireDetailsComponent,
-        }),
-      ),
-    [companyId, withReimbursements, withOffcyclePayroll, ConfirmWireDetailsComponent],
+}: Omit<PayrollFlowProps, 'dictionary'>) {
+  // Built once via a lazy useState initializer. `withReimbursements`, `withOffcyclePayroll` and
+  // `ConfirmWireDetailsComponent` only seed the initial context: a partner passing a fresh
+  // component reference on every render would otherwise rebuild the machine and send the user back
+  // to the landing screen mid-payroll.
+  const [payrollFlow] = useState(() =>
+    createMachine('landing', payrollFlowMachine, (initialContext: PayrollFlowContextInterface) => ({
+      ...initialContext,
+      component: PayrollLandingContextual,
+      companyId,
+      header: {
+        type: 'breadcrumbs' as const,
+        breadcrumbs: buildBreadcrumbs(payrollFlowBreadcrumbsNodes),
+        cta: SaveAndExitCta,
+      },
+      withReimbursements,
+      withOffcyclePayroll,
+      ConfirmWireDetailsComponent,
+    })),
   )
 
   return <Flow machine={payrollFlow} onEvent={onEvent} />
