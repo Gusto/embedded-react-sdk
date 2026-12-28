@@ -415,7 +415,7 @@ describe('PayrollConfiguration', () => {
       })
 
       expect(
-        screen.queryByText(/To pay your employees with direct deposit by/i),
+        screen.queryByText(/To pay your team on .*please submit payroll by/i),
       ).not.toBeInTheDocument()
     })
   })
@@ -440,10 +440,10 @@ describe('PayrollConfiguration', () => {
 
       expect(
         await screen.findByText(
-          /To pay your employees with direct deposit by Mon, Nov 2,.*Thu, Oct 29/,
+          /To pay your team on Mon, Nov 2, please submit payroll by .*Thu, Oct 29/,
         ),
       ).toBeInTheDocument()
-      expect(screen.queryByText(/direct deposit by Wed, Oct 28/)).not.toBeInTheDocument()
+      expect(screen.queryByText(/To pay your team on Wed, Oct 28/)).not.toBeInTheDocument()
     })
 
     it('shows deadline banner regardless of payment method', async () => {
@@ -461,7 +461,9 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      expect(screen.getByText(/To pay your employees with direct deposit by/i)).toBeInTheDocument()
+      expect(
+        screen.getByText(/To pay your team on .*please submit payroll by/i),
+      ).toBeInTheDocument()
     })
   })
 

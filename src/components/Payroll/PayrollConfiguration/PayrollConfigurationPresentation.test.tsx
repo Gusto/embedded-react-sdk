@@ -445,7 +445,7 @@ describe('PayrollConfigurationPresentation', () => {
     })
 
     expect(
-      screen.queryByText(/To pay your employees with direct deposit by/),
+      screen.queryByText(/To pay your team on .*please submit payroll by/),
     ).not.toBeInTheDocument()
   })
 
