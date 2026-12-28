@@ -153,7 +153,7 @@
     "release-it": "^21.3.0",
     "sass-embedded": "^2.3.0",
     "storybook": "^11.0.7",
-    "stylelint": "^18.2.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-standard": "^41.1.0",
     "ts-morph": "^29.0.0",
     "tsx": "^4.23.16",
