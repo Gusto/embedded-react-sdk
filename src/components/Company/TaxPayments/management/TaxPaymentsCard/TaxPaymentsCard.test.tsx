@@ -22,6 +22,7 @@ const baseTaxPayment = {
   period_start: daysFromToday(-60),
   period_end: daysFromToday(-31),
   payment_sent_on: null,
+  tax_filing_uuid: null,
   amount_paid: '0.00',
 }
 

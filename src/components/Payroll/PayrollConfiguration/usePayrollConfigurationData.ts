@@ -7,11 +7,13 @@ import { payrollsPrepare } from '@gusto/embedded-api/funcs/payrollsPrepare'
 import { employeesGet } from '@gusto/embedded-api/funcs/employeesGet'
 import { UnprocessableEntityError } from '@gusto/embedded-api/models/errors/unprocessableentityerror'
 import type { PayrollEmployeeCompensationsType } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
+import type { PayrollPrepared } from '@gusto/embedded-api/models/components/unprocessedpayroll'
 import type { Employee } from '@gusto/embedded-api/models/components/employee'
 import type { PayrollPayPeriodType } from '@gusto/embedded-api/models/components/payrollpayperiodtype'
 import type { PayScheduleShow } from '@gusto/embedded-api/models/components/payschedulelistitem'
 import type { PayrollCategory } from '../payrollTypes'
 import { derivePayrollCategory } from '../payrollTypes'
+import { chunkEmployeeUuids } from '../prepareEmployeeUuidChunks'
 import type { PaginationControlProps } from '@/components/Common/PaginationControl/PaginationControlTypes'
 import { usePagination } from '@/hooks/usePagination/usePagination'
 
@@ -138,19 +140,36 @@ export function usePayrollConfigurationData({
           { signal },
         )
 
-      let result = await prepare(employeeUuids)
-      if (!result.ok) {
-        const rejectedUuids = getRejectedEmployeeUuids(result.error)
-        if (rejectedUuids.size > 0) {
-          result = await prepare(employeeUuids.filter(uuid => !rejectedUuids.has(uuid)))
+      const prepareChunk = async (uuids: string[]) => {
+        let result = await prepare(uuids)
+        if (!result.ok) {
+          const rejectedUuids = getRejectedEmployeeUuids(result.error)
+          if (rejectedUuids.size > 0) {
+            const acceptedUuids = uuids.filter(uuid => !rejectedUuids.has(uuid))
+            if (acceptedUuids.length === 0) return undefined
+            result = await prepare(acceptedUuids)
+          }
+        }
+
+        if (!result.ok) {
+          throw result.error
+        }
+
+        return result.value.payrollPrepared
+      }
+
+      const chunks = isTransitionPayroll ? [employeeUuids] : chunkEmployeeUuids(employeeUuids)
+      const employeeCompensations: PayrollEmployeeCompensationsType[] = []
+      let lastPrepared: PayrollPrepared | undefined
+      for (const chunk of chunks) {
+        const prepared = await prepareChunk(chunk)
+        if (prepared) {
+          lastPrepared = prepared
+          employeeCompensations.push(...(prepared.employeeCompensations ?? []))
         }
       }
 
-      if (!result.ok) {
-        throw result.error
-      }
-
-      return result.value.payrollPrepared
+      return { ...lastPrepared, employeeCompensations }
     },
     enabled: employeeUuids.length > 0 && !disablePrepare,
     staleTime: FIVE_MINUTES,

@@ -19,6 +19,7 @@ export const mockFederalTaxPayment = {
   period_end: '2026-09-30',
   due_date: '2026-10-15',
   payment_sent_on: null,
+  tax_filing_uuid: null,
   amount: '14661.36',
   amount_paid: '0.00',
 }
@@ -32,6 +33,7 @@ export const mockStateTaxPayment = {
   period_end: '2026-09-30',
   due_date: '2026-07-15',
   payment_sent_on: null,
+  tax_filing_uuid: null,
   amount: '1536.67',
   amount_paid: '0.00',
 }

@@ -16,6 +16,7 @@ const payment: TaxPayment = {
   periodEnd: new RFCDate('2026-09-30'),
   dueDate: new RFCDate('2026-10-15'),
   paymentSentOn: null,
+  taxFilingUuid: null,
   amount: '14661.36',
   amountPaid: '0.00',
   lineItems: [

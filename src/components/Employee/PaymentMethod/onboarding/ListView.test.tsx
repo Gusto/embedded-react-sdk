@@ -88,6 +88,24 @@ describe('PaymentMethod onboarding ListView', () => {
     expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument()
   })
 
+  it('displays a decimal dollar Amount allocation without dividing by 100', async () => {
+    mockTwoBankAccounts()
+    server.use(
+      http.get(`${API_BASE_URL}/v1/employees/:employee_id/payment_method`, () =>
+        HttpResponse.json({
+          ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS,
+          split_by: 'Amount',
+          splits: [
+            { ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS.splits[0], split_amount: '125.500' },
+            { ...PERCENTAGE_PAYMENT_METHOD_TWO_SPLITS.splits[1], split_amount: null },
+          ],
+        }),
+      ),
+    )
+    renderWithProviders(<PaymentMethod employeeId="employee-123" onEvent={onEvent} />)
+    expect(await screen.findByRole('gridcell', { name: '$125.50' })).toBeInTheDocument()
+  })
+
   it('shows the masked account number for each bank account', async () => {
     mockTwoBankAccounts()
     renderWithProviders(<PaymentMethod employeeId="employee-123" onEvent={onEvent} />)

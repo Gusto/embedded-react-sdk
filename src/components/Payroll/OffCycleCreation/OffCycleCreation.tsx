@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FormProvider, useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
 import { usePayrollsCreateOffCycleMutation } from '@gusto/embedded-api/react-query/payrollsCreateOffCycle'
+import { usePayrollsPrepareMutation } from '@gusto/embedded-api/react-query/payrollsPrepare'
 import { usePayrollsGetBlockersSuspense } from '@gusto/embedded-api/react-query/payrollsGetBlockers'
 import { OffCycleReason as ApiOffCycleReason } from '@gusto/embedded-api/models/operations/postv1companiescompanyidpayrolls'
 import { usePaySchedulesGetAllSuspense } from '@gusto/embedded-api/react-query/paySchedulesGetAll'
@@ -14,6 +15,7 @@ import type { ApiPayrollBlocker } from '../PayrollBlocker/payrollHelpers'
 import { createOffCyclePayPeriodDateFormSchema } from '../OffCyclePayPeriodDateForm/OffCyclePayPeriodDateFormTypes'
 import { useOffCyclePayPeriodDateValidation } from '../OffCyclePayPeriodDateForm/useOffCyclePayPeriodDateValidation'
 import type { OffCycleTaxWithholdingConfig } from '../OffCycleTaxWithholdingTable/OffCycleTaxWithholdingTableTypes'
+import { chunkEmployeeUuids } from '../prepareEmployeeUuidChunks'
 import type { OffCycleCreationFormData, OffCycleCreationProps } from './OffCycleCreationTypes'
 import { OffCycleCreationPresentation } from './OffCycleCreationPresentation'
 import { useCompanyPaymentSpeed } from '@/hooks/useCompanyPaymentSpeed'
@@ -76,7 +78,15 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
 
   const { minCheckDate, minCheckOnlyDate, maxDate, minPayPeriodDate } =
     useOffCyclePayPeriodDateValidation(paymentSpeedDays)
-  const { mutateAsync: createOffCyclePayroll, isPending } = usePayrollsCreateOffCycleMutation()
+  const { mutateAsync: createOffCyclePayroll, isPending: isCreating } =
+    usePayrollsCreateOffCycleMutation()
+  const { mutateAsync: preparePayroll, isPending: isPreparing } = usePayrollsPrepareMutation()
+  const isPending = isCreating || isPreparing
+  const pendingBatchesRef = useRef<{
+    submissionKey: string
+    payrollUuid: string
+    batches: string[][]
+  } | null>(null)
 
   const { data: paySchedulesData } = usePaySchedulesGetAllSuspense({ companyId })
   const paySchedule = paySchedulesData.payScheduleShowResponse?.find(schedule => schedule.active)
@@ -206,32 +216,66 @@ function Root({ dictionary, companyId, payrollType = 'bonus', className }: OffCy
         ? data.selectedEmployeeUuids
         : undefined
 
+    const submissionKey = JSON.stringify({
+      reason,
+      startDate: toRFCDate(startDate),
+      endDate: toRFCDate(endDate),
+      checkDate: toRFCDate(checkDate),
+      skipRegularDeductions: data.skipRegularDeductions,
+      isCheckOnly: data.isCheckOnly,
+      employeeUuids,
+      taxWithholdingConfig,
+    })
+
     await baseSubmitHandler(data, async () => {
-      const response = await createOffCyclePayroll({
-        request: {
-          companyId,
-          requestBody: {
-            offCycle: true,
-            offCycleReason: LOCAL_TO_API_REASON[reason],
-            startDate: toRFCDate(startDate),
-            endDate: toRFCDate(endDate),
-            checkDate: toRFCDate(checkDate),
-            skipRegularDeductions: data.skipRegularDeductions,
-            isCheckOnlyPayroll: data.isCheckOnly,
-            employeeUuids,
-            withholdingPayPeriod: taxWithholdingConfig.withholdingPayPeriod,
-            fixedWithholdingRate: taxWithholdingConfig.withholdingRate === 'supplemental',
+      if (pendingBatchesRef.current?.submissionKey !== submissionKey) {
+        const [createBatch = [], ...prepareBatches] = chunkEmployeeUuids(employeeUuids ?? [])
+        const response = await createOffCyclePayroll({
+          request: {
+            companyId,
+            requestBody: {
+              offCycle: true,
+              offCycleReason: LOCAL_TO_API_REASON[reason],
+              startDate: toRFCDate(startDate),
+              endDate: toRFCDate(endDate),
+              checkDate: toRFCDate(checkDate),
+              skipRegularDeductions: data.skipRegularDeductions,
+              isCheckOnlyPayroll: data.isCheckOnly,
+              employeeUuids: employeeUuids && createBatch,
+              withholdingPayPeriod: taxWithholdingConfig.withholdingPayPeriod,
+              fixedWithholdingRate: taxWithholdingConfig.withholdingRate === 'supplemental',
+            },
           },
-        },
-      })
+        })
 
-      const payrollUuid =
-        response.payrollUnprocessed?.payrollUuid ?? response.payrollUnprocessed?.uuid
+        const createdPayrollUuid =
+          response.payrollUnprocessed?.payrollUuid ?? response.payrollUnprocessed?.uuid
 
-      if (!payrollUuid) {
-        throw new SDKInternalError(tCreation('errors.missingPayrollId'))
+        if (!createdPayrollUuid) {
+          throw new SDKInternalError(tCreation('errors.missingPayrollId'))
+        }
+
+        pendingBatchesRef.current = {
+          submissionKey,
+          payrollUuid: createdPayrollUuid,
+          batches: prepareBatches,
+        }
       }
 
+      const pending = pendingBatchesRef.current
+      const { payrollUuid } = pending
+      while (pending.batches.length > 0) {
+        await preparePayroll({
+          request: {
+            companyId,
+            payrollId: payrollUuid,
+            requestBody: { employeeUuids: pending.batches[0] },
+          },
+        })
+        pending.batches.shift()
+      }
+
+      pendingBatchesRef.current = null
       onEvent(componentEvents.OFF_CYCLE_CREATED, { payrollUuid })
     })
   }

@@ -199,14 +199,14 @@ A contractor entity extended with the actions permitted on it.
 | `departmentUuid?` | `string` \| `null` | The UUID of the department the contractor is under |
 | `dismissalCancellationEligible?` | `boolean` | Whether the contractor's pending dismissal can be cancelled. |
 | `dismissalDate?` | `string` \| `null` | The contractor's dismissal date. |
-| `ein?` | `string` \| `null` | The Federal Employer Identification Number of the contractor business. This attribute is optional for “Business” contractors and will be ignored for “Individual” contractors. |
 | `email?` | `string` \| `null` | The contractor’s email address. This attribute is optional for “Individual” contractors and will be ignored for “Business” contractors. |
 | `fileNewHireReport?` | `boolean` \| `null` | The boolean flag indicating whether Gusto will file a new hire report for the contractor |
 | `firstName?` | `string` \| `null` | The contractor’s first name. This attribute is required for “Individual” contractors and will be ignored for “Business” contractors. |
-| `hasEin?` | `boolean` \| `null` | Whether company's Employer Identification Number (EIN) is present |
+| `hasEin?` | `boolean` \| `null` | Whether the contractor's Employer Identification Number (EIN) is present |
 | `hasSsn?` | `boolean` | Indicates whether the contractor has an SSN in Gusto. |
 | `hourlyRate?` | `string` | The contractor’s hourly rate. This attribute is required if the wage_type is “Hourly”. |
 | `lastName?` | `string` \| `null` | The contractor’s last name. This attribute is required for “Individual” contractors and will be ignored for “Business” contractors. |
+| `maskedEin?` | `string` \| `null` | The stored Federal Employer Identification Number of the contractor business in masked form, e.g. "XX-XXX1234". Null for “Individual” contractors and for “Business” contractors with no EIN on file. |
 | `memberPortalInvitationStatus?` | [`ContractorMemberPortalInvitationStatus`](../../APIModels/index.md#contractormemberportalinvitationstatus) \| `null` | Member portal invitation status information. Only included when the include param has the portal_invitations value set. |
 | `middleInitial?` | `string` \| `null` | The contractor’s middle initial. This attribute is optional for “Individual” contractors and will be ignored for “Business” contractors. |
 | `onboarded?` | `boolean` | The updated onboarding status for the contractor |
@@ -226,8 +226,8 @@ A contractor entity extended with the actions permitted on it.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/companies/:companyUuid/contractors`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-companies-company_uuid-contractors) |
-| DELETE | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-contractors-contractor_uuid) |
-| PUT | [`/v1/contractors/:contractorUuid/onboarding_status`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractors-contractor_uuid-onboarding_status) |
-| DELETE | [`/v1/contractors/:contractorUuid/rehire`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-contractors-contractor_uuid-rehire) |
-| DELETE | [`/v1/contractors/:contractorUuid/termination`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/delete-v1-contractors-contractor_uuid-termination) |
+| GET | [`/v1/companies/:companyUuid/contractors`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-companies-company_uuid-contractors) |
+| DELETE | [`/v1/contractors/:contractorUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-contractors-contractor_uuid) |
+| PUT | [`/v1/contractors/:contractorUuid/onboarding_status`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-contractors-contractor_uuid-onboarding_status) |
+| DELETE | [`/v1/contractors/:contractorUuid/rehire`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-contractors-contractor_uuid-rehire) |
+| DELETE | [`/v1/contractors/:contractorUuid/termination`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/delete-v1-contractors-contractor_uuid-termination) |

@@ -415,7 +415,7 @@ describe('PayrollConfiguration', () => {
       })
 
       expect(
-        screen.queryByText(/To pay your employees with direct deposit by/i),
+        screen.queryByText(/To pay your team on .*please submit payroll by/i),
       ).not.toBeInTheDocument()
     })
   })
@@ -440,10 +440,10 @@ describe('PayrollConfiguration', () => {
 
       expect(
         await screen.findByText(
-          /To pay your employees with direct deposit by Mon, Nov 2,.*Thu, Oct 29/,
+          /To pay your team on Mon, Nov 2, please submit payroll by .*Thu, Oct 29/,
         ),
       ).toBeInTheDocument()
-      expect(screen.queryByText(/direct deposit by Wed, Oct 28/)).not.toBeInTheDocument()
+      expect(screen.queryByText(/To pay your team on Wed, Oct 28/)).not.toBeInTheDocument()
     })
 
     it('shows deadline banner regardless of payment method', async () => {
@@ -461,7 +461,9 @@ describe('PayrollConfiguration', () => {
         expect(screen.getByText('Alice Anderson')).toBeInTheDocument()
       })
 
-      expect(screen.getByText(/To pay your employees with direct deposit by/i)).toBeInTheDocument()
+      expect(
+        screen.getByText(/To pay your team on .*please submit payroll by/i),
+      ).toBeInTheDocument()
     })
   })
 
@@ -1378,6 +1380,51 @@ describe('PayrollConfiguration', () => {
       expect(screen.getByText('Skipped')).toBeInTheDocument()
     })
 
+    it('prepares the listed employees and the excluded extras in separate requests of at most 25', async () => {
+      const excludedCompensation = {
+        ...createCompensation('emp-excluded'),
+        excluded: true,
+        gross_pay: '0',
+        net_pay: '0',
+      }
+      currentPayrollData = {
+        ...mockPayrollData,
+        employee_compensations: [...allCompensations, excludedCompensation],
+      }
+
+      const requestedRosters: string[][] = []
+      const prepareResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
+        const body = (await request.json()) as { employee_uuids: string[] }
+        requestedRosters.push(body.employee_uuids)
+        const allComps = [...allCompensations, excludedCompensation]
+        return HttpResponse.json({
+          ...currentPayrollData,
+          employee_compensations: allComps.filter(comp =>
+            body.employee_uuids.includes(comp.employee_uuid),
+          ),
+        })
+      })
+
+      server.use(
+        http.put(
+          `${API_BASE_URL}/v1/companies/:company_id/payrolls/:payroll_id/prepare`,
+          prepareResolver,
+        ),
+        http.get(`${API_BASE_URL}/v1/employees/:employee_id`, () =>
+          HttpResponse.json(createEmployee('emp-excluded', 'Skipped', 'Person')),
+        ),
+      )
+
+      renderWithProviders(<PayrollConfiguration {...defaultProps} />)
+
+      expect(await screen.findByText('Skipped Person')).toBeInTheDocument()
+
+      expect(requestedRosters).toEqual([
+        allEmployees.slice(0, 25).map(emp => emp.uuid),
+        ['emp-excluded'],
+      ])
+    })
+
     it('re-prepares without an excluded employee the prepare API rejects, such as one just terminated', async () => {
       currentPayrollData = buildPayrollData({
         employeeCompensations: [
@@ -1433,7 +1480,7 @@ describe('PayrollConfiguration', () => {
       expect(await screen.findByText('Alice Anderson')).toBeInTheDocument()
 
       const listedUuids = allEmployees.slice(0, 25).map(emp => emp.uuid)
-      expect(preparedRosters).toEqual([[...listedUuids, 'emp-terminated'], listedUuids])
+      expect(preparedRosters).toEqual([listedUuids, ['emp-terminated']])
     })
   })
 

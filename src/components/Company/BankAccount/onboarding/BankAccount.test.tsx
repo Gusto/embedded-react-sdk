@@ -1,10 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { HttpResponse } from 'msw'
 import { BankAccount } from './BankAccount'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
+import { getFixture } from '@/test/mocks/fixtures/getFixture'
 import { server } from '@/test/mocks/server'
-import { getCompanyBankAccounts } from '@/test/mocks/apis/company_bank_accounts'
+import {
+  getCompanyBankAccounts,
+  handleGetCompanyBankAccounts,
+} from '@/test/mocks/apis/company_bank_accounts'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { companyEvents } from '@/shared/constants'
 
@@ -30,5 +35,21 @@ describe('BankAccount', () => {
     await waitFor(() => {
       expect(screen.getByLabelText('Routing number')).toBeInTheDocument()
     })
+  })
+  it('displays the default account when it is second', async () => {
+    const fixture = await getFixture('get-v1-companies-company_id-bank_accounts')
+    const account = fixture[0]
+    server.use(
+      handleGetCompanyBankAccounts(() =>
+        HttpResponse.json([
+          { ...account, default: false, hidden_account_number: 'XXXX1111' },
+          { ...account, uuid: 'default-bank', default: true, hidden_account_number: 'XXXX2222' },
+        ]),
+      ),
+    )
+
+    renderWithProviders(<BankAccount companyId="company-123" onEvent={vi.fn()} />)
+
+    expect(await screen.findByText('XXXX2222')).toBeInTheDocument()
   })
 })

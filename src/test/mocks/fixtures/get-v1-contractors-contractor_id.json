@@ -10,7 +10,7 @@
   "last_name": "Gottlieb",
   "middle_initial": "P",
   "business_name": null,
-  "ein": null,
+  "masked_ein": null,
   "has_ein": false,
   "has_ssn": true,
   "department_uuid": "56260b3d-c375-415c-b77a-75d99f717193",

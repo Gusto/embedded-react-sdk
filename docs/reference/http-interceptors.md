@@ -23,7 +23,7 @@ Request interceptors for customizing HTTP requests and responses.
 Pass an instance of this interface to [GustoProvider](providers.md#gustoprovider) via `config.hooks` to
 inspect or modify requests and responses across the four lifecycle stages.
 Each entry is an array of objects implementing the corresponding hook type
-from `@gusto/embedded-api-v-2026-06-15/hooks/types`.
+from `@gusto/embedded-api-v-2026-12-01/hooks/types`.
 
 | Stage | When it runs |
 | ----- | ------------ |

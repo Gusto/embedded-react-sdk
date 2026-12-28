@@ -72,7 +72,7 @@ const contractorFixture = {
   last_name: 'Contractor',
   middle_initial: null,
   business_name: null,
-  ein: null,
+  masked_ein: null,
   has_ein: false,
   has_ssn: true,
   email: 'john.contractor@example.com',

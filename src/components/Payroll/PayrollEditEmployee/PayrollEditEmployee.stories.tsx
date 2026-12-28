@@ -1,6 +1,7 @@
 import { fn } from 'storybook/test'
 import type { Employee } from '@gusto/embedded-api/models/components/employee'
 import type { PayrollEmployeeCompensationsType } from '@gusto/embedded-api/models/components/payrollemployeecompensationstype'
+import { PayrollCategory } from '../payrollTypes'
 import { PayrollEditEmployeePresentation } from './PayrollEditEmployeePresentation'
 
 export default {
@@ -78,7 +79,6 @@ const mockEmployeeCompensation: PayrollEmployeeCompensationsType = {
       flsaStatus: 'Nonexempt',
       jobUuid: 'test-job-uuid',
       amount: '880.0',
-      compensationMultiplier: 1.0,
     },
   ],
   paidTimeOff: [
@@ -125,6 +125,23 @@ export const PreapprovedTimeOff = () => (
         { name: 'Vacation Hours', hours: '0', approvedRequestHours: '8.5' },
         { name: 'Sick Hours', hours: '0', approvedRequestHours: '0.0' },
         { name: 'Holiday Hours', hours: '8' },
+      ],
+    }}
+    fixedCompensationTypes={[]}
+  />
+)
+
+export const OffCycleReimbursements = () => (
+  <PayrollEditEmployeePresentation
+    onSave={fn().mockName('save')}
+    onCancel={fn().mockName('cancel')}
+    employee={mockEmployee}
+    payrollCategory={PayrollCategory.Bonus}
+    employeeCompensation={{
+      ...mockEmployeeCompensation,
+      fixedCompensations: [],
+      reimbursements: [
+        { uuid: 'reimb-1', description: 'Travel expenses', amount: '75.50', recurring: false },
       ],
     }}
     fixedCompensationTypes={[]}

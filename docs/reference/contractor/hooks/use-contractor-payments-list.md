@@ -110,4 +110,4 @@ A single payment entry returned by [useContractorPaymentsList](#usecontractorpay
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/contractors/:contractorUuid/payments`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractors-contractor_uuid-payments) |
+| GET | [`/v1/contractors/:contractorUuid/payments`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractors-contractor_uuid-payments) |

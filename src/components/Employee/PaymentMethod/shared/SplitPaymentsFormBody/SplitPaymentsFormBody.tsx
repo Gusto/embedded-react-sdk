@@ -154,7 +154,6 @@ function SplitPaymentsFormBodyReady({
                       <split.Field
                         key={`amount-${split.uuid}`}
                         label={labelForSplit(split)}
-                        min={0}
                         validationMessages={{
                           REQUIRED: t('validations.amountError'),
                           INVALID_AMOUNT: t('validations.amountError'),
@@ -171,7 +170,6 @@ function SplitPaymentsFormBodyReady({
                   <split.Field
                     key={`percentage-${split.uuid}`}
                     label={labelForSplit(split)}
-                    min={0}
                     validationMessages={{
                       REQUIRED: t('validations.percentageAmountError'),
                       INVALID_AMOUNT: t('validations.percentageAmountError'),

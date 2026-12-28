@@ -80,7 +80,9 @@ const basePayrollData: PayrollShow = {
   employeeCompensations: [],
 }
 
-let mockPayrollData = { ...basePayrollData }
+let mockPayrollData: Omit<PayrollShow, 'payrollTaxes'> & {
+  payrollTaxes?: Array<{ name?: string; employer?: boolean; amount?: string | number }>
+} = { ...basePayrollData }
 let mockIsFetching = false
 let mockIsError = false
 let mockError: Error | null = null
@@ -151,7 +153,22 @@ vi.mock('@gusto/embedded-api/react-query/payrollsCancel', () => ({
 
 vi.mock('@gusto/embedded-api/react-query/bankAccountsGet', () => ({
   useBankAccountsGetSuspense: () => ({
-    data: { companyBankAccounts: [{ hiddenAccountNumber: '****1234' }] },
+    data: {
+      companyBankAccounts: [
+        {
+          uuid: 'other-bank',
+          fundingMethodUuid: 'funding-other',
+          hiddenAccountNumber: '****9999',
+          default: false,
+        },
+        {
+          uuid: 'default-bank',
+          fundingMethodUuid: 'funding-default',
+          hiddenAccountNumber: '****1234',
+          default: true,
+        },
+      ],
+    },
   }),
 }))
 
@@ -221,6 +238,33 @@ describe('PayrollOverview polling', () => {
     vi.useRealTimers()
   })
 
+  it('displays the explicitly selected non-default funding account without eligible funding methods', async () => {
+    mockPayrollData = { ...basePayrollData, selectedFundingMethodUuid: 'funding-other' }
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+    expect(await screen.findByText('****9999')).toBeInTheDocument()
+  })
+
+  it('leaves the debit account cell blank for an unmatched explicit funding identity', async () => {
+    mockPayrollData = { ...basePayrollData, selectedFundingMethodUuid: 'missing-funding' }
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+    const table = await screen.findByRole('grid', { name: 'Payroll summary' })
+    const rows = within(table).getAllByRole('row')
+    const summaryRow = rows[1]
+    if (!summaryRow) throw new Error('Missing payroll summary row')
+    expect(within(summaryRow).getAllByRole('gridcell')[1]).toHaveTextContent(/^$/)
+  })
+
+  it('displays the default debit account when it is second in the response', async () => {
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+    expect(await screen.findByText('****1234')).toBeInTheDocument()
+  })
+
   it('uses the expected off-cycle pay date in the wire confirmation', async () => {
     mockWireInRequestStatus = 'pending_review'
     mockPayrollData = {
@@ -246,7 +290,7 @@ describe('PayrollOverview polling', () => {
     expect(screen.queryByText(/we'll pay your team on Oct 28, 2026/)).not.toBeInTheDocument()
   })
 
-  it('pairs expected pay and debit dates in the dismissal payroll deadline banner', async () => {
+  it('shows the expected processing deadline without promising a payment method', async () => {
     mockPayrollData = {
       ...basePayrollData,
       checkDate: '2026-10-28',
@@ -265,7 +309,7 @@ describe('PayrollOverview polling', () => {
 
     expect(
       await screen.findByText(
-        /To pay your employees with direct deposit by Mon, Nov 2,.*Thu, Oct 29/,
+        /To pay your team on Mon, Nov 2, please submit payroll by .*Thu, Oct 29/,
       ),
     ).toBeInTheDocument()
   })
@@ -410,7 +454,7 @@ describe('PayrollOverview polling', () => {
     // The deadline alert is suppressed while `isPolling` is true (see `deadlineAlert` in
     // PayrollOverview.tsx), so waiting for it is a deterministic signal that the mount poll's
     // rejecting first read has already settled -- more reliable than a fixed real-time sleep.
-    await screen.findByText(/Make sure to submit before the deadline/i)
+    await screen.findByText(/To pay your team on .*please submit payroll by/i)
 
     expect(mockOnEvent).not.toHaveBeenCalledWith(componentEvents.RUN_PAYROLL_PROCESSING_FAILED)
   })
@@ -546,14 +590,42 @@ describe('PayrollOverview tax totals', () => {
     mockRefetchError = null
   })
 
+  it.each([
+    { format: 'legacy numeric', first: 30, second: 5 },
+    { format: 'December decimal string', first: '30.00', second: '5.00' },
+  ])('sums multiple $format tax rows before formatting', async ({ first, second }) => {
+    const user = userEvent.setup()
+    mockPayrollData = {
+      ...basePayrollData,
+      payrollTaxes: [
+        { name: 'Social Security', employer: false, amount: first },
+        { name: 'Social Security', employer: false, amount: second },
+        { name: 'Social Security', employer: true, amount: first },
+        { name: 'Social Security', employer: true, amount: second },
+      ],
+    }
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+    await user.click(await screen.findByRole('tab', { name: /Taxed and debited/i }))
+
+    const table = screen.getByRole('grid', { name: 'Taxes breakdown' })
+    const row = within(table).getByRole('row', { name: 'Social Security' })
+    expect(
+      within(row)
+        .getAllByRole('gridcell')
+        .map(cell => cell.textContent),
+    ).toEqual(['$35.00', '$35.00'])
+  })
+
   it('derives the per-tax breakdown from the payrollTaxes aggregate, not the paginated compensations', async () => {
     const user = userEvent.setup()
     mockPayrollData = {
       ...basePayrollData,
       // Payroll-level aggregate (full payroll) — the source of truth.
       payrollTaxes: [
-        { name: 'Social Security', employer: false, amount: 100 },
-        { name: 'Social Security', employer: true, amount: 100 },
+        { name: 'Social Security', employer: false, amount: '100.00' },
+        { name: 'Social Security', employer: true, amount: '100.00' },
       ],
       // The single loaded page sums to a different (smaller) number; if the table read
       // from here instead of the aggregate, it would show $1.00 and be wrong.
@@ -1064,6 +1136,20 @@ describe('PayrollOverview cancel action', () => {
       expect.objectContaining({
         payrollId: 'payroll-uuid',
         include: expect.arrayContaining(['payroll_taxes', 'payroll_status_meta']),
+      }),
+    )
+  })
+
+  it('requests exactly the includes the payroll show operation supports', async () => {
+    renderWithProviders(
+      <PayrollOverview companyId="company-uuid" payrollId="payroll-uuid" onEvent={vi.fn()} />,
+    )
+
+    await screen.findByRole('button', { name: 'View payroll receipt' })
+
+    expect(mockPayrollsGetRequest).toHaveBeenCalledWith(
+      expect.objectContaining({
+        include: ['taxes', 'benefits', 'deductions', 'payroll_taxes', 'payroll_status_meta'],
       }),
     )
   })

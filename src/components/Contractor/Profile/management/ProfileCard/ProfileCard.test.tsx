@@ -70,7 +70,7 @@ describe('ProfileCard', () => {
       last_name: null,
       has_ssn: false,
       has_ein: true,
-      ein: 'XX-XXX4879',
+      masked_ein: 'XX-XXX4879',
     })
 
     renderWithProviders(<ProfileCard contractorId="contractor-123" onEvent={onEvent} />)

@@ -28,8 +28,11 @@ returns them (otherwise `undefined`) — a presence-based safety check, so a
 field the API drops is skipped rather than rendered as an orphan. The seven
 federal tax-classification checkboxes are collapsed into a single required
 radio group with conditional LLC-code and "Other" sub-fields, and on submit
-the selection is mapped back to the W-9 wire format. Pre-filled values (name,
-address, TIN, etc.) are editable inputs; the signing `date` is omitted so the
+the selection is mapped back to the W-9 wire format. Pre-filled values (name
+and address) are editable inputs. On-file SSN/EIN values remain valid without
+re-entry, even when the API supplies no mask text. Empty sensitive inputs
+preserve the on-file value and are omitted from writes; entered replacements
+are submitted as identifiers. The signing `date` is omitted so the
 API auto-fills it. A document that returns no recognized W-9 fields renders
 as acknowledge-only (`data.hasFields` is `false`). Consult
 `form.fieldsMetadata` for per-field required flags and select/radio options.
@@ -941,6 +944,6 @@ Optional W-9 fields a partner can promote to required.
 
 | Method | Path |
 | --- | --- |
-| GET | [`/v1/documents/:documentUuid`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor-document) |
-| GET | [`/v1/documents/:documentUuid/pdf`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/get-v1-contractor-document-pdf) |
-| PUT | [`/v1/documents/:documentUuid/sign`](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-contractor-document-sign) |
+| GET | [`/v1/documents/:documentUuid`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractor-document) |
+| GET | [`/v1/documents/:documentUuid/pdf`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/get-v1-contractor-document-pdf) |
+| PUT | [`/v1/documents/:documentUuid/sign`](https://docs.gusto.com/embedded-payroll/v2026-12-01/reference/put-v1-contractor-document-sign) |
