@@ -10,9 +10,11 @@ Your application's minimum API version must not be newer than the version your S
 
 <!-- BEGIN GENERATED: api-version-history. Do not edit; run `npm run derive:api-versions`. -->
 
+> **Unreleased:** the next release after 0.63.1 will send `2026-12-01`.
+
 | SDK version      | API version sent |
 | ---------------- | ---------------- |
-| 0.52.0 and later | `2026-06-15`     |
+| 0.52.0 to 0.63.1 | `2026-06-15`     |
 | 0.51.0 to 0.51.2 | `2026-02-01`     |
 | 0.47.0 to 0.50.0 | `2025-11-15`     |
 | 0.44.1 to 0.46.3 | `2025-06-15`     |
