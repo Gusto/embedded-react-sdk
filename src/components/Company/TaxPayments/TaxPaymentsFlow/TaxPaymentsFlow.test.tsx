@@ -255,7 +255,7 @@ describe('TaxPaymentsFlow', () => {
         : HttpResponse.json([mockFederalTaxPayment])
     })
     server.use(handleGetTaxPayments(taxPaymentsResolver))
-    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />, enabledFlag)
+    renderWithProviders(<TaxPaymentsFlow companyId="company-123" onEvent={onEvent} />)
 
     expect(await screen.findByRole('alert')).toHaveTextContent(message)
     expect(onEvent).toHaveBeenCalledWith(
