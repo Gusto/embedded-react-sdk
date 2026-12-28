@@ -207,13 +207,14 @@ const updatePayroll = handlePayrollsUpdate(async () => {
   return HttpResponse.json(responseFixture)
 })
 
-const getPayrollReceipt = http.get(
-  `${API_BASE_URL}/v1/payrolls/:payroll_uuid/receipt`,
-  async () => {
-    const responseFixture = await getFixture('payroll-receipt-test-data')
-    return HttpResponse.json(responseFixture)
-  },
-)
+export function handleGetPayrollReceipt(resolver: HttpResponseResolver) {
+  return http.get(`${API_BASE_URL}/v1/payrolls/:payroll_uuid/receipt`, resolver)
+}
+
+const getPayrollReceipt = handleGetPayrollReceipt(async () => {
+  const responseFixture = await getFixture('payroll-receipt-test-data')
+  return HttpResponse.json(responseFixture)
+})
 
 const createPayrollOffCycle = http.post(
   `${API_BASE_URL}/v1/companies/:company_id/payrolls`,
