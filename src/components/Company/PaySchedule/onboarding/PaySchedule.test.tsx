@@ -38,6 +38,47 @@ describe('PaySchedule', () => {
     server.use(paymentConfigsMock)
   })
 
+  it.each(['create', 'edit'])(
+    'loads the %s form and displays a payment-configuration 422',
+    async mode => {
+      const message = 'Payment configuration is unavailable for this company.'
+      const paymentConfigsResolver = vi.fn<HttpResponseResolver>(() => {
+        return HttpResponse.json(
+          { errors: [{ error_key: 'base', category: 'invalid_attribute_value', message }] },
+          { status: 422 },
+        )
+      })
+      server.use(
+        http.get(
+          `${API_BASE_URL}/v1/companies/:company_uuid/payment_configs`,
+          paymentConfigsResolver,
+        ),
+      )
+      if (mode === 'create') {
+        server.use(
+          http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules`, () =>
+            HttpResponse.json([]),
+          ),
+        )
+      }
+      const user = userEvent.setup()
+      render(
+        <GustoProvider config={{ baseUrl: API_BASE_URL }}>
+          <PaySchedule companyId="123" onEvent={vi.fn()} />
+        </GustoProvider>,
+      )
+      if (mode === 'edit') {
+        await user.click(await screen.findByRole('button', { name: /actions/i }))
+        await user.click(screen.getByRole('menuitem', { name: /edit/i }))
+      }
+
+      expect(await screen.findByLabelText('Name')).toBeVisible()
+      expect(screen.getByLabelText('Name')).toBeEnabled()
+      expect(await screen.findByText(message)).toBeVisible()
+      expect(paymentConfigsResolver).toHaveBeenCalledTimes(1)
+    },
+  )
+
   describe('schedule labels', () => {
     it.each([
       { name: null, customName: null, frequency: 'Every other week', expected: 'Every other week' },
