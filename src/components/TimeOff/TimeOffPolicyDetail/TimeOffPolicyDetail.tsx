@@ -29,6 +29,7 @@ import { isEditableTimeOffPolicyType } from '@/components/TimeOff/TimeOffFlow/ti
 import EditIcon from '@/assets/icons/edit-02.svg?react'
 import TrashCanSvg from '@/assets/icons/trashcan.svg?react'
 import PlusCircleIcon from '@/assets/icons/plus-circle.svg?react'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link TimeOffPolicyDetail}.
@@ -358,7 +359,7 @@ function Root({ policyId, className }: TimeOffPolicyDetailProps) {
       ? { policyDetails }
       : {
           policyDetails,
-          policySettings: policySettings!,
+          policySettings: ensureRequired(policySettings),
           onChangeSettings: isEditable
             ? () => {
                 onEvent(componentEvents.TIME_OFF_CHANGE_SETTINGS, { policyId })

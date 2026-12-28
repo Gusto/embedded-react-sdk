@@ -7,6 +7,7 @@ import {
   type OffCycleFlowProps,
 } from './OffCycleFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
 
 /**
@@ -61,7 +62,9 @@ export function OffCycleFlow({
   payrollType,
   onEvent,
   withReimbursements,
+  dictionary,
 }: OffCycleFlowProps) {
+  useFlowDictionary(dictionary)
   const offCycleFlowMachine = useMemo(
     () =>
       createMachine(

@@ -23,6 +23,7 @@ import { Form as HtmlForm } from '@/components/Common/Form'
 import { componentEvents } from '@/shared/constants'
 import { useBase } from '@/components/Base'
 import { SDKInternalError } from '@/types/sdkError'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link StateTaxesForm}.
@@ -46,7 +47,7 @@ export interface StateTaxesFormProps extends BaseComponentInterface<'Company.Sta
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
- * | `company/stateTaxes/updated` | State tax requirements were saved successfully | Response from the update state tax requirements API |
+ * | `company/stateTaxes/updated` | State tax requirements were saved successfully. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, requirementSets: { state: string, key: string, effectiveFrom?: string | null, requirements: { key: string, value: string }[] }[] }` |
  * | `CANCEL` | The user cancelled editing | — |
  *
  * @param props - {@link StateTaxesFormProps}
@@ -81,7 +82,7 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
   const { onEvent, baseSubmitHandler } = useBase()
   const { t } = useTranslation('Company.StateTaxes', { keyPrefix: 'form' })
   const { data } = useTaxRequirementsGetSuspense({ companyUuid: companyId, state })
-  const stateTaxRequirements = data.taxRequirementsState!
+  const stateTaxRequirements = ensureRequired(data.taxRequirementsState)
 
   const { mutateAsync: updateStateTax, isPending: isPendingUpdate } =
     useTaxRequirementsUpdateStateMutation()
@@ -102,10 +103,10 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
 
       const requirementSetPath = getUniqueRhfKey(requirementSet, index, requirementSets)
       const preparedRequirements = prepareRequirements(requirementSet.requirements ?? [])
-      const { shape, defaults } = buildRequirementSchema(preparedRequirements, t)
+      const { schema, defaults } = buildRequirementSchema(preparedRequirements, t)
 
-      if (Object.keys(shape).length > 0) {
-        schemaShape[requirementSetPath] = z.object(shape)
+      if (Object.keys(defaults).length > 0) {
+        schemaShape[requirementSetPath] = schema
         values[requirementSetPath] = defaults
       }
     })
@@ -152,12 +153,9 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
     let applied = false
     valueErrors.forEach(({ requirementKey, message }) => {
       const requirementIndex = preparedRequirements.findIndex(req => req.key === requirementKey)
-      if (requirementIndex === -1) return
-      const fieldKey = getUniqueRhfKey(
-        preparedRequirements[requirementIndex]!,
-        requirementIndex,
-        preparedRequirements,
-      )
+      const requirement = preparedRequirements[requirementIndex]
+      if (!requirement) return
+      const fieldKey = getUniqueRhfKey(requirement, requirementIndex, preparedRequirements)
       methods.setError(`${requirementSetPath}.${fieldKey}`, { type: 'server', message })
       applied = true
     })
@@ -230,12 +228,12 @@ function Root({ companyId, state, className, children }: StateTaxesFormProps) {
             invalidSetErrors.length > 0
               ? 'errors.invalidRequirementSet'
               : 'errors.incompleteRequirementSet',
-            { section: sections, state: reportedSetErrors[0]!.state ?? state },
+            { section: sections, state: reportedSetErrors[0]?.state ?? state },
           ),
           'api_error',
         )
       }
-      onEvent(componentEvents.COMPANY_STATE_TAX_UPDATED)
+      onEvent(componentEvents.COMPANY_STATE_TAX_UPDATED, { state, requirementSets })
     })
   }
 

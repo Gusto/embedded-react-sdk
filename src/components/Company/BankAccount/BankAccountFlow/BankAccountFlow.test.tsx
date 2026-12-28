@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, type HttpResponseResolver } from 'msw'
@@ -13,9 +13,9 @@ import {
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
 const COMPANY_ID = 'company-123'
-const unstableFeatures = { companySettingsDashboard: true }
 
 const readyForVerification = {
   uuid: '1263eae5-4411-48d9-bd6d-18ed93082e65',
@@ -83,21 +83,26 @@ describe('CompanyManagement.BankAccountFlow', () => {
     )
   })
 
-  it('renders the SDK error card instead of the flow without the companySettingsDashboard flag', async () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+  describe('dictionary', () => {
+    afterEach(() => {
+      SDKI18next.removeResourceBundle('en', 'Company.BankAccount')
+    })
 
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
+    it('overrides text on the account details', async () => {
+      renderWithProviders(
+        <BankAccountFlow
+          companyId={COMPANY_ID}
+          onEvent={onEvent}
+          dictionary={{ en: { 'Company.BankAccount': { changeBankAccountCta: 'Switch account' } } }}
+        />,
+      )
 
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /Change bank account/i })).toBeNull()
-
-    consoleErrorSpy.mockRestore()
+      expect(await screen.findByRole('button', { name: 'Switch account' })).toBeInTheDocument()
+    })
   })
 
   it('opens on the account details without an onboarding Continue', async () => {
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     // Change and Verify both survive; only the onboarding Continue is dropped.
     expect(await screen.findByRole('button', { name: /Change bank account/i })).toBeInTheDocument()
@@ -127,9 +132,7 @@ describe('CompanyManagement.BankAccountFlow', () => {
       handlePutCompanyBankAccountVerify(verifyResolver),
     )
     const user = userEvent.setup()
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
     expect(await screen.findByText('XXXX4087')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /Verify bank account/i }))
     await user.type(await screen.findByLabelText('Test deposit #1'), '0.61')
@@ -145,9 +148,7 @@ describe('CompanyManagement.BankAccountFlow', () => {
 
   it('opens on the add-account form when the company has no account on file', async () => {
     server.use(getEmptyCompanyBankAccounts)
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     expect(await screen.findByLabelText('Routing number')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
@@ -156,9 +157,7 @@ describe('CompanyManagement.BankAccountFlow', () => {
   it('moves from the add-account form to the new account details, raising both events', async () => {
     const user = userEvent.setup()
     serveAccountsUntilCreated([])
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await submitAccountForm(user)
 
@@ -177,9 +176,7 @@ describe('CompanyManagement.BankAccountFlow', () => {
   it('replaces the account through the form and returns to the new details, raising both events', async () => {
     const user = userEvent.setup()
     serveAccountsUntilCreated([readyForVerification])
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /Change bank account/i }))
     expect(onEvent).toHaveBeenCalledWith(companyEvents.COMPANY_BANK_ACCOUNT_CHANGE, undefined)
@@ -199,9 +196,7 @@ describe('CompanyManagement.BankAccountFlow', () => {
 
   it('returns the account form to the existing details on cancel while replacing an account', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /Change bank account/i }))
     await user.click(await screen.findByRole('button', { name: 'Cancel' }))
@@ -214,7 +209,6 @@ describe('CompanyManagement.BankAccountFlow', () => {
     const user = userEvent.setup()
     const { rerender } = renderWithProviders(
       <BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />,
-      { unstableFeatures },
     )
 
     await user.click(await screen.findByRole('button', { name: /Change bank account/i }))
@@ -227,9 +221,7 @@ describe('CompanyManagement.BankAccountFlow', () => {
 
   it('returns the verification form to the account details on cancel', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /Verify bank account/i }))
     await user.click(await screen.findByRole('button', { name: 'Cancel' }))
@@ -243,9 +235,7 @@ describe('CompanyManagement.BankAccountFlow', () => {
     // A machine rebuilt when that account changes would restart on the details and drop the
     // confirmation raised by the verification that just happened.
     const user = userEvent.setup()
-    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<BankAccountFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /Verify bank account/i }))
     await user.type(await screen.findByLabelText('Test deposit #1'), '0.61')

@@ -36,7 +36,7 @@ export function OffCyclePayPeriodDateFormPresentation({
   // legacy gws-flows disables invalid dates in the picker (SDK-1274). Checking "check-only"
   // has to widen the bound back to today, live.
   const checkDateMinimum = isCheckOnly ? minCheckOnlyDate : minCheckDate
-  const isCheckDateDisabled = isCheckOnly ? (date: Date) => !isBankBusinessDay(date) : undefined
+  const isCheckDateDisabled = (date: Date) => !isBankBusinessDay(date)
 
   return (
     <div className={styles.root}>

@@ -19,6 +19,7 @@ import { getMinimumWages } from '@/test/mocks/apis/company_locations'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { buildEmployeeWithJobs } from '@/test/factories/jobsAndCompensations'
 import { mockUseContainerBreakpoints } from '@/test/setup'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('Compensation', () => {
   beforeEach(() => {
@@ -114,7 +115,7 @@ describe('Compensation', () => {
       const continueButtons = screen.getAllByRole('button', {
         name: 'Continue',
       })
-      const continueButton = continueButtons[0]!
+      const continueButton = requireDefined(continueButtons[0])
       await user.click(continueButton)
 
       expect(await screen.findByTestId('data-view')).toBeInTheDocument()
@@ -531,9 +532,9 @@ describe('Compensation', () => {
 
       // The host never unmounted <Compensation>. Edit must still work after DONE fires.
       const cards = screen.getAllByTestId('data-card')
-      const nonPrimaryJobCard = cards.find(
-        card => card.textContent && card.textContent.includes('An additional job'),
-      )!
+      const nonPrimaryJobCard = requireDefined(
+        cards.find(card => card.textContent && card.textContent.includes('An additional job')),
+      )
       await user.click(within(nonPrimaryJobCard).getByRole('button', { name: /^Actions for/ }))
       await user.click(screen.getByRole('menuitem', { name: 'Edit' }))
 
@@ -562,7 +563,7 @@ describe('Compensation', () => {
       )
       expect(primaryJobCard).toBeDefined()
 
-      const jobActionsControl = within(primaryJobCard!).getByRole('button', {
+      const jobActionsControl = within(requireDefined(primaryJobCard)).getByRole('button', {
         name: /^Actions for/,
       })
 
@@ -598,7 +599,7 @@ describe('Compensation', () => {
       )
       expect(nonPrimaryJobCard).toBeDefined()
 
-      const jobActionsControl = within(nonPrimaryJobCard!).getByRole('button', {
+      const jobActionsControl = within(requireDefined(nonPrimaryJobCard)).getByRole('button', {
         name: /^Actions for/,
       })
 
@@ -633,7 +634,7 @@ describe('Compensation', () => {
       )
       expect(nonPrimaryJobCard).toBeDefined()
 
-      const jobActionsControl = within(nonPrimaryJobCard!).getByRole('button', {
+      const jobActionsControl = within(requireDefined(nonPrimaryJobCard)).getByRole('button', {
         name: /^Actions for/,
       })
 
@@ -670,7 +671,7 @@ describe('Compensation', () => {
       )
       expect(primaryJobCard).toBeDefined()
 
-      const jobActionsControl = within(primaryJobCard!).getByRole('button', {
+      const jobActionsControl = within(requireDefined(primaryJobCard)).getByRole('button', {
         name: /^Actions for/,
       })
 
@@ -733,7 +734,7 @@ describe('Compensation', () => {
       )
       expect(nonPrimaryJobCard).toBeDefined()
 
-      const jobActionsControl = within(nonPrimaryJobCard!).getByRole('button', {
+      const jobActionsControl = within(requireDefined(nonPrimaryJobCard)).getByRole('button', {
         name: /^Actions for/,
       })
       await user.click(jobActionsControl)
@@ -1048,7 +1049,7 @@ describe('Compensation', () => {
       await user.tab()
 
       const continueButtons = screen.getAllByRole('button', { name: 'Continue' })
-      await user.click(continueButtons[0]!)
+      await user.click(requireDefined(continueButtons[0]))
 
       await waitFor(() => {
         expect(updateCompensationResolver).toHaveBeenCalledTimes(1)
@@ -1057,8 +1058,8 @@ describe('Compensation', () => {
       expect(createJobResolver).toHaveBeenCalledTimes(1)
       expect(createCompensationResolver).not.toHaveBeenCalled()
 
-      expect(createJobResolver.mock.invocationCallOrder[0]!).toBeLessThan(
-        updateCompensationResolver.mock.invocationCallOrder[0]!,
+      expect(requireDefined(createJobResolver.mock.invocationCallOrder[0])).toBeLessThan(
+        requireDefined(updateCompensationResolver.mock.invocationCallOrder[0]),
       )
 
       expect(createJobBody).toMatchObject({
@@ -1120,7 +1121,7 @@ describe('Compensation', () => {
       expect(editButton).toBeInTheDocument()
 
       const cards = await screen.findAllByTestId('data-card')
-      const primaryCard = cards.find(card => card.textContent.includes('My Job'))!
+      const primaryCard = requireDefined(cards.find(card => card.textContent.includes('My Job')))
       await user.click(within(primaryCard).getByRole('button', { name: /^Actions for/ }))
       await user.click(screen.getByRole('menuitem', { name: 'Edit' }))
 
@@ -1134,8 +1135,8 @@ describe('Compensation', () => {
       expect(updateJobResolver).toHaveBeenCalledTimes(1)
       expect(createJobResolver).not.toHaveBeenCalled()
 
-      expect(updateJobResolver.mock.invocationCallOrder[0]!).toBeLessThan(
-        updateCompensationResolver.mock.invocationCallOrder[0]!,
+      expect(requireDefined(updateJobResolver.mock.invocationCallOrder[0])).toBeLessThan(
+        requireDefined(updateCompensationResolver.mock.invocationCallOrder[0]),
       )
     })
 
@@ -1297,7 +1298,9 @@ describe('Compensation', () => {
       })
 
       const cards = screen.getAllByTestId('data-card')
-      const nonPrimary = cards.find(card => card.textContent.includes('An additional job'))!
+      const nonPrimary = requireDefined(
+        cards.find(card => card.textContent.includes('An additional job')),
+      )
 
       await user.click(within(nonPrimary).getByRole('button', { name: /^Actions for/ }))
       await user.click(screen.getByRole('menuitem', { name: 'Delete' }))

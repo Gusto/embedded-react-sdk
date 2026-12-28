@@ -6,6 +6,7 @@ import { useForm, useFormContext, useFormState } from 'react-hook-form'
 import type { FieldMetadata } from '../types'
 import { SDKFormProvider } from './SDKFormProvider'
 import type { SDKError, SDKFieldError } from '@/types/sdkError'
+import { requireDefined } from '@/test-utils/assertions'
 
 type TestFormValues = { street1: string; city: string }
 
@@ -56,7 +57,7 @@ function Harness({ errors }: { errors: SDKError[] }) {
 
   return (
     <SDKFormProvider formHookResult={formHookResult}>
-      {errors.length > 0 && <div data-testid="banner">{errors[0]!.message}</div>}
+      {errors.length > 0 && <div data-testid="banner">{requireDefined(errors[0]).message}</div>}
       <TextInput name="street1" label="Street" />
       <TextInput name="city" label="City" />
       <ErrorProbe />

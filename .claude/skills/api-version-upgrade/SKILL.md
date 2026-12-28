@@ -76,6 +76,7 @@ Create branch `upgrade/api-<NEW>-base`. Since SDK-1086 this is a handful of edit
 3. **`npm install`** — installs the new package under the alias and regenerates `package-lock.json`.
 4. **Regenerate derived models** — `npm run derive:models` rewrites `src/models/external.ts` against the new package. Never hand-edit that file.
 5. **Test assertions + doc dates** — a few tests hardcode the version as a **bare date** (`apiVersionHook.test.ts`, `ApiProvider.test.tsx` assert the `X-Gusto-API-Version` value), and `CLAUDE.md` / `AGENTS.md` name the pinned version in prose. Update those explicitly.
+6. **API version history page** — `npm run derive:api-versions` adds an "Unreleased" note for the new version to `docs/guides/integration-guide/api-version-history.md`. CI fails (`derive:api-versions:verify`) until it's committed; the next release folds it into the table.
 
 **No import-path sweep, no cache-key sweep.** Imports use the `@gusto/embedded-api` alias (the `sdk-conventions/use-embedded-api-alias` lint rule keeps them there); hand-written cache keys read `API_QUERY_NAMESPACE` (the `sdk-conventions/no-literal-api-query-namespace` lint rule bans stray dated literals). If `tsc` or lint surfaces a dated import specifier or namespace literal, that's a stray to fix at the source — not a sweep to run.
 

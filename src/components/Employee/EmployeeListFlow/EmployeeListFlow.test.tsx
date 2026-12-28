@@ -1,10 +1,11 @@
-import { beforeEach, describe, it, expect } from 'vitest'
+import { afterEach, beforeEach, describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse } from 'msw'
 import { EmployeeListFlow } from './EmployeeListFlow'
 import { server } from '@/test/mocks/server'
 import { GustoProvider } from '@/contexts'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 import { API_BASE_URL } from '@/test/constants'
 import {
   createEmployee,
@@ -31,6 +32,26 @@ describe('EmployeeListFlow', () => {
       getEmployeeOnboardingStatus,
       createEmployee,
     )
+  })
+
+  describe('dictionary', () => {
+    afterEach(() => {
+      SDKI18next.removeResourceBundle('en', 'Employee.ManagementEmployeeList')
+    })
+
+    it('overrides text on the management list', async () => {
+      render(
+        <GustoProvider config={{ baseUrl: API_BASE_URL }}>
+          <EmployeeListFlow
+            companyId="123"
+            onEvent={() => {}}
+            dictionary={{ en: { 'Employee.ManagementEmployeeList': { title: 'Team' } } }}
+          />
+        </GustoProvider>,
+      )
+
+      expect(await screen.findByRole('heading', { name: 'Team' })).toBeInTheDocument()
+    })
   })
 
   it('renders the management list initially', async () => {

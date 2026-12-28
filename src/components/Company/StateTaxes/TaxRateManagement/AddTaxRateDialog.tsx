@@ -56,7 +56,7 @@ export function AddTaxRateDialog({ isOpen, state, group, onClose }: AddTaxRateDi
     [templateSet],
   )
 
-  const { shape, defaults } = useMemo(
+  const { schema, defaults } = useMemo(
     () => buildRequirementSchema(preparedRequirements, tForm),
     [preparedRequirements, tForm],
   )
@@ -65,9 +65,9 @@ export function AddTaxRateDialog({ isOpen, state, group, onClose }: AddTaxRateDi
     () =>
       z.object({
         effectiveFrom: z.string().min(1),
-        fields: z.object(shape),
+        fields: schema,
       }),
-    [shape],
+    [schema],
   )
 
   type FormShape = z.infer<typeof dynamicSchema>

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { Breadcrumbs } from './Breadcrumbs'
 import type { Breadcrumb } from './BreadcrumbsTypes'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('Breadcrumbs', () => {
   const mockBreadcrumbs: Breadcrumb[] = [
@@ -174,7 +175,7 @@ describe('Breadcrumbs', () => {
     const buttons = screen.getAllByRole('button')
     const firstButton = buttons[0]
     expect(firstButton).toBeDefined()
-    await user.click(firstButton!)
+    await user.click(requireDefined(firstButton))
 
     expect(onClick).toHaveBeenCalledWith('step-one')
   })

@@ -166,7 +166,7 @@ describe('HomeAddressEditForm', () => {
         {
           errors: [
             {
-              error_key: 'street1',
+              error_key: 'street_1',
               category: 'invalid_attribute_value',
               message: 'Could not be verified by USPS',
             },
@@ -188,8 +188,13 @@ describe('HomeAddressEditForm', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Save' }))
 
     expect(updateResolver).toHaveBeenCalledTimes(1)
-    expect(await within(dialog).findByText("We couldn't save this address")).toBeInTheDocument()
-    expect(within(dialog).getAllByText('Could not be verified by USPS').length).toBeGreaterThan(0)
+    const summary = await within(dialog).findByRole('alert', {
+      name: "We couldn't save this address",
+    })
+    expect(within(summary).getByText('Could not be verified by USPS')).toBeInTheDocument()
+    const street1 = within(dialog).getByLabelText('Street 1')
+    expect(street1).toBeInvalid()
+    expect(street1).toHaveAccessibleDescription('Could not be verified by USPS')
     expect(within(dialog).getByRole('heading', { name: 'Edit home address' })).toBeInTheDocument()
 
     // BaseLayout renders page-level errors as role="alert"; the submit error must
@@ -205,7 +210,7 @@ describe('HomeAddressEditForm', () => {
         {
           errors: [
             {
-              error_key: 'street1',
+              error_key: 'street_1',
               category: 'invalid_attribute_value',
               message: 'Could not be verified by USPS',
             },

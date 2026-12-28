@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { ScenarioContext } from '../scenario/context'
+import { isBankBusinessDay } from '../../src/helpers/bankBusinessDays'
 import { fillDate, waitForLoadingComplete } from './helpers'
 import { PAYROLL_CALCULATION_DEADLINE, SDK_NAVIGATION_DEADLINE } from './timeouts'
 
@@ -12,6 +13,15 @@ interface DateParts {
 function dateOffsetFromToday(daysAhead: number): DateParts {
   const d = new Date()
   d.setDate(d.getDate() + daysAhead)
+  return { month: d.getMonth() + 1, day: d.getDate(), year: d.getFullYear() }
+}
+
+function bankBusinessDayOnOrAfterOffsetFromToday(daysAhead: number): DateParts {
+  const d = new Date()
+  d.setDate(d.getDate() + daysAhead)
+  while (!isBankBusinessDay(d)) {
+    d.setDate(d.getDate() + 1)
+  }
   return { month: d.getMonth() + 1, day: d.getDate(), year: d.getFullYear() }
 }
 
@@ -220,7 +230,7 @@ export async function createAndSubmitOffCycleBonus(
   const paymentOffset = opts.reason === 'Bonus' ? 7 : 7
   await fillDate(page, 'Start date', dateOffsetFromToday(periodOffset))
   await fillDate(page, 'End date', dateOffsetFromToday(periodOffset))
-  await fillDate(page, 'Payment date', dateOffsetFromToday(paymentOffset))
+  await fillDate(page, 'Payment date', bankBusinessDayOnOrAfterOffsetFromToday(paymentOffset))
 
   // The include-all-employees switch only renders when the company has more
   // than one employee, but the deductions radio is always present. Wait for

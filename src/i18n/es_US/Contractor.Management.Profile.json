@@ -8,6 +8,8 @@
   "form": {
     "businessName": "Nombre comercial",
     "changeCta": "Cambiar",
+    "changeEinAriaLabel": "Cambiar número de identificación del empleador (EIN)",
+    "changeSsnAriaLabel": "Cambiar número de Seguro Social",
     "einLabel": "Número de identificación del empleador (EIN)",
     "einMask": "••-•••••••",
     "emailDescription": "Se utiliza para enviar notificaciones de incorporación y de pago.",

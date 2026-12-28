@@ -21,6 +21,7 @@ import {
   handlePayrollsUpdate,
 } from '@/test/mocks/apis/payrolls'
 import { getEmptyEmployeeBankAccounts } from '@/test/mocks/apis/employeesBankAccounts'
+import { requireDefined } from '@/test-utils/assertions'
 
 type ReadyResult = Extract<UsePayrollEditEmployeeFormResult, { isLoading: false }>
 
@@ -523,7 +524,7 @@ describe('usePayrollEditEmployeeForm', () => {
     server.use(handlePayrollsPrepare(() => HttpResponse.json(SINGLE_WORKWEEK_PREPARE)))
 
     let updatePath: string | null = null
-    let updateBody: CapturedBody | null = null
+    let updateBody = null as CapturedBody | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updatePath = new URL(request.url).pathname
       updateBody = (await request.json()) as CapturedBody
@@ -546,14 +547,14 @@ describe('usePayrollEditEmployeeForm', () => {
     expect(updateResolver).toHaveBeenCalledTimes(1)
     expect(updatePath).toBe('/v1/companies/company-1/payrolls/payroll-1')
 
-    const compensation = updateBody!.employee_compensations[0]!
+    const compensation = requireDefined(requireDefined(updateBody).employee_compensations[0])
     expect(compensation).toMatchObject({ employee_uuid: 'emp-1', version: 'comp-v1' })
 
-    const hourly = compensation.hourly_compensations![0]!
+    const hourly = requireDefined(requireDefined(compensation.hourly_compensations)[0])
     expect(hourly).toMatchObject({ job_uuid: 'job-1', name: 'Regular Hours', hours: '40' })
     expect(hourly).not.toHaveProperty('breakdowns')
 
-    const fixed = compensation.fixed_compensations![0]!
+    const fixed = requireDefined(requireDefined(compensation.fixed_compensations)[0])
     expect(fixed).toMatchObject({ name: 'Bonus', amount: '500' })
     expect(fixed).not.toHaveProperty('breakdowns')
 
@@ -563,7 +564,7 @@ describe('usePayrollEditEmployeeForm', () => {
   it('starts split from matching breakdowns and tiles every workweek on submit', async () => {
     server.use(handlePayrollsPrepare(() => HttpResponse.json(MULTI_WORKWEEK_PREPARE)))
 
-    let updateBody: CapturedBody | null = null
+    let updateBody = null as CapturedBody | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as CapturedBody
       return HttpResponse.json(MULTI_WORKWEEK_PREPARE)
@@ -580,7 +581,7 @@ describe('usePayrollEditEmployeeForm', () => {
     // matching the workweeks, so the editor starts split with each cell
     // populated -- submit tiles them without any reveal.
     expect(result.current.data.withOvertime).toBe(true)
-    expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(true)
+    expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(true)
     const ready = result.current
 
     await act(async () => {
@@ -588,14 +589,18 @@ describe('usePayrollEditEmployeeForm', () => {
     })
 
     expect(updateResolver).toHaveBeenCalledTimes(1)
-    const hourly = updateBody!.employee_compensations[0]!.hourly_compensations![0]!
+    const hourly = requireDefined(
+      requireDefined(
+        requireDefined(requireDefined(updateBody).employee_compensations[0]).hourly_compensations,
+      )[0],
+    )
     expect(hourly).toMatchObject({ name: 'Regular Hours', hours: '60' })
     expect(hourly.breakdowns).toEqual([
       { start_date: '2024-01-01', end_date: '2024-01-07', hours: '40' },
       { start_date: '2024-01-08', end_date: '2024-01-14', hours: '20' },
     ])
 
-    const tiledHours = hourly.breakdowns!.reduce(
+    const tiledHours = requireDefined(hourly.breakdowns).reduce(
       (sum, breakdown) => sum + parseFloat(breakdown.hours ?? '0'),
       0,
     )
@@ -612,10 +617,10 @@ describe('usePayrollEditEmployeeForm', () => {
     assertReady(result.current)
     const { form, data } = result.current
 
-    expect(Array.isArray(form.Fields.jobs[0]!.hours)).toBe(true)
-    expect((form.Fields.jobs[0]!.hours as HourEntry[]).map(entry => entry.name)).toContain(
-      'Regular Hours',
-    )
+    expect(Array.isArray(requireDefined(form.Fields.jobs[0]).hours)).toBe(true)
+    expect(
+      (requireDefined(form.Fields.jobs[0]).hours as HourEntry[]).map(entry => entry.name),
+    ).toContain('Regular Hours')
     // Every company earning type is seeded (like the stable editor), even ones the prepared
     // payroll has no fixed compensation for. Overtime-included types (Bonus, Commission,
     // Correction Payment) become additional earnings; the rest (Cash/Paycheck Tips) become other.
@@ -640,7 +645,7 @@ describe('usePayrollEditEmployeeForm', () => {
     assertReady(result.current)
     // No overtime and no matching breakdowns in this fixture, so it starts collapsed.
     expect(result.current.data.withOvertime).toBe(false)
-    expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(false)
+    expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(false)
     expect(result.current.data.isMultipleWorkweeks).toBe(true)
 
     act(() => {
@@ -650,7 +655,7 @@ describe('usePayrollEditEmployeeForm', () => {
 
     await waitFor(() => {
       assertReady(result.current)
-      const { hours } = result.current.form.Fields.jobs[0]!
+      const { hours } = requireDefined(result.current.form.Fields.jobs[0])
       expect(isSplitByWorkweek(hours)).toBe(true)
       expect(Object.keys(hours as Record<string, HourEntry[]>)).toEqual([
         '2024-01-01',
@@ -713,7 +718,9 @@ describe('usePayrollEditEmployeeForm', () => {
       { jobUuid: 'job-1', title: 'Engineer' },
       { jobUuid: 'job-2', title: 'Barista' },
     ])
-    expect((result.current.form.Fields.jobs[1]!.hours as HourEntry[])[0]).toMatchObject({
+    expect(
+      (requireDefined(result.current.form.Fields.jobs[1]).hours as HourEntry[])[0],
+    ).toMatchObject({
       jobUuid: 'job-2',
       name: 'Regular Hours',
     })
@@ -722,7 +729,7 @@ describe('usePayrollEditEmployeeForm', () => {
   it('resends the original total without breakdowns when a multi-workweek line is left unsplit', async () => {
     server.use(handlePayrollsPrepare(() => HttpResponse.json(MULTI_WORKWEEK_NO_BREAKDOWNS_PREPARE)))
 
-    let updateBody: CapturedBody | null = null
+    let updateBody = null as CapturedBody | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as CapturedBody
       return HttpResponse.json(MULTI_WORKWEEK_NO_BREAKDOWNS_PREPARE)
@@ -737,7 +744,7 @@ describe('usePayrollEditEmployeeForm', () => {
 
     // No existing overtime, so this starts collapsed (flat) by default -- no
     // reveal needed; collapsed is itself the "left unsplit" state under test.
-    expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(false)
+    expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(false)
     const ready = result.current
 
     // Save without touching any week cell.
@@ -745,7 +752,11 @@ describe('usePayrollEditEmployeeForm', () => {
       await ready.actions.onSubmit()
     })
 
-    const hourly = updateBody!.employee_compensations[0]!.hourly_compensations![0]!
+    const hourly = requireDefined(
+      requireDefined(
+        requireDefined(requireDefined(updateBody).employee_compensations[0]).hourly_compensations,
+      )[0],
+    )
     expect(hourly.hours).toBe('80')
     expect(hourly).not.toHaveProperty('breakdowns')
   })
@@ -763,7 +774,9 @@ describe('usePayrollEditEmployeeForm', () => {
       assertReady(result.current)
       expect(result.current.data.isOvertimeEligible).toBe(true)
       // No existing overtime in this fixture, so it starts collapsed.
-      expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(false)
+      expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(
+        false,
+      )
 
       act(() => {
         assertReady(result.current)
@@ -772,7 +785,9 @@ describe('usePayrollEditEmployeeForm', () => {
 
       await waitFor(() => {
         assertReady(result.current)
-        expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(true)
+        expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(
+          true,
+        )
         expect(isSplitByWorkweek(result.current.form.Fields.overtimeIncludedEarnings)).toBe(true)
       })
     },
@@ -790,7 +805,9 @@ describe('usePayrollEditEmployeeForm', () => {
       })
       assertReady(result.current)
       expect(result.current.data.isOvertimeEligible).toBe(false)
-      expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(false)
+      expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(
+        false,
+      )
       expect(isSplitByWorkweek(result.current.form.Fields.overtimeIncludedEarnings)).toBe(false)
     },
   )
@@ -805,7 +822,7 @@ describe('usePayrollEditEmployeeForm', () => {
     })
     assertReady(result.current)
     expect(result.current.data.isOvertimeEligible).toBe(false)
-    expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(false)
+    expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(false)
   })
 
   it('falls back to the primary job compensation FLSA status when the prepared line has none', async () => {
@@ -839,7 +856,7 @@ describe('usePayrollEditEmployeeForm', () => {
 
     await waitFor(() => {
       assertReady(result.current)
-      expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(true)
+      expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(true)
     })
   })
 
@@ -847,7 +864,7 @@ describe('usePayrollEditEmployeeForm', () => {
     server.use(
       handlePayrollsPrepare(() => HttpResponse.json(multiWorkweekPrepareWithFlsa('Exempt'))),
     )
-    let updateBody: CapturedBody | null = null
+    let updateBody = null as CapturedBody | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as CapturedBody
       return HttpResponse.json(multiWorkweekPrepareWithFlsa('Exempt'))
@@ -864,7 +881,11 @@ describe('usePayrollEditEmployeeForm', () => {
       await ready.actions.onSubmit()
     })
 
-    const hourly = updateBody!.employee_compensations[0]!.hourly_compensations![0]!
+    const hourly = requireDefined(
+      requireDefined(
+        requireDefined(requireDefined(updateBody).employee_compensations[0]).hourly_compensations,
+      )[0],
+    )
     expect(hourly).toMatchObject({ name: 'Regular Hours', hours: '60' })
     expect(hourly).not.toHaveProperty('breakdowns')
   })
@@ -883,7 +904,7 @@ describe('usePayrollEditEmployeeForm', () => {
       ],
     }
     server.use(handlePayrollsPrepare(() => HttpResponse.json(prepare)))
-    let updateBody: CapturedBody | null = null
+    let updateBody = null as CapturedBody | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as CapturedBody
       return HttpResponse.json(prepare)
@@ -904,7 +925,7 @@ describe('usePayrollEditEmployeeForm', () => {
     })
     await waitFor(() => {
       assertReady(result.current)
-      expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(true)
+      expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(true)
     })
     const ready = result.current
 
@@ -921,14 +942,16 @@ describe('usePayrollEditEmployeeForm', () => {
     })
 
     expect(updateResolver).toHaveBeenCalledTimes(1)
-    const hourly = updateBody!.employee_compensations[0]!.hourly_compensations!
-    const overtime = hourly.find(line => line.name === 'Overtime')!
+    const hourly = requireDefined(
+      requireDefined(requireDefined(updateBody).employee_compensations[0]).hourly_compensations,
+    )
+    const overtime = requireDefined(hourly.find(line => line.name === 'Overtime'))
     expect(overtime.hours).toBe('5')
     expect(overtime.breakdowns).toEqual([
       { start_date: '2024-01-01', end_date: '2024-01-07', hours: '5' },
       { start_date: '2024-01-08', end_date: '2024-01-14', hours: '0' },
     ])
-    const regularHours = hourly.find(line => line.name === 'Regular Hours')!
+    const regularHours = requireDefined(hourly.find(line => line.name === 'Regular Hours'))
     expect(regularHours.hours).toBe('40')
     expect(regularHours.breakdowns).toEqual([
       { start_date: '2024-01-01', end_date: '2024-01-07', hours: '40' },
@@ -973,7 +996,7 @@ describe('usePayrollEditEmployeeForm', () => {
     })
     await waitFor(() => {
       assertReady(result.current)
-      expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(true)
+      expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(true)
     })
 
     // The edited value persists into the first workweek cell rather than
@@ -1037,7 +1060,7 @@ describe('usePayrollEditEmployeeForm', () => {
     assertReady(result.current)
 
     expect(result.current.data.withOvertime).toBe(false)
-    const job = result.current.form.Fields.jobs[0]!
+    const job = requireDefined(result.current.form.Fields.jobs[0])
     expect(isSplitByWorkweek(job.hours)).toBe(false)
     expect((job.hours as HourEntry[]).map(entry => entry.name)).toEqual(['Regular Hours'])
   })
@@ -1064,10 +1087,12 @@ describe('usePayrollEditEmployeeForm', () => {
     assertReady(result.current)
 
     expect(result.current.data.withOvertime).toBe(true)
-    const job = result.current.form.Fields.jobs[0]!
+    const job = requireDefined(result.current.form.Fields.jobs[0])
     expect(isSplitByWorkweek(job.hours)).toBe(true)
     expect(
-      Object.values(job.hours as Record<string, HourEntry[]>)[0]!.map(entry => entry.name),
+      requireDefined(Object.values(job.hours as Record<string, HourEntry[]>)[0]).map(
+        entry => entry.name,
+      ),
     ).toEqual(expect.arrayContaining(['Regular Hours', 'Overtime']))
   })
 
@@ -1080,7 +1105,8 @@ describe('usePayrollEditEmployeeForm', () => {
           hourly_compensations: [
             // Regular Hours carries a real, uneven per-week breakdown (40/20) --
             // distinct from what an even split of the 60 total (30/30) would be.
-            ...MULTI_WORKWEEK_PREPARE.employee_compensations[0]!.hourly_compensations,
+            ...requireDefined(MULTI_WORKWEEK_PREPARE.employee_compensations[0])
+              .hourly_compensations,
             {
               job_uuid: 'job-1',
               name: 'Overtime',
@@ -1140,9 +1166,9 @@ describe('usePayrollEditEmployeeForm', () => {
       assertReady(result.current)
       expect(result.current.data.withOvertime).toBe(true)
     })
-    const job = result.current.form.Fields.jobs[0]!
+    const job = requireDefined(result.current.form.Fields.jobs[0])
     expect(isSplitByWorkweek(job.hours)).toBe(true)
-    const weekOne = (job.hours as Record<string, HourEntry[]>)['2024-01-01']!
+    const weekOne = requireDefined((job.hours as Record<string, HourEntry[]>)['2024-01-01'])
     expect(weekOne.map(entry => entry.name)).toEqual(
       expect.arrayContaining(['Regular Hours', 'Overtime']),
     )
@@ -1172,7 +1198,7 @@ describe('usePayrollEditEmployeeForm', () => {
     })
     assertReady(result.current)
     expect(result.current.data.withOvertime).toBe(true)
-    expect(isSplitByWorkweek(result.current.form.Fields.jobs[0]!.hours)).toBe(true)
+    expect(isSplitByWorkweek(requireDefined(result.current.form.Fields.jobs[0]).hours)).toBe(true)
 
     const { getValues } = result.current.form.hookFormInternals.formMethods
     expect(getValues('hours.job-1.Regular Hours.2024-01-01')).toBe('80')
@@ -1244,7 +1270,7 @@ describe('usePayrollEditEmployeeForm', () => {
       ],
     }
     server.use(handlePayrollsPrepare(() => HttpResponse.json(prepare)))
-    let updateBody: CapturedBody | null = null
+    let updateBody = null as CapturedBody | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as CapturedBody
       return HttpResponse.json(prepare)
@@ -1280,9 +1306,11 @@ describe('usePayrollEditEmployeeForm', () => {
     })
 
     expect(updateResolver).toHaveBeenCalledTimes(1)
-    const hourly = updateBody!.employee_compensations[0]!.hourly_compensations!
+    const hourly = requireDefined(
+      requireDefined(requireDefined(updateBody).employee_compensations[0]).hourly_compensations,
+    )
     expect(hourly.map(line => line.name)).toEqual(['Regular Hours'])
-    const regular = hourly.find(line => line.name === 'Regular Hours')!
+    const regular = requireDefined(hourly.find(line => line.name === 'Regular Hours'))
     expect(regular.hours).toBe('80')
     expect(regular.breakdowns).toEqual([
       { start_date: '2024-01-01', end_date: '2024-01-07', hours: '40' },
@@ -1322,7 +1350,7 @@ describe('usePayrollEditEmployeeForm', () => {
       ],
     }
     server.use(handlePayrollsPrepare(() => HttpResponse.json(prepare)))
-    let updateBody: CapturedBody | null = null
+    let updateBody = null as CapturedBody | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as CapturedBody
       return HttpResponse.json(prepare)
@@ -1348,8 +1376,10 @@ describe('usePayrollEditEmployeeForm', () => {
     })
 
     expect(updateResolver).toHaveBeenCalledTimes(1)
-    const hourly = updateBody!.employee_compensations[0]!.hourly_compensations!
-    const overtime = hourly.find(line => line.name === 'Overtime')!
+    const hourly = requireDefined(
+      requireDefined(requireDefined(updateBody).employee_compensations[0]).hourly_compensations,
+    )
+    const overtime = requireDefined(hourly.find(line => line.name === 'Overtime'))
     expect(overtime.hours).toBe('6')
     expect(overtime.breakdowns).toEqual([
       { start_date: '2024-01-01', end_date: '2024-01-07', hours: '6' },
@@ -1361,7 +1391,7 @@ describe('usePayrollEditEmployeeForm', () => {
     server.use(getEmptyEmployeeBankAccounts)
     server.use(handlePayrollsPrepare(() => HttpResponse.json(SINGLE_WORKWEEK_PREPARE)))
 
-    let updateBody: CapturedBody | null = null
+    let updateBody = null as CapturedBody | null
     const updateResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       updateBody = (await request.json()) as CapturedBody
       return HttpResponse.json(SINGLE_WORKWEEK_PREPARE)
@@ -1381,7 +1411,9 @@ describe('usePayrollEditEmployeeForm', () => {
       await ready.actions.onSubmit()
     })
 
-    expect(updateBody!.employee_compensations[0]!.payment_method).toBe('Check')
+    expect(
+      requireDefined(requireDefined(updateBody).employee_compensations[0]).payment_method,
+    ).toBe('Check')
   })
 
   it('exposes a live remaining time-off balance on each entry, and null for final-payout rows', async () => {
@@ -1431,7 +1463,7 @@ describe('usePayrollEditEmployeeForm', () => {
 
     await waitFor(() => {
       assertReady(result.current)
-      expect(result.current.form.Fields.timeOff[0]!.remaining).toBe(32)
+      expect(requireDefined(result.current.form.Fields.timeOff[0]).remaining).toBe(32)
     })
   })
 })

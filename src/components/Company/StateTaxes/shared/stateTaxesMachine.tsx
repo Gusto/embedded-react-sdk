@@ -6,7 +6,7 @@ import { componentEvents } from '@/shared/constants'
 import type { MachineEventType, MachineTransition } from '@/types/Helpers'
 
 type EventPayloads = {
-  [componentEvents.COMPANY_STATE_TAX_UPDATED]: undefined
+  [componentEvents.COMPANY_STATE_TAX_UPDATED]: { state: string; requirementSets: unknown[] }
   [componentEvents.COMPANY_STATE_TAX_EDIT]: { state: string }
   [componentEvents.COMPANY_STATE_TAX_MANAGE_RATES]: { state: string }
 }

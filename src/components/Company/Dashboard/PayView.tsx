@@ -1,7 +1,6 @@
 import { Flex } from '@/components/Common/Flex/Flex'
 import { BankAccountCard } from '@/components/Company/BankAccount/management/BankAccountCard'
 import { PaySchedulesCard } from '@/components/Company/PaySchedule/management/PaySchedulesCard'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import type { OnEventType } from '@/components/Base/useBase'
 import type { EventType } from '@/shared/constants'
 import type { LoaderComponentType } from '@/components/Base'
@@ -28,28 +27,14 @@ export interface PayViewProps {
  * self-fetching surface that owns its own data fetch and event emission; this
  * container only forwards `companyId` and `onEvent`.
  *
- * The Pay schedules card is omitted unless the `managePaySchedules` unstable
- * feature flag is on, because the screen its Manage button routes to —
- * `CompanyManagement.PayScheduleFlow` — throws without that flag. Omitting the card
- * keeps the route unreachable rather than letting it lead somewhere that
- * throws, and leaves the tab rendering the Bank account card alone.
- *
  * @param props - See {@link PayViewProps}.
  * @returns The stacked card layout for the Pay tab.
  * @internal
  */
 export function PayView({ companyId, onEvent, LoaderComponent }: PayViewProps) {
-  const canManagePaySchedules = useUnstableFeature('managePaySchedules')
-
   return (
     <Flex flexDirection="column" gap={24}>
-      {canManagePaySchedules && (
-        <PaySchedulesCard
-          companyId={companyId}
-          onEvent={onEvent}
-          LoaderComponent={LoaderComponent}
-        />
-      )}
+      <PaySchedulesCard companyId={companyId} onEvent={onEvent} LoaderComponent={LoaderComponent} />
       <BankAccountCard companyId={companyId} onEvent={onEvent} LoaderComponent={LoaderComponent} />
     </Flex>
   )

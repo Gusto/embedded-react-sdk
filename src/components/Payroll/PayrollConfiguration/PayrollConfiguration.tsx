@@ -121,10 +121,9 @@ const Root = ({
 
   const excludedEmployeeUuids = useMemo(
     () =>
-      payrollData.payrollShow?.employeeCompensations
-        ?.filter(comp => comp.excluded)
-        .map(comp => comp.employeeUuid!)
-        .filter(Boolean) ?? [],
+      payrollData.payrollShow?.employeeCompensations?.flatMap(comp =>
+        comp.excluded && comp.employeeUuid ? [comp.employeeUuid] : [],
+      ) ?? [],
     [payrollData.payrollShow?.employeeCompensations],
   )
 
@@ -459,15 +458,14 @@ const Root = ({
       employeeId: employeeCompensation.employeeUuid,
     })
     await baseSubmitHandler({}, async () => {
-      const transformedCompensation = transformEmployeeCompensation(employeeCompensation)
+      const { employeeUuid, version, excluded } =
+        transformEmployeeCompensation(employeeCompensation)
       const result = await updatePayroll({
         request: {
           companyId,
           payrollId,
           payrollUpdate: {
-            employeeCompensations: [
-              { ...transformedCompensation, excluded: !transformedCompensation.excluded },
-            ],
+            employeeCompensations: [{ employeeUuid, version, excluded: !excluded }],
           },
         },
       })

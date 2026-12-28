@@ -52,6 +52,7 @@ Props for OnboardingExecutionFlow.
 | `companyId` | `string` | The associated company identifier. |
 | `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the flow emits an event. |
 | `defaultValues?` | [`OnboardingDefaultValues`](blocks.md#onboardingdefaultvalues) | Default values for individual flow step components. |
+| `dictionary?` | `Partial`\<[`GlobalResourceDictionary`](../../Translations/index.md#globalresourcedictionary)\> | Overrides for the text in this flow, keyed by language and then namespace. Takes the same shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every language key is optional; a language left out keeps the SDK's default text. |
 | `initialEmployeeId?` | `string` | The associated employee identifier to resume onboarding for. Omit to begin onboarding a new employee. |
 | `initialOnboardingStatus?` | `"admin_onboarding_incomplete"` \| `"self_onboarding_pending_invite"` \| `"self_onboarding_invited"` \| `"self_onboarding_invited_started"` \| `"self_onboarding_invited_overdue"` \| `"self_onboarding_completed_by_employee"` \| `"self_onboarding_awaiting_admin_review"` \| `"onboarding_completed"` | The current onboarding status of the employee being onboarded. Drives skip behavior for self-onboarding and document steps. |
 | `initialState?` | `"employeeProfile"` | The step the flow starts on. Defaults to `employeeProfile`. |

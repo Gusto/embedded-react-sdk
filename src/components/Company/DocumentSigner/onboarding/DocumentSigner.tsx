@@ -42,7 +42,7 @@ function DocumentSignerFlow({
   } = useSignatoriesListSuspense({
     companyUuid: companyId,
   })
-  const signatories = signatoryList!
+  const signatories = signatoryList ?? []
   const doesSignatoryExist = signatories.length > 0
 
   const documentSigner = useMemo(

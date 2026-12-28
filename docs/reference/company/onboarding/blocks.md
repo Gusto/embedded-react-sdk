@@ -766,7 +766,7 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | ----- | ----------- | ---- |
 | `company/stateTaxes/edit` | A state row was selected for editing | `{ state: string }` |
 | `company/stateTaxes/manageRates` | A state row's tax rate history/scheduling view was opened | `{ state: string }` |
-| `company/stateTaxes/updated` | State tax requirements were saved | — |
+| `company/stateTaxes/updated` | State tax requirements were saved. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, requirementSets: { state: string, key: string, effectiveFrom?: string | null, requirements: { key: string, value: string }[] }[] }` |
 | `company/stateTaxes/rateScheduled` | A new effective-dated tax rate was saved from the tax rate history view | `{ state: string, key: string, effectiveFrom: string, requirements: { key: string, value: string }[] }` |
 | `company/stateTaxes/done` | The list view was completed | — |
 | `CANCEL` | Editing or rate management was cancelled and the list was shown again | — |
@@ -845,7 +845,7 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 
 | Event | Description | Data |
 | ----- | ----------- | ---- |
-| `company/stateTaxes/updated` | State tax requirements were saved successfully | Response from the update state tax requirements API |
+| `company/stateTaxes/updated` | State tax requirements were saved successfully. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, requirementSets: { state: string, key: string, effectiveFrom?: string | null, requirements: { key: string, value: string }[] }[] }` |
 | `CANCEL` | The user cancelled editing | — |
 
 <br />
@@ -966,6 +966,7 @@ Props for [TaxRateManagement](#taxratemanagement).
 | `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
 | `state` | `string` | Two-letter code of the state whose tax rate history is managed. |
 | `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`CompanyStateTaxes`](../../Translations/index.md#companystatetaxes)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| `hideBackButton?` | `boolean` | Hides the view's own back button, for a surface that supplies its own way back. `CANCEL` is not raised while it is hidden. |
 
 _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
 
@@ -976,7 +977,7 @@ _Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `Loader
 | Event | Description | Data |
 | ----- | ----------- | ---- |
 | `company/stateTaxes/rateScheduled` | A new effective-dated rate was saved. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, key: string, effectiveFrom: string, requirements: { key: string, value: string }[] }` |
-| `CANCEL` | The user navigated back to the state tax list | — |
+| `CANCEL` | The user navigated back to the state tax list. Not raised when `hideBackButton` is set | — |
 
 <br />
 

@@ -15,6 +15,7 @@ import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { getMinimumWages } from '@/test/mocks/apis/company_locations'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { buildEmployeeWithJobs } from '@/test/factories/jobsAndCompensations'
+import { requireDefined } from '@/test-utils/assertions'
 
 function makeUpdateJobResponse(overrides: Record<string, unknown> = {}) {
   return HttpResponse.json({
@@ -166,8 +167,8 @@ describe('management/CompensationEditPendingJobForm', () => {
     expect(createCompensationResolver).not.toHaveBeenCalled()
 
     // Job PUT must precede compensation PUT
-    expect(updateJobResolver.mock.invocationCallOrder[0]!).toBeLessThan(
-      updateCompensationResolver.mock.invocationCallOrder[0]!,
+    expect(requireDefined(updateJobResolver.mock.invocationCallOrder[0])).toBeLessThan(
+      requireDefined(updateCompensationResolver.mock.invocationCallOrder[0]),
     )
 
     await waitFor(() => {

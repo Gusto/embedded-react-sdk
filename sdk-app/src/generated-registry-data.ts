@@ -20,6 +20,7 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.FederalTaxesEditForm': ['companyId'],
   'CompanyManagement.IndustryCard': ['companyId'],
   'CompanyManagement.IndustryEditForm': ['companyId'],
+  'CompanyManagement.LocationAddForm': ['companyId'],
   'CompanyManagement.LocationForm': ['companyId'],
   'CompanyManagement.LocationsCard': ['companyId'],
   'CompanyManagement.LocationsFlow': ['companyId'],
@@ -35,6 +36,7 @@ export const ENTITY_REQUIREMENTS: Record<string, string[]> = {
   'CompanyManagement.SignatoryEditForm': ['companyId'],
   'CompanyManagement.SignatureForm': ['companyId'],
   'CompanyManagement.StateTaxesCard': ['companyId'],
+  'CompanyManagement.StateTaxesEditForm': ['companyId'],
   'CompanyManagement.StateTaxesFlow': ['companyId'],
   'CompanyManagement.StateTaxesForm': ['companyId'],
   'CompanyManagement.StateTaxesList': ['companyId'],
@@ -199,6 +201,7 @@ export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
   'CompanyManagement.BankAccountVerifyForm': ['bankAccountId'],
   'CompanyManagement.PayScheduleEditForm': ['payScheduleId'],
   'CompanyManagement.SignatureForm': ['formId'],
+  'CompanyManagement.StateTaxesEditForm': ['state'],
   'CompanyManagement.StateTaxesForm': ['state'],
   'CompanyManagement.TaxPaymentDetail': ['taxPaymentId'],
   'CompanyManagement.TaxRateManagement': ['state'],
@@ -233,13 +236,7 @@ export const ADDITIONAL_REQUIRED_PROPS: Record<string, string[]> = {
   ],
 }
 
-export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {
-  companySettingsDashboard: false,
-  compensationHistory: false,
-  contractorPaymentHistory: false,
-  managePaySchedules: false,
-  taxPayments: false,
-}
+export const UNSTABLE_FEATURES_VALUES: Required<UnstableFeatures> = {}
 
 export const FEATURES_VALUES: Required<Features> = {
   employeeSelfOnboarding: true,

@@ -13,6 +13,7 @@ import { server } from '@/test/mocks/server'
 import earningTypesHandlers from '@/test/mocks/apis/earningTypes'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { API_BASE_URL } from '@/test/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const EMPLOYEE_UUID = 'emp-uuid-1'
 const COMPANY_ID = 'company-123'
@@ -304,7 +305,8 @@ describe('OffCycleExecution - edit employee hours round-trip', () => {
               ...mockPayrollData.employee_compensations[0],
               hourly_compensations: [
                 {
-                  ...mockPayrollData.employee_compensations[0]!.hourly_compensations[0],
+                  ...requireDefined(mockPayrollData.employee_compensations[0])
+                    .hourly_compensations[0],
                   hours: hoursAfterUpdate,
                 },
               ],
@@ -322,7 +324,8 @@ describe('OffCycleExecution - edit employee hours round-trip', () => {
               ...mockPayrollData.employee_compensations[0],
               hourly_compensations: [
                 {
-                  ...mockPayrollData.employee_compensations[0]!.hourly_compensations[0],
+                  ...requireDefined(mockPayrollData.employee_compensations[0])
+                    .hourly_compensations[0],
                   hours: UPDATED_HOURS,
                 },
               ],

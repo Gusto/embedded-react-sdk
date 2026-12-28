@@ -20,6 +20,7 @@ Headless utilities that handle data fetching, form state, validation, and API su
 | [useContractorDocumentsList](contractor/hooks/use-contractor-documents-list) | Standalone data hook for a contractor's documents. |
 | [useContractorList](contractor/hooks/use-contractor-list) | Fetches a paginated list of a company's contractors and decorates each entry with the actions allowed for its current onboarding/employment state. |
 | [useContractorPaymentMethodSummary](contractor/hooks/use-contractor-payment-method-summary) | Standalone data hook for a contractor's payment method and its linked bank account. |
+| [useContractorPaymentsList](contractor/hooks/use-contractor-payments-list) | Standalone data hook for a single contractor's payment history, most recent first. |
 | [useContractorProfileSummary](contractor/hooks/use-contractor-profile-summary) | Standalone data hook for a contractor's profile. |
 | [useContractorTaxForms](contractor/hooks/use-contractor-tax-forms) | Standalone data hook for a contractor's tax forms (1099s). |
 | [useDismissal](contractor/hooks/use-dismissal) | Fetches a contractor and exposes an action to schedule their dismissal. |
@@ -359,6 +360,7 @@ narrowing. `isLoading: false` discriminates this branch from
 - [`UseDismissalReady`](contractor/hooks/use-dismissal.md#usedismissalready)
 - [`UseContractorListReady`](contractor/hooks/use-contractor-list.md#usecontractorlistready)
 - [`UseContractorPaymentMethodSummaryReady`](contractor/hooks/use-contractor-payment-method-summary.md#usecontractorpaymentmethodsummaryready)
+- [`UseContractorPaymentsListReady`](contractor/hooks/use-contractor-payments-list.md#usecontractorpaymentslistready)
 - [`UsePayrollListReady`](payroll/hooks/use-payroll-list.md#usepayrolllistready)
 
 #### Type Parameters

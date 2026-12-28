@@ -71,10 +71,12 @@ const Root = ({ employeeId, className, isAdmin = false, dictionary }: Onboarding
   const {
     data: { employeeShow: employee },
   } = useEmployeesGetSuspense({ employeeId })
-  const { firstName, lastName } = employee!
+  const firstName = employee?.firstName ?? ''
+  const lastName = employee?.lastName ?? ''
 
   const { data } = useEmployeesGetOnboardingStatusSuspense({ employeeId })
-  const { onboardingStatus, onboardingSteps } = data.employeeOnboardingStatus!
+  const onboardingStatus = data.employeeOnboardingStatus?.onboardingStatus
+  const onboardingSteps = data.employeeOnboardingStatus?.onboardingSteps
 
   const hasMissingRequirements =
     onboardingSteps?.length &&

@@ -11,12 +11,8 @@ import { handleGetEmployeeJobs } from '@/test/mocks/apis/employees'
 import { buildEmployeeWithJobs } from '@/test/factories/jobsAndCompensations'
 import { componentEvents } from '@/shared/constants'
 
-const unstableFeatures = { compensationHistory: true }
-
 function renderHistory(onEvent = vi.fn()) {
-  renderWithProviders(<CompensationHistory employeeId="employee-uuid" onEvent={onEvent} />, {
-    unstableFeatures,
-  })
+  renderWithProviders(<CompensationHistory employeeId="employee-uuid" onEvent={onEvent} />)
   return onEvent
 }
 
@@ -105,13 +101,5 @@ describe('CompensationHistory', () => {
         { employeeId: 'employee-uuid' },
       )
     })
-  })
-
-  it('surfaces an error naming the flag when compensationHistory is not enabled', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<CompensationHistory employeeId="employee-uuid" onEvent={vi.fn()} />)
-
-    expect(await screen.findByText(/compensationHistory/)).toBeInTheDocument()
   })
 })

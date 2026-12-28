@@ -7,6 +7,7 @@ import { server } from '@/test/mocks/server'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { API_BASE_URL } from '@/test/constants'
 import { componentEvents } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const COMPANY_ID = 'company-123'
 const payPeriodsPath = `${API_BASE_URL}/v1/companies/:company_id/pay_periods`
@@ -122,7 +123,7 @@ describe('TransitionPayrollAlert', () => {
       const runButtons = screen.getAllByRole('button', { name: /run transition payroll/i })
       expect(runButtons).toHaveLength(2)
 
-      await user.click(runButtons[1]!)
+      await user.click(requireDefined(runButtons[1]))
 
       expect(onEvent).toHaveBeenCalledWith(componentEvents.RUN_TRANSITION_PAYROLL, {
         payrollUuid: 'transition-payroll-2',
@@ -183,7 +184,9 @@ describe('TransitionPayrollAlert', () => {
       const onEvent = renderMultiple()
 
       await screen.findByText('You have 2 transition payrolls to run or skip')
-      await user.click(screen.getAllByRole('button', { name: /skip this payroll/i })[0]!)
+      await user.click(
+        requireDefined(screen.getAllByRole('button', { name: /skip this payroll/i })[0]),
+      )
       const dialog = await screen.findByRole('dialog')
       await user.click(within(dialog).getByRole('button', { name: 'Skip payroll' }))
 

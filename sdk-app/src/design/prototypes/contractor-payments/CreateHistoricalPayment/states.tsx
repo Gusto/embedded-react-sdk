@@ -8,6 +8,7 @@ import {
 } from '../../../components/contractor/payments/types'
 import type { PrototypeComponent } from '../../prototypeTypes'
 import { ConfigurationHarness, SelectContractorsHarness } from './StateHarnesses'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export function toContractorOptions(contractors: Contractor[]): ContractorOption[] {
   return contractors
@@ -102,7 +103,7 @@ export const components: PrototypeComponent[] = [
         description: 'One contractor, hourly — exercises the hours-only row layout.',
         render: () => (
           <ConfigurationHarness
-            contractors={[mixedContractors[0]!]}
+            contractors={[ensureRequired(mixedContractors[0])]}
             initialPayments={[
               { contractorId: 'c-1', hours: '20', wage: '0', bonus: '50', reimbursement: '0' },
             ]}
@@ -137,7 +138,7 @@ export const components: PrototypeComponent[] = [
         description: 'Just one row in the summary table.',
         render: () => (
           <HistoricalPaymentSummary
-            contractors={[mixedContractors[1]!]}
+            contractors={[ensureRequired(mixedContractors[1])]}
             payments={[
               { contractorId: 'c-2', hours: '0', wage: '3000', bonus: '0', reimbursement: '100' },
             ]}

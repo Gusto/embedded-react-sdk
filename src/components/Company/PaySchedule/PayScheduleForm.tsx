@@ -17,6 +17,7 @@ import { componentEvents, type EventType } from '@/shared/constants'
 import type { OnEventType } from '@/components/Base/useBase'
 import { normalizeToDate } from '@/helpers/dateFormatting'
 import type { LoaderComponentType } from '@/components/Base'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface PayScheduleFormProps extends UsePayScheduleFormProps {
   variant?: 'onboarding' | 'management'
@@ -38,7 +39,8 @@ interface PayScheduleFormProps extends UsePayScheduleFormProps {
 // Pay period preview dates are RFCDate (`YYYY-MM-DD`) instances; normalizeToDate parses
 // them as local midnight instead of new Date's UTC midnight, which CalendarPreview would
 // otherwise roll back a day for timezones behind UTC. The format is always valid here.
-const toLocalDate = (rfcDate: { toString(): string }): Date => normalizeToDate(rfcDate.toString())!
+const toLocalDate = (rfcDate: { toString(): string }): Date =>
+  ensureRequired(normalizeToDate(rfcDate.toString()) ?? undefined)
 
 /** @internal */
 export function PayScheduleForm({ onEvent, LoaderComponent, ...hookProps }: PayScheduleFormProps) {

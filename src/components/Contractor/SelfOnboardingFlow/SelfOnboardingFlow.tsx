@@ -7,6 +7,7 @@ import type {
 import { Landing } from './SelfOnboardingComponents'
 import { contractorSelfOnboardingMachine } from './selfOnboardingMachine'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 export type { SelfOnboardingFlowProps } from './SelfOnboardingComponents'
 
@@ -56,7 +57,9 @@ export const SelfOnboardingFlow = ({
   companyId,
   contractorId,
   onEvent,
+  dictionary,
 }: SelfOnboardingFlowProps) => {
+  useFlowDictionary(dictionary)
   const machine = useMemo(
     () =>
       createMachine(

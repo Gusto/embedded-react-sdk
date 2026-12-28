@@ -14,6 +14,7 @@ import {
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { contractorEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 interface SignRequestBody {
   fields: Array<{ key: string; value: string }>
@@ -64,7 +65,7 @@ describe('Contractor SignatureForm', () => {
   })
 
   it('does not send the masked SSN back in the sign payload', async () => {
-    let signBody: SignRequestBody | null = null
+    let signBody = null as SignRequestBody | null
     const signResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       signBody = (await request.json()) as SignRequestBody
       return HttpResponse.json({ uuid: W9_DOCUMENT_UUID, signed_at: '2025-06-26T00:00:00Z' })
@@ -85,7 +86,7 @@ describe('Contractor SignatureForm', () => {
     await waitFor(() => {
       expect(signResolver).toHaveBeenCalledTimes(1)
     })
-    expect(signBody!.fields.find(f => f.key === 'ssn')).toBeUndefined()
+    expect(requireDefined(signBody).fields.find(f => f.key === 'ssn')).toBeUndefined()
   })
 
   it.each([
@@ -133,7 +134,7 @@ describe('Contractor SignatureForm', () => {
       })
       if (replacement) expect(fields).toContainEqual({ key: 'ssn', value: '123-45-6789' })
       else expect(fields).not.toContainEqual(expect.objectContaining({ key: 'ssn' }))
-      expect(fields).toContainEqual({ key: 'ein', value: 'N/A' })
+      expect(fields).not.toContainEqual(expect.objectContaining({ key: 'ein' }))
     },
   )
 
@@ -148,8 +149,8 @@ describe('Contractor SignatureForm', () => {
     expect(ssnInput).toHaveValue('123-45-6789')
   })
 
-  it('hides the non-applicable EIN for an individual and still submits ein N/A', async () => {
-    let signBody: SignRequestBody | null = null
+  it('hides the non-applicable EIN for an individual and leaves it out of the sign request', async () => {
+    let signBody = null as SignRequestBody | null
     const signResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       signBody = (await request.json()) as SignRequestBody
       return HttpResponse.json({ uuid: W9_DOCUMENT_UUID, signed_at: '2025-06-26T00:00:00Z' })
@@ -175,10 +176,10 @@ describe('Contractor SignatureForm', () => {
     await waitFor(() => {
       expect(signResolver).toHaveBeenCalledTimes(1)
     })
-    expect(signBody!.fields).toContainEqual({ key: 'ein', value: 'N/A' })
+    expect(requireDefined(signBody).fields.find(f => f.key === 'ein')).toBeUndefined()
   })
 
-  it('locks the on-file EIN for a business, hides the SSN, and submits ssn N/A', async () => {
+  it('locks the on-file EIN for a business, hides the SSN, and leaves it out of the sign request', async () => {
     const businessFields = w9DocumentFields.map(field => {
       if (field.key === 'ssn')
         return { ...field, value: 'N/A', masked_value: null, has_value: false }
@@ -191,7 +192,7 @@ describe('Contractor SignatureForm', () => {
         HttpResponse.json(buildW9Document({ fields: businessFields })),
       ),
     )
-    let signBody: SignRequestBody | null = null
+    let signBody = null as SignRequestBody | null
     const signResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       signBody = (await request.json()) as SignRequestBody
       return HttpResponse.json({ uuid: W9_DOCUMENT_UUID, signed_at: '2025-06-26T00:00:00Z' })
@@ -218,9 +219,9 @@ describe('Contractor SignatureForm', () => {
     await waitFor(() => {
       expect(signResolver).toHaveBeenCalledTimes(1)
     })
-    expect(signBody!.fields).toContainEqual({ key: 'ssn', value: 'N/A' })
+    expect(requireDefined(signBody).fields.find(f => f.key === 'ssn')).toBeUndefined()
     // The on-file EIN was left untouched, so its mask is omitted rather than sent back.
-    expect(signBody!.fields.find(f => f.key === 'ein')).toBeUndefined()
+    expect(requireDefined(signBody).fields.find(f => f.key === 'ein')).toBeUndefined()
   })
 
   it('rejects a malformed SSN with a validation message', async () => {
@@ -316,7 +317,7 @@ describe('Contractor SignatureForm', () => {
   })
 
   it('signs the document and emits the signed document, mapping the classification to the W-9 wire format', async () => {
-    let signBody: SignRequestBody | null = null
+    let signBody = null as SignRequestBody | null
     const signResolver = vi.fn<HttpResponseResolver>(async ({ request }) => {
       signBody = (await request.json()) as SignRequestBody
       return HttpResponse.json({
@@ -344,8 +345,11 @@ describe('Contractor SignatureForm', () => {
     })
 
     expect(signBody).toMatchObject({ agree: true })
-    expect(signBody!.fields).toContainEqual({ key: 'c_corporation', value: '1' })
-    expect(signBody!.fields).toContainEqual({ key: 'signature_text', value: 'Klay Thompson' })
+    expect(requireDefined(signBody).fields).toContainEqual({ key: 'c_corporation', value: '1' })
+    expect(requireDefined(signBody).fields).toContainEqual({
+      key: 'signature_text',
+      value: 'Klay Thompson',
+    })
 
     await waitFor(() => {
       expect(onEvent).toHaveBeenCalledWith(

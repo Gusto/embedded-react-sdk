@@ -1,6 +1,7 @@
 {
   "cta": {
-    "respond": "Responder"
+    "respond": "Responder",
+    "respondLabel": "Responder a la solicitud de {{type}}"
   },
   "emptyTableDescription": "No hay solicitudes de información que requieran tu respuesta en este momento.",
   "emptyTableTitle": "No hay solicitudes de información",

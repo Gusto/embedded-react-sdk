@@ -11,18 +11,16 @@ import {
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent } from '@/components/Base'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
-import { useComponentDictionary } from '@/i18n/I18n'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
 /**
  * Hub for reading and signing a company's required forms.
  *
  * @remarks
- * Requires the `companySettingsDashboard` flag in {@link UnstableFeatures}. Starts on the
- * document list when the company has a signatory, and on the assign-signatory screen when it does
- * not, since nothing can be signed without one. From the list, the user opens a form to sign or
- * changes the signatory. Both return to the list.
+ * Starts on the document list when the company has a signatory, and on the assign-signatory screen
+ * when it does not, since nothing can be signed without one. From the list, the user opens a form
+ * to sign or changes the signatory. Both return to the list.
  *
  * A company signs its forms one at a time, so a signature keeps the signature form open instead
  * of moving anywhere. The list has no Continue button, so the surface hosting the flow supplies
@@ -64,7 +62,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * @param props - See {@link CompanyFormsFlowProps}.
  * @returns The company forms hub.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
@@ -72,10 +70,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * function MyApp() {
  *   return (
- *     <GustoProvider
- *       config={{ baseUrl: '/api/gusto/' }}
- *       unstableFeatures={{ companySettingsDashboard: true }}
- *     >
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }}>
  *       <CompanyManagement.CompanyFormsFlow
  *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
  *         viewerSignatoryId="b6a1d5c0-3d6b-4e0e-9a43-0c1c8f1d2c11"
@@ -86,8 +81,8 @@ import { componentEvents } from '@/shared/constants'
  * }
  * ```
  */
-export const CompanyFormsFlow = (props: CompanyFormsFlowProps) => {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
+export const CompanyFormsFlow = ({ dictionary, ...props }: CompanyFormsFlowProps) => {
+  useFlowDictionary(dictionary)
 
   return (
     <BaseComponent {...props}>
@@ -100,9 +95,7 @@ function CompanyFormsFlowRoot({
   companyId,
   viewerSignatoryId,
   onEvent,
-  dictionary,
-}: CompanyFormsFlowProps) {
-  useComponentDictionary('Company.DocumentList', dictionary)
+}: Omit<CompanyFormsFlowProps, 'dictionary'>) {
   const {
     data: { signatories },
   } = useSignatoriesListSuspense({ companyUuid: companyId })

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse } from 'msw'
@@ -9,10 +9,10 @@ import { handleGetAllSignatories } from '@/test/mocks/apis/company_signatories'
 import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
 const COMPANY_ID = 'company-123'
 const VIEWER_SIGNATORY_ID = 'signatory-1'
-const unstableFeatures = { companySettingsDashboard: true }
 
 const unsignedForm = {
   uuid: 'form-8655',
@@ -44,21 +44,26 @@ describe('CompanyManagement.CompanyFormsFlow', () => {
     )
   })
 
-  it('renders the SDK error card instead of the flow without the companySettingsDashboard flag', async () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+  describe('dictionary', () => {
+    afterEach(() => {
+      SDKI18next.removeResourceBundle('en', 'Company.DocumentList')
+    })
 
-    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
+    it('overrides text on the document list', async () => {
+      renderWithProviders(
+        <CompanyFormsFlow
+          companyId={COMPANY_ID}
+          onEvent={onEvent}
+          dictionary={{ en: { 'Company.DocumentList': { documentListTitle: 'Paperwork' } } }}
+        />,
+      )
 
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByText(unsignedForm.title)).toBeNull()
-
-    consoleErrorSpy.mockRestore()
+      expect(await screen.findByRole('heading', { name: 'Paperwork' })).toBeInTheDocument()
+    })
   })
 
   it('opens on the document list without an onboarding Continue', async () => {
-    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     expect(await screen.findByText(unsignedForm.title)).toBeInTheDocument()
     // The list is a resting screen, so the onboarding Continue that advances the setup flow
@@ -68,18 +73,14 @@ describe('CompanyManagement.CompanyFormsFlow', () => {
 
   it('opens on the assign-signatory screen when the company has no signatory', async () => {
     server.use(handleGetAllSignatories(() => HttpResponse.json([])))
-    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     expect(await screen.findByText('Signatory person details')).toBeInTheDocument()
     expect(screen.queryByText(unsignedForm.title)).toBeNull()
   })
 
   it('is review-only when no viewer is declared', async () => {
-    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />, {
-      unstableFeatures,
-    })
+    renderWithProviders(<CompanyFormsFlow companyId={COMPANY_ID} onEvent={onEvent} />)
 
     await screen.findByText(unsignedForm.title)
 
@@ -96,7 +97,6 @@ describe('CompanyManagement.CompanyFormsFlow', () => {
         viewerSignatoryId={VIEWER_SIGNATORY_ID}
         onEvent={onEvent}
       />,
-      { unstableFeatures },
     )
 
     await user.click(await screen.findByRole('button', { name: 'Sign document' }))

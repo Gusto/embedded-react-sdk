@@ -24,6 +24,7 @@ import { useI18n } from '@/i18n'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
 import { useDateFormatter } from '@/hooks/useDateFormatter'
 import useContainerBreakpoints from '@/hooks/useContainerBreakpoints/useContainerBreakpoints'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 const CANCELLABLE_OFF_CYCLE_REASONS = new Set<string>([
   OffCycleReasonType.Bonus,
@@ -423,7 +424,7 @@ export const PayrollListPresentation = ({
                   {
                     label: t('skipPayrollCta'),
                     onClick: () => {
-                      handleOpenSkipDialog(payrollUuid!, payPeriodString)
+                      handleOpenSkipDialog(ensureRequired(payrollUuid), payPeriodString)
                     },
                   },
                 ]
@@ -432,7 +433,7 @@ export const PayrollListPresentation = ({
                     {
                       label: t('deletePayrollCta'),
                       onClick: () => {
-                        handleOpenDeleteDialog(payrollUuid!, payPeriodString)
+                        handleOpenDeleteDialog(ensureRequired(payrollUuid), payPeriodString)
                       },
                     },
                   ]

@@ -553,7 +553,10 @@ jobs:
     needs: setup
     runs-on: ubuntu-latest
     steps:
+      # Full history and tags: the API version history check reads each release tag.
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v6
         with:
@@ -576,6 +579,9 @@ jobs:
 
       - name: Check docs relative links
         run: npm run docs:lint:links
+
+      - name: Check API version history page
+        run: npm run derive:api-versions:verify
 
   # SDK app build job: validates the dev app's vite config and entry compile
   sdk-app-build:

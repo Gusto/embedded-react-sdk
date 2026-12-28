@@ -870,6 +870,8 @@ export namespace Translations {
     entityTypeAndLegalNameIntro: string
     /** @defaultValue `"Federal EIN"` */
     federalEinLabel: string
+    /** @defaultValue `"The EIN can't be changed after onboarding. Contact support to update it."` */
+    federalEinLockedDescription: string
     /** @defaultValue `"Your company's Federal Employer Identification Number (EIN). If you don't have one, please <applyLink>apply online.</applyLink>"` */
     federalEinDescription: string
     /** @defaultValue `"Taxpayer type"` */
@@ -888,6 +890,8 @@ export namespace Translations {
     legalEntityNameLabel: string
     /** @defaultValue `"Make sure this is the legal name of the company, not your DBA."` */
     legalEntityNameDescription: string
+    /** @defaultValue `"The legal entity name can't be changed after onboarding. Contact support to update it."` */
+    legalEntityNameLockedDescription: string
     /** @defaultValue `"Legal entity name is required"` */
     legalEntityNameError: string
     taxPayerType: {
@@ -964,10 +968,10 @@ export namespace Translations {
     filingAddress: string
     /** @defaultValue `"Mailing Address"` */
     mailingAddress: string
-    /** @defaultValue `"Location actions"` */
-    hamburgerTitle: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit {{address}}"` */
+    editAriaLabel: string
     /** @defaultValue `"No addresses"` */
     emptyTableTitle: string
     /** @defaultValue `"Once you’ve added addresses they will appear here"` */
@@ -1245,6 +1249,10 @@ export namespace Translations {
       manageCta: string
       /** @defaultValue `"Manage locations"` */
       manageAriaLabel: string
+      /** @defaultValue `"Add address"` */
+      addCta: string
+      /** @defaultValue `"Add address to locations"` */
+      addAriaLabel: string
       /** @defaultValue `"Company locations"` */
       listLabel: string
       /** @defaultValue `"Address"` */
@@ -1556,6 +1564,16 @@ export namespace Translations {
       manageCta: string
       /** @defaultValue `"Manage state taxes"` */
       manageAriaLabel: string
+      /** @defaultValue `"Actions for {{state}}"` */
+      hamburgerTitle: string
+      /** @defaultValue `"Start setup"` */
+      startSetupCta: string
+      /** @defaultValue `"Continue setup"` */
+      continueSetupCta: string
+      /** @defaultValue `"Edit tax settings"` */
+      editCta: string
+      /** @defaultValue `"Manage tax rates"` */
+      manageRatesCta: string
       /** @defaultValue `"State"` */
       stateColumn: string
       /** @defaultValue `"Setup status"` */
@@ -8160,7 +8178,7 @@ export namespace Translations {
       checkDateAchLeadTime_other: string
       /** @defaultValue `"Payment date must be today or a future date"` */
       checkDateNotPast: string
-      /** @defaultValue `"Payment date for a check-only payroll can't be on a weekend or bank holiday"` */
+      /** @defaultValue `"Payment date can't be on a weekend or bank holiday"` */
       checkDateBusinessDay: string
     }
   }

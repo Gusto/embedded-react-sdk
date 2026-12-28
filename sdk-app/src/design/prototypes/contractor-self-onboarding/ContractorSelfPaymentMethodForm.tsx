@@ -14,6 +14,7 @@ import {
 } from '../../components/contractor/shared/PaymentMethodForm/PaymentMethodForm'
 import { BaseComponent, useBase } from '@/components/Base'
 import { componentEvents, PAYMENT_METHODS } from '@/shared/constants'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface ContractorSelfPaymentMethodFormProps {
   contractorId: string
@@ -50,7 +51,7 @@ function Root({ contractorId }: { contractorId: string }) {
 
   const defaultValues = useMemo(
     () => ({
-      type: paymentMethod!.type || PAYMENT_METHODS.check,
+      type: ensureRequired(paymentMethod).type || PAYMENT_METHODS.check,
       name: bankAccount?.name || '',
       routingNumber: bankAccount?.routingNumber || '',
       accountNumber: bankAccount?.hiddenAccountNumber || '',
@@ -91,7 +92,8 @@ function Root({ contractorId }: { contractorId: string }) {
             buildContractorPaymentMethodGetQuery(gustoClient, { contractorUuid: contractorId }),
           )
           setIsRefetching(false)
-          updatedPaymentMethodVersion = refetched.contractorPaymentMethod!.version as string
+          updatedPaymentMethodVersion = ensureRequired(refetched.contractorPaymentMethod)
+            .version as string
         }
       }
 
@@ -100,7 +102,8 @@ function Root({ contractorId }: { contractorId: string }) {
           contractorUuid: contractorId,
           requestBody: {
             type: payload.type,
-            version: updatedPaymentMethodVersion ?? (paymentMethod!.version as string),
+            version:
+              updatedPaymentMethodVersion ?? (ensureRequired(paymentMethod).version as string),
           },
         },
       })

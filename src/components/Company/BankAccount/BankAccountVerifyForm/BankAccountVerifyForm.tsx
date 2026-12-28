@@ -17,7 +17,7 @@ import { componentEvents } from '@/shared/constants'
 /**
  * Props for {@link BankAccountVerifyForm}.
  *
- * @alpha
+ * @public
  */
 export interface BankAccountVerifyFormProps extends BaseComponentInterface<'Company.BankAccount'> {
   /** The associated company identifier. */
@@ -37,7 +37,7 @@ export interface BankAccountVerifyFormProps extends BaseComponentInterface<'Comp
  *
  * @param props - See {@link BankAccountVerifyFormProps}.
  * @returns The rendered micro-deposit verification form.
- * @alpha
+ * @public
  */
 export function BankAccountVerifyForm(props: BankAccountVerifyFormProps) {
   return (

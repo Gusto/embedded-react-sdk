@@ -288,12 +288,15 @@ export const normalizeErrorKeyForForm = (errorKey: string): string =>
 /**
  * Converts a `snake_case` string to `camelCase`.
  *
+ * @remarks Underscores before digits are dropped too, matching how the API
+ * client names its properties (e.g. `street_1` becomes `street1`).
+ *
  * @param s - The snake_case string to convert.
  * @returns The camelCase equivalent.
  * @internal
  */
 export const snakeCaseToCamelCase = (s: string) => {
-  return s.replace(/_([a-z])/g, (_: string, char: string) => char.toUpperCase())
+  return s.replace(/_([a-z0-9])/g, (_: string, char: string) => char.toUpperCase())
 }
 
 /**

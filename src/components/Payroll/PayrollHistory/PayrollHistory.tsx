@@ -17,6 +17,7 @@ import { componentEvents } from '@/shared/constants'
 import { useComponentDictionary, useI18n } from '@/i18n'
 import { usePagination } from '@/hooks/usePagination/usePagination'
 import { useDateRangeFilter } from '@/hooks/useDateRangeFilter/useDateRangeFilter'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for the {@link PayrollHistory} component.
@@ -129,7 +130,7 @@ const Root = ({
   }
 
   const handleCancelPayroll = async (item: Payroll) => {
-    const payrollId = item.payrollUuid || item.uuid!
+    const payrollId = item.payrollUuid || ensureRequired(item.uuid)
     try {
       await baseSubmitHandler(payrollId, async id => {
         const result = await cancelPayroll({

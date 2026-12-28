@@ -13,6 +13,7 @@ import { PayrollEditEmployeePresentation } from './PayrollEditEmployeePresentati
 import { PayrollCategory } from '@/components/Payroll/payrollTypes'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { mockUseContainerBreakpoints } from '@/test/setup'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockEmployee: Employee = {
   uuid: 'emp-1',
@@ -350,7 +351,7 @@ describe('PayrollEditEmployeePresentation', () => {
     renderWithProviders(<PayrollEditEmployeePresentation {...defaultProps} onSave={onSave} />)
 
     const regularHoursInputs = await screen.findAllByLabelText(/^Regular Hours\b/)
-    const regularHoursJob1Input = regularHoursInputs[0]!
+    const regularHoursJob1Input = requireDefined(regularHoursInputs[0])
     await user.clear(regularHoursJob1Input)
     await user.type(regularHoursJob1Input, '45')
 
@@ -376,8 +377,8 @@ describe('PayrollEditEmployeePresentation', () => {
     renderWithProviders(<PayrollEditEmployeePresentation {...defaultProps} onSave={onSave} />)
 
     const regularHoursInputs = await screen.findAllByLabelText(/^Regular Hours\b/)
-    await user.clear(regularHoursInputs[0]!)
-    await user.type(regularHoursInputs[0]!, '100000')
+    await user.clear(requireDefined(regularHoursInputs[0]))
+    await user.type(requireDefined(regularHoursInputs[0]), '100000')
 
     const saveButton = screen.getByText('Save')
     await user.click(saveButton)
@@ -412,7 +413,7 @@ describe('PayrollEditEmployeePresentation', () => {
       ...mockEmployeeCompensation,
       hourlyCompensations: [
         {
-          ...mockEmployeeCompensation.hourlyCompensations![0],
+          ...requireDefined(mockEmployeeCompensation.hourlyCompensations)[0],
           name: 'regular hours',
         },
       ],
@@ -434,7 +435,7 @@ describe('PayrollEditEmployeePresentation', () => {
       ...mockEmployeeCompensation,
       hourlyCompensations: [
         {
-          ...mockEmployeeCompensation.hourlyCompensations![0],
+          ...requireDefined(mockEmployeeCompensation.hourlyCompensations)[0],
           hours: undefined,
         },
       ],
@@ -457,7 +458,7 @@ describe('PayrollEditEmployeePresentation', () => {
     renderWithProviders(<PayrollEditEmployeePresentation {...defaultProps} onSave={onSave} />)
 
     const regularHoursInputs = await screen.findAllByLabelText(/^Regular Hours\b/)
-    const regularHoursJob1Input = regularHoursInputs[0]!
+    const regularHoursJob1Input = requireDefined(regularHoursInputs[0])
     await user.clear(regularHoursJob1Input)
     await user.type(regularHoursJob1Input, '42')
 
@@ -785,7 +786,9 @@ describe('PayrollEditEmployeePresentation', () => {
       const saveButton = await screen.findByText('Save')
       await user.click(saveButton)
 
-      const savedCompensation = onSave.mock.calls[0]![0] as PayrollEmployeeCompensationsType
+      const savedCompensation = requireDefined(
+        onSave.mock.calls[0],
+      )[0] as PayrollEmployeeCompensationsType
       for (const pto of savedCompensation.paidTimeOff ?? []) {
         expect(pto).not.toHaveProperty('finalPayoutUnusedHoursInput')
       }
@@ -848,10 +851,14 @@ describe('PayrollEditEmployeePresentation', () => {
           ...defaultProps.employee,
           jobs: [
             {
-              ...defaultProps.employee.jobs![0]!,
+              ...requireDefined(requireDefined(defaultProps.employee.jobs)[0]),
               compensations: [
                 {
-                  ...defaultProps.employee.jobs![0]!.compensations![0]!,
+                  ...requireDefined(
+                    requireDefined(
+                      requireDefined(requireDefined(defaultProps.employee.jobs)[0]).compensations,
+                    )[0],
+                  ),
                   flsaStatus: FlsaStatusType.Owner,
                 },
               ],
@@ -994,10 +1001,14 @@ describe('PayrollEditEmployeePresentation', () => {
           ...defaultProps.employee,
           jobs: [
             {
-              ...defaultProps.employee.jobs![0]!,
+              ...requireDefined(requireDefined(defaultProps.employee.jobs)[0]),
               compensations: [
                 {
-                  ...defaultProps.employee.jobs![0]!.compensations![0]!,
+                  ...requireDefined(
+                    requireDefined(
+                      requireDefined(requireDefined(defaultProps.employee.jobs)[0]).compensations,
+                    )[0],
+                  ),
                   flsaStatus: FlsaStatusType.Nonexempt,
                 },
               ],
@@ -1029,10 +1040,14 @@ describe('PayrollEditEmployeePresentation', () => {
           ...defaultProps.employee,
           jobs: [
             {
-              ...defaultProps.employee.jobs![0]!,
+              ...requireDefined(requireDefined(defaultProps.employee.jobs)[0]),
               compensations: [
                 {
-                  ...defaultProps.employee.jobs![0]!.compensations![0]!,
+                  ...requireDefined(
+                    requireDefined(
+                      requireDefined(requireDefined(defaultProps.employee.jobs)[0]).compensations,
+                    )[0],
+                  ),
                   flsaStatus: FlsaStatusType.Owner,
                 },
               ],
@@ -1062,10 +1077,14 @@ describe('PayrollEditEmployeePresentation', () => {
           ...defaultProps.employee,
           jobs: [
             {
-              ...defaultProps.employee.jobs![0]!,
+              ...requireDefined(requireDefined(defaultProps.employee.jobs)[0]),
               compensations: [
                 {
-                  ...defaultProps.employee.jobs![0]!.compensations![0]!,
+                  ...requireDefined(
+                    requireDefined(
+                      requireDefined(requireDefined(defaultProps.employee.jobs)[0]).compensations,
+                    )[0],
+                  ),
                   flsaStatus: FlsaStatusType.Nonexempt,
                 },
               ],
@@ -1177,7 +1196,7 @@ describe('PayrollEditEmployeePresentation', () => {
       const saveButton = screen.getByRole('button', { name: /save/i })
       await user.click(saveButton)
 
-      const saved = onSave.mock.calls[0]![0] as PayrollEmployeeCompensationsType
+      const saved = requireDefined(onSave.mock.calls[0])[0] as PayrollEmployeeCompensationsType
       expect(saved.fixedCompensations?.map(compensation => compensation.name)).not.toContain(
         'Paycheck Tips',
       )
@@ -1819,7 +1838,9 @@ describe('PayrollEditEmployeePresentation', () => {
 
       await user.click(screen.getByRole('button', { name: 'Save' }))
 
-      const savedCompensation = onSave.mock.calls[0]![0] as PayrollEmployeeCompensationsType
+      const savedCompensation = requireDefined(
+        onSave.mock.calls[0],
+      )[0] as PayrollEmployeeCompensationsType
       expect(savedCompensation.reimbursements).toEqual([])
     })
 

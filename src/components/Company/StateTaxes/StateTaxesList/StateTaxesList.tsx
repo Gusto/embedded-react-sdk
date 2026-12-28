@@ -65,7 +65,7 @@ function Root({ className, children, companyId, showContinueButton = true }: Sta
   useI18n('Company.StateTaxes')
   const { onEvent } = useBase()
   const { data } = useTaxRequirementsGetAllSuspense({ companyUuid: companyId })
-  const stateTaxRequirements = data.taxRequirementStatesList!
+  const stateTaxRequirements = data.taxRequirementStatesList ?? []
 
   const handleContinue = () => {
     onEvent(componentEvents.COMPANY_STATE_TAX_DONE)

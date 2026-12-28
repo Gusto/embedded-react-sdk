@@ -5,6 +5,7 @@ import { TimeOffPolicyDetail } from './TimeOffPolicyDetail'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { componentEvents } from '@/shared/constants'
 import { mockUseContainerBreakpoints } from '@/test/setup'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockRemoveEmployees = vi.fn()
 const mockUpdateBalance = vi.fn()
@@ -186,7 +187,7 @@ describe('TimeOffPolicyDetail', () => {
       })
 
       const hamburgerButtons = screen.getAllByRole('button', { name: /actions/i })
-      await user.click(hamburgerButtons[0]!)
+      await user.click(requireDefined(hamburgerButtons[0]))
 
       const removeOption = await screen.findByText('Remove employee')
       await user.click(removeOption)
@@ -227,7 +228,7 @@ describe('TimeOffPolicyDetail', () => {
       })
 
       const hamburgerButtons = screen.getAllByRole('button', { name: /actions/i })
-      await user.click(hamburgerButtons[0]!)
+      await user.click(requireDefined(hamburgerButtons[0]))
 
       const editOption = await screen.findByText('Edit balance')
       await user.click(editOption)
@@ -258,7 +259,7 @@ describe('TimeOffPolicyDetail', () => {
       })
 
       const hamburgerButtons = screen.getAllByRole('button', { name: /actions/i })
-      await user.click(hamburgerButtons[0]!)
+      await user.click(requireDefined(hamburgerButtons[0]))
 
       await waitFor(() => {
         expect(screen.getByText('Remove employee')).toBeInTheDocument()

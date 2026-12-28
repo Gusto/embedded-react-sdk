@@ -22,7 +22,6 @@ import { componentEvents, type EventType } from '@/shared/constants'
 import type { OnEventType } from '@/components/Base/useBase'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import type { BaseComponentKeys } from '@/components/Base/Base'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { useComponentDictionary } from '@/i18n/I18n'
 import { pickNamespaceDictionary } from '@/i18n/pickNamespaceDictionary'
@@ -197,7 +196,7 @@ function PayScheduleEmployeeOverview({
 /**
  * Props for {@link PayScheduleOverview}.
  *
- * @alpha
+ * @public
  */
 export interface PayScheduleOverviewProps extends Omit<
   BaseComponentInterface<'Company.Management.PaySchedule'>,
@@ -222,8 +221,6 @@ export interface PayScheduleOverviewProps extends Omit<
  * from the AutoPilot row's Edit action, so it needs no routing. Every other action only emits an
  * event; the surrounding flow decides what to show next.
  *
- * Requires the `managePaySchedules` unstable feature flag; mounting it without the flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -236,7 +233,7 @@ export interface PayScheduleOverviewProps extends Omit<
  *
  * @param props - See {@link PayScheduleOverviewProps}.
  * @returns The pay schedule overview.
- * @alpha
+ * @public
  */
 export const PayScheduleOverview = ({
   companyId,
@@ -245,8 +242,6 @@ export const PayScheduleOverview = ({
   dictionary,
   ...props
 }: PayScheduleOverviewProps) => {
-  useUnstableFeature('managePaySchedules', { throwIfDisabled: true })
-
   return (
     <BaseComponent {...props}>
       <Root

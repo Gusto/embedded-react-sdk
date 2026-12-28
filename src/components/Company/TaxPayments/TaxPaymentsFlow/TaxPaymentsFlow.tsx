@@ -7,13 +7,13 @@ import {
   type TaxPaymentsFlowProps,
 } from './TaxPaymentsFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Hub for reviewing a company's tax payments and the payroll tax liabilities behind each one.
  *
  * @remarks
- * Requires the `taxPayments` flag in {@link UnstableFeatures}. Starts on the tax payments list,
+ * Starts on the tax payments list,
  * where the user can search, filter by jurisdiction or status, and jump to overdue payments.
  * Selecting a payment opens its detail view; the back button returns to the list.
  *
@@ -31,7 +31,7 @@ import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnsta
  *
  * @param props - See {@link TaxPaymentsFlowProps}.
  * @returns The tax payments hub.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
@@ -39,7 +39,7 @@ import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnsta
  *
  * function MyApp() {
  *   return (
- *     <GustoProvider config={{ baseUrl: '/api/gusto/' }} unstableFeatures={{ taxPayments: true }}>
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }}>
  *       <CompanyManagement.TaxPaymentsFlow
  *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
  *         onEvent={() => {}}
@@ -49,14 +49,17 @@ import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnsta
  * }
  * ```
  */
-export const TaxPaymentsFlow = ({ companyId, onEvent }: TaxPaymentsFlowProps) => {
-  useUnstableFeature('taxPayments', { throwIfDisabled: true })
+export const TaxPaymentsFlow = ({ companyId, onEvent, dictionary }: TaxPaymentsFlowProps) => {
+  useFlowDictionary(dictionary)
 
   // Remount and reset all state if companyId ever changes.
   return <TaxPaymentsFlowMachine key={companyId} companyId={companyId} onEvent={onEvent} />
 }
 
-function TaxPaymentsFlowMachine({ companyId, onEvent }: TaxPaymentsFlowProps) {
+function TaxPaymentsFlowMachine({
+  companyId,
+  onEvent,
+}: Pick<TaxPaymentsFlowProps, 'companyId' | 'onEvent'>) {
   // Built once via a lazy useState initializer. `useMemo` is a performance hint React is free to
   // discard, and a new machine reference makes `useMachine` tear down the interpreter and restart
   // from the initial state, which would silently drop the user back to the list.

@@ -22,6 +22,7 @@ import { useBase } from '@/components/Base/useBase'
 import { componentEvents } from '@/shared/constants'
 import { useI18n } from '@/i18n'
 import { useLocale } from '@/contexts/LocaleProvider/useLocale'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 /**
  * Props for {@link HolidaySelectionForm}.
@@ -175,7 +176,7 @@ function EditRoot({ companyId, className }: RootProps) {
   const queryClient = useQueryClient()
 
   const { data } = useHolidayPayPoliciesGetSuspense({ companyUuid: companyId })
-  const policy = data.holidayPayPolicy!
+  const policy = ensureRequired(data.holidayPayPolicy)
 
   const holidays = useMemo(() => getDefaultHolidayItems(t, undefined, locale), [t, locale])
 
@@ -202,7 +203,7 @@ function EditRoot({ companyId, className }: RootProps) {
         request: {
           companyUuid: companyId,
           requestBody: {
-            version: policy.version!,
+            version: ensureRequired(policy.version),
             federalHolidays: buildFederalHolidaysPayload(selectedUuids),
           },
         },

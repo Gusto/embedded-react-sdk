@@ -13,7 +13,6 @@ import { companyEvents, componentEvents } from '@/shared/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 const COMPANY_ID = 'company-123'
-const unstableFeatures = { companySettingsDashboard: true }
 
 const fixtureSignatory = {
   uuid: 'signatory-123',
@@ -48,19 +47,6 @@ describe('CompanyManagement.SignatoryEditForm', () => {
     )
   })
 
-  it('renders the SDK error card instead of the form without the companySettingsDashboard flag', async () => {
-    // The flag check throws above BaseBoundaries; GustoProvider's top-level ErrorBoundary
-    // catches it and renders InternalError in place of the form.
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderWithProviders(<SignatoryEditForm companyId={COMPANY_ID} onEvent={onEvent} />)
-
-    expect(await screen.findByTestId('internal-error-card')).toBeInTheDocument()
-    expect(screen.queryByText('Signatory person details')).toBeNull()
-
-    consoleErrorSpy.mockRestore()
-  })
-
   it('amends the signatory it is given and raises the management event alongside the onboarding one', async () => {
     const user = userEvent.setup()
     renderWithProviders(
@@ -69,7 +55,6 @@ describe('CompanyManagement.SignatoryEditForm', () => {
         signatoryId={fixtureSignatory.uuid}
         onEvent={onEvent}
       />,
-      { unstableFeatures },
     )
 
     await screen.findByText('Signatory person details')

@@ -6,14 +6,13 @@ import { useIndustryFormContext } from '../../onboarding/Context'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { ActionsLayout } from '@/components/Common'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { componentEvents } from '@/shared/constants'
 import type { BaseComponentInterface } from '@/components/Base'
 
 /**
  * Props for {@link IndustryEditForm}.
  *
- * @alpha
+ * @public
  */
 export interface IndustryEditFormProps extends Omit<
   BaseComponentInterface<'Company.Industry'>,
@@ -49,9 +48,6 @@ function IndustryManagementActions() {
  * Pair it with {@link IndustryCard}, which raises `company/management/industry/editRequested`
  * to ask for it.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -60,7 +56,7 @@ function IndustryManagementActions() {
  *
  * @param props - See {@link IndustryEditFormProps}.
  * @returns The rendered industry edit form.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx
@@ -77,8 +73,6 @@ function IndustryManagementActions() {
  * ```
  */
 export function IndustryEditForm({ onEvent, ...props }: IndustryEditFormProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <Industry
       {...props}

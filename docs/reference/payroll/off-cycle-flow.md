@@ -51,6 +51,7 @@ Props for OffCycleFlow.
 | ------ | ------ | ------ |
 | `companyId` | `string` | The associated company identifier. |
 | `onEvent` | [`OnEventType`](../events.md#oneventtype)\<[`EventType`](../events.md#eventtype), `unknown`\> | Callback invoked when the flow emits an event. See the events table on OffCycleFlow. |
+| `dictionary?` | `Partial`\<[`GlobalResourceDictionary`](../Translations/index.md#globalresourcedictionary)\> | Overrides for the text in this flow, keyed by language and then namespace. Takes the same shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every language key is optional; a language left out keeps the SDK's default text. |
 | `payrollType?` | [`OffCycleReason`](blocks.md#offcyclereason) | Optional pre-selected off-cycle reason. When provided, the creation form starts with this reason selected. |
 | `withReimbursements?` | `boolean` | Optional flag to show/hide reimbursement fields throughout the flow. Defaults to true. |
 

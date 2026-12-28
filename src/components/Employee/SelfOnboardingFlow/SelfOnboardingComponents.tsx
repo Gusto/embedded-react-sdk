@@ -3,6 +3,7 @@ import { ensureRequired } from '@/helpers/ensureRequired'
 import type { FlowContextInterface } from '@/components/Flow/useFlow'
 import { useFlow } from '@/components/Flow/useFlow'
 import type { BaseComponentInterface } from '@/components/Base'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 import { Landing as LandingComponent } from '@/components/Employee/Landing'
 import { Profile as ProfileComponent } from '@/components/Employee/Profile/onboarding/Profile'
 import { FederalTaxes as FederalTaxesComponent } from '@/components/Employee/FederalTaxes/onboarding/FederalTaxes'
@@ -16,13 +17,19 @@ import { DocumentSigner as DocumentSignerComponent } from '@/components/Employee
  *
  * @public
  */
-export interface SelfOnboardingFlowProps extends BaseComponentInterface<never> {
+export interface SelfOnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
   companyId: string
   /** The associated employee identifier. */
   employeeId: string
   /** When true, the Document Signer step checks if the employee has I-9 enabled and routes to the Employment Eligibility and I-9 signature form steps. Defaults to `false`. */
   withEmployeeI9?: boolean
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /** @internal */

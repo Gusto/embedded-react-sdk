@@ -17,9 +17,7 @@ describe('PayScheduleCreateForm', () => {
   it('shows Cancel by default and emits CANCEL when it is used', async () => {
     const user = userEvent.setup()
     const onEvent = vi.fn()
-    renderWithProviders(<PayScheduleCreateForm companyId="123" onEvent={onEvent} />, {
-      unstableFeatures: { managePaySchedules: true },
-    })
+    renderWithProviders(<PayScheduleCreateForm companyId="123" onEvent={onEvent} />)
 
     await user.click(await screen.findByRole('button', { name: /cancel/i }))
 
@@ -29,7 +27,6 @@ describe('PayScheduleCreateForm', () => {
   it('omits Cancel when showCancelButton is false', async () => {
     renderWithProviders(
       <PayScheduleCreateForm companyId="123" showCancelButton={false} onEvent={vi.fn()} />,
-      { unstableFeatures: { managePaySchedules: true } },
     )
 
     await waitFor(() => {

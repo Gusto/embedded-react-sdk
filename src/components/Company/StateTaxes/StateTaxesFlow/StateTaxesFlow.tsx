@@ -3,19 +3,17 @@ import { createStateTaxesMachine } from '../shared/stateTaxesMachine'
 import { StateTaxesFlowListContextual, type StateTaxesFlowProps } from './StateTaxesFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
-import { useComponentDictionary } from '@/i18n/I18n'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
 /**
  * Hub for reviewing a company's state tax setup and scheduling upcoming tax rate changes.
  *
  * @remarks
- * Requires the `companySettingsDashboard` flag in {@link UnstableFeatures}. Starts on the list of
- * states the company has tax requirements in. From each state's actions menu the user either
- * edits that state's requirements or opens its tax rate history, where current, scheduled and
- * past rates are listed and a new rate can be scheduled for one of the effective dates the state
- * accepts. Both return to the list.
+ * Starts on the list of states the company has tax requirements in. From each state's actions menu
+ * the user either edits that state's requirements or opens its tax rate history, where current,
+ * scheduled and past rates are listed and a new rate can be scheduled for one of the effective
+ * dates the state accepts. Both return to the list.
  *
  * Unlike `CompanyOnboarding.StateTaxes`, the list has no Continue button and no self-onboarding
  * warning: it is a resting screen with no next step, so the surface hosting the flow supplies the
@@ -36,7 +34,7 @@ import { componentEvents } from '@/shared/constants'
  * | ----- | ----------- | ---- |
  * | `company/stateTaxes/edit` | A state was chosen for editing; its requirements form opens | `{ state: string }` |
  * | `company/stateTaxes/manageRates` | A state's tax rate history was chosen; it opens | `{ state: string }` |
- * | `company/stateTaxes/updated` | A state's requirements were saved; the list returns | — |
+ * | `company/stateTaxes/updated` | A state's requirements were saved; the list returns. The API returns no body for this update, so the payload echoes what was saved | `{ state: string, requirementSets: { state: string, key: string, effectiveFrom?: string | null, requirements: { key: string, value: string }[] }[] }` |
  * | `company/stateTaxes/rateScheduled` | A future-dated tax rate was scheduled; the rate history stays open | The scheduled requirement set |
  * | `company/management/stateTaxes/updated` | A state was saved or a rate scheduled, raised alongside the two events above | The same payload |
  * | `cancel` | The requirements form or the rate history was left; the list returns | — |
@@ -48,7 +46,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * @param props - See {@link StateTaxesFlowProps}.
  * @returns The state taxes hub.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
@@ -56,10 +54,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * function MyApp() {
  *   return (
- *     <GustoProvider
- *       config={{ baseUrl: '/api/gusto/' }}
- *       unstableFeatures={{ companySettingsDashboard: true }}
- *     >
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }}>
  *       <CompanyManagement.StateTaxesFlow
  *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
  *         onEvent={() => {}}
@@ -70,8 +65,7 @@ import { componentEvents } from '@/shared/constants'
  * ```
  */
 export const StateTaxesFlow = ({ companyId, onEvent, dictionary }: StateTaxesFlowProps) => {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-  useComponentDictionary('Company.StateTaxes', dictionary)
+  useFlowDictionary(dictionary)
 
   // Remount and reset all state if companyId ever changes.
   return <StateTaxesFlowMachine key={companyId} companyId={companyId} onEvent={onEvent} />

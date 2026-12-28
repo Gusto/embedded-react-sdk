@@ -1,9 +1,10 @@
-import { beforeEach, describe, it, vi, expect } from 'vitest'
+import { afterEach, beforeEach, describe, it, vi, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { OnboardingFlow } from './OnboardingFlow'
 import { server } from '@/test/mocks/server'
 import { GustoProvider } from '@/contexts'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 import { API_BASE_URL } from '@/test/constants'
 import { fillDate } from '@/test/reactAriaUserEvent'
 import { componentEvents } from '@/shared/constants'
@@ -87,6 +88,35 @@ describe('EmployeeOnboardingFlow', () => {
         deleteEmployeeJob,
         getCompanyFederalTaxes,
       )
+    })
+
+    describe('dictionary', () => {
+      afterEach(() => {
+        SDKI18next.removeResourceBundle('en', 'Employee.EmployeeList')
+        SDKI18next.removeResourceBundle('en', 'Employee.Profile')
+      })
+
+      it('overrides text on the employee list and on the profile step it opens', async () => {
+        const user = userEvent.setup()
+        render(
+          <GustoProvider config={{ baseUrl: API_BASE_URL }}>
+            <OnboardingFlow
+              companyId="123"
+              onEvent={() => {}}
+              dictionary={{
+                en: {
+                  'Employee.EmployeeList': { addAnotherCta: 'Hire someone' },
+                  'Employee.Profile': { ssnLabel: 'Tax ID' },
+                },
+              }}
+            />
+          </GustoProvider>,
+        )
+
+        await user.click(await screen.findByRole('button', { name: 'Hire someone' }))
+
+        expect(await screen.findByLabelText(/Tax ID/)).toBeInTheDocument()
+      })
     })
 
     it('succeeds', { timeout: 60_000 }, async () => {

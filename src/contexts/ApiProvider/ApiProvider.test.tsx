@@ -11,6 +11,7 @@ import {
   payScheduleCustomNameHook,
 } from './compatibilityHooks'
 import type { SDKHooks } from '@/types/hooks'
+import { requireDefined } from '@/test-utils/assertions'
 
 const mockSDKHooksInstance = {
   registerBeforeCreateRequestHook: vi.fn(),
@@ -71,16 +72,16 @@ describe('ApiProvider', () => {
     })
 
     expect(mockSDKHooksInstance.registerBeforeCreateRequestHook).toHaveBeenCalledWith(
-      mockHooks.beforeCreateRequest![0],
+      requireDefined(mockHooks.beforeCreateRequest)[0],
     )
     expect(mockSDKHooksInstance.registerBeforeRequestHook).toHaveBeenCalledWith(
-      mockHooks.beforeRequest![0],
+      requireDefined(mockHooks.beforeRequest)[0],
     )
     expect(mockSDKHooksInstance.registerAfterSuccessHook).toHaveBeenCalledWith(
-      mockHooks.afterSuccess![0],
+      requireDefined(mockHooks.afterSuccess)[0],
     )
     expect(mockSDKHooksInstance.registerAfterErrorHook).toHaveBeenCalledWith(
-      mockHooks.afterError![0],
+      requireDefined(mockHooks.afterError)[0],
     )
   })
 
@@ -98,7 +99,7 @@ describe('ApiProvider', () => {
     const hookCalls = mockSDKHooksInstance.registerBeforeRequestHook.mock.calls
     expect(hookCalls).toHaveLength(2)
 
-    const headerHook = hookCalls[1]![0] as {
+    const headerHook = requireDefined(hookCalls[1])[0] as {
       beforeRequest: (context: object, request: Request) => Request
     }
 
@@ -135,7 +136,7 @@ describe('ApiProvider', () => {
     const mockRequest = new Request('https://example.com')
     const mockContext = { operationID: 'test', baseURL: 'https://example.com' }
     const headerHookCalls = mockSDKHooksInstance.registerBeforeRequestHook.mock.calls
-    const headerHook = headerHookCalls[1]![0] as {
+    const headerHook = requireDefined(headerHookCalls[1])[0] as {
       beforeRequest: (context: object, request: Request) => Request
     }
 
@@ -170,7 +171,7 @@ describe('ApiProvider', () => {
     expect(mockSDKHooksInstance.registerBeforeRequestHook).toHaveBeenCalled()
 
     const hookCalls = mockSDKHooksInstance.registerBeforeRequestHook.mock.calls
-    const apiVersionHook = hookCalls[0]![0] as {
+    const apiVersionHook = requireDefined(hookCalls[0])[0] as {
       beforeRequest: (context: object, request: Request) => Request
     }
 

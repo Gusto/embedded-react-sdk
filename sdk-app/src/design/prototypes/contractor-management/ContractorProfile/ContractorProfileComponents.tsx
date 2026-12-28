@@ -39,6 +39,7 @@ import {
   type EventType,
 } from '@/shared/constants'
 import CaretLeftIcon from '@/assets/icons/caret-left.svg?react'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export interface ContractorProfileContextInterface extends FlowContextInterface {
   contractorId: string
@@ -218,7 +219,7 @@ function ProfileViewContent({ contractor }: { contractor: Contractor }) {
         request: {
           contractorUuid: contractor.uuid,
           contractorUpdateRequestBody: {
-            version: contractor.version!,
+            version: ensureRequired(contractor.version),
             type: contractor.type,
             fileNewHireReport: fileNewHireReport === 'yes',
             workState: fileNewHireReport === 'yes' ? workState : null,

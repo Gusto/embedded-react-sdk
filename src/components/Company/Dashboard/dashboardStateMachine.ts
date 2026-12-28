@@ -3,11 +3,14 @@ import type { DashboardTab } from './Dashboard'
 import {
   DashboardViewContextual,
   IndustryContextual,
+  LocationAddContextual,
   LocationsContextual,
   FederalTaxesContextual,
   BankAccountContextual,
   PayScheduleContextual,
   StateTaxesContextual,
+  StateTaxesEditContextual,
+  StateTaxesRatesContextual,
   TaxPaymentsContextual,
   AssignSignatoryContextual,
   CompanyFormsContextual,
@@ -20,6 +23,8 @@ import type { MachineEventType, MachineTransition } from '@/types/Helpers'
 type EventPayloads = {
   [componentEvents.COMPANY_DASHBOARD_TAB_CHANGE]: { tab: DashboardTab }
   [componentEvents.COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED]: { signatoryId?: string }
+  [componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED]: { state: string }
+  [componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED]: { state: string }
 }
 
 /**
@@ -114,6 +119,31 @@ const toSignatorySpoke = reduce(
   }),
 )
 
+/**
+ * Opens a spoke about one state, carrying the state the State taxes card reported alongside the
+ * usual spoke setup — see {@link DashboardContextInterface.stateTaxesState}.
+ *
+ * @internal
+ */
+const toStateTaxesSpoke = (component: DashboardContextInterface['component']) =>
+  reduce(
+    (
+      ctx: DashboardContextInterface,
+      ev: MachineEventType<
+        EventPayloads,
+        | typeof componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED
+        | typeof componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED
+      >,
+    ): DashboardContextInterface => ({
+      ...ctx,
+      component,
+      header: spokeHeader,
+      successAlert: null,
+      pendingAlert: null,
+      stateTaxesState: ev.payload.state,
+    }),
+  )
+
 const recordPendingAlert = (alert: DashboardContextInterface['pendingAlert']) =>
   reduce((ctx: DashboardContextInterface): DashboardContextInterface => ({
     ...ctx,
@@ -144,6 +174,11 @@ export const dashboardStateMachine = {
       toSpoke(LocationsContextual),
     ),
     transition(
+      componentEvents.COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED,
+      'locationAdd',
+      toSpoke(LocationAddContextual),
+    ),
+    transition(
       componentEvents.COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED,
       'federalTaxes',
       toSpoke(FederalTaxesContextual),
@@ -162,6 +197,16 @@ export const dashboardStateMachine = {
       componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED,
       'stateTaxes',
       toSpoke(StateTaxesContextual),
+    ),
+    transition(
+      componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED,
+      'stateTaxesEdit',
+      toStateTaxesSpoke(StateTaxesEditContextual),
+    ),
+    transition(
+      componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED,
+      'stateTaxesRates',
+      toStateTaxesSpoke(StateTaxesRatesContextual),
     ),
     transition(
       componentEvents.COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED,
@@ -209,6 +254,16 @@ export const dashboardStateMachine = {
       componentEvents.COMPANY_MANAGEMENT_INDUSTRY_UPDATED,
       'index',
       returnToIndexWithAlert('industryUpdated'),
+    ),
+    transition(componentEvents.COMPANY_DASHBOARD_BACK, 'index', returnToIndex),
+  ),
+  locationAdd: state<MachineTransition>(
+    // A single address is added from the card, so the save returns straight to the dashboard
+    // with the alert, unlike the locations spoke where several are usually added in a row.
+    transition(
+      componentEvents.COMPANY_MANAGEMENT_LOCATIONS_UPDATED,
+      'index',
+      returnToIndexWithAlert('locationsUpdated'),
     ),
     transition(componentEvents.COMPANY_DASHBOARD_BACK, 'index', returnToIndex),
   ),
@@ -283,6 +338,29 @@ export const dashboardStateMachine = {
     transition(
       componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
       'stateTaxes',
+      recordPendingAlert('stateTaxesUpdated'),
+    ),
+    transition(componentEvents.COMPANY_DASHBOARD_BACK, 'index', returnToIndexWithPendingAlert),
+  ),
+  stateTaxesEdit: state<MachineTransition>(
+    // One state's requirements are saved at a time, so a save returns straight to the cards,
+    // unlike the stateTaxes spoke where several states are usually updated in a row. Returns on
+    // the management event StateTaxesEditForm translates; the onboarding COMPANY_STATE_TAX_UPDATED
+    // it also raises is intentionally absent.
+    transition(
+      componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
+      'index',
+      returnToIndexWithAlert('stateTaxesUpdated'),
+    ),
+    transition(componentEvents.COMPANY_DASHBOARD_BACK, 'index', returnToIndex),
+  ),
+  stateTaxesRates: state<MachineTransition>(
+    // Several rates are often scheduled in one visit, so a save only records the alert and it
+    // surfaces once the user leaves. The history's own Back raises CANCEL, which
+    // StateTaxesRatesContextual maps to COMPANY_DASHBOARD_BACK, so CANCEL stays undeclared here.
+    transition(
+      componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED,
+      'stateTaxesRates',
       recordPendingAlert('stateTaxesUpdated'),
     ),
     transition(componentEvents.COMPANY_DASHBOARD_BACK, 'index', returnToIndexWithPendingAlert),

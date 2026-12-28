@@ -6,9 +6,9 @@ import {
 import { useCompanyStateTaxesSummary } from '../../shared/useCompanyStateTaxesSummary'
 import { DataView, useDataView, EmptyData, Loading, VisuallyHidden } from '@/components/Common'
 import { Flex } from '@/components/Common/Flex/Flex'
+import { HamburgerMenu } from '@/components/Common/HamburgerMenu'
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { componentEvents, type EventType, type STATES_ABBR } from '@/shared/constants'
 import type { OnEventType } from '@/components/Base/useBase'
@@ -17,7 +17,7 @@ import type { LoaderComponentType } from '@/components/Base'
 /**
  * Props for {@link StateTaxesCard}.
  *
- * @alpha
+ * @public
  */
 export interface StateTaxesCardProps {
   /** The associated company identifier. */
@@ -40,37 +40,44 @@ const SETUP_STATUS_LABEL = {
   [SetupStatus.Complete]: 'card.setupStatus.complete',
 } as const satisfies Record<SetupStatus, string>
 
+const SETUP_ACTION_LABEL = {
+  [SetupStatus.NotStarted]: 'card.startSetupCta',
+  [SetupStatus.InProgress]: 'card.continueSetupCta',
+  [SetupStatus.Complete]: 'card.editCta',
+} as const satisfies Record<SetupStatus, string>
+
 /**
  * Standalone "State taxes" card listing the states a company has tax requirements in.
  *
  * @remarks
  * Owns its own data fetch and emits
  * `company/management/stateTaxes/editRequested` when the Manage button is
- * clicked. The card is read-only — completing a state's requirements and
- * managing its tax rates happens in the screen the parent routes to, which
- * `DashboardFlow` renders as {@link StateTaxesFlow} — and
- * renders no alerts: alert presentation is the surrounding surface's
+ * clicked. Each state row also has an actions menu that asks for that one state's
+ * requirements form or tax rate history directly, with
+ * `company/management/stateTaxes/stateEditRequested` or
+ * `company/management/stateTaxes/ratesRequested`. The card itself is read-only —
+ * completing a state's requirements and managing its tax rates happens in the
+ * screen the parent routes to, which `DashboardFlow` renders as
+ * {@link StateTaxesFlow}, {@link StateTaxesEditForm} or {@link TaxRateManagement} —
+ * and renders no alerts: alert presentation is the surrounding surface's
  * responsibility.
  *
  * A state's requirements are reported as a setup status rather than field by
  * field: which fields a state asks for varies by state, and a company is not
  * finished until every one of them is answered.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the
- * flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
  * | `company/management/stateTaxes/editRequested` | Fired when "Manage" is clicked | `{ companyId: string }` |
+ * | `company/management/stateTaxes/stateEditRequested` | Fired when a state's setup action (start, continue or edit) is chosen from its menu | `{ companyId: string, state: string }` |
+ * | `company/management/stateTaxes/ratesRequested` | Fired when "Manage tax rates" is chosen from a state's menu | `{ companyId: string, state: string }` |
  *
  * @param props - See {@link StateTaxesCardProps}.
  * @returns The state taxes summary card.
- * @alpha
+ * @public
  */
 export function StateTaxesCard(props: StateTaxesCardProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <BaseBoundaries
       componentName="Company.Management.StateTaxes"
@@ -94,6 +101,17 @@ function StateTaxesCardContent({ companyId, onEvent, LoaderComponent }: StateTax
 
   const handleManage = () => {
     onEvent(componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED, { companyId })
+  }
+
+  const handleEditState = (state: string) => {
+    onEvent(componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED, {
+      companyId,
+      state,
+    })
+  }
+
+  const handleManageRates = (state: string) => {
+    onEvent(componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED, { companyId, state })
   }
 
   const stateTaxesDataView = useDataView({
@@ -133,6 +151,35 @@ function StateTaxesCardContent({ companyId, onEvent, LoaderComponent }: StateTax
         },
       },
     ],
+    itemMenu: (requirement: TaxRequirementStatesList) => {
+      const state = requirement.state
+      if (!state) return null
+      const status = requirement.setupStatus ?? SetupStatus.InProgress
+      return (
+        <HamburgerMenu
+          triggerLabel={t('card.hamburgerTitle', {
+            state: statesHash(state as (typeof STATES_ABBR)[number]),
+          })}
+          items={[
+            {
+              label: t(SETUP_ACTION_LABEL[status]),
+              onClick: () => {
+                handleEditState(state)
+              },
+              'data-testid': 'edit-state-tax',
+            },
+            {
+              label: t('card.manageRatesCta'),
+              onClick: () => {
+                handleManageRates(state)
+              },
+              'data-testid': 'manage-tax-rates',
+            },
+          ]}
+          data-testid="state-tax-hamburger"
+        />
+      )
+    },
     emptyState: () => (
       <EmptyData
         title={t('card.emptyState.title')}

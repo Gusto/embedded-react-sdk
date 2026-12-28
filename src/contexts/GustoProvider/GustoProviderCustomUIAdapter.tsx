@@ -22,7 +22,8 @@ import { LocaleProvider } from '@/contexts/LocaleProvider'
 import { NonceContext } from '@/contexts/NonceProvider'
 import { ThemeProvider } from '@/contexts/ThemeProvider'
 import type { GustoSDKTheme } from '@/contexts/ThemeProvider/theme'
-import type { GlobalResourceDictionary, SupportedLanguages } from '@/types/Helpers'
+import { addGlobalResourceDictionary } from '@/i18n/useFlowDictionary'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 import type { SDKHooks } from '@/types/hooks'
 import type { ObservabilityHook } from '@/types/observability'
 import { normalizeToSDKError } from '@/types/sdkError'
@@ -139,20 +140,7 @@ export function GustoProviderCustomUIAdapter(props: GustoProviderCustomUIAdapter
     internalSettings,
   } = props
 
-  if (dictionary) {
-    for (const language in dictionary) {
-      const lang = language as SupportedLanguages
-      for (const ns in dictionary[lang]) {
-        SDKI18next.addResourceBundle(
-          lang,
-          ns,
-          (dictionary[lang] as Record<string, unknown>)[ns],
-          true,
-          true,
-        )
-      }
-    }
-  }
+  addGlobalResourceDictionary(SDKI18next, dictionary)
 
   useEffect(() => {
     void (async () => {

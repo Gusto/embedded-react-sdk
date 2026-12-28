@@ -9,5 +9,6 @@
   "signFormCta": "Firmar formulario",
   "signatureFieldError": "La firma es obligatoria",
   "signatureFormTitle": "Firma requerida para {{formTitle}}",
-  "viewDocumentCta": "Ver documento"
+  "viewDocumentCta": "Ver documento",
+  "viewDocumentError": "No se pudo abrir este documento. Inténtalo de nuevo más tarde."
 }

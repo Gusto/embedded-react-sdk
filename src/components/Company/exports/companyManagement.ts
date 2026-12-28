@@ -31,6 +31,7 @@ export {
   type IndustryEditFormProps,
 } from '../Industry/management/IndustryEditForm'
 export { LocationsCard, type LocationsCardProps } from '../Locations/management/LocationsCard'
+export { LocationAddForm, type LocationAddFormProps } from '../Locations/management/LocationAddForm'
 export { LocationsFlow, type LocationsFlowProps } from '../Locations/LocationsFlow'
 export { LocationsList, type LocationsListProps } from '../Locations/LocationsList'
 export { LocationForm, type LocationFormProps } from '../Locations/LocationForm'
@@ -54,6 +55,10 @@ export {
   type BankAccountVerifyFormProps,
 } from '../BankAccount/BankAccountVerifyForm'
 export { StateTaxesCard, type StateTaxesCardProps } from '../StateTaxes/management/StateTaxesCard'
+export {
+  StateTaxesEditForm,
+  type StateTaxesEditFormProps,
+} from '../StateTaxes/management/StateTaxesEditForm'
 export { StateTaxesFlow, type StateTaxesFlowProps } from '../StateTaxes/StateTaxesFlow'
 export { StateTaxesList, type StateTaxesListProps } from '../StateTaxes/StateTaxesList'
 export { StateTaxesForm, type StateTaxesFormProps } from '../StateTaxes/StateTaxesForm'

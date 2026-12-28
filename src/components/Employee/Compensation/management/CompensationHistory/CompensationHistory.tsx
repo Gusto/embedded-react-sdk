@@ -3,13 +3,12 @@ import { CompensationHistoryPresentation } from './CompensationHistoryPresentati
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
 import type { LoaderComponentType } from '@/components/Base'
 import type { OnEventType } from '@/components/Base/useBase'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { componentEvents, type EventType } from '@/shared/constants'
 
 /**
  * Props for {@link CompensationHistory}.
  *
- * @alpha
+ * @public
  */
 export interface CompensationHistoryProps {
   /** The associated employee identifier. */
@@ -33,8 +32,6 @@ export interface CompensationHistoryProps {
  * navigation, so the consumer decides where "Back" leads. {@link DashboardFlow}
  * routes to this view from {@link CompensationCard}.
  *
- * Requires the `compensationHistory` unstable feature flag; mounting without it renders an error.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -42,7 +39,7 @@ export interface CompensationHistoryProps {
  *
  * @param props - See {@link CompensationHistoryProps}.
  * @returns The rendered compensation history view.
- * @alpha
+ * @public
  * @group Block components
  */
 export function CompensationHistory({ LoaderComponent, ...props }: CompensationHistoryProps) {
@@ -61,8 +58,6 @@ function CompensationHistoryContent({
   onEvent,
   LoaderComponent,
 }: CompensationHistoryProps) {
-  useUnstableFeature('compensationHistory', { throwIfDisabled: true })
-
   const history = useCompensationHistory({ employeeId })
 
   const handleBack = () => {

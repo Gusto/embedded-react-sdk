@@ -7,6 +7,7 @@ import {
   type ContractorListFlowProps,
 } from './ContractorListFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Hub for viewing and managing a company's contractors, including onboarding new ones.
@@ -72,7 +73,8 @@ import { Flow } from '@/components/Flow/Flow'
  * }
  * ```
  */
-export const ContractorListFlow = ({ companyId, onEvent }: ContractorListFlowProps) => {
+export const ContractorListFlow = ({ companyId, onEvent, dictionary }: ContractorListFlowProps) => {
+  useFlowDictionary(dictionary)
   const machine = useMemo(
     () =>
       createMachine(

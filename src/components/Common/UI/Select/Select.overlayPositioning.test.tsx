@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { vi, describe, test, expect } from 'vitest'
 import { Select } from './Select'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 // Mock the SVG import
 vi.mock('@/assets/icons/caret-down.svg?react', () => ({
@@ -71,7 +72,7 @@ describe('Select overlay positioning under a positioned ancestor', () => {
       const popover = listbox.closest('.react-aria-Popover')
       expect(popover).not.toBeNull()
 
-      expect(findContainingBlockAncestor(popover!)).toBeNull()
+      expect(findContainingBlockAncestor(requireDefined(popover))).toBeNull()
     },
   )
 })

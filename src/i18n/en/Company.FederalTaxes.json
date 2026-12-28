@@ -2,6 +2,7 @@
   "pageTitle": "Federal Tax Information",
   "entityTypeAndLegalNameIntro": "Enter your entity type and the legal name of your company. You can find this info on your <einLink>FEIN assignment form (Form CP575)</einLink>. We need this to file and pay your taxes correctly.",
   "federalEinLabel": "Federal EIN",
+  "federalEinLockedDescription": "The EIN can't be changed after onboarding. Contact support to update it.",
   "federalEinDescription": "Your company's Federal Employer Identification Number (EIN). If you don't have one, please <applyLink>apply online.</applyLink>",
   "taxpayerTypeLabel": "Taxpayer type",
   "taxpayerTypeDescription": "Some common types are Sole Prop, LLC, and S-Corp.",
@@ -11,6 +12,7 @@
   "federalFilingFormPlaceholder": "Select filing form...",
   "legalEntityNameLabel": "Legal entity name",
   "legalEntityNameDescription": "Make sure this is the legal name of the company, not your DBA.",
+  "legalEntityNameLockedDescription": "The legal entity name can't be changed after onboarding. Contact support to update it.",
   "legalEntityNameError": "Legal entity name is required",
   "taxPayerType": {
     "C-Corporation": "C-Corporation",

@@ -52,6 +52,93 @@ Which results in the following:
 
 We could provide custom text in a similar manner for any copy on the page.
 
+## Flow dictionaries
+
+Blocks and flows also accept a `dictionary` prop directly, but the two take different shapes.
+
+A block renders a single screen with a single namespace, so its `dictionary` is keyed by language and then holds that namespace's keys directly:
+
+```jsx
+import { ContractorOnboarding } from '@gusto/embedded-react-sdk'
+
+function ContractorListScreen({ companyId }) {
+  return (
+    <ContractorOnboarding.ContractorList
+      companyId={companyId}
+      onEvent={() => {}}
+      dictionary={{
+        en: {
+          title: 'Your contractors',
+        },
+      }}
+    />
+  )
+}
+```
+
+A flow renders many blocks, each with its own namespace, so its `dictionary` is keyed by language and then by namespace. This is the same shape the `GustoProvider` `dictionary` takes:
+
+```jsx
+import { ContractorOnboarding } from '@gusto/embedded-react-sdk'
+
+function ContractorOnboardingScreen({ companyId }) {
+  return (
+    <ContractorOnboarding.OnboardingFlow
+      companyId={companyId}
+      onEvent={() => {}}
+      dictionary={{
+        en: {
+          'Contractor.ContractorList': {
+            title: 'Your contractors',
+          },
+          'Contractor.Address': {
+            homeAddressTitle: 'Mailing address',
+          },
+        },
+      }}
+    />
+  )
+}
+```
+
+Every language key is optional. A language you leave out keeps the SDK's default text.
+
+### Overrides apply SDK-wide
+
+The SDK keeps one shared i18next instance. A flow's `dictionary` writes its overrides into that instance, the same way the `GustoProvider` `dictionary` and block `dictionary` props do. As a result:
+
+- An override applies everywhere that namespace renders, not only inside the flow that received it. If another component on the page uses `Contractor.ContractorList`, it shows your override too.
+- An override stays in place after the flow unmounts. Removing the `dictionary` prop or unmounting the flow does not restore the default text.
+
+### Steps with a shared form body
+
+Some steps render a form body that is shared with another surface. For example, the federal taxes step in employee onboarding (`Employee.FederalTaxes`) and the federal taxes editor in employee management both render a shared body whose namespace is `Employee.FederalTaxesView`. The step passes its own copy into that body.
+
+To change the text a step shows, override the step's own namespace, not the shared body's. This applies to any namespace-keyed `dictionary`, on a flow or on `GustoProvider`:
+
+```jsx
+import { GustoProvider, EmployeeOnboarding } from '@gusto/embedded-react-sdk'
+
+function EmployeeOnboardingScreen({ companyId }) {
+  return (
+    <GustoProvider
+      config={{ baseUrl: '/myapp/' }}
+      dictionary={{
+        en: {
+          'Employee.FederalTaxes': {
+            federalTaxesTitle: 'Tax withholding',
+          },
+        },
+      }}
+    >
+      <EmployeeOnboarding.OnboardingFlow companyId={companyId} onEvent={() => {}} />
+    </GustoProvider>
+  )
+}
+```
+
+An override on `Employee.FederalTaxesView` does not reach the onboarding step, because the step's own copy replaces it.
+
 ## Viewing available translations
 
 For a complete, browseable list of every overridable string, see the [Translations reference](../../reference/Translations/index.md). Each i18n namespace (e.g. `Employee.PaymentMethod`) has its own section listing every key alongside its default English copy — these are exactly the keys you supply under `dictionary`.

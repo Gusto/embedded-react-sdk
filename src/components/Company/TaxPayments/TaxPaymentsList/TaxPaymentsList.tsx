@@ -6,13 +6,12 @@ import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
 import { componentEvents } from '@/shared/constants'
 import { useComponentDictionary, useI18n } from '@/i18n'
 import { useClientPagination } from '@/hooks/useClientPagination/useClientPagination'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
 
 /**
  * Props for {@link TaxPaymentsList}.
  *
- * @alpha
+ * @public
  */
 export interface TaxPaymentsListProps extends BaseComponentInterface<'Company.Management.TaxPaymentsList'> {
   /** Identifier of the company whose tax payments are listed. */
@@ -24,7 +23,7 @@ export interface TaxPaymentsListProps extends BaseComponentInterface<'Company.Ma
  * overdue payments.
  *
  * @remarks
- * Requires the `taxPayments` flag in {@link UnstableFeatures}. Status is derived from each
+ * Status is derived from each
  * payment's amounts and dates: `Paid`, `Scheduled`, `Overdue`, or `Refund / Credit`.
  *
  * @events
@@ -34,11 +33,9 @@ export interface TaxPaymentsListProps extends BaseComponentInterface<'Company.Ma
  *
  * @param props - See {@link TaxPaymentsListProps}.
  * @returns The rendered tax payments list.
- * @alpha
+ * @public
  */
 export function TaxPaymentsList(props: TaxPaymentsListProps) {
-  useUnstableFeature('taxPayments', { throwIfDisabled: true })
-
   return (
     <BaseComponent {...props}>
       <Root {...props} />

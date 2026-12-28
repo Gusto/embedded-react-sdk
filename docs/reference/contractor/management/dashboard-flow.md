@@ -20,7 +20,9 @@ Hub for viewing and managing a single contractor's details, pay, and documents.
 The dashboard organizes a contractor's information into three tabs. Switching tabs emits `contractor/dashboard/tabChange`.
 
 - **Details** — legal name, start date, tax ID (SSN or EIN), and email, plus the contractor's mailing address. Fields are read-only with "Edit" CTAs.
-- **Pay** — payment method (Check, or a Direct Deposit bank account) and compensation (Fixed or Hourly, with the hourly rate when applicable).
+- **Pay** — payment method (Check, or a Direct Deposit bank account), compensation (Fixed or Hourly, with the hourly rate when applicable), and a read-only "Recent payments" card with each payment's date, total, method, and status, newest first, with a "View details" CTA that opens the payment statement.
+
+  The payments endpoint returns cancelled payments alongside active ones and has no field to tell them apart: a payment's status is only `Funded` or `Unfunded`, so a payment cancelled after funding still reads as `Funded`.
 - **Documents** — a read-only table of the contractor's forms with a "View" CTA per row that opens the document's PDF in a new tab.
 <!-- /guide-source (slot: overview) -->
 
@@ -75,8 +77,9 @@ Props for DashboardFlow.
 | ------ | ------ | ------ |
 | `contractorId` | `string` | The associated contractor identifier. |
 | `onEvent` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked each time the component emits an event — user interactions, successful API responses, step transitions, or errors. Receives the event type constant and an optional payload whose shape varies by event. See the [Event Handling guide](https://docs.gusto.com/embedded-payroll/docs/event-handling) and each component's event table for the full list of emitted events. |
+| `dictionary?` | `Partial`\<[`GlobalResourceDictionary`](../../Translations/index.md#globalresourcedictionary)\> | Overrides for the text in this flow, keyed by language and then namespace. Takes the same shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every language key is optional; a language left out keeps the SDK's default text. |
 
-_Inherits `children`, `className`, `defaultValues`, `dictionary`, `FallbackComponent`, `LoaderComponent` from [BaseComponentInterface](../../blocks.md#basecomponentinterface)._
+_Inherits `children`, `className`, `defaultValues`, `FallbackComponent`, `LoaderComponent` from Omit._
 
 ## Events
 

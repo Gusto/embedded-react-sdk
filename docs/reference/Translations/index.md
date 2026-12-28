@@ -565,6 +565,7 @@ Translation keys for the `Company.FederalTaxes` i18n namespace.
 | <a id="property-companyfederaltaxesentitytypeandlegalnameintro"></a> `entityTypeAndLegalNameIntro` | `"Enter your entity type and the legal name of your company. You can find this info on your <einLink>FEIN assignment form (Form CP575)</einLink>. We need this to file and pay your taxes correctly."` |
 | <a id="property-companyfederaltaxesfederaleindescription"></a> `federalEinDescription` | `"Your company's Federal Employer Identification Number (EIN). If you don't have one, please <applyLink>apply online.</applyLink>"` |
 | <a id="property-companyfederaltaxesfederaleinlabel"></a> `federalEinLabel` | `"Federal EIN"` |
+| <a id="property-companyfederaltaxesfederaleinlockeddescription"></a> `federalEinLockedDescription` | `"The EIN can't be changed after onboarding. Contact support to update it."` |
 | <a id="property-companyfederaltaxesfederalfilingformdescription"></a> `federalFilingFormDescription` | `"To learn more about the different Federal Tax Form filings for payroll, please review the <irsLink>IRS website.</irsLink>"` |
 | <a id="property-companyfederaltaxesfederalfilingformlabel"></a> `federalFilingFormLabel` | `"Federal filing form"` |
 | <a id="property-companyfederaltaxesfederalfilingformplaceholder"></a> `federalFilingFormPlaceholder` | `"Select filing form..."` |
@@ -574,6 +575,7 @@ Translation keys for the `Company.FederalTaxes` i18n namespace.
 | <a id="property-companyfederaltaxeslegalentitynamedescription"></a> `legalEntityNameDescription` | `"Make sure this is the legal name of the company, not your DBA."` |
 | <a id="property-companyfederaltaxeslegalentitynameerror"></a> `legalEntityNameError` | `"Legal entity name is required"` |
 | <a id="property-companyfederaltaxeslegalentitynamelabel"></a> `legalEntityNameLabel` | `"Legal entity name"` |
+| <a id="property-companyfederaltaxeslegalentitynamelockeddescription"></a> `legalEntityNameLockedDescription` | `"The legal entity name can't be changed after onboarding. Contact support to update it."` |
 | <a id="property-companyfederaltaxespagetitle"></a> `pageTitle` | `"Federal Tax Information"` |
 | <a id="property-companyfederaltaxessavecta"></a> `saveCta` | `"Save"` |
 | <a id="property-companyfederaltaxestaxpayertype"></a> `taxPayerType` | |
@@ -633,6 +635,7 @@ Translation keys for the `Company.Locations` i18n namespace.
 | <a id="property-companylocationscancelcta"></a> `cancelCta` | `"Cancel"` |
 | <a id="property-companylocationscitylabel"></a> `cityLabel` | `"City"` |
 | <a id="property-companylocationscontinuecta"></a> `continueCta` | `"Continue"` |
+| <a id="property-companylocationseditarialabel"></a> `editAriaLabel` | `"Edit {{address}}"` |
 | <a id="property-companylocationseditcta"></a> `editCta` | `"Edit"` |
 | <a id="property-companylocationsemptytabledescription"></a> `emptyTableDescription` | `"Once you’ve added addresses they will appear here"` |
 | <a id="property-companylocationsemptytabletitle"></a> `emptyTableTitle` | `"No addresses"` |
@@ -640,7 +643,6 @@ Translation keys for the `Company.Locations` i18n namespace.
 | <a id="property-companylocationsfilingaddressdescription"></a> `filingAddressDescription` | `"This is your primary physical place of business. It can't be a P.O. Box. The filing address should match the address you have on file with the IRS, which you can find on your federal EIN assignment form (Form CP575). We'll use it for all local, state, and federal filings."` |
 | <a id="property-companylocationsfilingaddressdescriptionlocked"></a> `filingAddressDescriptionLocked` | `"This is your company's filing address. To change it, designate a different location as the filing address."` |
 | <a id="property-companylocationsfilingaddresslabel"></a> `filingAddressLabel` | `"Filing address"` |
-| <a id="property-companylocationshamburgertitle"></a> `hamburgerTitle` | `"Location actions"` |
 | <a id="property-companylocationslocationformdescription"></a> `locationFormDescription` | `"We will need to collect and add any employee’s physical working address in the US including remote employees and employees who work from home"` |
 | <a id="property-companylocationslocationformtitle"></a> `locationFormTitle` | `"Add company address"` |
 | <a id="property-companylocationslocationlistcol1"></a> `locationListCol1` | `"Addresses"` |
@@ -841,6 +843,8 @@ Translation keys for the `Company.Management.Locations` i18n namespace.
 | Property |
 | ------ |
 | <a id="property-companymanagementlocationscard"></a> `card` |
+| `card.addAriaLabel` |
+| `card.addCta` |
 | `card.addressColumn` |
 | `card.designationsColumn` |
 | `card.emptyState` |
@@ -1054,18 +1058,23 @@ Translation keys for the `Company.Management.StateTaxes` i18n namespace.
 | Property |
 | ------ |
 | <a id="property-companymanagementstatetaxescard"></a> `card` |
+| `card.continueSetupCta` |
 | `card.defaultRatesApplied` |
+| `card.editCta` |
 | `card.emptyState` |
 | `card.emptyState.description` |
 | `card.emptyState.title` |
+| `card.hamburgerTitle` |
 | `card.listLabel` |
 | `card.manageAriaLabel` |
 | `card.manageCta` |
+| `card.manageRatesCta` |
 | `card.readyToRunPayroll` |
 | `card.setupStatus` |
 | `card.setupStatus.complete` |
 | `card.setupStatus.inProgress` |
 | `card.setupStatus.notStarted` |
+| `card.startSetupCta` |
 | `card.stateColumn` |
 | `card.statusColumn` |
 | `card.title` |
@@ -5481,7 +5490,7 @@ Translation keys for the `Payroll.OffCyclePayPeriodDateForm` i18n namespace.
 | <a id="property-payrolloffcyclepayperioddateformvalidations"></a> `validations` | |
 | `validations.checkDateAchLeadTime_one` | `"Payment date must be at least {{count}} business day from today for direct deposit"` |
 | `validations.checkDateAchLeadTime_other` | `"Payment date must be at least {{count}} business days from today for direct deposit"` |
-| `validations.checkDateBusinessDay` | `"Payment date for a check-only payroll can't be on a weekend or bank holiday"` |
+| `validations.checkDateBusinessDay` | `"Payment date can't be on a weekend or bank holiday"` |
 | `validations.checkDateNotPast` | `"Payment date must be today or a future date"` |
 | `validations.checkDateRequired` | `"Payment date is required"` |
 | `validations.endDateAfterStart` | `"End date must be on or after start date"` |

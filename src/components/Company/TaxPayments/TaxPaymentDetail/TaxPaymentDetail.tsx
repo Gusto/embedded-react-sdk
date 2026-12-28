@@ -14,13 +14,12 @@ import { TaxPaymentDetailPresentation, type PayPeriodRange } from './TaxPaymentD
 import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
 import { componentEvents } from '@/shared/constants'
 import { useComponentDictionary, useI18n } from '@/i18n'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { formatDateToStringDate } from '@/helpers/dateFormatting'
 
 /**
  * Props for {@link TaxPaymentDetail}.
  *
- * @alpha
+ * @public
  */
 export interface TaxPaymentDetailProps extends BaseComponentInterface<'Company.Management.TaxPaymentDetail'> {
   /** Identifier of the company the tax payment belongs to. */
@@ -34,7 +33,7 @@ export interface TaxPaymentDetailProps extends BaseComponentInterface<'Company.M
  * the payroll tax liabilities that make it up.
  *
  * @remarks
- * Requires the `taxPayments` flag in {@link UnstableFeatures}. Each liability is labeled with the
+ * Each liability is labeled with the
  * pay period of the payroll it came from, resolved through a single payroll lookup windowed around
  * the payment's tax period rather than one request per payroll.
  *
@@ -45,11 +44,9 @@ export interface TaxPaymentDetailProps extends BaseComponentInterface<'Company.M
  *
  * @param props - See {@link TaxPaymentDetailProps}.
  * @returns The rendered tax payment detail view.
- * @alpha
+ * @public
  */
 export function TaxPaymentDetail(props: TaxPaymentDetailProps) {
-  useUnstableFeature('taxPayments', { throwIfDisabled: true })
-
   return (
     <BaseComponent {...props}>
       <Root {...props} />

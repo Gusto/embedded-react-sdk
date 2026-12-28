@@ -104,7 +104,7 @@ function Root({
     })
   }, [employeePayPeriods])
 
-  const initialSelection = payPeriodOptions.length === 1 ? payPeriodOptions[0]!.value : undefined
+  const initialSelection = payPeriodOptions.length === 1 ? payPeriodOptions[0]?.value : undefined
   const [selectedPeriodKey, setSelectedPeriodKey] = useState(initialSelection)
 
   const handleSubmit = async () => {

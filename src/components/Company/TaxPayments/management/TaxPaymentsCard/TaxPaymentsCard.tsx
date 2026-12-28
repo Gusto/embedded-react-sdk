@@ -7,7 +7,6 @@ import { Loading } from '@/components/Common'
 import { EmptyData } from '@/components/Common/EmptyData/EmptyData'
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { useDateFormatter } from '@/hooks/useDateFormatter'
 import useNumberFormatter from '@/hooks/useNumberFormatter'
@@ -18,7 +17,7 @@ import type { LoaderComponentType } from '@/components/Base'
 /**
  * Props for {@link TaxPaymentsCard}.
  *
- * @alpha
+ * @public
  */
 export interface TaxPaymentsCardProps {
   /** The associated company identifier. */
@@ -50,9 +49,6 @@ const JURISDICTION_LABEL = {
  * each payment's amounts and dates; see `useCompanyTaxPaymentsSummary` for the
  * windows that derivation reads.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the
- * flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -60,11 +56,9 @@ const JURISDICTION_LABEL = {
  *
  * @param props - See {@link TaxPaymentsCardProps}.
  * @returns The tax payments summary card.
- * @alpha
+ * @public
  */
 export function TaxPaymentsCard(props: TaxPaymentsCardProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <BaseBoundaries
       componentName="Company.Management.TaxPayments"

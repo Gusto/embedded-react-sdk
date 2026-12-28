@@ -1,7 +1,4 @@
 {
-  "alerts": {
-    "federalTaxesUpdated": "La configuración de impuestos federales se actualizó correctamente."
-  },
   "card": {
     "dependentsAndOtherCredits": "Dependientes y otros créditos",
     "extraWithholding": "Retención adicional",

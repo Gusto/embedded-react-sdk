@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse, type HttpResponseResolver } from 'msw'
@@ -21,6 +21,9 @@ import { API_BASE_URL } from '@/test/constants'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import type { OnEventType } from '@/components/Base/useBase'
 import type { EventType } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
+import { SDKI18next } from '@/contexts/GustoProvider/SDKI18next'
 
 const paymentConfigsMock = http.get(
   `${API_BASE_URL}/v1/companies/:company_uuid/payment_configs`,
@@ -36,10 +39,12 @@ const renderPaySchedule = ({
   onEvent = vi.fn(),
   enableAutoPilot,
   enableMultipleSchedules,
+  dictionary,
 }: {
   onEvent?: OnEventType<EventType, unknown>
   enableAutoPilot?: boolean
   enableMultipleSchedules?: boolean
+  dictionary?: GlobalResourceDictionary
 } = {}) => {
   renderWithProviders(
     <PayScheduleFlow
@@ -47,8 +52,8 @@ const renderPaySchedule = ({
       onEvent={onEvent}
       enableAutoPilot={enableAutoPilot}
       enableMultipleSchedules={enableMultipleSchedules}
+      dictionary={dictionary}
     />,
-    { unstableFeatures: { managePaySchedules: true } },
   )
   return { onEvent }
 }
@@ -161,6 +166,37 @@ describe('PayScheduleFlow', () => {
     })
 
     expect(screen.queryByRole('heading', { name: /^pay schedule$/i })).not.toBeInTheDocument()
+  })
+
+  describe('dictionary', () => {
+    afterEach(() => {
+      SDKI18next.removeResourceBundle('en', 'Company.Management.PaySchedule')
+      SDKI18next.removeResourceBundle('en', 'Company.PaySchedule')
+    })
+
+    it('overrides text on the overview', async () => {
+      renderPaySchedule({
+        dictionary: { en: { 'Company.Management.PaySchedule': { title: 'Payday schedule' } } },
+      })
+
+      expect(await screen.findByRole('heading', { name: 'Payday schedule' })).toBeInTheDocument()
+    })
+
+    it('overrides text on the reused schedule form, which reads its own namespace', async () => {
+      server.use(
+        http.get(`${API_BASE_URL}/v1/companies/:company_id/pay_schedules`, () =>
+          HttpResponse.json([]),
+        ),
+      )
+
+      renderPaySchedule({
+        dictionary: {
+          en: { 'Company.PaySchedule': { headings: { addPaySchedule: 'New schedule' } } },
+        },
+      })
+
+      expect(await screen.findByRole('heading', { name: 'New schedule' })).toBeInTheDocument()
+    })
   })
 
   it('omits Cancel on the first-schedule create form, since there is nothing to return to', async () => {
@@ -382,7 +418,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     expect(onEvent).toHaveBeenCalledWith(
       componentEvents.PAY_SCHEDULE_AUTO_PILOT_EDIT,
@@ -413,7 +449,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await waitFor(() => {
       expect(screen.getByText(/some employees aren't on direct deposit/i)).toBeInTheDocument()
@@ -448,7 +484,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await waitFor(() => {
       expect(screen.getByText(/some employees aren't on direct deposit/i)).toBeInTheDocument()
@@ -489,7 +525,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await waitFor(() => {
       expect(screen.getByText(/autopilot can't be enabled right now/i)).toBeInTheDocument()
@@ -538,7 +574,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     const toggle = await screen.findByLabelText(/enable autopilot/i)
     expect(toggle).not.toBeDisabled()
@@ -570,7 +606,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await screen.findByLabelText(/enable autopilot/i)
     await user.click(screen.getByRole('button', { name: /save/i }))
@@ -590,7 +626,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     const toggle = await screen.findByLabelText(/enable autopilot/i)
     await user.click(toggle)
@@ -611,7 +647,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     await screen.findByLabelText(/enable autopilot/i)
     await user.click(screen.getByRole('button', { name: /cancel/i }))
@@ -644,7 +680,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     const toggle = await screen.findByLabelText(/enable autopilot/i)
     await user.click(toggle)
@@ -681,7 +717,7 @@ describe('PayScheduleFlow', () => {
     })
 
     const editButtons = screen.getAllByRole('button', { name: /edit/i })
-    await user.click(editButtons[editButtons.length - 1]!)
+    await user.click(requireDefined(editButtons[editButtons.length - 1]))
 
     const toggle = await screen.findByLabelText(/enable autopilot/i)
     await user.click(toggle)
@@ -703,7 +739,7 @@ describe('PayScheduleFlow', () => {
       expect(screen.getByText('Weekly Schedule')).toBeInTheDocument()
     })
 
-    await user.click(screen.getAllByRole('button', { name: /edit/i })[0]!)
+    await user.click(requireDefined(screen.getAllByRole('button', { name: /edit/i })[0]))
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /edit pay schedule/i })).toBeInTheDocument()
@@ -719,7 +755,7 @@ describe('PayScheduleFlow', () => {
       expect(screen.getByText('Weekly Schedule')).toBeInTheDocument()
     })
 
-    await user.click(screen.getAllByRole('button', { name: /edit/i })[0]!)
+    await user.click(requireDefined(screen.getAllByRole('button', { name: /edit/i })[0]))
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /edit pay schedule/i })).toBeInTheDocument()
     })
@@ -739,7 +775,7 @@ describe('PayScheduleFlow', () => {
       expect(screen.getByText('Weekly Schedule')).toBeInTheDocument()
     })
 
-    await user.click(screen.getAllByRole('button', { name: /edit/i })[0]!)
+    await user.click(requireDefined(screen.getAllByRole('button', { name: /edit/i })[0]))
     await waitFor(() => {
       expect(screen.getByDisplayValue('Weekly Schedule')).toBeInTheDocument()
     })

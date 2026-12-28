@@ -9,6 +9,7 @@ import { server } from '@/test/mocks/server'
 import { API_BASE_URL } from '@/test/constants'
 import { componentEvents } from '@/shared/constants'
 import { NonceContext } from '@/contexts/NonceProvider'
+import { requireDefined } from '@/test-utils/assertions'
 
 const stubPayStubs = (
   payStubs: Array<Record<string, unknown>>,
@@ -102,7 +103,7 @@ describe('PaystubsCard', () => {
       })
 
       const [firstDownload] = screen.getAllByRole('button', { name: /^Download paystub for/ })
-      await user.click(firstDownload!)
+      await user.click(requireDefined(firstDownload))
 
       await waitFor(() => {
         expect(downloadResolver).toHaveBeenCalledTimes(1)
@@ -167,7 +168,7 @@ describe('PaystubsCard', () => {
       })
 
       const [firstDownload] = screen.getAllByRole('button', { name: /^Download paystub for/ })
-      await user.click(firstDownload!)
+      await user.click(requireDefined(firstDownload))
 
       await waitFor(() => {
         const popupStyle = popupDoc.head.querySelector<HTMLStyleElement>('style')

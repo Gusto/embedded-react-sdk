@@ -5,14 +5,15 @@ import { type DashboardContextInterface, DashboardViewContextual } from './Dashb
 import { ViewerSignatoryContext } from './ViewerSignatoryContext'
 import { Flow } from '@/components/Flow/Flow'
 import type { BaseComponentInterface } from '@/components/Base'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Props for {@link DashboardFlow}.
  *
- * @alpha
+ * @public
  */
-export interface DashboardFlowProps extends BaseComponentInterface<never> {
+export interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** The associated company identifier. */
   companyId: string
   /**
@@ -27,6 +28,12 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
   enableAutoPilot?: boolean
   /** Shows the Manage action on the pay schedule screen, which opens employee assignment. */
   enableMultipleSchedules?: boolean
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
@@ -40,20 +47,18 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * This is a hub-and-spoke surface with no terminal step, so it can stay mounted indefinitely. A
  * card's Edit or Manage CTA opens that section's destination beneath a "Back to company settings"
  * header, which is the reliable way back: the single-form destinations —
- * {@link IndustryEditForm}, {@link FederalTaxesEditForm} and {@link SignatoryEditForm} — are
- * submit-only, and the others open directly into a form when there is no record yet. The other
- * destinations are {@link LocationsFlow}, {@link BankAccountFlow}, {@link StateTaxesFlow},
- * {@link CompanyFormsFlow}, {@link TaxPaymentsFlow} and `CompanyManagement.PayScheduleFlow`.
+ * {@link IndustryEditForm}, {@link FederalTaxesEditForm}, {@link LocationAddForm},
+ * {@link StateTaxesEditForm} and {@link SignatoryEditForm} — are submit-only, and the others open
+ * directly into a form when there is no record yet. The other destinations are
+ * {@link LocationsFlow}, {@link BankAccountFlow}, {@link StateTaxesFlow}, {@link TaxRateManagement},
+ * {@link CompanyFormsFlow}, {@link TaxPaymentsFlow} and `CompanyManagement.PayScheduleFlow`. The
+ * State taxes card opens {@link StateTaxesFlow} from Manage, and one state's
+ * {@link StateTaxesEditForm} or {@link TaxRateManagement} directly from that state's menu.
  *
  * Every card is also exported on its own (see the components below), as are the destinations
  * listed above and the tabbed {@link Dashboard} layout without the navigation. Cards own no
  * navigation, so using a bare card means owning the swap to its destination, any success alerts,
  * and cross-component state yourself.
- *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the flag
- * throws. The Pay schedules and Tax payments cards and their spokes additionally require
- * `managePaySchedules` and `taxPayments` respectively; with a flag off its card is omitted, which
- * keeps the spoke unreachable rather than routing to a screen that would throw.
  *
  * @events
  * | Event | Description | Data |
@@ -62,6 +67,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * | `company/industry/selected` | Fired after an industry is saved, immediately before `company/management/industry/updated` | The updated `industry` |
  * | `company/management/industry/updated` | Fired after an industry is saved; the dashboard returns to the cards and surfaces the "Industry updated" alert | The updated `industry` |
  * | `company/management/locations/editRequested` | Fired when "Manage" is clicked on the Locations card | `{ companyId: string }` |
+ * | `company/management/locations/addRequested` | Fired when "Add address" is clicked on the Locations card; the add address form opens | `{ companyId: string }` |
  * | `company/location/add` | Fired when "Add location" is clicked on the manage screen; the manage screen stays open | — |
  * | `company/location/add/done` | Fired after a new location is created; the manage screen stays open | Created `Location` entity |
  * | `company/location/edit` | Fired when a location's "Edit" menu item is chosen; the manage screen stays open | — |
@@ -86,9 +92,11 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * | `paySchedule/management/autoPilotEnabled` | Fired after AutoPilot is enabled for a schedule; the manage screen stays open | Updated `PayScheduleShow` entity |
  * | `paySchedule/management/autoPilotDisabled` | Fired after AutoPilot is disabled for a schedule; the manage screen stays open | Updated `PayScheduleShow` entity |
  * | `company/management/stateTaxes/editRequested` | Fired when "Manage" is clicked on the State taxes card | `{ companyId: string }` |
+ * | `company/management/stateTaxes/stateEditRequested` | Fired when a state's setup action is chosen from its menu on the State taxes card; that state's requirements form opens | `{ companyId: string, state: string }` |
+ * | `company/management/stateTaxes/ratesRequested` | Fired when "Manage tax rates" is chosen from a state's menu on the State taxes card; that state's tax rate history opens | `{ companyId: string, state: string }` |
  * | `company/stateTaxes/edit` | Fired when a state is selected for editing on the manage screen; the manage screen stays open | `{ state: string }` |
  * | `company/stateTaxes/manageRates` | Fired when a state's tax rate history is opened; the manage screen stays open | `{ state: string }` |
- * | `company/stateTaxes/updated` | Fired after a state's requirements are saved; the manage screen stays open | — |
+ * | `company/stateTaxes/updated` | Fired after a state's requirements are saved; the manage screen stays open | The saved state and requirement sets, echoed because the API returns no body |
  * | `company/stateTaxes/rateScheduled` | Fired after a future-dated tax rate is scheduled from a state's tax rate history; the manage screen stays open | `{ state: string, key: string, effectiveFrom: string, requirements: { key: string, value: string }[] }` |
  * | `company/management/stateTaxes/updated` | Fired after a state's requirements are saved or a rate is scheduled; the manage screen stays open | The same payload as the event it accompanies |
  * | `company/management/taxPayments/editRequested` | Fired when "Manage" is clicked on the Tax payments card | `{ companyId: string }` |
@@ -118,12 +126,14 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  * - {@link IndustryEditForm}
  * - {@link LocationsCard}
  * - {@link LocationsFlow}
+ * - {@link LocationAddForm}
  * - {@link BankAccountCard}
  * - {@link BankAccountFlow}
  * - {@link PaySchedulesCard}
  * - {@link FederalTaxesCard}
  * - {@link FederalTaxesEditForm}
  * - {@link StateTaxesCard}
+ * - {@link StateTaxesEditForm}
  * - {@link StateTaxesFlow}
  * - {@link TaxPaymentsCard}
  * - {@link TaxPaymentsFlow}
@@ -134,7 +144,7 @@ export interface DashboardFlowProps extends BaseComponentInterface<never> {
  *
  * @param props - See {@link DashboardFlowProps}.
  * @returns The tabbed dashboard with internal navigation between cards and edit screens.
- * @alpha
+ * @public
  * @group Flow components
  *
  * @example
@@ -157,8 +167,9 @@ export const DashboardFlow = ({
   viewerSignatoryId,
   enableAutoPilot,
   enableMultipleSchedules,
+  dictionary,
 }: DashboardFlowProps) => {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
+  useFlowDictionary(dictionary)
 
   const dashboardMachine = useMemo(
     () =>

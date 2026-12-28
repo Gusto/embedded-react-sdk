@@ -5,7 +5,6 @@ import { Loading } from '@/components/Common'
 import { EmptyData } from '@/components/Common/EmptyData/EmptyData'
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { componentEvents, type EventType } from '@/shared/constants'
 import type { OnEventType } from '@/components/Base/useBase'
@@ -14,7 +13,7 @@ import type { LoaderComponentType } from '@/components/Base'
 /**
  * Props for {@link IndustryCard}.
  *
- * @alpha
+ * @public
  */
 export interface IndustryCardProps {
   /** The associated company identifier. */
@@ -34,9 +33,6 @@ export interface IndustryCardProps {
  * The card does not render success alerts itself — alert presentation is the
  * surrounding surface's responsibility.
  *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the
- * flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -44,11 +40,9 @@ export interface IndustryCardProps {
  *
  * @param props - See {@link IndustryCardProps}.
  * @returns The industry summary card.
- * @alpha
+ * @public
  */
 export function IndustryCard(props: IndustryCardProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <BaseBoundaries
       componentName="Company.Management.Industry"

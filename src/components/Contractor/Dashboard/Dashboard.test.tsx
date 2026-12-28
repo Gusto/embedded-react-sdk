@@ -17,6 +17,7 @@ import {
   handleCreateContractorBankAccount,
 } from '@/test/mocks/apis/contractor_payment_method'
 import { componentEvents } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const contractorFixture = {
   uuid: 'contractor-123',
@@ -80,8 +81,7 @@ describe('Dashboard', () => {
 
     expect(await screen.findByText('Payment')).toBeInTheDocument()
     expect(await screen.findByText('Compensation')).toBeInTheDocument()
-    // Recent payments is gated on the `contractorPaymentHistory` flag, left off here.
-    expect(screen.queryByText('Recent payments')).toBeNull()
+    expect(await screen.findByText('Recent payments')).toBeInTheDocument()
     expect(onEvent).toHaveBeenCalledWith(componentEvents.CONTRACTOR_DASHBOARD_TAB_CHANGE, {
       tab: 'pay',
     })
@@ -123,7 +123,7 @@ describe('DashboardFlow', () => {
     await screen.findByRole('heading', { name: 'Ada Lovelace' })
     await screen.findByText('Address')
     const profileEditButton = screen.getByRole('button', { name: /^Edit basic details/ })
-    await user.click(profileEditButton!)
+    await user.click(requireDefined(profileEditButton))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
@@ -167,7 +167,7 @@ describe('DashboardFlow', () => {
 
     await screen.findByText('999 Kiera Stravenue')
     const addressEditButton = screen.getByRole('button', { name: 'Edit' })
-    await user.click(addressEditButton!)
+    await user.click(requireDefined(addressEditButton))
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
@@ -268,9 +268,7 @@ describe('DashboardFlow', () => {
 
   it('opens a payment statement from the Pay tab and returns to the dashboard', async () => {
     const user = userEvent.setup()
-    renderWithProviders(<DashboardFlow contractorId="contractor-123" onEvent={onEvent} />, {
-      unstableFeatures: { contractorPaymentHistory: true },
-    })
+    renderWithProviders(<DashboardFlow contractorId="contractor-123" onEvent={onEvent} />)
 
     await screen.findByRole('heading', { name: 'Ada Lovelace' })
     await user.click(screen.getByRole('tab', { name: 'Pay' }))
@@ -304,7 +302,7 @@ describe('DashboardFlow', () => {
     await screen.findByRole('heading', { name: 'Ada Lovelace' })
     await screen.findByText('Address')
     const profileEditButton = screen.getByRole('button', { name: /^Edit basic details/ })
-    await user.click(profileEditButton!)
+    await user.click(requireDefined(profileEditButton))
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
     })

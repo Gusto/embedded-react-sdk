@@ -1,9 +1,4 @@
 {
-  "alerts": {
-    "deductionAdded": "Deducción agregada correctamente.",
-    "deductionDeleted": "Deducción eliminada correctamente.",
-    "deductionUpdated": "Deducción actualizada correctamente."
-  },
   "amountPerPaycheck": "{{value}} por cheque de pago",
   "columns": {
     "deduction": "Deducción",

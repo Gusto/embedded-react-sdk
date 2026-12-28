@@ -20,6 +20,10 @@ To ensure a smooth experience during this transitional phase, we are dedicated t
 - **Advance Notice:** We will communicate any upcoming breaking changes well in advance, allowing you time to prepare for adjustments.
 - **Upgrade Guides:** Each breaking change will come with a comprehensive upgrade guide to help you transition your code with minimal friction.
 
+## API Version
+
+Each SDK release sends one Gusto Embedded API version in the `X-Gusto-API-Version` header. To find the API version for your SDK release, see [API version by SDK release](./api-version-history.md).
+
 ## Staying Informed
 
 You can track all releases and their details in our [CHANGELOG](https://www.npmjs.com/package/@gusto/embedded-react-sdk?activeTab=code). We encourage you to stay updated and provide feedback as we work towards a stable 1.0 release. Your input is invaluable in shaping the SDK to better meet your needs.

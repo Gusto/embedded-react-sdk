@@ -12,7 +12,6 @@ import {
 } from '@/components/Common'
 import { BaseBoundaries, BaseLayout } from '@/components/Base/Base'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { componentEvents, type EventType } from '@/shared/constants'
 import { formatStreetForDisplay, getCityStateZip } from '@/helpers/formattedStrings'
@@ -22,7 +21,7 @@ import type { LoaderComponentType } from '@/components/Base'
 /**
  * Props for {@link LocationsCard}.
  *
- * @alpha
+ * @public
  */
 export interface LocationsCardProps {
   /** The associated company identifier. */
@@ -39,25 +38,22 @@ export interface LocationsCardProps {
  * @remarks
  * Owns its own data fetch and emits
  * `company/management/locations/editRequested` when the Manage button is
+ * clicked, or `company/management/locations/addRequested` when Add address is
  * clicked. The card is read-only — adding and editing addresses happens in the
  * screen the parent routes to — and renders no alerts: alert presentation is
  * the surrounding surface's responsibility.
- *
- * Requires the `companySettingsDashboard` unstable feature flag; mounting it without the
- * flag throws.
  *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
  * | `company/management/locations/editRequested` | Fired when "Manage" is clicked | `{ companyId: string }` |
+ * | `company/management/locations/addRequested` | Fired when "Add address" is clicked | `{ companyId: string }` |
  *
  * @param props - See {@link LocationsCardProps}.
  * @returns The locations summary card.
- * @alpha
+ * @public
  */
 export function LocationsCard(props: LocationsCardProps) {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
-
   return (
     <BaseBoundaries
       componentName="Company.Management.Locations"
@@ -80,6 +76,10 @@ function LocationsCardContent({ companyId, onEvent, LoaderComponent }: Locations
 
   const handleManage = () => {
     onEvent(componentEvents.COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED, { companyId })
+  }
+
+  const handleAdd = () => {
+    onEvent(componentEvents.COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED, { companyId })
   }
 
   const locationsDataView = useDataView({
@@ -128,14 +128,24 @@ function LocationsCardContent({ companyId, onEvent, LoaderComponent }: Locations
           <Components.BoxHeader
             title={t('card.title')}
             action={
-              <Components.Button
-                variant="secondary"
-                onClick={handleManage}
-                isDisabled={isLoading}
-                aria-label={t('card.manageAriaLabel')}
-              >
-                {t('card.manageCta')}
-              </Components.Button>
+              <Flex gap={8} alignItems="center" justifyContent="flex-end">
+                <Components.Button
+                  variant="secondary"
+                  onClick={handleAdd}
+                  isDisabled={isLoading}
+                  aria-label={t('card.addAriaLabel')}
+                >
+                  {t('card.addCta')}
+                </Components.Button>
+                <Components.Button
+                  variant="secondary"
+                  onClick={handleManage}
+                  isDisabled={isLoading}
+                  aria-label={t('card.manageAriaLabel')}
+                >
+                  {t('card.manageCta')}
+                </Components.Button>
+              </Flex>
             }
           />
         }

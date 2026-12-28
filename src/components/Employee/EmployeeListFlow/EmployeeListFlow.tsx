@@ -7,6 +7,7 @@ import {
   type EmployeeListFlowProps,
 } from './EmployeeListFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 
 /**
  * Hub for viewing and managing all employees, including onboarding new ones.
@@ -48,7 +49,13 @@ import { Flow } from '@/components/Flow/Flow'
  * }
  * ```
  */
-export const EmployeeListFlow = ({ companyId, onEvent, withEmployeeI9 }: EmployeeListFlowProps) => {
+export const EmployeeListFlow = ({
+  companyId,
+  onEvent,
+  withEmployeeI9,
+  dictionary,
+}: EmployeeListFlowProps) => {
+  useFlowDictionary(dictionary)
   const machine = useMemo(
     () =>
       createMachine(

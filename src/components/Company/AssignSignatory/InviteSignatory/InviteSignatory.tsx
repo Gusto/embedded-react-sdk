@@ -62,7 +62,7 @@ function Root({ companyId, defaultValues, className, children }: InviteSignatory
   } = useSignatoriesListSuspense({
     companyUuid: companyId,
   })
-  const signatories = signatoryList!
+  const signatories = signatoryList ?? []
 
   const inviteSignatoryMutation = useSignatoriesInviteMutation()
   const deleteSignatoryMutation = useSignatoriesDeleteMutation()

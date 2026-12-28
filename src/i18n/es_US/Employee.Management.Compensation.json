@@ -3,9 +3,6 @@
   "addJobTitle": "Agregar un puesto",
   "adjustForMinimumWage": "Ajustar por salario mínimo",
   "adjustForMinimumWageDescription": "Determina si la compensación debe ajustarse al salario mínimo. Solo se aplica a empleados no exentos.",
-  "alerts": {
-    "jobAdded": "Puesto agregado correctamente."
-  },
   "card": {
     "addAnotherJobCta": "Agregar otro puesto",
     "addJobCta": "Agregar puesto",

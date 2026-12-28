@@ -18,6 +18,7 @@ import { setupApiTestMocks } from '@/test/mocks/apiServer'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { getFixture } from '@/test/mocks/fixtures/getFixture'
 import { API_BASE_URL } from '@/test/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 const companyPath = `${API_BASE_URL}/v1/companies/:company_id`
 const departments = [
@@ -221,7 +222,7 @@ describe('department pay schedule assignment', () => {
     ]) {
       const group = screen.getByRole('group', { name: label })
       await user.type(within(group).getByRole('spinbutton', { name: /month/i }), '01')
-      await user.type(within(group).getByRole('spinbutton', { name: /day/i }), day!)
+      await user.type(within(group).getByRole('spinbutton', { name: /day/i }), requireDefined(day))
       await user.type(within(group).getByRole('spinbutton', { name: /year/i }), '2025')
     }
     await user.click(screen.getByRole('button', { name: /save/i }))
@@ -276,7 +277,6 @@ describe('department pay schedule assignment', () => {
       <BaseComponent onEvent={vi.fn()}>
         <Flow machine={machine} onEvent={vi.fn()} />
       </BaseComponent>,
-      { unstableFeatures: { managePaySchedules: true } },
     )
     await screen.findByRole('heading', { name: /add pay schedule/i })
     const user = userEvent.setup()
@@ -367,9 +367,6 @@ describe('department pay schedule assignment', () => {
   it('renders the department overview and routes Manage back to saved assignments', async () => {
     renderWithProviders(
       <PayScheduleFlow companyId="123" onEvent={vi.fn()} enableAutoPilot enableMultipleSchedules />,
-      {
-        unstableFeatures: { managePaySchedules: true },
-      },
     )
     await screen.findByRole('grid', { name: /pay schedules by department/i })
     expect(screen.getByText('Engineering')).toBeInTheDocument()
@@ -383,7 +380,6 @@ describe('department pay schedule assignment', () => {
     const onEvent = vi.fn()
     renderWithProviders(
       <PayScheduleFlow companyId="123" onEvent={onEvent} enableAutoPilot enableMultipleSchedules />,
-      { unstableFeatures: { managePaySchedules: true } },
     )
     const row = await screen.findByRole('row', { name: 'Engineering' })
     const user = userEvent.setup()
@@ -394,9 +390,7 @@ describe('department pay schedule assignment', () => {
   })
 
   it('hides Manage and AutoPilot in the department overview when disabled', async () => {
-    renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />, {
-      unstableFeatures: { managePaySchedules: true },
-    })
+    renderWithProviders(<PayScheduleFlow companyId="123" onEvent={vi.fn()} />)
     const row = await screen.findByRole('row', { name: 'Engineering' })
     expect(screen.queryByRole('button', { name: /manage/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/autopilot/i)).not.toBeInTheDocument()

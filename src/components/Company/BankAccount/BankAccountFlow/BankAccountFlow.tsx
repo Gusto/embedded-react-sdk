@@ -15,18 +15,16 @@ import { selectDefaultCompanyBankAccount } from '@/helpers/companyBankAccounts'
 import { translateEvents } from '@/components/Company/shared/translateEvents'
 import { Flow } from '@/components/Flow/Flow'
 import { BaseComponent } from '@/components/Base'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
-import { useComponentDictionary } from '@/i18n/I18n'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import { componentEvents } from '@/shared/constants'
 
 /**
  * Hub for viewing, changing and verifying a company's bank account.
  *
  * @remarks
- * Requires the `companySettingsDashboard` flag in {@link UnstableFeatures}. Starts on the bank
- * account details when the company has an account on file and on the add-account form when it
- * does not. Changing the account opens the form, and verifying its micro-deposits opens the
- * verification form. Both return to the details.
+ * Starts on the bank account details when the company has an account on file and on the add-account
+ * form when it does not. Changing the account opens the form, and verifying its micro-deposits
+ * opens the verification form. Both return to the details.
  *
  * Adding an account and verifying its micro-deposits are separate steps of one visit, so neither
  * leaves the flow. The details have no Continue button, so the surface hosting the flow supplies
@@ -56,7 +54,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * @param props - See {@link BankAccountFlowProps}.
  * @returns The bank account hub.
- * @alpha
+ * @public
  *
  * @example
  * ```tsx title="App.tsx"
@@ -64,10 +62,7 @@ import { componentEvents } from '@/shared/constants'
  *
  * function MyApp() {
  *   return (
- *     <GustoProvider
- *       config={{ baseUrl: '/api/gusto/' }}
- *       unstableFeatures={{ companySettingsDashboard: true }}
- *     >
+ *     <GustoProvider config={{ baseUrl: '/api/gusto/' }}>
  *       <CompanyManagement.BankAccountFlow
  *         companyId="a007e1ab-3595-43c2-ab4b-af7a5af2e365"
  *         onEvent={() => {}}
@@ -77,8 +72,8 @@ import { componentEvents } from '@/shared/constants'
  * }
  * ```
  */
-export const BankAccountFlow = (props: BankAccountFlowProps) => {
-  useUnstableFeature('companySettingsDashboard', { throwIfDisabled: true })
+export const BankAccountFlow = ({ dictionary, ...props }: BankAccountFlowProps) => {
+  useFlowDictionary(dictionary)
 
   return (
     <BaseComponent {...props}>
@@ -87,8 +82,7 @@ export const BankAccountFlow = (props: BankAccountFlowProps) => {
   )
 }
 
-function BankAccountFlowRoot({ companyId, onEvent, dictionary }: BankAccountFlowProps) {
-  useComponentDictionary('Company.BankAccount', dictionary)
+function BankAccountFlowRoot({ companyId, onEvent }: Omit<BankAccountFlowProps, 'dictionary'>) {
   const { data } = useBankAccountsGetSuspense({ companyId })
   const bankAccount = selectDefaultCompanyBankAccount(data.companyBankAccounts) ?? null
 

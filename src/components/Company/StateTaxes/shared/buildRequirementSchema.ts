@@ -2,15 +2,25 @@ import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import type { TaxRequirement } from '@gusto/embedded-api/models/components/taxrequirement'
 import { getUniqueRhfKey } from './rhfKey'
+import { isRequirementApplicable } from './applicableIf'
+
+const REQUIREMENT_SET_KEY = 'requirementSet'
 
 /** @internal */
 export interface RequirementSchema {
-  shape: Record<string, z.ZodType>
+  schema: z.ZodObject<Record<string, z.ZodUnknown>>
   defaults: Record<string, string | boolean | number | undefined>
 }
 
 /**
- * Builds a dynamic Zod shape and default values for a single set of tax requirements.
+ * Builds a dynamic Zod schema and default values for a single set of tax requirements.
+ *
+ * @remarks
+ * Each requirement is validated only while {@link isRequirementApplicable} says it applies to the
+ * values being validated. An inapplicable requirement isn't rendered, so an issue on it would
+ * block submission with no visible error. Validation runs at the object level because
+ * applicability depends on sibling values; issues are still reported on the requirement's own
+ * field path.
  *
  * @param requirements - The requirements to build a schema for.
  * @param t - A translator scoped so that `t('validations.oneOf', ...)` resolves to
@@ -23,7 +33,12 @@ export function buildRequirementSchema(
   requirements: TaxRequirement[] | undefined,
   t: TFunction<'Company.StateTaxes', 'form'>,
 ): RequirementSchema {
-  const shape: Record<string, z.ZodType> = {}
+  const shape: Record<string, z.ZodUnknown> = {}
+  const fieldValidators: {
+    requirement: TaxRequirement
+    requirementKey: string
+    fieldSchema: z.ZodType
+  }[] = []
   const defaults: Record<string, string | boolean | number | undefined> = {}
 
   requirements?.forEach((requirement, index) => {
@@ -90,8 +105,22 @@ export function buildRequirementSchema(
     } else if (requirement.metadata?.type === 'workers_compensation_rate') {
       fieldSchema = z.number().optional()
     }
-    shape[requirementKey] = fieldSchema
+    shape[requirementKey] = z.unknown()
+    fieldValidators.push({ requirement, requirementKey, fieldSchema })
   })
 
-  return { shape, defaults }
+  const schema = z.object(shape).superRefine((values, ctx) => {
+    fieldValidators.forEach(({ requirement, requirementKey, fieldSchema }) => {
+      const isApplicable = isRequirementApplicable(requirement, REQUIREMENT_SET_KEY, {
+        [REQUIREMENT_SET_KEY]: values,
+      })
+      if (!isApplicable) return
+
+      fieldSchema.safeParse(values[requirementKey]).error?.issues.forEach(({ message, path }) => {
+        ctx.addIssue({ code: 'custom', message, path: [requirementKey, ...path] })
+      })
+    })
+  })
+
+  return { schema, defaults }
 }

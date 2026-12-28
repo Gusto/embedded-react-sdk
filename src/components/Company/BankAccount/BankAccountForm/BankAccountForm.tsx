@@ -18,7 +18,7 @@ import { componentEvents } from '@/shared/constants'
 /**
  * Props for {@link BankAccountForm}.
  *
- * @alpha
+ * @public
  */
 export interface BankAccountFormProps extends BaseComponentInterface<'Company.BankAccount'> {
   /** The associated company identifier. */
@@ -47,7 +47,7 @@ export interface BankAccountFormProps extends BaseComponentInterface<'Company.Ba
  *
  * @param props - See {@link BankAccountFormProps}.
  * @returns The rendered bank account form.
- * @alpha
+ * @public
  */
 export function BankAccountForm(props: BankAccountFormProps) {
   return (

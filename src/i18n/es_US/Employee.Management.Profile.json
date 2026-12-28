@@ -1,7 +1,4 @@
 {
-  "alerts": {
-    "profileUpdated": "Perfil actualizado"
-  },
   "editCtaLabel": "Editar datos básicos",
   "form": {
     "firstName": "Nombre legal",

@@ -3,7 +3,6 @@ import { PayScheduleForm } from '../PayScheduleForm'
 import type { PayScheduleDictionary } from './PayScheduleFlow'
 import { BaseComponent, useBase, type BaseComponentInterface } from '@/components/Base'
 import type { BaseComponentKeys } from '@/components/Base/Base'
-import { useUnstableFeature } from '@/contexts/UnstableFeaturesProvider/useUnstableFeature'
 import { useI18n } from '@/i18n'
 import { useComponentDictionary } from '@/i18n/I18n'
 import { pickNamespaceDictionary } from '@/i18n/pickNamespaceDictionary'
@@ -11,7 +10,7 @@ import { pickNamespaceDictionary } from '@/i18n/pickNamespaceDictionary'
 /**
  * Props for {@link PayScheduleCreateForm}.
  *
- * @alpha
+ * @public
  */
 export interface PayScheduleCreateFormProps extends Omit<
   BaseComponentInterface<'Company.Management.PaySchedule'>,
@@ -36,8 +35,6 @@ export interface PayScheduleCreateFormProps extends Omit<
  * Set `showCancelButton` to `false` when the form is the first screen a user lands on and there
  * is nothing for Cancel to return to.
  *
- * Requires the `managePaySchedules` unstable feature flag; mounting it without the flag throws.
- *
  * @events
  * | Event | Description | Data |
  * | ----- | ----------- | ---- |
@@ -46,7 +43,7 @@ export interface PayScheduleCreateFormProps extends Omit<
  *
  * @param props - See {@link PayScheduleCreateFormProps}.
  * @returns The pay schedule creation form.
- * @alpha
+ * @public
  */
 export const PayScheduleCreateForm = ({
   companyId,
@@ -54,8 +51,6 @@ export const PayScheduleCreateForm = ({
   dictionary,
   ...props
 }: PayScheduleCreateFormProps) => {
-  useUnstableFeature('managePaySchedules', { throwIfDisabled: true })
-
   return (
     <BaseComponent {...props}>
       <Root companyId={companyId} showCancelButton={showCancelButton} dictionary={dictionary} />

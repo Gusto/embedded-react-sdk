@@ -16,13 +16,14 @@ import type { BreadcrumbTrail } from '@/components/Common/FlowBreadcrumbs/FlowBr
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 import { useI18n } from '@/i18n'
 import { componentEvents } from '@/shared/constants'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props accepted by {@link PayrollFlow}.
  *
  * @public
  */
-export interface PayrollFlowProps extends BaseComponentInterface<never> {
+export interface PayrollFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
   /** Identifier of the company whose payroll is being run. */
   companyId: string
   /** Whether reimbursement fields are shown in the payroll configuration and overview. Defaults to `true`. */
@@ -31,6 +32,12 @@ export interface PayrollFlowProps extends BaseComponentInterface<never> {
   withOffcyclePayroll?: boolean
   /** Optional custom component that replaces the default wire-details confirmation UI. */
   ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**

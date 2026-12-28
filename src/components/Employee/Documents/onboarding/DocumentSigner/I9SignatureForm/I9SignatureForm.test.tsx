@@ -9,6 +9,7 @@ import { server } from '@/test/mocks/server'
 import { handleSignEmployeeForm, i9Form } from '@/test/mocks/apis/employee_forms'
 import { getI9Authorization } from '@/test/mocks/apis/i9_authorization'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('I9SignatureForm', () => {
   const mockOnEvent = vi.fn()
@@ -154,9 +155,11 @@ describe('I9SignatureForm', () => {
     await user.type(screen.getByLabelText('City'), 'Anytown')
     await user.type(screen.getByLabelText('Zip'), '90210')
     // Both the employee and preparer sections have a "Signature" label — target the second one
-    await user.type(screen.getAllByLabelText('Signature')[1]!, 'Jane Prep')
+    await user.type(requireDefined(screen.getAllByLabelText('Signature')[1]), 'Jane Prep')
     await user.click(
-      screen.getAllByRole('checkbox', { name: /I agree to electronically sign/i })[1]!,
+      requireDefined(
+        screen.getAllByRole('checkbox', { name: /I agree to electronically sign/i })[1],
+      ),
     )
 
     // State uses a react-aria Select — the trigger button's text is the placeholder until a value is chosen

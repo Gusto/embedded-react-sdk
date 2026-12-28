@@ -6,13 +6,19 @@ import { TextInputField, SelectField, Flex } from '@/components/Common'
 import { usePlaceholderEin, normalizeEin } from '@/helpers/federalEin'
 import { useComponentContext } from '@/contexts/ComponentAdapter/useComponentContext'
 
-/** @internal */
-export function Form() {
+/**
+ * @param lockIdentity - Shows the legal entity name and the EIN as read-only once each is on file.
+ * The API rejects changes to either after onboarding, so a management surface locks them.
+ * @internal
+ */
+export function Form({ lockIdentity = false }: { lockIdentity?: boolean }) {
   const { t } = useTranslation('Company.FederalTaxes')
   const { federalTaxDetails } = useFederalTaxes()
   const Components = useComponentContext()
 
   const placeholderEin = usePlaceholderEin(federalTaxDetails?.hasEin)
+  const isEinLocked = lockIdentity && !!federalTaxDetails?.hasEin
+  const isLegalNameLocked = lockIdentity && !!federalTaxDetails?.legalName
 
   const taxPayerTypeOptions = useMemo(
     () =>
@@ -38,21 +44,26 @@ export function Form() {
         name="federalEin"
         label={t('federalEinLabel')}
         description={
-          <Trans
-            t={t}
-            i18nKey="federalEinDescription"
-            components={{
-              applyLink: (
-                <Components.Link
-                  href="https://www.irs.gov/businesses/employer-identification-number"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              ),
-            }}
-          />
+          isEinLocked ? (
+            t('federalEinLockedDescription')
+          ) : (
+            <Trans
+              t={t}
+              i18nKey="federalEinDescription"
+              components={{
+                applyLink: (
+                  <Components.Link
+                    href="https://www.irs.gov/businesses/employer-identification-number"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                ),
+              }}
+            />
+          )
         }
-        isRequired
+        isRequired={!isEinLocked}
+        isDisabled={isEinLocked}
         transform={normalizeEin}
         placeholder={placeholderEin}
       />
@@ -89,8 +100,11 @@ export function Form() {
       <TextInputField
         name="legalName"
         label={t('legalEntityNameLabel')}
-        description={t('legalEntityNameDescription')}
-        isRequired
+        description={t(
+          isLegalNameLocked ? 'legalEntityNameLockedDescription' : 'legalEntityNameDescription',
+        )}
+        isRequired={!isLegalNameLocked}
+        isDisabled={isLegalNameLocked}
         errorMessage={t('legalEntityNameError')}
       />
     </Flex>

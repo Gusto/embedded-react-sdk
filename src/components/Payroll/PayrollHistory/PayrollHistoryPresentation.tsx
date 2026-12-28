@@ -22,6 +22,7 @@ import TrashcanIcon from '@/assets/icons/trashcan.svg?react'
 import FileIcon from '@/assets/icons/icon-file-outline.svg?react'
 import ReceiptIcon from '@/assets/icons/icon-receipt-outline.svg?react'
 import { EmptyData } from '@/components/Common/'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 interface PayrollHistoryPresentationProps {
   /** CSS class name applied to the root element. */
@@ -70,7 +71,7 @@ export const PayrollHistoryPresentation = ({
   }
 
   const getMenuItems = (item: Payroll): MenuItem[] => {
-    const payrollId = item.payrollUuid || item.uuid!
+    const payrollId = item.payrollUuid || ensureRequired(item.uuid)
     const items: MenuItem[] = [
       {
         label: t('menu.viewSummary'),

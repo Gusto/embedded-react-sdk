@@ -54,6 +54,7 @@ Props for DismissalFlow.
 | ------ | ------ | ------ |
 | `companyId` | `string` | The associated company identifier. |
 | `onEvent` | [`OnEventType`](../events.md#oneventtype)\<[`EventType`](../events.md#eventtype), `unknown`\> | Handler for events emitted by the flow. See DismissalFlow for the event table. |
+| `dictionary?` | `Partial`\<[`GlobalResourceDictionary`](../Translations/index.md#globalresourcedictionary)\> | Overrides for the text in this flow, keyed by language and then namespace. Takes the same shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every language key is optional; a language left out keeps the SDK's default text. |
 | `employeeId?` | `string` | The terminated employee whose final payroll is being run. |
 | `payrollId?` | `string` | Optional dismissal payroll identifier. When provided, the flow skips pay period selection and starts directly at payroll execution. |
 

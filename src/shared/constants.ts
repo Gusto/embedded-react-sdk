@@ -206,6 +206,7 @@ export const companyEvents = {
   COMPANY_MANAGEMENT_INDUSTRY_EDIT_REQUESTED: 'company/management/industry/editRequested',
   COMPANY_MANAGEMENT_INDUSTRY_UPDATED: 'company/management/industry/updated',
   COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED: 'company/management/locations/editRequested',
+  COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED: 'company/management/locations/addRequested',
   COMPANY_MANAGEMENT_LOCATIONS_UPDATED: 'company/management/locations/updated',
   COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED: 'company/management/federalTaxes/editRequested',
   COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED: 'company/management/federalTaxes/updated',
@@ -216,6 +217,9 @@ export const companyEvents = {
   COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED: 'company/management/bankAccount/updated',
   COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED: 'company/management/paySchedule/editRequested',
   COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: 'company/management/stateTaxes/editRequested',
+  COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED:
+    'company/management/stateTaxes/stateEditRequested',
+  COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED: 'company/management/stateTaxes/ratesRequested',
   COMPANY_MANAGEMENT_STATE_TAXES_UPDATED: 'company/management/stateTaxes/updated',
   COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED: 'company/management/taxPayments/editRequested',
   COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED: 'company/management/signatory/editRequested',
@@ -530,7 +534,7 @@ export const printChecksEvents = {
  * `onEvent` handler of a tax payments component and compare against the
  * value of an entry on this object.
  *
- * @alpha
+ * @public
  */
 export const taxPaymentEvents = {
   TAX_PAYMENT_VIEW: 'company/taxPayments/view',

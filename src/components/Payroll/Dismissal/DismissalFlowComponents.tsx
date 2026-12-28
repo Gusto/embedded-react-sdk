@@ -10,6 +10,7 @@ import type { OnEventType } from '@/components/Base/useBase'
 import type { EventType } from '@/shared/constants'
 import { ensureRequired } from '@/helpers/ensureRequired'
 import { BaseComponent } from '@/components/Base/Base'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /** @internal */
 export interface DismissalFlowContextInterface extends FlowContextInterface {
@@ -35,6 +36,12 @@ export interface DismissalFlowProps {
   onEvent: OnEventType<EventType, unknown>
   /** Optional dismissal payroll identifier. When provided, the flow skips pay period selection and starts directly at payroll execution. */
   payrollId?: string
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /** @internal */

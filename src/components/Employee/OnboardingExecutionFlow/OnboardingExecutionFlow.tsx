@@ -10,8 +10,10 @@ import {
   type OnboardingDefaultValues,
 } from './OnboardingExecutionFlowComponents'
 import { Flow } from '@/components/Flow/Flow'
+import { useFlowDictionary } from '@/i18n/useFlowDictionary'
 import type { OnEventType } from '@/components/Base/useBase'
 import type { EventType, EmployeeOnboardingStatus } from '@/shared/constants'
+import type { GlobalResourceDictionary } from '@/types/Helpers'
 
 /**
  * Props for {@link OnboardingExecutionFlow}.
@@ -35,6 +37,12 @@ export interface OnboardingExecutionFlowProps {
   isAdmin?: boolean
   /** When true, enables the Employee Documents step in the flow, allowing the admin to configure I-9 document requirements. Defaults to `false`. */
   withEmployeeI9?: boolean
+  /**
+   * Overrides for the text in this flow, keyed by language and then namespace. Takes the same
+   * shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every
+   * language key is optional; a language left out keeps the SDK's default text.
+   */
+  dictionary?: Partial<GlobalResourceDictionary>
 }
 
 /**
@@ -89,7 +97,9 @@ export function OnboardingExecutionFlow({
   defaultValues,
   isAdmin = true,
   withEmployeeI9 = false,
+  dictionary,
 }: OnboardingExecutionFlowProps) {
+  useFlowDictionary(dictionary)
   const machine = useMemo(
     () =>
       createMachine(

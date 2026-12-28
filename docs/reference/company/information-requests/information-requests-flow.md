@@ -22,6 +22,21 @@ On successful submit, a dismissible success alert appears at the top of the list
 Information requests can also block payroll processing; in that case they are surfaced inline within
 `Payroll.PayrollBlockerList`, which embeds this flow with `withAlert={false}` so the blocker list owns the alert UX.
 
+The `dictionary` prop is keyed by language and then namespace, so it can reach the list and the
+response form as well as the submission alert. Earlier versions took the `InformationRequests`
+keys directly under the language. To keep an existing override, nest it under the
+`InformationRequests` namespace key:
+
+```tsx
+// Before
+dictionary={{ en: { alerts: { informationRequestResponded: { title: 'Thanks' } } } }}
+
+// After
+dictionary={{
+  en: { InformationRequests: { alerts: { informationRequestResponded: { title: 'Thanks' } } } },
+}}
+```
+
 ## Example
 
 ```tsx title="App.tsx"
@@ -46,7 +61,7 @@ Props for InformationRequestsFlow.
 | Property | Type | Description |
 | ------ | ------ | ------ |
 | `companyId` | `string` | The associated company identifier. |
-| `dictionary?` | `Record`\<`"en"`, [`DeepPartial`](../../Translations/index.md#deeppartial)\<[`InformationRequests`](../../Translations/index.md#informationrequests)\>\> | Overrides for the component's i18n strings. Supply a partial object whose keys match the component's resource namespace — any omitted keys fall back to SDK defaults. See the [Translation guide](https://docs.gusto.com/embedded-payroll/docs/translation) for details. |
+| `dictionary?` | `Partial`\<[`GlobalResourceDictionary`](../../Translations/index.md#globalresourcedictionary)\> | Overrides for the text in this flow, keyed by language and then namespace. Takes the same shape as the `GustoProvider` `dictionary`, so it can reach any screen the flow renders. Every language key is optional; a language left out keeps the SDK's default text. |
 | `onEvent?` | [`OnEventType`](../../events.md#oneventtype)\<[`EventType`](../../events.md#eventtype), `unknown`\> | Callback invoked when the flow or its blocks emit an event. |
 | `withAlert?` | `boolean` | When `true` (default), the submission success alert is rendered at the top of this component. Set to `false` when embedding in a parent that renders the alert elsewhere. |
 

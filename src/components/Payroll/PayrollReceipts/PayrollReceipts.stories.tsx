@@ -1,5 +1,6 @@
 import type { PayrollReceipt } from '@gusto/embedded-api/models/components/payrollreceipt'
 import { PayrollReceiptsPresentation } from './PayrollReceiptsPresentation'
+import { ensureRequired } from '@/helpers/ensureRequired'
 
 export default {
   title: 'Domain/Payroll/PayrollReceipts',
@@ -100,12 +101,12 @@ export const WithReimbursements = () => (
     receiptData={{
       ...sampleReceiptData,
       totals: {
-        ...sampleReceiptData.totals!,
+        ...ensureRequired(sampleReceiptData.totals),
         reimbursementDebit: '500.00',
         companyDebit: '29655.68',
       },
-      employeeCompensations: sampleReceiptData.employeeCompensations!.map((emp, index) =>
-        index === 0 ? { ...emp, totalReimbursement: '500.00' } : emp,
+      employeeCompensations: ensureRequired(sampleReceiptData.employeeCompensations).map(
+        (emp, index) => (index === 0 ? { ...emp, totalReimbursement: '500.00' } : emp),
       ),
     }}
   />
@@ -116,16 +117,17 @@ export const WithGarnishments = () => (
     receiptData={{
       ...sampleReceiptData,
       totals: {
-        ...sampleReceiptData.totals!,
+        ...ensureRequired(sampleReceiptData.totals),
         childSupportDebit: '1200.00',
         companyDebit: '30355.68',
       },
-      employeeCompensations: sampleReceiptData.employeeCompensations!.map((emp, index) =>
-        index === 2
-          ? { ...emp, childSupportGarnishment: '600.00', totalGarnishments: '600.00' }
-          : index === 3
+      employeeCompensations: ensureRequired(sampleReceiptData.employeeCompensations).map(
+        (emp, index) =>
+          index === 2
             ? { ...emp, childSupportGarnishment: '600.00', totalGarnishments: '600.00' }
-            : emp,
+            : index === 3
+              ? { ...emp, childSupportGarnishment: '600.00', totalGarnishments: '600.00' }
+              : emp,
       ),
     }}
   />

@@ -13,6 +13,7 @@ import {
   buildJob,
 } from '@/test/factories/jobsAndCompensations'
 import { componentEvents } from '@/shared/constants'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('CompensationCard (standalone)', () => {
   const onEvent = vi.fn()
@@ -226,7 +227,7 @@ describe('CompensationCard (standalone)', () => {
 
     // Open the secondary job's action menu and delete it.
     const menus = screen.getAllByRole('button', { name: 'Job actions' })
-    await user.click(menus[menus.length - 1]!)
+    await user.click(requireDefined(menus[menus.length - 1]))
     await user.click(await screen.findByRole('menuitem', { name: 'Delete' }))
 
     const dialog = await screen.findByRole('dialog')
@@ -250,19 +251,9 @@ describe('CompensationCard (standalone)', () => {
       )
     })
 
-    it('hides the View history CTA when the compensationHistory flag is off', async () => {
-      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
-
-      await screen.findByText('My Job')
-
-      expect(screen.queryByRole('button', { name: 'View history' })).toBeNull()
-    })
-
     it('emits CARD_HISTORY_REQUESTED when the View history CTA is clicked', async () => {
       const user = userEvent.setup()
-      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />, {
-        unstableFeatures: { compensationHistory: true },
-      })
+      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
 
       await user.click(await screen.findByRole('button', { name: 'View history' }))
 
@@ -277,9 +268,7 @@ describe('CompensationCard (standalone)', () => {
     it('omits the View history CTA when the employee has no jobs', async () => {
       server.use(handleGetEmployeeJobs(() => HttpResponse.json([])))
 
-      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />, {
-        unstableFeatures: { compensationHistory: true },
-      })
+      renderWithProviders(<CompensationCard employeeId="employee-uuid" onEvent={onEvent} />)
 
       await screen.findByText('No compensation')
 

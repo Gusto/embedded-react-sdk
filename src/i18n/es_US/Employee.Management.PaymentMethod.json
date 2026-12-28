@@ -1,10 +1,5 @@
 {
   "addAnotherCta": "Agregar otra cuenta bancaria",
-  "alerts": {
-    "bankAccountAdded": "Cuenta bancaria agregada correctamente.",
-    "bankAccountDeleted": "La cuenta bancaria se eliminó correctamente.",
-    "splitUpdated": "División del pago actualizada correctamente."
-  },
   "bankAccountsListLabel": "Lista de cuentas bancarias de empleados",
   "checkLabel": "Cheque",
   "deleteBankAccountDialog": {

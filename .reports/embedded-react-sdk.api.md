@@ -811,38 +811,39 @@ export interface BadgeProps extends Pick<HTMLAttributes<HTMLSpanElement>, 'class
 // @public
 function BankAccount(props: BankAccountProps): JSX;
 
-// @alpha
+// @public
 function BankAccountCard(props: BankAccountCardProps): JSX;
 
-// @alpha
+// @public
 interface BankAccountCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 function BankAccountDetail(props: BankAccountDetailProps): JSX;
 
-// @alpha
+// @public
 interface BankAccountDetailProps extends BaseComponentInterface<'Company.BankAccount'> {
     companyId: string;
     showContinueButton?: boolean;
     showVerifiedMessage?: boolean;
 }
 
-// @alpha
-const BankAccountFlow: (props: BankAccountFlowProps) => JSX;
+// @public
+const BankAccountFlow: (input: BankAccountFlowProps) => JSX;
 
-// @alpha
-interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+// @public
+interface BankAccountFlowProps extends Pick<BaseComponentInterface<'Company.BankAccount'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
-// @alpha
+// @public
 function BankAccountForm(props: BankAccountFormProps): JSX;
 
-// @alpha
+// @public
 interface BankAccountFormProps extends BaseComponentInterface<'Company.BankAccount'> {
     companyId: string;
     isEditing?: boolean;
@@ -853,10 +854,10 @@ interface BankAccountProps extends BaseComponentInterface<'Company.BankAccount'>
     companyId: string;
 }
 
-// @alpha
+// @public
 function BankAccountVerifyForm(props: BankAccountVerifyFormProps): JSX;
 
-// @alpha
+// @public
 interface BankAccountVerifyFormProps extends BaseComponentInterface<'Company.BankAccount'> {
     bankAccountId: string;
     companyId: string;
@@ -1170,22 +1171,23 @@ export interface CommonComponentInterface<TResourceKey extends keyof Resources =
     dictionary?: ResourceDictionary<TResourceKey>;
 }
 
-// @alpha
+// @public
 function CompanyFormsCard(props: CompanyFormsCardProps): JSX;
 
-// @alpha
+// @public
 interface CompanyFormsCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
-const CompanyFormsFlow: (props: CompanyFormsFlowProps) => JSX;
+// @public
+const CompanyFormsFlow: (input: CompanyFormsFlowProps) => JSX;
 
-// @alpha
-interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'dictionary' | 'LoaderComponent' | 'FallbackComponent'> {
+// @public
+interface CompanyFormsFlowProps extends Pick<BaseComponentInterface<'Company.DocumentList'>, 'onEvent' | 'LoaderComponent' | 'FallbackComponent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     viewerSignatoryId?: string;
 }
 
@@ -1220,6 +1222,8 @@ declare namespace CompanyManagement {
         IndustryEditFormProps,
         LocationsCard,
         LocationsCardProps,
+        LocationAddForm,
+        LocationAddFormProps,
         LocationsFlow,
         LocationsFlowProps,
         LocationsList,
@@ -1242,6 +1246,8 @@ declare namespace CompanyManagement {
         BankAccountVerifyFormProps,
         StateTaxesCard_2 as StateTaxesCard,
         StateTaxesCardProps_2 as StateTaxesCardProps,
+        StateTaxesEditForm_2 as StateTaxesEditForm,
+        StateTaxesEditFormProps_2 as StateTaxesEditFormProps,
         StateTaxesFlow,
         StateTaxesFlowProps,
         StateTaxesList,
@@ -1441,10 +1447,10 @@ export interface CompensationFormFields {
     Title: ComponentType<CompensationTitleFieldProps>;
 }
 
-// @alpha
+// @public
 function CompensationHistory(input: CompensationHistoryProps): JSX;
 
-// @alpha
+// @public
 interface CompensationHistoryProps {
     employeeId: string;
     LoaderComponent?: LoaderComponentType;
@@ -1711,6 +1717,7 @@ export const componentEvents: {
     readonly COMPANY_MANAGEMENT_INDUSTRY_EDIT_REQUESTED: "company/management/industry/editRequested";
     readonly COMPANY_MANAGEMENT_INDUSTRY_UPDATED: "company/management/industry/updated";
     readonly COMPANY_MANAGEMENT_LOCATIONS_EDIT_REQUESTED: "company/management/locations/editRequested";
+    readonly COMPANY_MANAGEMENT_LOCATIONS_ADD_REQUESTED: "company/management/locations/addRequested";
     readonly COMPANY_MANAGEMENT_LOCATIONS_UPDATED: "company/management/locations/updated";
     readonly COMPANY_MANAGEMENT_FEDERAL_TAXES_EDIT_REQUESTED: "company/management/federalTaxes/editRequested";
     readonly COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED: "company/management/federalTaxes/updated";
@@ -1721,6 +1728,8 @@ export const componentEvents: {
     readonly COMPANY_MANAGEMENT_BANK_ACCOUNT_UPDATED: "company/management/bankAccount/updated";
     readonly COMPANY_MANAGEMENT_PAY_SCHEDULE_EDIT_REQUESTED: "company/management/paySchedule/editRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_EDIT_REQUESTED: "company/management/stateTaxes/editRequested";
+    readonly COMPANY_MANAGEMENT_STATE_TAXES_STATE_EDIT_REQUESTED: "company/management/stateTaxes/stateEditRequested";
+    readonly COMPANY_MANAGEMENT_STATE_TAXES_RATES_REQUESTED: "company/management/stateTaxes/ratesRequested";
     readonly COMPANY_MANAGEMENT_STATE_TAXES_UPDATED: "company/management/stateTaxes/updated";
     readonly COMPANY_MANAGEMENT_TAX_PAYMENTS_EDIT_REQUESTED: "company/management/taxPayments/editRequested";
     readonly COMPANY_MANAGEMENT_SIGNATORY_EDIT_REQUESTED: "company/management/signatory/editRequested";
@@ -2157,8 +2166,9 @@ export type ContractorListFilter = 'active' | 'onboarding' | 'terminated';
 const ContractorListFlow: (input: ContractorListFlowProps) => JSX;
 
 // @public
-interface ContractorListFlowProps extends BaseComponentInterface<never> {
+interface ContractorListFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -2322,7 +2332,7 @@ export type ContractorPayHourlyRateFieldProps = HookFieldProps<NumberInputHookFi
 // @public
 export type ContractorPayMaxHourlyRateValidation = typeof ContractorPayErrorCodes.MAX_HOURLY_RATE;
 
-// @alpha
+// @public
 export type ContractorPaymentHistoryEntry = NonNullable<GetV1ContractorsContractorUuidPaymentsResponse['contractorPaymentListings']>[number];
 
 // @public
@@ -2627,8 +2637,9 @@ function CreatePayment(props: CreatePaymentProps): JSX;
 function CreatePaymentFlow(props: CreatePaymentFlowProps): JSX;
 
 // @public
-interface CreatePaymentFlowProps extends BaseComponentInterface<never> {
+interface CreatePaymentFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -2671,7 +2682,7 @@ export type CustomTwicePerMonthFieldProps = HookFieldProps<RadioGroupHookFieldPr
 // @public
 function Dashboard(input: DashboardProps): JSX;
 
-// @alpha
+// @public
 function Dashboard_2(input: DashboardProps_2): JSX;
 
 // @public
@@ -2680,28 +2691,31 @@ function Dashboard_3(input: DashboardProps_3): JSX;
 // @public
 const DashboardFlow: (input: DashboardFlowProps) => JSX;
 
-// @alpha
+// @public
 const DashboardFlow_2: (input: DashboardFlowProps_2) => JSX;
 
 // @public
 const DashboardFlow_3: (input: DashboardFlowProps_3) => JSX;
 
 // @public
-interface DashboardFlowProps extends BaseComponentInterface<never> {
+interface DashboardFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
 }
 
-// @alpha
-interface DashboardFlowProps_2 extends BaseComponentInterface<never> {
+// @public
+interface DashboardFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     enableAutoPilot?: boolean;
     enableMultipleSchedules?: boolean;
     viewerSignatoryId?: string;
 }
 
 // @public
-interface DashboardFlowProps_3 extends BaseComponentInterface<never> {
+interface DashboardFlowProps_3 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     contractorId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public (undocumented)
@@ -2710,7 +2724,7 @@ interface DashboardProps extends BaseComponentInterface<'Employee.Dashboard'> {
     selectedTab?: DashboardTab;
 }
 
-// @alpha
+// @public
 interface DashboardProps_2 extends BaseComponentInterface<'Company.Dashboard'> {
     companyId: string;
     selectedTab?: DashboardTab_2;
@@ -2725,7 +2739,7 @@ interface DashboardProps_3 extends BaseComponentInterface<'Contractor.Dashboard'
 // @public (undocumented)
 type DashboardTab = 'basicDetails' | 'jobAndPay' | 'taxes' | 'documents';
 
-// @alpha
+// @public
 type DashboardTab_2 = 'companyDetails' | 'pay' | 'taxes' | 'documents';
 
 // @public (undocumented)
@@ -2932,6 +2946,7 @@ function DismissalFlow(input: DismissalFlowProps): JSX;
 // @public
 interface DismissalFlowProps {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId?: string;
     onEvent: OnEventType<EventType, unknown>;
     payrollId?: string;
@@ -3128,8 +3143,9 @@ function EmployeeList(input: EmployeeListProps): JSX;
 const EmployeeListFlow: (input: EmployeeListFlowProps) => JSX;
 
 // @public
-interface EmployeeListFlowProps extends BaseComponentInterface<never> {
+interface EmployeeListFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     withEmployeeI9?: boolean;
 }
 
@@ -3339,7 +3355,7 @@ function FederalTaxes_2(props: FederalTaxesProps_2): JSX;
 // @public
 function FederalTaxesCard(props: FederalTaxesCardProps): JSX;
 
-// @alpha
+// @public
 function FederalTaxesCard_2(props: FederalTaxesCardProps_2): JSX;
 
 // @public
@@ -3349,7 +3365,7 @@ interface FederalTaxesCardProps {
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 interface FederalTaxesCardProps_2 {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
@@ -3366,7 +3382,7 @@ type FederalTaxesDefaultValues = RequireAtLeastOne<{
 // @public
 function FederalTaxesEditForm(input: FederalTaxesEditFormProps): JSX;
 
-// @alpha
+// @public
 function FederalTaxesEditForm_2(input: FederalTaxesEditFormProps_2): JSX;
 
 // @public
@@ -3375,7 +3391,7 @@ interface FederalTaxesEditFormProps extends BaseComponentInterface<'Employee.Man
     employeeId: string;
 }
 
-// @alpha
+// @public
 interface FederalTaxesEditFormProps_2 extends Omit<BaseComponentInterface<'Company.FederalTaxes'>, 'children' | 'defaultValues'> {
     companyId: string;
 }
@@ -3668,8 +3684,9 @@ export type HireDateFieldProps = HookFieldProps<DatePickerHookFieldProps<JobRequ
 function HistoricalPaymentFlow(props: HistoricalPaymentFlowProps): JSX;
 
 // @public
-interface HistoricalPaymentFlowProps extends BaseComponentInterface<never> {
+interface HistoricalPaymentFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -3829,20 +3846,20 @@ interface I9SignatureFormProps extends BaseComponentInterface<'Employee.I9Signat
 // @public
 function Industry_2(input: IndustryProps): JSX;
 
-// @alpha
+// @public
 function IndustryCard(props: IndustryCardProps): JSX;
 
-// @alpha
+// @public
 interface IndustryCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 function IndustryEditForm(input: IndustryEditFormProps): JSX;
 
-// @alpha
+// @public
 interface IndustryEditFormProps extends Omit<BaseComponentInterface<'Company.Industry'>, 'children' | 'defaultValues'> {
     companyId: string;
 }
@@ -3919,8 +3936,9 @@ declare namespace InformationRequests {
 function InformationRequestsFlow(input: InformationRequestsFlowProps): JSX;
 
 // @public
-interface InformationRequestsFlowProps extends Omit<BaseComponentInterface<'InformationRequests'>, 'onEvent'> {
+interface InformationRequestsFlowProps extends Omit<BaseComponentInterface<'InformationRequests'>, 'onEvent' | 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     onEvent?: BaseComponentInterface['onEvent'];
     withAlert?: boolean;
 }
@@ -4092,6 +4110,14 @@ export interface LoadingSpinnerProps extends Pick<HTMLAttributes<HTMLDivElement>
 }
 
 // @public
+function LocationAddForm(input: LocationAddFormProps): JSX;
+
+// @public
+interface LocationAddFormProps extends Omit<BaseComponentInterface<'Company.Locations'>, 'children' | 'defaultValues'> {
+    companyId: string;
+}
+
+// @public
 export type LocationFieldProps = HookFieldProps<SelectHookFieldProps<WorkAddressRequiredValidation, Location_2>>;
 
 // @public
@@ -4106,22 +4132,23 @@ interface LocationFormProps extends BaseComponentInterface<'Company.Locations'> 
 // @public
 function Locations(input: LocationsProps): JSX;
 
-// @alpha
+// @public
 function LocationsCard(props: LocationsCardProps): JSX;
 
-// @alpha
+// @public
 interface LocationsCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 const LocationsFlow: (input: LocationsFlowProps) => JSX;
 
-// @alpha
-interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent' | 'dictionary'> {
+// @public
+interface LocationsFlowProps extends Pick<BaseComponentInterface<'Company.Locations'>, 'onEvent'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -4345,6 +4372,7 @@ function OffCycleFlow(input: OffCycleFlowProps): JSX;
 // @public
 interface OffCycleFlowProps {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     onEvent: OnEventType<EventType, unknown>;
     payrollType?: OffCycleReason;
     withReimbursements?: boolean;
@@ -4391,6 +4419,7 @@ function OnboardingExecutionFlow(input: OnboardingExecutionFlowProps): JSX;
 interface OnboardingExecutionFlowProps {
     companyId: string;
     defaultValues?: OnboardingDefaultValues;
+    dictionary?: Partial<GlobalResourceDictionary>;
     initialEmployeeId?: string;
     initialOnboardingStatus?: (typeof EmployeeOnboardingStatus)[keyof typeof EmployeeOnboardingStatus];
     initialState?: OnboardingExecutionInitialState;
@@ -4424,24 +4453,27 @@ type OnboardingFlowDefaultValues_2 = RequireAtLeastOne<{
 }>;
 
 // @public
-interface OnboardingFlowProps extends BaseComponentInterface<never> {
+interface OnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingDefaultValues>;
+    dictionary?: Partial<GlobalResourceDictionary>;
     showContinueButton?: boolean;
     withEmployeeI9?: boolean;
 }
 
 // @public
-interface OnboardingFlowProps_2 extends BaseComponentInterface<never> {
+interface OnboardingFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingFlowDefaultValues>;
+    dictionary?: Partial<GlobalResourceDictionary>;
     signatoryId?: string;
 }
 
 // @public
-interface OnboardingFlowProps_3 extends BaseComponentInterface<never> {
+interface OnboardingFlowProps_3 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     defaultValues?: RequireAtLeastOne<OnboardingFlowDefaultValues_2>;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -4515,8 +4547,9 @@ export const PAYMENT_METHOD_TYPES: readonly ["Direct Deposit", "Check"];
 const PaymentFlow: (input: PaymentFlowProps) => JSX;
 
 // @public
-interface PaymentFlowProps extends BaseComponentInterface<never> {
+interface PaymentFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -4633,10 +4666,10 @@ export type PaymentMethodType = (typeof PAYMENT_METHOD_TYPES)[number];
 // @public
 export type PaymentPeriodFieldProps = HookFieldProps<SelectHookFieldProps<ChildSupportGarnishmentRequiredValidation, PaymentPeriod>>;
 
-// @alpha
+// @public
 function PaymentsCard(input: PaymentsCardProps): JSX;
 
-// @alpha
+// @public
 interface PaymentsCardProps {
     contractorId: string;
     LoaderComponent?: LoaderComponentType;
@@ -4767,12 +4800,13 @@ interface PayrollEditEmployeeProps extends BaseComponentInterface<'Payroll.Payro
 }
 
 // @public
-function PayrollExecutionFlow(props: PayrollExecutionFlowProps): JSX;
+function PayrollExecutionFlow(input: PayrollExecutionFlowProps): JSX;
 
 // @public
 interface PayrollExecutionFlowProps {
     companyId: string;
     ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType;
+    dictionary?: Partial<GlobalResourceDictionary>;
     initialPayPeriod?: PayrollPayPeriodType;
     initialState?: PayrollExecutionInitialState;
     isDismissalPayroll?: boolean;
@@ -4797,9 +4831,10 @@ type PayrollFlowAlert = {
 };
 
 // @public
-interface PayrollFlowProps extends BaseComponentInterface<never> {
+interface PayrollFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     ConfirmWireDetailsComponent?: ConfirmWireDetailsComponentType;
+    dictionary?: Partial<GlobalResourceDictionary>;
     withOffcyclePayroll?: boolean;
     withReimbursements?: boolean;
 }
@@ -4878,7 +4913,7 @@ interface PayrollReceiptsProps extends BaseComponentInterface<'Payroll.PayrollRe
 // @public
 const PaySchedule: (input: PayScheduleProps) => JSX;
 
-// @alpha
+// @public
 type PayScheduleAssignmentDefaultValues = {
     departments?: {
         departmentUuid: string;
@@ -4893,32 +4928,32 @@ type PayScheduleAssignmentDefaultValues = {
     salariedPayScheduleUuid?: string;
 };
 
-// @alpha
+// @public
 const PayScheduleAssignmentForm: (input: PayScheduleAssignmentFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleAssignmentFormProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     assignmentType?: PayScheduleAssignmentMode;
     companyId: string;
     defaultValues?: PayScheduleAssignmentDefaultValues;
 }
 
-// @alpha
+// @public
 type PayScheduleAssignmentMode = Extract<PayScheduleAssignmentBodyType, 'single' | 'hourly_salaried' | 'by_department' | 'by_employee'>;
 
-// @alpha
+// @public
 const PayScheduleAssignmentTypeSelect: (input: PayScheduleAssignmentTypeSelectProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleAssignmentTypeSelectProps extends BaseComponentInterface<'Company.Management.PayScheduleAssignment'> {
     companyId: string;
     defaultType?: PayScheduleAssignmentMode;
 }
 
-// @alpha
+// @public
 const PayScheduleCreateForm: (input: PayScheduleCreateFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleCreateFormProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -4933,7 +4968,7 @@ type PayScheduleDefaultFields = {
 // @public
 type PayScheduleDefaultValues = RequireAtLeastOne<Partial<PayScheduleDefaultFields>>;
 
-// @alpha
+// @public
 type PayScheduleDictionary = {
     [Lang in SupportedLanguages]?: {
         'Company.Management.PaySchedule'?: DeepPartial<Resources['Company.Management.PaySchedule']>;
@@ -4942,10 +4977,10 @@ type PayScheduleDictionary = {
     };
 };
 
-// @alpha
+// @public
 const PayScheduleEditForm: (input: PayScheduleEditFormProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleEditFormProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -4967,13 +5002,13 @@ export type PayScheduleField = "anchorEndOfPayPeriod" | "anchorPayDate" | "custo
 // @public
 export type PayScheduleFieldsMetadata = { customName: FieldMetadata; frequency: FieldMetadataWithOptions<"Every other week" | "Every week" | "Monthly" | "Twice per month">; customTwicePerMonth: FieldMetadataWithOptions<string>; anchorPayDate: FieldMetadata; anchorEndOfPayPeriod: FieldMetadata; firstPayPeriodPayDay: FieldMetadata; secondPayPeriodPayDay: FieldMetadata; firstPayPeriodEndDay: FieldMetadata; secondPayPeriodEndDay: FieldMetadata; workweekStartDay: FieldMetadataWithOptions<WorkweekStartDay>; };
 
-// @alpha
+// @public
 const PayScheduleFlow: (input: PayScheduleFlowProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleFlowProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
-    dictionary?: PayScheduleDictionary;
+    dictionary?: Partial<GlobalResourceDictionary>;
     enableAutoPilot?: boolean;
     enableMultipleSchedules?: boolean;
 }
@@ -4999,10 +5034,10 @@ export type PayScheduleFrequency = "Every other week" | "Every week" | "Monthly"
 // @public
 export type PayScheduleOptionalFieldsToRequire = { create?: ("customTwicePerMonth" | "firstPayPeriodPayDay" | "secondPayPeriodPayDay" | "workweekStartDay")[] | undefined; update?: ("anchorEndOfPayPeriod" | "anchorPayDate" | "customTwicePerMonth" | "firstPayPeriodPayDay" | "secondPayPeriodPayDay" | "workweekStartDay")[] | undefined; };
 
-// @alpha
+// @public
 const PayScheduleOverview: (input: PayScheduleOverviewProps) => JSX;
 
-// @alpha
+// @public
 interface PayScheduleOverviewProps extends Omit<BaseComponentInterface<'Company.Management.PaySchedule'>, 'dictionary'> {
     companyId: string;
     dictionary?: PayScheduleDictionary;
@@ -5019,10 +5054,10 @@ interface PayScheduleProps extends BaseComponentInterface<'Company.PaySchedule'>
 // @public
 export type PayScheduleRequiredValidation = typeof PayScheduleErrorCodes.REQUIRED;
 
-// @alpha
+// @public
 function PaySchedulesCard(props: PaySchedulesCardProps): JSX;
 
-// @alpha
+// @public
 interface PaySchedulesCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
@@ -5811,16 +5846,18 @@ const SelfOnboardingFlow: (input: SelfOnboardingFlowProps) => JSX;
 const SelfOnboardingFlow_2: (input: SelfOnboardingFlowProps_2) => JSX;
 
 // @public
-interface SelfOnboardingFlowProps extends BaseComponentInterface<never> {
+interface SelfOnboardingFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
     withEmployeeI9?: boolean;
 }
 
 // @public
-interface SelfOnboardingFlowProps_2 extends BaseComponentInterface<never> {
+interface SelfOnboardingFlowProps_2 extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
     contractorId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -5842,20 +5879,20 @@ export interface SharedQuestionMetadata {
     questionId: string;
 }
 
-// @alpha
+// @public
 function SignatoryCard(props: SignatoryCardProps): JSX;
 
-// @alpha
+// @public
 interface SignatoryCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 function SignatoryEditForm(input: SignatoryEditFormProps): JSX;
 
-// @alpha
+// @public
 interface SignatoryEditFormProps extends Omit<BaseComponentInterface<'Company.AssignSignatory'>, 'children' | 'defaultValues'> {
     companyId: string;
     signatoryId?: string;
@@ -6081,7 +6118,7 @@ function StateTaxes_2(input: StateTaxesProps_2): JSX;
 // @public
 function StateTaxesCard(input: StateTaxesCardProps): JSX;
 
-// @alpha
+// @public
 function StateTaxesCard_2(props: StateTaxesCardProps_2): JSX;
 
 // @public
@@ -6091,7 +6128,7 @@ interface StateTaxesCardProps {
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 interface StateTaxesCardProps_2 {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
@@ -6102,17 +6139,26 @@ interface StateTaxesCardProps_2 {
 function StateTaxesEditForm(input: StateTaxesEditFormProps): JSX;
 
 // @public
+function StateTaxesEditForm_2(input: StateTaxesEditFormProps_2): JSX;
+
+// @public
 interface StateTaxesEditFormProps extends BaseComponentInterface<'Employee.Management.StateTaxes'> {
     employeeId: string;
 }
 
-// @alpha
+// @public
+interface StateTaxesEditFormProps_2 extends Omit<BaseComponentInterface<'Company.StateTaxes'>, 'children' | 'defaultValues'> {
+    companyId: string;
+    state: string;
+}
+
+// @public
 const StateTaxesFlow: (input: StateTaxesFlowProps) => JSX;
 
-// @alpha
+// @public
 interface StateTaxesFlowProps extends Pick<BaseComponentInterface<'Company.StateTaxes'>, 'onEvent'> {
     companyId: string;
-    dictionary?: ResourceDictionary<'Company.StateTaxes'>;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -6271,37 +6317,38 @@ export interface TabsProps {
     tabs: TabProps[];
 }
 
-// @alpha
+// @public
 function TaxPaymentDetail(props: TaxPaymentDetailProps): JSX;
 
-// @alpha
+// @public
 interface TaxPaymentDetailProps extends BaseComponentInterface<'Company.Management.TaxPaymentDetail'> {
     companyId: string;
     taxPaymentId: string;
 }
 
-// @alpha
+// @public
 function TaxPaymentsCard(props: TaxPaymentsCardProps): JSX;
 
-// @alpha
+// @public
 interface TaxPaymentsCardProps {
     companyId: string;
     LoaderComponent?: LoaderComponentType;
     onEvent: OnEventType<EventType, unknown>;
 }
 
-// @alpha
+// @public
 const TaxPaymentsFlow: (input: TaxPaymentsFlowProps) => JSX;
 
-// @alpha
-interface TaxPaymentsFlowProps extends BaseComponentInterface<never> {
+// @public
+interface TaxPaymentsFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
-// @alpha
+// @public
 function TaxPaymentsList(props: TaxPaymentsListProps): JSX;
 
-// @alpha
+// @public
 interface TaxPaymentsListProps extends BaseComponentInterface<'Company.Management.TaxPaymentsList'> {
     companyId: string;
 }
@@ -6312,6 +6359,7 @@ function TaxRateManagement(props: TaxRateManagementProps): JSX;
 // @public
 interface TaxRateManagementProps extends BaseComponentInterface<'Company.StateTaxes'> {
     companyId: string;
+    hideBackButton?: boolean;
     state: string;
 }
 
@@ -6328,8 +6376,9 @@ interface TerminateEmployeeProps extends BaseComponentInterface<'Employee.Termin
 const TerminationFlow: (input: TerminationFlowProps) => JSX;
 
 // @public
-interface TerminationFlowProps extends BaseComponentInterface<never> {
+interface TerminationFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
     employeeId: string;
 }
 
@@ -6459,8 +6508,9 @@ declare namespace TimeOff {
 const TimeOffFlow: (input: TimeOffFlowProps) => JSX;
 
 // @public
-interface TimeOffFlowProps extends BaseComponentInterface<never> {
+interface TimeOffFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
     companyId: string;
+    dictionary?: Partial<GlobalResourceDictionary>;
 }
 
 // @public
@@ -6544,11 +6594,6 @@ export interface UnorderedListProps extends BaseListProps {
 
 // @alpha
 export interface UnstableFeatures {
-    companySettingsDashboard?: boolean;
-    compensationHistory?: boolean;
-    contractorPaymentHistory?: boolean;
-    managePaySchedules?: boolean;
-    taxPayments?: boolean;
 }
 
 // @public
@@ -6903,16 +6948,16 @@ export interface UseContractorPaymentMethodSummaryReady extends BaseHookReady<{
 // @public
 export type UseContractorPaymentMethodSummaryResult = HookLoadingResult | UseContractorPaymentMethodSummaryReady;
 
-// @alpha
+// @public
 export function useContractorPaymentsList(input: UseContractorPaymentsListParams): UseContractorPaymentsListResult;
 
-// @alpha
+// @public
 export interface UseContractorPaymentsListParams {
     contractorId: string;
     defaultItemsPerPage?: PaginationItemsPerPage;
 }
 
-// @alpha
+// @public
 export interface UseContractorPaymentsListReady extends BaseHookReady<{
     payments: ContractorPaymentHistoryEntry[];
 }, {
@@ -6923,7 +6968,7 @@ export interface UseContractorPaymentsListReady extends BaseHookReady<{
     };
 }
 
-// @alpha
+// @public
 export type UseContractorPaymentsListResult = HookLoadingResult | UseContractorPaymentsListReady;
 
 // @public
@@ -7589,7 +7634,8 @@ interface ViewHolidayScheduleProps extends BaseComponentInterface<'Company.TimeO
 function ViewPaymentFlow(props: ViewPaymentFlowProps): JSX;
 
 // @public
-interface ViewPaymentFlowProps extends BaseComponentInterface<never> {
+interface ViewPaymentFlowProps extends Omit<BaseComponentInterface<never>, 'dictionary'> {
+    dictionary?: Partial<GlobalResourceDictionary>;
     paymentId: string;
 }
 

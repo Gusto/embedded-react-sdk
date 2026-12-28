@@ -1,5 +1,6 @@
 {
   "card": {
+    "addAriaLabel": "Agregar dirección a las ubicaciones",
     "addressColumn": "Dirección",
     "designationsColumn": "Designaciones",
     "emptyState": {

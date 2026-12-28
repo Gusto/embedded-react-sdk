@@ -22,7 +22,10 @@ export function BoxHeader(rawProps: BoxHeaderProps) {
     <div className={styles.root}>
       <Flex flexDirection="row" gap={16} justifyContent="space-between" alignItems="center">
         <Flex flexDirection="column" gap={4}>
-          <Components.Heading as={headingLevel!} className={styles.headerTitle}>
+          <Components.Heading
+            as={headingLevel ?? BoxHeaderDefaults.headingLevel}
+            className={styles.headerTitle}
+          >
             {title}
           </Components.Heading>
           {description && (

@@ -80,6 +80,15 @@ describe('formattedStrings', () => {
       expect(snakeCaseToCamelCase('first_name_last_name')).toBe('firstNameLastName')
     })
 
+    it('should drop underscores before digits', () => {
+      expect(snakeCaseToCamelCase('street_1')).toBe('street1')
+      expect(snakeCaseToCamelCase('street_2')).toBe('street2')
+    })
+
+    it('should convert each segment of a dotted path', () => {
+      expect(snakeCaseToCamelCase('home_address.street_1.value')).toBe('homeAddress.street1.value')
+    })
+
     it('should handle single word without underscores', () => {
       expect(snakeCaseToCamelCase('hello')).toBe('hello')
     })

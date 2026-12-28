@@ -49,9 +49,9 @@ export function useDeriveFieldsMetadata<
     }
 
     const data: Record<string, unknown> = {}
-    for (let i = 0; i < predicateDeps.length; i++) {
-      data[predicateDeps[i]!] = (watchedValues as unknown[])[i]
-    }
+    predicateDeps.forEach((dependency, i) => {
+      data[dependency] = (watchedValues as unknown[])[i]
+    })
     return metadataConfig.getFieldsMetadata(data)
   }, [metadataConfig, hasDeps, predicateDeps, watchedValues])
 }

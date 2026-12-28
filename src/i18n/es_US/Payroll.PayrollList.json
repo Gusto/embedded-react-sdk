@@ -31,6 +31,7 @@
   "payrollMenuLabel": "Acciones de nómina",
   "payrollTriggerLabel": "Acciones de nómina - {{payPeriod}}",
   "payrollsListLabel": "Nóminas",
+  "runPayrollLabel": "Procesar nómina - {{payPeriod}}",
   "runPayrollTitle": "Procesar nómina",
   "skipPayrollCta": "Omitir nómina",
   "skipPayrollDialog": {

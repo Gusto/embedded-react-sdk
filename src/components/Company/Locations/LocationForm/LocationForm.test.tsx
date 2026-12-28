@@ -14,6 +14,7 @@ import { GustoTestProvider } from '@/test/GustoTestApiProvider'
 import { GustoProvider } from '@/contexts'
 import { createSdkQueryClient } from '@/contexts/ApiProvider/createSdkQueryClient'
 import type { ButtonProps } from '@/components/Common/UI/Button/ButtonTypes'
+import { requireDefined } from '@/test-utils/assertions'
 
 describe('LocationForm', () => {
   const onEvent = vi.fn()
@@ -230,15 +231,15 @@ describe('LocationForm (cross-location cache refresh)', () => {
 
         if (setMailing) {
           for (const otherId of Object.keys(store)) {
-            store[otherId] = { ...store[otherId]!, mailing_address: otherId === id }
+            store[otherId] = { ...requireDefined(store[otherId]), mailing_address: otherId === id }
           }
         }
         if (setFiling) {
           for (const otherId of Object.keys(store)) {
-            store[otherId] = { ...store[otherId]!, filing_address: otherId === id }
+            store[otherId] = { ...requireDefined(store[otherId]), filing_address: otherId === id }
           }
         }
-        store[id] = { ...store[id]!, version: '2.0' }
+        store[id] = { ...requireDefined(store[id]), version: '2.0' }
         return HttpResponse.json(store[id])
       }),
     )
