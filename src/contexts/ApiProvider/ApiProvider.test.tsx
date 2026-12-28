@@ -9,6 +9,7 @@ import {
   payrollOffCycleReasonEnumHook,
   payScheduleAssignmentPreviewHook,
   payScheduleCustomNameHook,
+  taxRequirementValidationHook,
 } from './compatibilityHooks'
 import type { SDKHooks } from '@/types/hooks'
 import { requireDefined } from '@/test-utils/assertions'
@@ -198,6 +199,7 @@ describe('ApiProvider', () => {
       [payrollOffCycleReasonEnumHook],
       [payScheduleCustomNameHook],
       [payScheduleAssignmentPreviewHook],
+      [taxRequirementValidationHook],
     ])
     expect(mockSDKHooksInstance.registerAfterErrorHook.mock.calls).toEqual([
       [apiVersionMismatchHook],

@@ -13,6 +13,7 @@ import {
   payrollOffCycleReasonEnumHook,
   payScheduleAssignmentPreviewHook,
   payScheduleCustomNameHook,
+  taxRequirementValidationHook,
 } from './compatibilityHooks'
 import type { SDKHooks, BeforeRequestHook } from '@/types/hooks'
 
@@ -77,6 +78,7 @@ export function ApiProvider({
     sdkHooks.registerAfterSuccessHook(payrollOffCycleReasonEnumHook)
     sdkHooks.registerAfterSuccessHook(payScheduleCustomNameHook)
     sdkHooks.registerAfterSuccessHook(payScheduleAssignmentPreviewHook)
+    sdkHooks.registerAfterSuccessHook(taxRequirementValidationHook)
 
     if (headers) {
       const defaultHeaderHook: BeforeRequestHook = {
