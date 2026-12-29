@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.63.2](https://github.com/Gusto/embedded-react-sdk/compare/v0.63.1...v0.63.2) (2026-12-29)
+
+### Fixes
+
+- Fix state tax requirements failing to load when the API returns `null` validation for a tax rate field ([#3451](https://github.com/Gusto/embedded-react-sdk/issues/3451))
+- Fix payroll receipts showing only the first page of employees, which also made the employee count and totals row wrong on larger payrolls ([#3450](https://github.com/Gusto/embedded-react-sdk/issues/3450))
+- Show street address API errors on their corresponding form fields ([#3426](https://github.com/Gusto/embedded-react-sdk/issues/3426))
+
+### Chores & Maintenance
+
+- Bump dependencies: runtime `@hookform/resolvers`, `dompurify`, `react-hook-form`, and `react-i18next`; dev `@microsoft/api-extractor`, `@typescript-eslint/*`, `typescript-eslint`, `msw`, `sass-embedded`, `stylelint`, `ts-morph`, and other dev tooling ([#3432](https://github.com/Gusto/embedded-react-sdk/issues/3432), [#3439](https://github.com/Gusto/embedded-react-sdk/issues/3439), [#3444](https://github.com/Gusto/embedded-react-sdk/issues/3444), [#3455](https://github.com/Gusto/embedded-react-sdk/issues/3455))
+
 ## [0.63.1](https://github.com/Gusto/embedded-react-sdk/compare/v0.63.0...v0.63.1) (2026-12-22)
 
 ### Fixes
