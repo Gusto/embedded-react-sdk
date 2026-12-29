@@ -1,5 +1,5 @@
-import { usePayrollsGetReceiptSuspense } from '@gusto/embedded-api/react-query/payrollsGetReceipt'
 import { PayrollReceiptsPresentation } from './PayrollReceiptsPresentation'
+import { useAllPayrollReceiptEmployees } from './useAllPayrollReceiptEmployees'
 import { BaseComponent, type BaseComponentInterface } from '@/components/Base'
 import { useComponentDictionary, useI18n } from '@/i18n'
 
@@ -50,10 +50,7 @@ const Root = ({
   useComponentDictionary('Payroll.PayrollReceipts', dictionary)
   useI18n('Payroll.PayrollReceipts')
 
-  const { data } = usePayrollsGetReceiptSuspense({
-    payrollUuid: payrollId,
-  })
-  const payrollData = data.payrollReceipt
+  const payrollData = useAllPayrollReceiptEmployees(payrollId)
 
   if (!payrollData) {
     return null
