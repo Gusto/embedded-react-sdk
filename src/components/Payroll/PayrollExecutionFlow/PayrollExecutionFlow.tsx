@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { createMachine } from 'robot3'
 import type { PayrollPayPeriodType } from '@gusto/embedded-api/models/components/payrollpayperiodtype'
 import type { ConfirmWireDetailsComponentType } from '../ConfirmWireDetails/ConfirmWireDetails'
@@ -167,7 +167,12 @@ export function PayrollExecutionFlow({ dictionary, ...props }: PayrollExecutionF
  *
  * @internal
  */
-export function PayrollExecutionInternalFlow({
+export function PayrollExecutionInternalFlow(props: PayrollExecutionInternalFlowProps) {
+  // Remount and reset all state if the company or payroll ever changes.
+  return <PayrollExecutionFlowMachine key={`${props.companyId}:${props.payrollId}`} {...props} />
+}
+
+function PayrollExecutionFlowMachine({
   companyId,
   payrollId,
   onEvent,
@@ -178,7 +183,11 @@ export function PayrollExecutionInternalFlow({
   prefixBreadcrumbs = EMPTY_BREADCRUMBS,
   initialState = 'configuration',
 }: PayrollExecutionInternalFlowProps) {
-  const executionFlowMachine = useMemo(() => {
+  // Built once via a lazy useState initializer. A rebuilt machine makes `useMachine` restart the
+  // interpreter from the initial state, which would drop the user back to the first screen. A
+  // parent that re-renders with a fresh `prefixBreadcrumbs` array or component reference would
+  // otherwise trigger exactly that.
+  const [executionFlowMachine] = useState(() => {
     const breadcrumbNodes = getPayrollExecutionBreadcrumbsNodes(isDismissal)
     const baseBreadcrumbs = buildBreadcrumbs(breadcrumbNodes)
     const displayOnlyPrefixes = prefixBreadcrumbs.map(({ onNavigate, ...rest }) => rest)
@@ -222,15 +231,7 @@ export function PayrollExecutionInternalFlow({
         },
       }),
     )
-  }, [
-    companyId,
-    payrollId,
-    isDismissal,
-    withReimbursements,
-    ConfirmWireDetailsComponent,
-    prefixBreadcrumbs,
-    initialState,
-  ])
+  })
 
   return <Flow machine={executionFlowMachine} onEvent={onEvent} />
 }
