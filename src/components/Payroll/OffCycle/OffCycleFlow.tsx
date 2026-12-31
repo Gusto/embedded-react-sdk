@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { createMachine } from 'robot3'
 import { offCycleMachine, offCycleBreadcrumbsNodes } from './offCycleStateMachine'
 import {
@@ -57,33 +57,39 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * }
  * ```
  */
-export function OffCycleFlow({
+export function OffCycleFlow({ dictionary, ...props }: OffCycleFlowProps) {
+  useFlowDictionary(dictionary)
+  return (
+    <OffCycleFlowMachine
+      key={`${props.companyId}:${props.payrollType}:${String(props.withReimbursements)}`}
+      {...props}
+    />
+  )
+}
+
+function OffCycleFlowMachine({
   companyId,
   payrollType,
   onEvent,
   withReimbursements,
-  dictionary,
-}: OffCycleFlowProps) {
-  useFlowDictionary(dictionary)
-  const offCycleFlowMachine = useMemo(
-    () =>
-      createMachine(
-        'createOffCyclePayroll',
-        offCycleMachine,
-        (initialContext: OffCycleFlowContextInterface) => ({
-          ...initialContext,
-          component: OffCycleCreationContextual,
-          companyId,
-          payrollType,
-          withReimbursements,
-          header: {
-            type: 'breadcrumbs' as const,
-            breadcrumbs: buildBreadcrumbs(offCycleBreadcrumbsNodes),
-            currentBreadcrumbId: 'createOffCyclePayroll',
-          },
-        }),
-      ),
-    [companyId, payrollType, withReimbursements],
+}: Omit<OffCycleFlowProps, 'dictionary'>) {
+  const [offCycleFlowMachine] = useState(() =>
+    createMachine(
+      'createOffCyclePayroll',
+      offCycleMachine,
+      (initialContext: OffCycleFlowContextInterface) => ({
+        ...initialContext,
+        component: OffCycleCreationContextual,
+        companyId,
+        payrollType,
+        withReimbursements,
+        header: {
+          type: 'breadcrumbs' as const,
+          breadcrumbs: buildBreadcrumbs(offCycleBreadcrumbsNodes),
+          currentBreadcrumbId: 'createOffCyclePayroll',
+        },
+      }),
+    ),
   )
 
   return <Flow machine={offCycleFlowMachine} onEvent={onEvent} />

@@ -1,6 +1,6 @@
 import { createMachine } from 'robot3'
 import { useMachine } from 'react-robot'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { RecoveryCasesList } from './RecoveryCasesList'
 import { recoveryCasesMachine } from './recoveryCasesStateMachine'
 import { type RecoveryCasesContextInterface } from './RecoveryCasesComponents'
@@ -45,7 +45,7 @@ export interface RecoveryCasesProps extends Omit<BaseComponentInterface<never>, 
 export function RecoveryCases({ onEvent = () => {}, ...props }: RecoveryCasesProps) {
   return (
     <BaseComponent {...props} onEvent={onEvent}>
-      <Root {...props} onEvent={onEvent} />
+      <Root key={props.companyId} {...props} onEvent={onEvent} />
     </BaseComponent>
   )
 }
@@ -54,14 +54,12 @@ function Root({ companyId, onEvent = () => {} }: RecoveryCasesProps) {
   const { Modal } = useComponentContext()
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  const recoveryCasesMachineInstance = useMemo(
-    () =>
-      createMachine('list', recoveryCasesMachine, (): RecoveryCasesContextInterface => ({
-        component: null,
-        companyId,
-        onEvent: handleEvent,
-      })),
-    [companyId],
+  const [recoveryCasesMachineInstance] = useState(() =>
+    createMachine('list', recoveryCasesMachine, (): RecoveryCasesContextInterface => ({
+      component: null,
+      companyId,
+      onEvent: handleEvent,
+    })),
   )
   const [current, send] = useMachine(recoveryCasesMachineInstance)
 

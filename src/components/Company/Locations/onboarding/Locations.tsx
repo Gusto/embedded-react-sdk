@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import type { LocationsContextInterface } from '../shared/locationsComponents'
 import { createLocationsMachine } from '../shared/locationsMachine'
 import { LocationsListContextual } from './LocationsListContextual'
@@ -38,21 +38,23 @@ export interface LocationsProps extends BaseComponentInterface<'Company.Location
  * @returns The Locations flow element.
  * @public
  */
-export function Locations({ companyId, onEvent, dictionary }: LocationsProps) {
+export function Locations({ dictionary, ...props }: LocationsProps) {
   useComponentDictionary('Company.Locations', dictionary)
 
-  const manageLocations = useMemo(
-    () =>
-      createMachine(
-        'index',
-        createLocationsMachine(LocationsListContextual),
-        (initialContext: LocationsContextInterface) => ({
-          ...initialContext,
-          component: LocationsListContextual,
-          companyId,
-        }),
-      ),
-    [companyId],
+  return <LocationsMachine key={props.companyId} {...props} />
+}
+
+function LocationsMachine({ companyId, onEvent }: Omit<LocationsProps, 'dictionary'>) {
+  const [manageLocations] = useState(() =>
+    createMachine(
+      'index',
+      createLocationsMachine(LocationsListContextual),
+      (initialContext: LocationsContextInterface) => ({
+        ...initialContext,
+        component: LocationsListContextual,
+        companyId,
+      }),
+    ),
   )
   return <Flow machine={manageLocations} onEvent={onEvent} />
 }

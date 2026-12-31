@@ -1,6 +1,6 @@
 import { createMachine } from 'robot3'
 import { useMachine } from 'react-robot'
-import { Suspense, useCallback, useMemo, useState } from 'react'
+import { Suspense, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InformationRequestList } from './InformationRequestList'
 import { informationRequestsMachine } from './informationRequestsStateMachine'
@@ -53,19 +53,13 @@ function InformationRequestsFlowRoot({
     }))
   }, [])
 
-  const informationRequestsMachineInstance = useMemo(
-    () =>
-      createMachine(
-        'list',
-        informationRequestsMachine,
-        (): InformationRequestsContextInterface => ({
-          component: null,
-          companyId,
-          onEvent: handleEvent,
-          LoaderComponent,
-        }),
-      ),
-    [companyId, LoaderComponent],
+  const [informationRequestsMachineInstance] = useState(() =>
+    createMachine('list', informationRequestsMachine, (): InformationRequestsContextInterface => ({
+      component: null,
+      companyId,
+      onEvent: handleEvent,
+      LoaderComponent,
+    })),
   )
   const [current, send] = useMachine(informationRequestsMachineInstance)
 
@@ -90,6 +84,7 @@ function InformationRequestsFlowRoot({
       value={{
         ...current.context,
         onEvent: handleEvent,
+        LoaderComponent,
       }}
     >
       <Flex flexDirection="column" gap={32}>
@@ -231,7 +226,11 @@ export function InformationRequestsFlow({
       FallbackComponent={FallbackComponent}
       LoaderComponent={LoaderComponent}
     >
-      <InformationRequestsFlowRoot LoaderComponent={LoaderComponent} {...props} />
+      <InformationRequestsFlowRoot
+        key={props.companyId}
+        LoaderComponent={LoaderComponent}
+        {...props}
+      />
     </BaseBoundaries>
   )
 }
