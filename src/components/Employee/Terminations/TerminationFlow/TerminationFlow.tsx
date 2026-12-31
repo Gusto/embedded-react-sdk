@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { terminationMachine, terminationBreadcrumbNodes } from './terminationStateMachine'
 import type {
   TerminationFlowProps,
@@ -72,31 +72,32 @@ import { buildBreadcrumbs } from '@/helpers/breadcrumbHelpers'
  * }
  * ```
  */
-export const TerminationFlow = ({
+export const TerminationFlow = ({ dictionary, ...props }: TerminationFlowProps) => {
+  useFlowDictionary(dictionary)
+  return <TerminationFlowMachine key={`${props.companyId}:${props.employeeId}`} {...props} />
+}
+
+function TerminationFlowMachine({
   companyId,
   employeeId,
   onEvent,
-  dictionary,
-}: TerminationFlowProps) => {
-  useFlowDictionary(dictionary)
-  const terminationFlow = useMemo(
-    () =>
-      createMachine(
-        'form',
-        terminationMachine,
-        (initialContext: TerminationFlowContextInterface) => ({
-          ...initialContext,
-          component: TerminateEmployeeContextual,
-          companyId,
-          employeeId,
-          header: {
-            type: 'breadcrumbs' as const,
-            breadcrumbs: buildBreadcrumbs(terminationBreadcrumbNodes),
-            currentBreadcrumbId: 'form',
-          },
-        }),
-      ),
-    [companyId, employeeId],
+}: Omit<TerminationFlowProps, 'dictionary'>) {
+  const [terminationFlow] = useState(() =>
+    createMachine(
+      'form',
+      terminationMachine,
+      (initialContext: TerminationFlowContextInterface) => ({
+        ...initialContext,
+        component: TerminateEmployeeContextual,
+        companyId,
+        employeeId,
+        header: {
+          type: 'breadcrumbs' as const,
+          breadcrumbs: buildBreadcrumbs(terminationBreadcrumbNodes),
+          currentBreadcrumbId: 'form',
+        },
+      }),
+    ),
   )
   return <Flow machine={terminationFlow} onEvent={onEvent} />
 }
