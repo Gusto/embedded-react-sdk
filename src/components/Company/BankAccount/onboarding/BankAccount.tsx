@@ -1,6 +1,7 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { useBankAccountsGetSuspense } from '@gusto/embedded-api/react-query/bankAccountsGet'
+import type { CompanyBankAccount } from '@gusto/embedded-api/models/components/companybankaccount'
 import {
   BankAccountFormContextual,
   type BankAccountContextInterface,
@@ -28,20 +29,41 @@ function BankAccountFlow({ companyId, onEvent, dictionary }: BankAccountProps) {
   //Currently, we only support a single default bank account per company.
   const bankAccount = companyBankAccountList[0] ?? null
 
-  const manageBankAccount = useMemo(
-    () =>
-      createMachine(
-        bankAccount ? 'viewBankAccount' : 'addBankAccount',
-        createBankAccountMachine(BankAccountDetailContextual),
-        (initialContext: BankAccountContextInterface) => ({
-          ...initialContext,
-          component: bankAccount ? BankAccountDetailContextual : BankAccountFormContextual,
-          companyId,
-          bankAccount,
-          showVerifiedMessage: false,
-        }),
-      ),
-    [companyId, bankAccount],
+  // Remount and reset all state if companyId ever changes.
+  return (
+    <BankAccountFlowMachine
+      key={companyId}
+      companyId={companyId}
+      initialBankAccount={bankAccount}
+      onEvent={onEvent}
+    />
+  )
+}
+
+interface BankAccountFlowMachineProps extends Pick<BankAccountProps, 'companyId' | 'onEvent'> {
+  initialBankAccount: CompanyBankAccount | null
+}
+
+function BankAccountFlowMachine({
+  companyId,
+  initialBankAccount,
+  onEvent,
+}: BankAccountFlowMachineProps) {
+  // Built once via a lazy useState initializer, from the account on file at mount. Creating or
+  // verifying an account refetches it, and a machine rebuilt on that change would restart from the
+  // initial state and drop the "verified" confirmation that follows a verification.
+  const [manageBankAccount] = useState(() =>
+    createMachine(
+      initialBankAccount ? 'viewBankAccount' : 'addBankAccount',
+      createBankAccountMachine(BankAccountDetailContextual),
+      (initialContext: BankAccountContextInterface) => ({
+        ...initialContext,
+        component: initialBankAccount ? BankAccountDetailContextual : BankAccountFormContextual,
+        companyId,
+        bankAccount: initialBankAccount,
+        showVerifiedMessage: false,
+      }),
+    ),
   )
   return <Flow machine={manageBankAccount} onEvent={onEvent} />
 }

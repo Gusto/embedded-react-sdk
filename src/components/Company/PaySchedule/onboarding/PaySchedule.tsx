@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { createMachine } from 'robot3'
 import { usePaySchedulesGetAllSuspense } from '@gusto/embedded-api/react-query/paySchedulesGetAll'
 import type { PayScheduleFormData } from '../shared/usePayScheduleForm/payScheduleSchema'
@@ -88,33 +88,45 @@ function Root({ companyId, defaultValues, dictionary }: Omit<PayScheduleProps, B
   useComponentDictionary('Company.PaySchedule', dictionary)
   const { onEvent } = useBase()
   const { data: paySchedules } = usePaySchedulesGetAllSuspense({ companyId })
+  const hasSchedules = (paySchedules.payScheduleShowResponse?.length ?? 0) > 0
 
-  // Freeze the initial routing decision. Recomputing it after a later refetch (e.g. once
-  // the first schedule is created) would re-seat the machine and orphan its interpreter.
-  const [{ initialState, initialComponent }] = useState<{
-    initialState: keyof typeof payScheduleStateMachine
-    initialComponent: typeof PayScheduleListContextual | typeof PayScheduleFormContextual
-  }>(() => {
-    const hasSchedules = (paySchedules.payScheduleShowResponse?.length ?? 0) > 0
-    return {
-      initialState: hasSchedules ? 'listSchedules' : 'addSchedule',
-      initialComponent: hasSchedules ? PayScheduleListContextual : PayScheduleFormContextual,
-    }
-  })
+  // Remount and reset all state if companyId ever changes.
+  return (
+    <PayScheduleMachine
+      key={companyId}
+      companyId={companyId}
+      defaultValues={defaultValues}
+      hasSchedules={hasSchedules}
+      onEvent={onEvent}
+    />
+  )
+}
 
-  const machine = useMemo(
-    () =>
-      createMachine(
-        initialState,
-        payScheduleStateMachine,
-        (initialContext: PayScheduleContextInterface) => ({
-          ...initialContext,
-          component: initialComponent,
-          companyId,
-          defaultValues,
-        }),
-      ),
-    [companyId, defaultValues, initialState, initialComponent],
+interface PayScheduleMachineProps extends Pick<PayScheduleProps, 'companyId' | 'defaultValues'> {
+  hasSchedules: boolean
+  onEvent: ReturnType<typeof useBase>['onEvent']
+}
+
+function PayScheduleMachine({
+  companyId,
+  defaultValues,
+  hasSchedules,
+  onEvent,
+}: PayScheduleMachineProps) {
+  // Built once via a lazy useState initializer, with the routing decision frozen to what was on
+  // file at mount. Recomputing it after a later refetch (e.g. once the first schedule is
+  // created) would rebuild the machine and restart the flow.
+  const [machine] = useState(() =>
+    createMachine(
+      hasSchedules ? 'listSchedules' : 'addSchedule',
+      payScheduleStateMachine,
+      (initialContext: PayScheduleContextInterface) => ({
+        ...initialContext,
+        component: hasSchedules ? PayScheduleListContextual : PayScheduleFormContextual,
+        companyId,
+        defaultValues,
+      }),
+    ),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />

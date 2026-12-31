@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { dashboardStateMachine } from './dashboardStateMachine'
 import { type DashboardContextInterface, DashboardViewContextual } from './DashboardComponents'
 import { ViewerSignatoryContext } from './ViewerSignatoryContext'
@@ -171,20 +171,37 @@ export const DashboardFlow = ({
 }: DashboardFlowProps) => {
   useFlowDictionary(dictionary)
 
-  const dashboardMachine = useMemo(
-    () =>
-      createMachine(
-        'index',
-        dashboardStateMachine,
-        (initialContext: DashboardContextInterface) => ({
-          ...initialContext,
-          component: DashboardViewContextual,
-          companyId,
-          enableAutoPilot,
-          enableMultipleSchedules,
-        }),
-      ),
-    [companyId, enableAutoPilot, enableMultipleSchedules],
+  // Remount and reset all state if the company or a capability toggle ever changes. The machine
+  // reads them only when it is built, so a change needs a new machine.
+  return (
+    <DashboardFlowMachine
+      key={`${companyId}:${String(enableAutoPilot)}:${String(enableMultipleSchedules)}`}
+      companyId={companyId}
+      onEvent={onEvent}
+      viewerSignatoryId={viewerSignatoryId}
+      enableAutoPilot={enableAutoPilot}
+      enableMultipleSchedules={enableMultipleSchedules}
+    />
+  )
+}
+
+function DashboardFlowMachine({
+  companyId,
+  onEvent,
+  viewerSignatoryId,
+  enableAutoPilot,
+  enableMultipleSchedules,
+}: DashboardFlowProps) {
+  // Built once via a lazy useState initializer so a re-render never restarts the dashboard from
+  // its index view.
+  const [dashboardMachine] = useState(() =>
+    createMachine('index', dashboardStateMachine, (initialContext: DashboardContextInterface) => ({
+      ...initialContext,
+      component: DashboardViewContextual,
+      companyId,
+      enableAutoPilot,
+      enableMultipleSchedules,
+    })),
   )
 
   return (
