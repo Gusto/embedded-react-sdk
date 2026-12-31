@@ -125,6 +125,48 @@ describe('PayrollListPresentation', () => {
   })
 
   describe('skip payroll menu', () => {
+    it.each(['base', 'large'] as const)(
+      'identifies each payroll menu by its pay period at the %s breakpoint',
+      async breakpoint => {
+        mockUseContainerBreakpoints.mockReturnValue([breakpoint])
+        const user = userEvent.setup()
+        const onSkipPayroll = vi.fn()
+        const previousPayroll: PresentationPayroll = {
+          ...mockUnprocessedPayroll,
+          payrollUuid: 'payroll-previous',
+          payPeriod: {
+            startDate: '2024-11-16',
+            endDate: '2024-11-30',
+            payScheduleUuid: 'schedule-1',
+          },
+        }
+
+        renderWithProviders(
+          <PayrollListPresentation
+            {...defaultProps}
+            payrolls={[mockUnprocessedPayroll, previousPayroll]}
+            onSkipPayroll={onSkipPayroll}
+          />,
+        )
+
+        expect(
+          await screen.findByRole('button', {
+            name: 'Payroll actions - Dec 1–Dec 15, 2024',
+          }),
+        ).toBeInTheDocument()
+        const previousPayrollMenu = screen.getByRole('button', {
+          name: 'Payroll actions - Nov 16–Nov 30, 2024',
+        })
+        expect(screen.queryByRole('button', { name: 'Open menu' })).not.toBeInTheDocument()
+
+        await user.click(previousPayrollMenu)
+        await user.click(screen.getByRole('menuitem', { name: 'Skip payroll' }))
+        await user.click(screen.getByRole('button', { name: 'Yes, skip payroll' }))
+
+        expect(onSkipPayroll).toHaveBeenCalledExactlyOnceWith({ payrollUuid: 'payroll-previous' })
+      },
+    )
+
     it('shows hamburger menu with skip option when there are no blockers and pay period has started', async () => {
       renderWithProviders(<PayrollListPresentation {...defaultProps} />)
 
