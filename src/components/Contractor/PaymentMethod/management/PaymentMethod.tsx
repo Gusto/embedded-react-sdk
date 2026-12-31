@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { CardContextual, type PaymentMethodContextInterface } from './PaymentMethodComponents'
 import { paymentMethodStateMachine } from './paymentMethodStateMachine'
 import { Flow } from '@/components/Flow/Flow'
@@ -17,19 +17,25 @@ export interface PaymentMethodProps extends BaseComponentInterface<'Contractor.M
   contractorId: string
 }
 
-function PaymentMethodFlow({ contractorId, onEvent, LoaderComponent }: PaymentMethodProps) {
+function PaymentMethodFlow(props: PaymentMethodProps) {
   useI18n('Contractor.Management.PaymentMethod')
 
-  const machine = useMemo(
-    () =>
-      createMachine('card', paymentMethodStateMachine, (ctx: PaymentMethodContextInterface) => ({
-        ...ctx,
-        component: CardContextual,
-        contractorId,
-        successAlert: null,
-        LoaderComponent,
-      })),
-    [contractorId, LoaderComponent],
+  // Remount and reset all state if contractorId ever changes.
+  return <PaymentMethodFlowMachine key={props.contractorId} {...props} />
+}
+
+function PaymentMethodFlowMachine({ contractorId, onEvent, LoaderComponent }: PaymentMethodProps) {
+  // Built once via a lazy useState initializer. `LoaderComponent` only seeds the initial context:
+  // a partner passing a fresh component reference on every render would otherwise rebuild the
+  // machine and drop the user back to the read-view card.
+  const [machine] = useState(() =>
+    createMachine('card', paymentMethodStateMachine, (ctx: PaymentMethodContextInterface) => ({
+      ...ctx,
+      component: CardContextual,
+      contractorId,
+      successAlert: null,
+      LoaderComponent,
+    })),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />
