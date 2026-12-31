@@ -1686,3 +1686,39 @@ export const OffCycleWithUpdatedPayDate = () => (
     }}
   />
 )
+
+export const WithEmployeePaystubDownloads = () => {
+  const [downloadedEmployeeId, setDownloadedEmployeeId] = useState('None')
+  return (
+    <>
+      <PayrollOverviewPresentation
+        onEdit={fn()}
+        onSubmit={fn()}
+        onCancel={fn()}
+        onPayrollReceipt={fn()}
+        onPaystubDownload={setDownloadedEmployeeId}
+        taxes={{}}
+        isProcessed
+        payrollData={{
+          ...checkPaymentPayrollData,
+          processed: true,
+          employeeCompensations: [
+            {
+              ...checkPaymentPayrollData.employeeCompensations[0],
+              employeeUuid: 'emp-jordan',
+              firstName: 'Jordan',
+              lastName: 'Avery',
+            },
+            {
+              ...checkPaymentPayrollData.employeeCompensations[0],
+              employeeUuid: 'emp-sean',
+              firstName: 'Sean',
+              lastName: "O'Brien",
+            },
+          ],
+        }}
+      />
+      <output aria-label="Last paystub download employee">{downloadedEmployeeId}</output>
+    </>
+  )
+}

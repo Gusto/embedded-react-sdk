@@ -289,7 +289,13 @@ export const PayrollOverviewPresentation = ({
         return (
           <Flex justifyContent="flex-end">
             <ButtonIcon
-              aria-label={t('downloadPaystubLabel')}
+              aria-label={t('downloadPaystubLabel', {
+                name: firstLastName({
+                  first_name: employeeCompensations.firstName,
+                  last_name: employeeCompensations.lastName,
+                }),
+                interpolation: { escapeValue: false },
+              })}
               variant="tertiary"
               isLoading={isDownloading}
               onClick={() => {
@@ -323,7 +329,13 @@ export const PayrollOverviewPresentation = ({
                     downloadingEmployeeIds.has(employeeCompensations.employeeUuid)
                   return (
                     <ButtonIcon
-                      aria-label={t('downloadPaystubLabel')}
+                      aria-label={t('downloadPaystubLabel', {
+                        name: firstLastName({
+                          first_name: employeeCompensations.firstName,
+                          last_name: employeeCompensations.lastName,
+                        }),
+                        interpolation: { escapeValue: false },
+                      })}
                       variant="tertiary"
                       isLoading={isDownloading}
                       onClick={() => {

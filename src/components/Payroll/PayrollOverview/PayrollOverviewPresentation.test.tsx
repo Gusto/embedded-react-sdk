@@ -106,6 +106,44 @@ const defaultProps = {
 }
 
 describe('PayrollOverviewPresentation', () => {
+  it.each([
+    { layout: 'mobile', breakpoints: ['base'] },
+    { layout: 'desktop', breakpoints: ['base', 'sm'] },
+  ])(
+    'names each paystub download and preserves its employee target on $layout',
+    async ({ breakpoints }) => {
+      mockUseContainerBreakpoints.mockReturnValue(breakpoints)
+      const user = userEvent.setup()
+      const onPaystubDownload = vi.fn()
+      renderWithProviders(
+        <PayrollOverviewPresentation
+          {...defaultProps}
+          isProcessed
+          onPaystubDownload={onPaystubDownload}
+          payrollData={{
+            ...mockPayrollData,
+            processed: true,
+            employeeCompensations: [
+              { employeeUuid: 'emp-1', firstName: 'Jordan', lastName: 'Avery' },
+              { employeeUuid: 'emp-2', firstName: 'Sean', lastName: "O'Brien" },
+            ],
+          }}
+        />,
+      )
+
+      const jordanDownload = await screen.findByRole('button', {
+        name: 'Download paystub PDF for Jordan Avery',
+      })
+      const seanDownload = screen.getByRole('button', {
+        name: "Download paystub PDF for Sean O'Brien",
+      })
+      expect(screen.getAllByRole('button', { name: /^Download paystub/ })).toHaveLength(2)
+      await user.click(jordanDownload)
+      await user.click(seanDownload)
+      expect(onPaystubDownload.mock.calls).toEqual([['emp-1'], ['emp-2']])
+    },
+  )
+
   describe('off-cycle pay dates', () => {
     const dismissalPayroll: PayrollShow = {
       ...mockPayrollData,
