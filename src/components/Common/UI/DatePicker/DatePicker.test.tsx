@@ -1,5 +1,6 @@
 import { screen, fireEvent, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { vi, describe, test, expect, beforeEach, it } from 'vitest'
 import { DatePicker } from './DatePicker'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
@@ -201,6 +202,116 @@ describe('DatePicker Component', () => {
           '15',
         )
       })
+    })
+  })
+
+  describe('partially cleared input', () => {
+    const onChange = vi.fn<(value: Date | null) => void>()
+
+    function ControlledDatePicker() {
+      const [value, setValue] = useState<Date | null>(new Date(2026, 5, 5))
+      return (
+        <>
+          <DatePicker
+            label="Test Date"
+            value={value}
+            onChange={nextValue => {
+              onChange(nextValue)
+              setValue(nextValue)
+            }}
+          />
+          <button
+            onClick={() => {
+              setValue(new Date(2027, 6, 20))
+            }}
+          >
+            Reset date
+          </button>
+          <button
+            onClick={() => {
+              setValue(null)
+            }}
+          >
+            Clear date
+          </button>
+        </>
+      )
+    }
+
+    const getSegment = (name: RegExp) =>
+      within(screen.getByRole('group', { name: /test date/i })).getByRole('spinbutton', { name })
+
+    const expectSegments = (month: string, day: string, year: string) => {
+      expect(getSegment(/^month/i)).toHaveTextContent(month)
+      expect(getSegment(/^day/i)).toHaveTextContent(day)
+      expect(getSegment(/^year/i)).toHaveTextContent(year)
+    }
+
+    const clearDaySegment = async () => {
+      await user.click(getSegment(/^day/i))
+      await user.keyboard('{Backspace}')
+    }
+
+    beforeEach(() => {
+      renderWithProviders(<ControlledDatePicker />)
+    })
+
+    it('emits null and empties the field when focus leaves an incomplete date', async () => {
+      await clearDaySegment()
+      await user.click(document.body)
+
+      expect(onChange.mock.calls).toEqual([[null]])
+      expectSegments('mm', 'dd', 'yyyy')
+    })
+
+    it('emits null after a two-digit segment is deleted one digit at a time', async () => {
+      await user.click(screen.getByRole('button', { name: 'Reset date' }))
+      await user.click(getSegment(/^day/i))
+      await user.keyboard('{Backspace}{Backspace}')
+      await user.click(document.body)
+
+      expect(onChange).toHaveBeenLastCalledWith(null)
+      expectSegments('mm', 'dd', 'yyyy')
+    })
+
+    it('keeps the untouched segments while focus moves within the field', async () => {
+      await clearDaySegment()
+      await user.tab()
+
+      expect(getSegment(/^year/i)).toHaveFocus()
+      expect(onChange).not.toHaveBeenCalled()
+      expectSegments('6', 'dd', '2026')
+    })
+
+    it('emits only the new date when the segment is re-entered before leaving', async () => {
+      await clearDaySegment()
+      await user.keyboard('8')
+      await user.click(document.body)
+
+      expect(onChange.mock.calls).toEqual([[new Date(2026, 5, 8)]])
+      expectSegments('6', '8', '2026')
+    })
+
+    it('keeps the value while the calendar is opened from an incomplete date', async () => {
+      await clearDaySegment()
+      await user.click(screen.getByRole('button', { name: /calendar/i }))
+      await user.click(await screen.findByRole('button', { name: /June 22, 2026/ }))
+
+      expect(onChange.mock.calls).toEqual([[new Date(2026, 5, 22)]])
+      expectSegments('6', '22', '2026')
+    })
+
+    it('shows an external reset after a partial clear', async () => {
+      await clearDaySegment()
+      await user.click(screen.getByRole('button', { name: 'Reset date' }))
+
+      expectSegments('7', '20', '2027')
+    })
+
+    it('shows an external clear', async () => {
+      await user.click(screen.getByRole('button', { name: 'Clear date' }))
+
+      expectSegments('mm', 'dd', 'yyyy')
     })
   })
 

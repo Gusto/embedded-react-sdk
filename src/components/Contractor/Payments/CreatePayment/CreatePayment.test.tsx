@@ -144,6 +144,24 @@ describe('CreatePayment', () => {
       expect(screen.getByText('Payment date')).toBeInTheDocument()
     })
 
+    it('disables Continue while the payment date is incomplete', async () => {
+      const user = userEvent.setup()
+      renderCreatePayment([hourlyContractor])
+
+      const continueButton = await screen.findByRole('button', { name: 'Continue' })
+      expect(continueButton).toBeEnabled()
+
+      const day = screen.getByRole('spinbutton', { name: /^day/i })
+      await user.click(day)
+      await user.keyboard('{Backspace}{Backspace}')
+      await user.click(document.body)
+      expect(continueButton).toBeDisabled()
+
+      await user.click(screen.getByRole('spinbutton', { name: /^month/i }))
+      await user.keyboard('06152026')
+      expect(continueButton).toBeEnabled()
+    })
+
     it('applies custom className', async () => {
       const { container } = renderCreatePayment(
         [hourlyContractor, fixedContractor],

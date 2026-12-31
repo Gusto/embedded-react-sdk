@@ -76,7 +76,12 @@ export const CreatePaymentPresentation = ({
           </Text>
         </Flex>
         <FlexItem>
-          <Button onClick={onSaveAndContinue} variant="primary" isLoading={isLoading}>
+          <Button
+            onClick={onSaveAndContinue}
+            variant="primary"
+            isLoading={isLoading}
+            isDisabled={!paymentDate}
+          >
             {t('continueCta')}
           </Button>
         </FlexItem>

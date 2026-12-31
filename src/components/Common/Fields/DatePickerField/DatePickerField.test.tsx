@@ -26,8 +26,10 @@ interface DateTestFormValues {
 const TestForm = ({
   defaultValues,
   onSubmit = vi.fn<SubmitHandler<DateTestFormValues>>(),
+  isRequired,
 }: {
   defaultValues: DateTestFormValues
+  isRequired?: boolean
   onSubmit?: SubmitHandler<DateTestFormValues>
 }) => {
   const methods = useForm<DateTestFormValues>({ defaultValues })
@@ -35,7 +37,7 @@ const TestForm = ({
     <GustoTestProvider>
       <FormProvider {...methods}>
         <form onSubmit={methods.handleSubmit(onSubmit)}>
-          <DatePickerField name="testDate" label={LABEL} />
+          <DatePickerField name="testDate" label={LABEL} isRequired={isRequired} />
           <button type="submit">Submit</button>
         </form>
       </FormProvider>
@@ -218,5 +220,29 @@ describe('DatePickerField', () => {
         expect.anything(),
       )
     })
+  })
+
+  it('blocks submission of a required date after one segment is cleared', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn<SubmitHandler<DateTestFormValues>>()
+    render(
+      <TestForm
+        defaultValues={{ testDate: new Date(2026, 5, 15) }}
+        onSubmit={onSubmit}
+        isRequired
+      />,
+    )
+
+    await user.click(getDateSegments().day)
+    await user.keyboard('{Backspace}{Backspace}')
+    await user.click(screen.getByRole('button', { name: 'Submit' }))
+
+    await waitFor(() => {
+      expect(document.querySelector('.react-aria-DatePicker')).toHaveAttribute(
+        'data-invalid',
+        'true',
+      )
+    })
+    expect(onSubmit).not.toHaveBeenCalled()
   })
 })
