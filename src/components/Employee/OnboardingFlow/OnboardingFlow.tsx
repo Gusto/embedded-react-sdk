@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { employeeOnboardingMachine } from './onboardingStateMachine'
 import {
   type OnboardingDefaultValues,
@@ -97,31 +97,37 @@ export interface OnboardingFlowProps extends Omit<BaseComponentInterface<never>,
  * }
  * ```
  */
-export const OnboardingFlow = ({
+export const OnboardingFlow = ({ dictionary, ...props }: OnboardingFlowProps) => {
+  useFlowDictionary(dictionary)
+
+  // Remount and reset all state if companyId ever changes.
+  return <OnboardingFlowMachine key={props.companyId} {...props} />
+}
+
+function OnboardingFlowMachine({
   companyId,
   onEvent,
   defaultValues,
   withEmployeeI9 = false,
   showContinueButton = false,
-  dictionary,
-}: OnboardingFlowProps) => {
-  useFlowDictionary(dictionary)
-  const manageEmployees = useMemo(
-    () =>
-      createMachine(
-        'index',
-        employeeOnboardingMachine,
-        (initialContext: OnboardingContextInterface) => ({
-          ...initialContext,
-          component: EmployeeListContextual,
-          companyId,
-          isAdmin: true,
-          defaultValues,
-          withEmployeeI9,
-          showContinueButton,
-        }),
-      ),
-    [companyId, defaultValues, withEmployeeI9, showContinueButton],
+}: Omit<OnboardingFlowProps, 'dictionary'>) {
+  // Built once via a lazy useState initializer. `defaultValues`, `withEmployeeI9` and
+  // `showContinueButton` only seed the initial context: reacting to a later change would rebuild
+  // the machine and discard the user's current place in the flow.
+  const [manageEmployees] = useState(() =>
+    createMachine(
+      'index',
+      employeeOnboardingMachine,
+      (initialContext: OnboardingContextInterface) => ({
+        ...initialContext,
+        component: EmployeeListContextual,
+        companyId,
+        isAdmin: true,
+        defaultValues,
+        withEmployeeI9,
+        showContinueButton,
+      }),
+    ),
   )
   return <Flow machine={manageEmployees} onEvent={onEvent} />
 }

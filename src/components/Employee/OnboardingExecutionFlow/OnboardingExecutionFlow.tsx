@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import {
   onboardingExecutionMachine,
   INITIAL_COMPONENT_MAP,
@@ -88,7 +88,19 @@ export interface OnboardingExecutionFlowProps {
  * }
  * ```
  */
-export function OnboardingExecutionFlow({
+export function OnboardingExecutionFlow({ dictionary, ...props }: OnboardingExecutionFlowProps) {
+  useFlowDictionary(dictionary)
+
+  // Remount and reset all state if the company, starting employee or starting step ever changes.
+  return (
+    <OnboardingExecutionFlowMachine
+      key={`${props.companyId}:${props.initialEmployeeId ?? ''}:${props.initialState ?? ''}`}
+      {...props}
+    />
+  )
+}
+
+function OnboardingExecutionFlowMachine({
   companyId,
   onEvent,
   initialState = 'employeeProfile',
@@ -97,34 +109,25 @@ export function OnboardingExecutionFlow({
   defaultValues,
   isAdmin = true,
   withEmployeeI9 = false,
-  dictionary,
-}: OnboardingExecutionFlowProps) {
-  useFlowDictionary(dictionary)
-  const machine = useMemo(
-    () =>
-      createMachine(
-        initialState,
-        onboardingExecutionMachine,
-        (initialContext: OnboardingContextInterface) => ({
-          ...initialContext,
-          component: INITIAL_COMPONENT_MAP[initialState],
-          companyId,
-          employeeId: initialEmployeeId,
-          onboardingStatus: initialOnboardingStatus,
-          defaultValues,
-          isAdmin,
-          withEmployeeI9,
-        }),
-      ),
-    [
-      companyId,
+}: Omit<OnboardingExecutionFlowProps, 'dictionary'>) {
+  // Built once via a lazy useState initializer. The remaining props only seed the initial
+  // context: a fresh `defaultValues` object or a refetched onboarding status would otherwise
+  // rebuild the machine and restart the flow from its first step.
+  const [machine] = useState(() =>
+    createMachine(
       initialState,
-      initialEmployeeId,
-      initialOnboardingStatus,
-      defaultValues,
-      isAdmin,
-      withEmployeeI9,
-    ],
+      onboardingExecutionMachine,
+      (initialContext: OnboardingContextInterface) => ({
+        ...initialContext,
+        component: INITIAL_COMPONENT_MAP[initialState],
+        companyId,
+        employeeId: initialEmployeeId,
+        onboardingStatus: initialOnboardingStatus,
+        defaultValues,
+        isAdmin,
+        withEmployeeI9,
+      }),
+    ),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />

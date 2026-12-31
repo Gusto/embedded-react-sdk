@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import type { OnboardingContextInterface } from '../../OnboardingFlow/OnboardingFlowComponents'
 import type { PaymentMethodContextInterface } from './PaymentMethodComponents'
 import { ListViewContextual } from './PaymentMethodComponents'
@@ -25,28 +25,36 @@ export interface PaymentMethodProps extends BaseComponentInterface<'Employee.Pay
   isAdmin?: boolean
 }
 
-function PaymentMethodFlow({
+function PaymentMethodFlow(props: PaymentMethodProps) {
+  useI18n('Employee.PaymentMethod')
+
+  // Remount and reset all state if the employee or the viewer's admin status ever changes.
+  return (
+    <PaymentMethodFlowMachine key={`${props.employeeId}:${String(props.isAdmin)}`} {...props} />
+  )
+}
+
+function PaymentMethodFlowMachine({
   employeeId,
   isAdmin = false,
   onEvent,
   LoaderComponent,
 }: PaymentMethodProps) {
-  useI18n('Employee.PaymentMethod')
-
-  const machine = useMemo(
-    () =>
-      createMachine(
-        'list',
-        paymentMethodStateMachine,
-        (initialContext: PaymentMethodContextInterface) => ({
-          ...initialContext,
-          component: ListViewContextual,
-          employeeId,
-          isAdmin,
-          LoaderComponent,
-        }),
-      ),
-    [employeeId, isAdmin, LoaderComponent],
+  // Built once via a lazy useState initializer. `LoaderComponent` only seeds the initial context:
+  // a fresh component reference on every render would otherwise rebuild the machine and drop the
+  // user back to the payment method list.
+  const [machine] = useState(() =>
+    createMachine(
+      'list',
+      paymentMethodStateMachine,
+      (initialContext: PaymentMethodContextInterface) => ({
+        ...initialContext,
+        component: ListViewContextual,
+        employeeId,
+        isAdmin,
+        LoaderComponent,
+      }),
+    ),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />
