@@ -37,7 +37,11 @@
   height: toRem(42);
 }
 
-.totalAmount {
+:global(.GSDK) .container .totalAmount {
+  font-size: var(--g-fontSizeHeading2);
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: break-word;
   font-weight: var(--g-fontWeightSemibold);
   color: var(--g-colorBodyContent);
 }

@@ -6201,6 +6201,7 @@ Translation keys for the `Payroll.PayrollReceipts` i18n namespace.
 | <a id="property-payrollpayrollreceiptstax"></a> `tax` | |
 | `tax.amount` | `"Amount"` |
 | `tax.name` | `"Tax Type"` |
+| <a id="property-payrollpayrollreceiptstitle"></a> `title` | `"Payroll receipt"` |
 
 ***
 
