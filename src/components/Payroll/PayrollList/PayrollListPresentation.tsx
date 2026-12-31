@@ -225,6 +225,9 @@ export const PayrollListPresentation = ({
           onSubmitPayroll({ payrollUuid, payPeriod })
         }}
         title={t('submitPayrollCta')}
+        aria-label={t('submitPayrollLabel', {
+          payPeriod: formatPayPeriod(payPeriod?.startDate, payPeriod?.endDate).fullPeriod,
+        })}
         variant="secondary"
       >
         {t('submitPayrollCta')}

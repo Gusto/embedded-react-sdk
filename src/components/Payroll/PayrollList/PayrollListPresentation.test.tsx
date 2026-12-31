@@ -372,7 +372,11 @@ describe('PayrollListPresentation', () => {
       })
     })
 
-    it('calls onSubmitPayroll when submit payroll button is clicked', async () => {
+    it.each([
+      { layout: 'mobile', breakpoints: ['base'] },
+      { layout: 'desktop', breakpoints: ['base', 'sm', 'md', 'lg'] },
+    ])('labels and runs the submit action on $layout', async ({ breakpoints }) => {
+      mockUseContainerBreakpoints.mockReturnValue(breakpoints)
       const user = userEvent.setup()
       const onSubmitPayroll = vi.fn()
 
@@ -385,7 +389,10 @@ describe('PayrollListPresentation', () => {
       )
 
       await screen.findByRole('heading', { name: 'Upcoming payroll' })
-      const submitPayrollButton = screen.getByRole('button', { name: 'Review and submit' })
+      const submitPayrollButton = screen.getByRole('button', {
+        name: 'Review and submit - Dec 1–Dec 15, 2024',
+      })
+      expect(submitPayrollButton).toHaveTextContent(/^Review and submit$/)
       await user.click(submitPayrollButton)
 
       expect(onSubmitPayroll).toHaveBeenCalledWith({

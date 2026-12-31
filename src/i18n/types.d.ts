@@ -8906,6 +8906,8 @@ export namespace Translations {
   }
   /** Translation keys for the `Payroll.PayrollList` i18n namespace. */
   export interface PayrollPayrollList {
+    /** @defaultValue `"Review and submit - {{payPeriod}}"` */
+    submitPayrollLabel: string
     emptyState: {
       default: {
         /** @defaultValue `"All payrolls have been processed"` */
