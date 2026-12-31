@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import type { DocumentsListProps } from '../DocumentsList'
 import {
   DocumentsListContextual,
@@ -25,21 +25,23 @@ export interface DocumentSignerProps extends Omit<
   dictionary?: DocumentsListProps['dictionary']
 }
 
-function DocumentSignerFlow({ contractorId, onEvent, dictionary }: DocumentSignerProps) {
+function DocumentSignerFlow({ dictionary, ...props }: DocumentSignerProps) {
   useComponentDictionary('Contractor.DocumentsList', dictionary)
 
-  const machine = useMemo(
-    () =>
-      createMachine(
-        'index',
-        documentSignerMachine,
-        (initialContext: DocumentSignerContextInterface) => ({
-          ...initialContext,
-          component: DocumentsListContextual,
-          contractorId,
-        }),
-      ),
-    [contractorId],
+  return <DocumentSignerMachine key={props.contractorId} {...props} />
+}
+
+function DocumentSignerMachine({ contractorId, onEvent }: Omit<DocumentSignerProps, 'dictionary'>) {
+  const [machine] = useState(() =>
+    createMachine(
+      'index',
+      documentSignerMachine,
+      (initialContext: DocumentSignerContextInterface) => ({
+        ...initialContext,
+        component: DocumentsListContextual,
+        contractorId,
+      }),
+    ),
   )
 
   return <Flow machine={machine} onEvent={onEvent} />

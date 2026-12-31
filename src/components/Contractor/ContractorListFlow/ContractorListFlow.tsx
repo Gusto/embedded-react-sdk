@@ -1,5 +1,5 @@
 import { createMachine } from 'robot3'
-import { useMemo } from 'react'
+import { useState } from 'react'
 import { contractorListStateMachine } from './contractorListStateMachine'
 import {
   ContractorListContextual,
@@ -73,21 +73,26 @@ import { useFlowDictionary } from '@/i18n/useFlowDictionary'
  * }
  * ```
  */
-export const ContractorListFlow = ({ companyId, onEvent, dictionary }: ContractorListFlowProps) => {
+export const ContractorListFlow = ({ dictionary, ...props }: ContractorListFlowProps) => {
   useFlowDictionary(dictionary)
-  const machine = useMemo(
-    () =>
-      createMachine(
-        'list',
-        contractorListStateMachine,
-        (initialContext: ContractorListFlowContextInterface) => ({
-          ...initialContext,
-          component: ContractorListContextual,
-          companyId,
-          selfOnboarding: false,
-        }),
-      ),
-    [companyId],
+  return <ContractorListFlowMachine key={props.companyId} {...props} />
+}
+
+function ContractorListFlowMachine({
+  companyId,
+  onEvent,
+}: Omit<ContractorListFlowProps, 'dictionary'>) {
+  const [machine] = useState(() =>
+    createMachine(
+      'list',
+      contractorListStateMachine,
+      (initialContext: ContractorListFlowContextInterface) => ({
+        ...initialContext,
+        component: ContractorListContextual,
+        companyId,
+        selfOnboarding: false,
+      }),
+    ),
   )
   return <Flow machine={machine} onEvent={onEvent} />
 }
