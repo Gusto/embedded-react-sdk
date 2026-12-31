@@ -92,7 +92,6 @@ export const DateRangeFilter = ({
       buttonRef={triggerRef}
       aria-label={getTriggerLabel(triggerText)}
       aria-haspopup="dialog"
-      aria-expanded={isOpen}
       onClick={handleOpen}
       variant="secondary"
       icon={<FilterFunnelIcon />}
