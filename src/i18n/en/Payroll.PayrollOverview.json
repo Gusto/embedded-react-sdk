@@ -8,6 +8,7 @@
   "pageSubtitleDismissal": "{{payrollType}} payroll",
   "submitCta": "Submit",
   "editCta": "Edit",
+  "editCtaLabel": "Edit payroll",
   "cancelCta": "Cancel payroll",
   "cancelDialogTitle": "Cancel {{payPeriod}} payroll?",
   "cancelDialogTitleDismissal": "Cancel payroll?",

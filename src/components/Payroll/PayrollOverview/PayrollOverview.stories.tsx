@@ -1686,3 +1686,24 @@ export const OffCycleWithUpdatedPayDate = () => (
     }}
   />
 )
+
+export const WithAccessibleEditAction = () => {
+  const [editCount, setEditCount] = useState(0)
+  return (
+    <>
+      <PayrollOverviewPresentation
+        onEdit={() => {
+          setEditCount(count => count + 1)
+        }}
+        onSubmit={fn()}
+        onCancel={fn()}
+        onPayrollReceipt={fn()}
+        onPaystubDownload={fn()}
+        taxes={{}}
+        isProcessed={false}
+        payrollData={{ ...checkPaymentPayrollData, processed: false }}
+      />
+      <output aria-label="Edit action count">{editCount}</output>
+    </>
+  )
+}

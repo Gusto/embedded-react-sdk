@@ -9025,6 +9025,8 @@ export namespace Translations {
     submitCta: string
     /** @defaultValue `"Edit"` */
     editCta: string
+    /** @defaultValue `"Edit payroll"` */
+    editCtaLabel: string
     /** @defaultValue `"Cancel payroll"` */
     cancelCta: string
     /** @defaultValue `"Cancel {{payPeriod}} payroll?"` */
